@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { directionText } from '../packages/core/src/directions.ts'
 import { CATEGORIES, SITUATIONS } from '../packages/core/src/schema.ts'
-import type { AirportDetail, Checked, Content, Country } from '../packages/core/src/schema.ts'
+import type { AirportDetail, Area, Checked, Content, Country } from '../packages/core/src/schema.ts'
 import { buildData, readAll } from './build-data.ts'
 
 const cell = (text: string | undefined) => (text ?? '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|') || '—'
@@ -16,7 +16,7 @@ const HELP = '출처를 열어 내용이 맞으면 확인란에 표시해 주세
 export function reviewAirport(d: AirportDetail, name: string): string {
   const terminal = (id: string) => d.terminals.find(t => t.id === id)?.name ?? id
   const exit = (id: string) => d.terminals.flatMap(t => t.exits).find(e => e.id === id)?.name ?? id
-  const where = (x: { terminalId: string; floor?: string; description?: string; area: string }) => [terminal(x.terminalId), x.floor, x.description, x.area === 'airside' && '보안구역 안'].filter(Boolean).join(', ')
+  const where = (x: { terminalId: string; floor?: string; description?: string; area: Area }) => [terminal(x.terminalId), x.floor, x.description, { public: '', airside: '출국 심사 후', arrival: '로비로 나오기 전', domestic: '국내선 보안구역' }[x.area]].filter(Boolean).join(', ')
   const direction = (id: string) => d.directions.filter(x => x.targetId === id).map(x => `${exit(x.exitId)}: ${directionText(x)}`).join(' / ') || '방향 확인 중'
   const hours = (h: AirportDetail['facilities'][number]['hours']) => ({ always: () => '24시간', daily: () => h.type === 'daily' ? `${h.open}–${h.close}` : '', text: () => h.type === 'text' ? h.text : '', unknown: () => '시간 확인 중' })[h.type]()
   const boardings = d.routes.flatMap(r => r.boardings)
@@ -28,7 +28,7 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     '## 아직 위치를 찾지 못한 것', '', ...missing, ...(d.gates.length ? [] : ['- 탑승구 구역 전체']), ...(d.counters.length ? [] : ['- 항공사 카운터 전체']), '',
     ...CATEGORIES.map(c => section(c.label, ['이름', '위치', '시간', '방향'], d.facilities.filter(f => f.category === c.id && isDraft(f)).map(f => [f.name, where(f), hours(f.hours), direction(f.id), source(f), '☐']))),
     section('대중교통 노선', ['노선', '방향', '첫차–막차', '서는 곳', '타는 곳'], d.routes.filter(isDraft).map(r => [r.name, r.toward, [r.first, r.last].filter(Boolean).join('–'),
-      r.stops.map(s => [s.nameKo, Object.values(s.minutes ?? {})[0] && `${Object.values(s.minutes ?? {})[0]}분`, s.fare].filter(Boolean).join(' ')).join(' → '), r.boardings.map(b => [terminal(b.terminalId), b.floor, b.platform].filter(Boolean).join(' ')).join(' / '), source(r), '☐'])),
+      r.stops.map(s => [s.nameKo, Object.values(s.minutes ?? {})[0] && `${Object.values(s.minutes ?? {})[0]}분`, s.fare].filter(Boolean).join(' ')).join(' → '), r.boardings.map(b => [terminal(b.terminalId), b.floor, b.platform, b.first && `첫차 ${b.first}`, b.last && `막차 ${b.last}`].filter(Boolean).join(' ')).join(' / '), source(r), '☐'])),
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), a.purchase.method === 'unknown' ? '확인 중' : a.purchase.method, source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도'], d.counters.filter(isDraft).map(c => [c.airlineId, where(c), c.use, source(c), '☐'])),
     section('탑승구', ['구역', '번호'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, source(g), '☐'])),

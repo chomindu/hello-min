@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { z } from 'zod'
-import { AirportDetailSchema, ContentSchema, missingHowTo } from '../packages/core/src/schema.ts'
+import { AirportDetailSchema, CATEGORIES, ContentSchema, missingHowTo } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked, Content } from '../packages/core/src/schema.ts'
 
 export type Mode = 'public' | 'preview'
@@ -86,7 +86,8 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   return out
 }
 
-const shown = (x: Checked) => x.status !== 'draft'
+/** 공개용에는 사람이 확인한 것만 내용을 싣는다. 초안과 확인 중은 이름만 남긴다. */
+const shown = (x: Checked) => x.status === 'verified' || x.status === 'absent'
 const bare = { status: 'unverified' as const }
 
 function publicContent(c: Content): Content {
@@ -104,8 +105,14 @@ function publicContent(c: Content): Content {
 function publicDetail(d: AirportDetail): AirportDetail {
   const unknown = { type: 'unknown' as const }
   const boarding = (b: AirportDetail['routes'][number]['boardings'][number]) => shown(b) ? b : { ...bare, id: b.id, terminalId: b.terminalId, area: b.area }
+  // 조사표에는 출처가 없으므로, 확인된 시설에서 다시 만든다
+  const survey = (terminalId: string, category: string) => {
+    const found = d.facilities.filter(f => f.terminalId === terminalId && f.category === category)
+    return found.some(f => f.status === 'verified') ? 'present' as const : found.some(f => f.status === 'absent') ? 'absent' as const : 'unknown' as const
+  }
   return {
     ...d,
+    terminals: d.terminals.map(t => ({ ...t, survey: Object.fromEntries(CATEGORIES.map(c => [c.id, survey(t.id, c.id)])) })),
     facilities: d.facilities.map(f => shown(f) ? f : { ...bare, id: f.id, category: f.category, name: f.name, terminalId: f.terminalId, area: f.area, hours: unknown }),
     directions: d.directions.filter(shown),
     airlines: d.airlines.map(a => shown(a.purchase) ? a : { ...a, terminalIds: [], purchase: { ...bare, method: 'unknown' as const } }),

@@ -78,3 +78,20 @@ test('한국 공항에서는 볼 언어를 고른다', async () => {
   await user.click(await screen.findByRole('radio', { name: '영어' }))
   expect(screen.getByText('sim質問 (en)')).toBeTruthy(); expect(screen.queryByText('sim質問')).toBeNull()
 })
+test('즐겨찾기를 두 개 넣으면 둘 다 남는다', async () => {
+  const { user, store } = renderApp('/dialogue?id=sim')
+  await user.click(await screen.findByRole('button', { name: '유심 묻기 즐겨찾기에 넣기' }))
+  await user.click(screen.getByRole('button', { name: /걸어서 갈 수 있나요\? 즐겨찾기에 넣기/ }))
+  const saved = JSON.parse(store.get('airport-guide:favorites')!)
+  expect(saved).toHaveLength(2); expect(saved).toContain('sim.ask.ja')
+})
+test('숫자가 들어가는 대답은 상대가 숫자를 넣으면 뜻이 완성된다', async () => {
+  const floor: Phrase = { ...content.phrases[0], id: 'reply.floor.ja', lang: 'ja', kind: 'reply', situation: 'where', ko: '○○층이에요', local: '○○階です', reading: '○○카이데스', slot: 'number' }
+  const c = { ...content, phrases: [...content.phrases.filter(p => p.id !== floor.id), floor], dialogues: content.dialogues.map(d => d.id === 'meal' ? { ...d, replies: ['reply.floor'] } : d) }
+  const { user } = renderApp('/dialogue?id=meal', { content: c })
+  await user.click(await screen.findByRole('button', { name: /階です/ }))
+  const big = within(await screen.findByRole('dialog'))
+  expect(big.queryByRole('heading', { name: /○○/ })).toBeNull()
+  await user.type(big.getByLabelText(/数字/), '14')
+  expect(big.getByRole('heading', { name: '14층이에요' })).toBeTruthy(); expect(big.getByText('14階です')).toBeTruthy()
+})

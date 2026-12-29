@@ -1,6 +1,6 @@
 # 홍콩 안내 확인 목록
 
-초안 62개, 확인 중 0개
+초안 63개, 확인 중 0개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -9,7 +9,7 @@
 | 제목 | 순서 | 주의 | 출처 | 확인 |
 |---|---|---|---|---|
 | 입국 순서 | 1) 입국심사 표지판을 따라간다 2) 여권을 보여 준다 3) 짐을 찾는다 4) 신고할 물건이 있으면 빨간 통로, 없으면 초록 통로로 간다 5) 도착 로비로 나온다 | 체류 기한을 확인하세요 / 초록 통로에서도 짐 검사를 받을 수 있습니다 | [출처](https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html) | ☐ |
-| 입국 신고 | 1) 가져갈 물건이 금지·규제 품목인지 확인한다 2) 현금 등이 HK$120,000을 넘으면 온라인 양식을 미리 쓰고 QR을 받는다 3) 해당 물건이 있으면 빨간 통로로 간다 4) 직원에게 신고한다 5) 없으면 초록 통로로 간다 | 18세 이상만 면세이며, 알코올 30%를 넘는 술 1L, 담배 19개비까지입니다 / 현금 신고는 빨간 통로의 종이 양식으로도 할 수 있습니다 / 고기, 가금류, 달걀, 동식물, 일부 약은 허가 없이 가져올 수 없습니다 / 입국신고서와 건강 신고가 필요한지는 출발 전에 공식 안내에서 확인하세요 | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/red-green-channel-system/index.html) | ☐ |
+| 입국 신고 | 1) 가져갈 물건이 금지·규제 품목인지 확인한다 2) 현금 등이 HK$120,000을 넘으면 온라인 양식을 미리 쓰고 QR을 받는다 3) 해당 물건이 있으면 빨간 통로로 간다 4) 직원에게 신고한다 5) 없으면 초록 통로로 간다 | 18세 이상만 면세이며, 알코올 30%를 넘는 술 1L, 담배 19개비까지입니다 / 현금 신고는 빨간 통로의 종이 양식으로도 할 수 있습니다 / 고기, 가금류, 달걀, 동식물, 일부 약은 허가 없이 가져올 수 없습니다 / 전자담배와 가열담배는 가지고 들어올 수 없습니다 / 입국신고서와 건강 신고가 필요한지는 출발 전에 공식 안내에서 확인하세요 | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/red-green-channel-system/index.html) | ☐ |
 | 출국 순서 | 1) 항공사 터미널을 확인한다 2) 체크인하고 짐을 부친다 3) 보안검색을 받는다 4) 출국심사를 받는다 5) 탑승구로 간다 | 탑승구까지 열차를 타야 할 수 있으니 여유를 두세요 / 옥토퍼스 환불은 보안검색 전에 하세요 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 | 출국 신고 | 1) 규제 물품은 허가가 필요한지 확인한다 2) 세관 직원이 물으면 큰돈이 있는지 사실대로 말한다 3) HK$120,000을 넘으면 신고서를 쓴다 4) 출국심사를 받는다 | 물건 값에 돌려받을 소비세가 없어 환급 절차는 없습니다 | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/currency-bearer-negotiable-instruments/index.html) | ☐ |
 | 보안검색 | 1) 액체는 100ml 이하 용기에 담아 1L 이하 투명 지퍼백 하나에 넣는다 2) 탑승권과 여권을 준비한다 3) 직원 안내에 따라 짐을 바구니에 놓는다 4) 금속 탐지기를 지나간다 5) 여권, 휴대폰, 짐을 모두 챙긴다 | 새 검색 장비가 있는 통로에서는 액체와 전자기기를 가방에 둔 채 검사할 수 있습니다. 현장 직원의 안내가 우선입니다 / 7세 이상이고 전자여권이 있으면 자동 보안문을 쓸 수 있습니다 / 약, 아기 우유, 특별식은 확인을 받고 예외가 될 수 있습니다 / 의료기기, 임신, 유아 동반, 휠체어는 직원에게 알리세요 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
@@ -42,7 +42,7 @@
 | 항공권 구매·체크인 이용 | 1) 항공사가 쓰는 터미널을 확인한다 2) 표를 파는지 항공사에 묻는다 3) 안내 화면에서 체크인 구역을 찾는다 4) 짐을 부치고 탑승구를 확인한다 | 공동운항이면 실제로 운항하는 항공사 카운터로 가세요 / 출발 당일 공항 안내 화면을 확인하세요 | [출처](https://www.hongkongairport.com/en/) | ☐ |
 | 안내소 이용 | 1) Customer Services 또는 詢問處 표시를 찾는다 2) 가려는 곳을 글자로 보여 준다 3) 한국어 통역이 되는지 묻는다 4) 안내지를 받는다 | 여행사 창구와 공항 안내소를 구분하세요 | [출처](https://www.hongkongairport.com/en/) | ☐ |
 | 약국 이용 | 1) Pharmacy 또는 藥房 표시를 찾는다 2) 증상과 먹는 약을 말한다 3) 약사가 있는지 확인한다 4) 먹는 방법을 듣는다 | 심하게 아프면 999에 전화하세요 / 처방전이 필요한 약이 있습니다 | [출처](https://www.hongkongairport.com/en/) | ☐ |
-| 교통카드 이용 | 1) 휴대폰 옥토퍼스와 실물 카드 중 고른다 2) 실물은 공항이나 역에서 산다 3) 충전한다 4) 전철은 들어갈 때와 나올 때 댄다 5) 버스는 보통 탈 때 댄다 | 떠나기 전에 남은 돈을 돌려받으세요 / 한 사람이 한 장씩 쓰세요 | [출처](https://www.octopus.com.hk/en/consumer/tourist/choices/index.html) | ☐ |
+| 교통카드 이용 | 1) 휴대폰 옥토퍼스와 실물 카드 중 고른다 2) 실물은 공항역이 아닌 MTR 역 고객센터에서 산다 3) 충전한다 4) 전철은 들어갈 때와 나올 때 댄다 5) 버스는 보통 탈 때 댄다 | 떠나기 전에 남은 돈을 돌려받으세요 / 한 사람이 한 장씩 쓰세요 / 공항역에서는 보증금 카드를 팔지 않고, 중국 교통카드를 겸한 관광객용 카드(어른 HK$170)를 팝니다 | [출처](https://www.octopus.com.hk/en/consumer/tourist/choices/index.html) | ☐ |
 | 세금 환급 이용 | 1) 홍콩은 관세가 없는 자유항이라 물건 값에 돌려받을 소비세가 없는 것으로 안내된다 2) 따로 환급 절차를 찾지 않는다 3) 한국에 돌아올 때 면세 범위를 넘으면 한국 세관에 신고한다 | 세금 환급을 해 주겠다며 돈이나 카드 정보를 요구하면 응하지 마세요 / 술, 담배 등 네 가지 품목에는 따로 세금이 있습니다 | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/duty-free-concessions/index.html) | ☐ |
 
 ## 문제 상황
@@ -83,7 +83,8 @@
 |---|---|---|---|---|---|
 | 액체·젤 | 조건부 | 가능 | 100ml 이하 용기에 담아 1L 이하 투명 지퍼백 하나에 넣습니다. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 | 보조배터리 | 조건부 | 금지 | 1인 2개까지 들고 탈 수 있고 기내에서 충전할 수 없습니다. 용량 제한은 항공사에 확인하세요. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
-| 라이터·전자담배 | 조건부 | 금지 | 공식 안내 확인 필요. 총 모양 라이터는 기내에 못 가져갑니다. 전자담배는 홍콩에 가져갈 수 있는지 먼저 확인하세요. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
+| 라이터 | 조건부 | 금지 | 공식 안내 확인 필요. 총 모양 라이터는 기내에 못 가져갑니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
+| 전자담배·가열담배 | 금지 | 금지 | 홍콩에 가지고 들어올 수 없습니다. 기기, 액상, 전용 담배가 모두 해당합니다. 2026년 4월 30일부터는 액상과 전용 담배를 공공장소에서 지니는 것도 금지입니다. | [출처](https://www.taco.gov.hk/t/english/legislation/legislation_asp.html) | ☐ |
 | 칼·가위 | 조건부 | 가능 | 칼, 커터칼은 날 길이와 관계없이 기내에 못 가져갑니다. 날이 6cm 이하인 가위, 안전면도기는 됩니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
 | 약 | 조건부 | 가능 | 확인을 받으면 액체 제한의 예외가 될 수 있습니다. 처방전을 함께 가져가세요. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 | 음식 | 조건부 | 조건부 | 물기 있는 음식은 액체로 봅니다. 고기, 가금류, 달걀은 허가 없이 홍콩에 가져갈 수 없습니다. | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html) | ☐ |

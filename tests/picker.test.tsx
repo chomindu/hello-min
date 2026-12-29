@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import { content, detail } from './fixtures/content.ts'
 import { renderApp, SELECTION_KEY, T1N } from './render.tsx'
 
@@ -84,4 +84,12 @@ test('출구를 아직 모르는 터미널에서는 고르라고 하지 않는�
   await home()
   expect(screen.getByTestId('exit').textContent).toBe('출구 이름 확인 중')
   expect(screen.queryByText('나온 출구를 고르세요')).toBeNull()
+})
+test('자료가 오지 않고 멈춰 있으면 다시 시도할 수 있게 한다', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  try {
+    renderApp('/', { platform: { loadJson: () => new Promise(() => {}) } })
+    await act(async () => { await vi.advanceTimersByTimeAsync(21_000) })
+    expect(screen.getByRole('button', { name: '다시 시도' })).toBeTruthy()
+  } finally { vi.useRealTimers() }
 })

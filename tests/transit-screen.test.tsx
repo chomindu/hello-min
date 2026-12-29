@@ -80,3 +80,20 @@ test('노선이 하나도 없으면 확인 중으로 보인다', async () => {
   renderApp('/transit', { detail: { ...detail, routes: [] } }); expect(await screen.findByText('노선 확인 중')).toBeTruthy()
 })
 test('모르는 노선 주소', async () => { renderApp('/transit/route?id=nope'); expect(await screen.findByRole('heading', { name: '없는 노선입니다' })).toBeTruthy() })
+test('찾은 노선에 내리는 곳을 적는다', async () => {
+  renderApp('/transit?q=종점'); expect((await card('r1')).getByText('내리는 곳: 종점역')).toBeTruthy()
+})
+const timed = { ...detail, routes: detail.routes.map(r => r.id !== 'r2' ? r : { ...r, first: '06:50', last: '00:15',
+  stops: r.stops.map((s, i) => i === 0 ? { ...s, minutes: { all: 0 } } : s),
+  boardings: r.boardings.map(b => b.terminalId === 'T2' ? { ...b, first: '09:12', last: '00:02' } : b) }) }
+test('첫차와 막차는 고른 터미널의 시간이다', async () => {
+  renderApp('/transit?q=종점', { selection: T2, detail: timed })
+  const bus = await card('r2')
+  expect(bus.getByText(/첫차 09:12, 막차 00:02/)).toBeTruthy(); expect(bus.queryByText(/00:15/)).toBeNull()
+  expect(bus.getByText(/제1터미널에서 약 50분/)).toBeTruthy()
+})
+test('그 터미널의 시간을 모르면 어느 터미널 시간인지 적는다', async () => {
+  const unknown = { ...timed, routes: timed.routes.map(r => ({ ...r, boardings: r.boardings.map(b => ({ ...b, first: undefined, last: undefined })) })) }
+  renderApp('/transit', { selection: T2, detail: unknown })
+  expect((await card('r2')).getByText(/제1터미널 기준 첫차 06:50, 막차 00:15/)).toBeTruthy()
+})

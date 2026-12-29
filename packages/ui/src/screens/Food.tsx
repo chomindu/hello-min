@@ -7,7 +7,7 @@ import { FOOD_KINDS } from '@guide/core/schema'
 import type { Facility, FoodKind } from '@guide/core/schema'
 import { isOpen } from '@guide/core/time'
 import { HowTo } from '../components/HowTo.tsx'
-import { Card, Check, Choices, ExternalLink, Fold, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
+import { Card, Check, Choices, ExternalLink, Fold, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { HoursLine, PlaceCard } from '../components/PlaceCard.tsx'
 import { useNow, useSelection } from '../state/selection.tsx'
@@ -28,6 +28,9 @@ export function Food() {
   const stallsOf = (court: Facility) => matched.filter(x => x.food!.foodCourtId === court.id)
   // 조건에 맞는 매장이 안에 있으면 푸드코트도 보여준다
   const shown = sortNearest(all.filter(x => x.food!.foodCourtId ? false : courtIds.has(x.id) ? matched.includes(x) || stallsOf(x).length > 0 : matched.includes(x)), detail.directions, exit)
+  // 영업 시간을 모르는 곳은 닫힌 것으로 치지 않고 따로 보여준다
+  const unsure = f.openNow ? filterFood(all, { ...f, openNow: false }, now, airport.timeZone).filter(x => isOpen(x.hours, now, airport.timeZone) === null) : []
+  const unsurePlaces = all.filter(x => !x.food!.foodCourtId && !shown.includes(x) && (unsure.includes(x) || unsure.some(y => y.food!.foodCourtId === x.id)))
   const stores = useNearest('convenience').filter(x => isOpen(x.hours, now, airport.timeZone))
   return (
     <Page title="음식점">
@@ -47,11 +50,13 @@ export function Food() {
       <DirectionBase />
       <View testID="places" style={s.gapM}>
         {shown.map(x => <FoodCard key={x.id} item={x} stalls={stallsOf(x)} />)}
-        {!all.length ? <NoPlace category="food" /> : shown.length ? null : f.openNow ? <>
-          <Notice>지금 문 연 음식점이 없습니다</Notice>
+        {!all.some(x => x.area === f.area) ? <NoPlace category="food" /> : shown.length ? null : f.openNow ? <>
+          <Notice>확인된 곳 중에는 지금 문 연 음식점이 없습니다. 다른 곳이 있을 수 있으니 안내소에 물어보세요.</Notice>
           {stores.map(x => <PlaceCard key={x.id} item={x} name={x.name} maxDays={180} targetId={x.id} />)}
-        </> : <Notice>조건에 맞는 음식점이 없습니다. 조건을 줄여 보세요.</Notice>}
+        </> : <Notice>확인된 곳 중에는 조건에 맞는 음식점이 없습니다. 조건을 줄여 보세요.</Notice>}
+        {unsurePlaces.length ? <><Heading level={2}>영업 시간을 모르는 곳</Heading>{unsurePlaces.map(x => <FoodCard key={x.id} item={x} stalls={unsure.filter(y => y.food!.foodCourtId === x.id)} />)}</> : null}
       </View>
+      <Txt>빠진 음식점이 있을 수 있습니다.</Txt>
       <Txt>알레르기는 매장에 직접 확인하세요. 재료가 바뀌거나 같은 주방을 쓸 수 있습니다.</Txt>
       <LinkTo to="/dialogue?id=meal">주문할 때 쓰는 문장</LinkTo>
       <HowTo topic="food" />

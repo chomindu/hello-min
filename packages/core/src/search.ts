@@ -2,6 +2,7 @@ import { findGates } from './gates.ts'
 import { CATEGORIES } from './schema.ts'
 import type { Airport, AirportDetail } from './schema.ts'
 import { normalize } from './text.ts'
+import { stopMatch } from './transit.ts'
 
 export type Hit = { type: 'category' | 'facility' | 'airline' | 'gate' | 'route' | 'stop'; id: string; label: string; to: string }
 
@@ -25,7 +26,7 @@ export function searchDetail(detail: AirportDetail, q: string): Hit[] {
   const n = normalize(q)
   if (!n) return []
   const flight = /^([a-z0-9]{2})\d{1,4}$/.exec(n)?.[1]
-  const stops = new Map(detail.routes.flatMap(r => r.stops).filter(s => matches(n, s.nameKo, s.nameLocal)).map(s => [s.nameKo, s]))
+  const stops = new Map(detail.routes.flatMap(r => r.stops).filter(s => stopMatch(s, q) !== null).map(s => [s.nameKo, s]))
   const hits: Hit[] = [
     ...CATEGORIES.filter(c => matches(n, c.label)).map(c => ({ type: 'category' as const, id: c.id, label: c.label, to: categoryPath(c.id) })),
     ...detail.facilities.filter(f => matches(n, f.name, f.food?.nameLocal))

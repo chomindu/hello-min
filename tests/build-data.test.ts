@@ -55,3 +55,15 @@ test('공개용은 확인 전 항공사의 터미널을 내보내지 않는다',
   const out = buildData({ content, details: [{ ...detail, airlines }] }, 'public').details[0].airlines
   expect(out[0].terminalIds).toEqual([]); expect(out[1].terminalIds).toEqual(detail.airlines[1].terminalIds)
 })
+test('공개용은 원문을 확인하지 못한 카드와 방향의 내용도 내보내지 않는다', () => {
+  const cards = content.cards.map((c, i) => i === 0 ? { ...c, status: 'unverified' as const } : c)
+  const directions = detail.directions.map((d, i) => i === 0 ? { ...d, status: 'unverified' as const } : d)
+  const out = buildData({ content: { ...content, cards }, details: [{ ...detail, directions }] }, 'public')
+  expect(out.content.cards[0].buy.where).toEqual([]); expect(out.content.cards[0].problems).toEqual([])
+  expect(out.details[0].directions).toHaveLength(detail.directions.length - 1)
+})
+test('공개용 조사표에는 확인된 시설만 있음으로 나온다', () => {
+  const facilities = detail.facilities.map(f => f.category === 'exchange' ? { ...f, status: 'draft' as const } : f)
+  const survey = buildData({ content, details: [{ ...detail, facilities }] }, 'public').details[0].terminals[0].survey
+  expect(survey.exchange).toBe('unknown'); expect(survey.sim).toBe('present'); expect(survey.shower).toBe('unknown')
+})

@@ -50,7 +50,10 @@ export const HoursSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('always') }), z.strictObject({ type: z.literal('daily'), open: time, close: time }),
   z.strictObject({ type: z.literal('text'), text: z.string().min(1) }), z.strictObject({ type: z.literal('unknown') }),
 ])
-const place = { terminalId: id, floor: z.string().optional(), description: z.string().optional(), area: z.enum(['public', 'airside']) }
+/** public: 누구나, airside: 출국 심사 후, arrival: 입국해서 로비로 나오기 전, domestic: 국내선 보안검색 후 */
+export const AREAS = ['public', 'airside', 'arrival', 'domestic'] as const
+export type Area = (typeof AREAS)[number]
+const place = { terminalId: id, floor: z.string().optional(), description: z.string().optional(), area: z.enum(AREAS) }
 const link = z.strictObject({ label: z.string(), url: https })
 const strings = z.array(z.string().min(1))
 const support = z.enum(['yes', 'no', 'unknown'])
@@ -100,8 +103,14 @@ export const GateZoneSchema = checked({
 export const StopSchema = z.strictObject({
   nameKo: z.string(), nameLocal: z.string(), number: z.string().optional(), terminalId: id.optional(), serves: z.array(id),
   minutes: z.record(z.string(), z.number()).optional(), fare: z.string().optional(), transfers: strings,
+  /** 여행객이 흔히 부르는 다른 이름. 검색에만 쓴다. */
+  aliases: strings.optional(),
 })
-export const BoardingSchema = checked({ ...place, id, buildingExit: z.string().optional(), platform: z.string().optional() })
+export const BoardingSchema = checked({
+  ...place, id, buildingExit: z.string().optional(), platform: z.string().optional(),
+  /** 이 터미널에서 떠나는 첫차와 막차. 터미널마다 다르면 여기에 적는다. */
+  first: z.string().optional(), last: z.string().optional(),
+})
 export const RouteSchema = checked({
   id, kind: z.enum(['rail', 'metro', 'bus', 'nightbus', 'taxi', 'ferry']), name: z.string(), nameLocal: z.string(), number: z.string().optional(),
   operator: z.string(), toward: z.string(), caution: z.string().optional(), ticketPlace: z.string().optional(), cards: strings,

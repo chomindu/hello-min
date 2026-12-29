@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { fillKo, fillSlot, LANG_NAMES, placeWords } from '@guide/core/phrases'
 import { CATEGORIES } from '@guide/core/schema'
@@ -39,13 +40,14 @@ function useSpeech(langs: string) {
 }
 
 type Big = { lang: Lang; local: string; ko: string; reading: string; reply: boolean }
-function BigText({ big, onClose }: { big: Big | null; onClose(): void }) {
+function BigText({ big, onClose, children }: { big: Big | null; onClose(): void; children?: ReactNode }) {
   return (
     <Modal visible={big !== null} animationType="none" onRequestClose={onClose}>
       {big ? <ScrollView style={{ backgroundColor: color.paper }} contentContainerStyle={st.big}>
         {big.reply
-          ? <><Heading level={1}>{big.ko}</Heading><LocalText lang={big.lang} size={22}>{big.local}</LocalText></>
+          ? <>{big.ko.includes('○○') ? <Txt bold size={22}>상대가 숫자를 넣으면 뜻이 나옵니다</Txt> : <Heading level={1}>{big.ko}</Heading>}<LocalText lang={big.lang} size={22}>{big.local}</LocalText></>
           : <><LocalText lang={big.lang} size={40} bold>{big.local}</LocalText><Txt size={18}>{big.ko}</Txt><Txt size={18} tone={color.muted}>{big.reading}</Txt></>}
+        {children}
         <Btn kind="main" onPress={onClose}>닫기</Btn>
       </ScrollView> : null}
     </Modal>
@@ -55,6 +57,9 @@ function BigText({ big, onClose }: { big: Big | null; onClose(): void }) {
 const VALUES: Partial<Record<NonNullable<Phrase['slot']>, string[]>> = {
   days: ['2', '3', '4', '5', '7', '10'], number: ['1', '2', '3', '5', '10', '12'], time: ['9:00', '12:00', '15:00', '18:00', '21:00'],
 }
+
+/** 상대가 직접 숫자를 넣을 때 보는 말. */
+const ENTER: Record<Lang, string> = { ja: '数字を入力してください', en: 'Enter the number', yue: '請輸入數字' }
 
 /** 한 문장을 언어별로 나란히 보여준다. */
 export function PhraseCard({ set }: { set: Phrase[] }) {
@@ -109,16 +114,24 @@ export function PhraseCard({ set }: { set: Phrase[] }) {
 
 /** 상대가 눌러서 고르는 대답. 현지 글자를 크게, 한국어 뜻을 작게 적는다. */
 export function ReplyButton({ set }: { set: Phrase[] }) {
-  const [big, setBig] = useState<Big | null>(null)
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState('')
   const first = set[0]
   if (!first) return null
+  const filled = value.trim()
+  const close = () => { setOpen(false); setValue('') }
   return <>
-    <Pressable role="button" onPress={() => setBig({ lang: first.lang, local: first.local, ko: first.ko, reading: first.reading, reply: true })} style={st.reply}>
+    <Pressable role="button" onPress={() => setOpen(true)} style={st.reply}>
       {set.map((p, i) => <LocalText key={p.id} lang={p.lang} size={i ? 17 : 22} bold={!i}>{p.local}</LocalText>)}
       <Txt size={14} tone={color.muted}>{first.ko}</Txt>
       {set.some(p => !p.reviewed) ? <Tag tone={color.warn} bg={color.warnBg}>검수 전</Tag> : null}
     </Pressable>
-    <BigText big={big} onClose={() => setBig(null)} />
+    <BigText onClose={close} big={open ? { lang: first.lang, reading: first.reading, reply: true, local: filled ? fillSlot(first.local, filled) : first.local, ko: filled ? fillKo(first.ko, filled) : first.ko } : null}>
+      {first.slot ? <>
+        {VALUES[first.slot] ? <Choices label="숫자 고르기" options={VALUES[first.slot]!.map(v => ({ id: v, label: v }))} value={value} onChange={setValue} /> : null}
+        <Field label={`${ENTER[first.lang]} (숫자 넣기)`} value={value} onChange={setValue} />
+      </> : null}
+    </BigText>
   </>
 }
 

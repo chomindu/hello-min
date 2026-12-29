@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { View } from 'react-native'
 import type { Route } from '@guide/core/schema'
-import { routesTo } from '@guide/core/transit'
+import { routesTo, timedFrom } from '@guide/core/transit'
 import type { Way } from '@guide/core/transit'
 import { HowTo } from '../components/HowTo.tsx'
 import { DirectionLine } from '../components/DirectionLine.tsx'
@@ -50,18 +50,25 @@ export const minutesText = (n: number | undefined) => n === undefined ? '시간 
 
 export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?: boolean }) {
   const { cards } = useContent()
-  const { country } = useSelection()
+  const { country, detail, terminal } = useSelection()
+  const from = timedFrom(route)
+  // 시간은 한 터미널 기준이라, 다른 터미널을 골랐으면 기준을 밝힌다
+  const fromName = from && from !== terminal.id ? detail.terminals.find(t => t.id === from)?.name : undefined
+  const here = route.boardings.find(b => b.terminalId === terminal.id && (b.first || b.last))
+  const { first, last } = here ?? route
+  const firstLast = [first && `첫차 ${first}`, last && `막차 ${last}`].filter(Boolean).join(', ')
   const cardNames = route.cards.map(id => cards.find(c => c.id === id)?.nameKo ?? id).join(', ')
-  const times = [route.first && `첫차 ${route.first}`, route.last && `막차 ${route.last}`, route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
+  const times = [firstLast && (!here && fromName ? `${fromName} 기준 ${firstLast}` : firstLast), route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
   const lines = [route.ticketPlace && `표 사는 곳: ${route.ticketPlace}`, cardNames && `쓸 수 있는 카드: ${cardNames}`, RESERVE[route.reservation], times].filter(Boolean)
   return (
     <View testID={`route-${route.id}`}><Card>
       <Heading level={3}>{[route.name, route.number && `${route.number}번`].filter(Boolean).join(' ')}</Heading>
       <LocalText lang={localLang(country.id)} size={16}>{route.nameLocal}</LocalText>
       <Txt bold>{`${route.toward} 방향`}</Txt>
-      {way ? <>
+      {way?.stop ? <>
+        <Txt bold>{`내리는 곳: ${way.stop.nameKo}`}</Txt>
         {way.services.map(id => (
-          <Txt key={id}>{[route.services.length > 1 && route.services.find(x => x.id === id)?.name, minutesText(way.stop.minutes?.[id])].filter(Boolean).join(' ')}</Txt>
+          <Txt key={id}>{[route.services.length > 1 && route.services.find(x => x.id === id)?.name, fromName && way.stop?.minutes?.[id] !== undefined && `${fromName}에서`, minutesText(way.stop?.minutes?.[id])].filter(Boolean).join(' ')}</Txt>
         ))}
         <Txt>{way.stop.fare ? `요금 ${way.stop.fare}` : '요금 확인 중'}</Txt>
       </> : null}

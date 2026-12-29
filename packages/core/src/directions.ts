@@ -1,4 +1,4 @@
-import type { Direction } from './schema.ts'
+import type { Area, Direction } from './schema.ts'
 
 export const SIDES = { left: '왼쪽', right: '오른쪽', front: '정면', back: '뒤쪽' } as const
 
@@ -11,7 +11,7 @@ export function directionText(d: Direction): string {
 }
 
 /** 일반구역 먼저, 그 안에서 거리, 출구와 같은 층, 원래 순서. */
-export function sortNearest<T extends { id: string; floor?: string; area: 'public' | 'airside' }>(
+export function sortNearest<T extends { id: string; floor?: string; area: Area }>(
   items: T[], directions: Direction[], exit: { id: string; floor: string } | null): T[] {
   const rank = (i: T) => [
     i.area === 'public' ? 0 : 1,

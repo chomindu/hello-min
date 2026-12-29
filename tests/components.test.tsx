@@ -53,6 +53,9 @@ test('출구를 고르지 않으면 방향 대신 위치만 보인다', async ()
   expect(screen.queryByTestId('arrow')).toBeNull()
   expect(screen.queryByText('방향 확인 중')).toBeNull()
 })
+test.each([['arrival', '로비로 나오기 전에만 이용'], ['domestic', '국내선 보안검색 후 이용']] as const)('%s 구역은 출국 심사 후라고 하지 않는다', async (area, text) => {
+  show(card({ area })); expect(await screen.findByText(text)).toBeTruthy(); expect(screen.queryByText('출국 심사 후 이용')).toBeNull()
+})
 test('보안구역 시설은 출국 심사 후 이용을 표시한다', async () => { show(card({ area: 'airside' })); expect(await screen.findByText('출국 심사 후 이용')).toBeTruthy() })
 test('항공사 표시에는 코드, 두 이름, 터미널, 저비용 구분이 있다', async () => {
   show(<AirlineLabel airline={detail.airlines[1]} terminals={detail.terminals} />)

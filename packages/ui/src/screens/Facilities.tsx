@@ -80,8 +80,10 @@ export function Facilities() {
   const groups = [...new Set(CATEGORIES.map(c => c.group))]
   const state = (id: CategoryId) => {
     const survey = terminal.survey[id]
-    if (survey === 'present' || detail.facilities.some(f => f.terminalId === terminal.id && f.category === id)) return '있음'
-    return survey === 'absent' ? '없음' : '확인 중'
+    const known = detail.facilities.filter(f => f.terminalId === terminal.id && f.category === id).map(f => f.status)
+    if (known.some(x => x !== 'unverified' && x !== 'absent')) return '있음'
+    if (survey === 'present' && !known.length) return '있음'
+    return survey === 'absent' || known.includes('absent') ? '없음' : '확인 중'
   }
   const { Link } = usePlatform()
   return (

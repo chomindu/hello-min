@@ -13,6 +13,7 @@ test('시설 분류, 시설 이름, 노선, 정류장을 찾는다', () => {
   expect(searchDetail(detail, '試験空港線')[0]).toMatchObject({ type: 'route', id: 'r1', to: '/transit/route?id=r1' })
   expect(searchDetail(detail, '중간역').find(h => h.type === 'stop')).toMatchObject({ to: `/transit?q=${encodeURIComponent('중간역')}` })
 })
+test('공항 안 정류장은 가는 방법으로 권하지 않는다', () => expect(searchDetail(detail, '테스트공항역').filter(h => h.type === 'stop')).toEqual([]))
 test('같은 정류장은 한 번만 나온다', () => expect(searchDetail(detail, '종점역').filter(h => h.type === 'stop')).toHaveLength(1))
 test('국제선 공항이 먼저', () => {
   const [a] = content.airports

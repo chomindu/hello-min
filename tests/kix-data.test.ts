@@ -1,5 +1,6 @@
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail } from '../packages/core/src/schema.ts'
+import { routesTo } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 
 let kix: AirportDetail
@@ -50,4 +51,22 @@ test('한국 노선을 운항하는 항공사가 두 터미널에 나뉘어 있�
 test('같은 터미널의 탑승구 범위는 겹치지 않는다', () => {
   for (const a of kix.gates) for (const b of kix.gates)
     if (a.id < b.id && a.terminalId === b.terminalId && a.flights === b.flights) expect(a.to < b.from || b.to < a.from, `${a.id} ${b.id}`).toBe(true)
+})
+
+test.each([['오사카역', ['haruka', 'jr', 'bus-UM']], ['우메다', ['haruka', 'jr', 'bus-UM']], ['난바역', ['nankai', 'bus-OC']], ['교토역', ['haruka', 'bus-KY']], ['USJ', ['bus-NU']], ['덴노지역', ['haruka', 'jr']], ['신오사카역', ['haruka']]])(
+  '간사이에서 %s 가는 노선', (q, ids) => expect(routesTo(kix.routes, q).map(w => w.route.id)).toEqual(ids))
+test('나라는 JR나라역까지의 시간을 보여준다', () => expect(routesTo(kix.routes, '나라')[0].stop?.nameKo).toBe('JR나라'))
+test('두 터미널에 서는 버스는 터미널마다 첫차와 막차가 있다', () => {
+  for (const r of kix.routes.filter(r => r.kind === 'bus')) for (const b of r.boardings) expect(b.first && b.last, b.id).toBeTruthy()
+})
+test('도착 면세점은 출국 심사 후로 표시하지 않는다', () =>
+  expect(kix.facilities.filter(f => f.category === 'dutyfree').map(f => f.area)).toEqual(['arrival', 'arrival']))
+test('일본에서 살 수 없는 할인표는 그렇다고 요금 옆에 적는다', () => {
+  for (const s of kix.routes.find(r => r.id === 'haruka')!.stops) if (s.fare) expect(s.fare).toContain('일본에 가기 전')
+})
+test('홍콩 자료는 공항에서 살 수 있는 옥토퍼스와 전자담배를 서로 다르게 말하지 않는다', () => {
+  const c = readContent()
+  expect(c.guides.find((g: { id: string }) => g.id === 'hk.howto.card').steps.join(' ')).not.toContain('공항이나 역에서')
+  expect(JSON.stringify(c.prep.find((p: { id: string }) => p.id === 'hk.octopus'))).not.toContain('공항이나 역에서')
+  expect(c.carry.find((x: { id: string }) => x.id === 'hk.ecig')).toMatchObject({ cabin: 'no', checkedBag: 'no' })
 })

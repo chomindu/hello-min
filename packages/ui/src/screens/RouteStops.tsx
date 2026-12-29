@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Stop } from '@guide/core/schema'
-import { stopsFor } from '@guide/core/transit'
+import { stopsFor, timedFrom } from '@guide/core/transit'
 import { Card, Choices, Heading, LinkTo, LocalText, localLang, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -17,6 +17,7 @@ export function RouteStops() {
   const route = detail.routes.find(r => r.id === id)
   const [chosen, setChosen] = useState<string | null>(null)
   if (!route) return <Page title="없는 노선입니다"><LinkTo to="/transit">대중교통 전체 보기</LinkTo></Page>
+  const from = timedFrom(route)
   const service = chosen ?? route.services[0]?.id ?? null
   return (
     <Page title={route.name}>
@@ -31,6 +32,7 @@ export function RouteStops() {
             ))}
           </View>
         </Card>
+        {from && from !== terminal.id ? <Txt>{`걸리는 시간은 ${detail.terminals.find(t => t.id === from)?.name}에서 떠날 때 기준입니다.`}</Txt> : null}
         <Txt>{REVERSE[route.reverse]}</Txt>
       </> : <Notice>정류장 순서를 확인하지 못했습니다. 위의 공식 노선 안내에서 확인하세요.</Notice>}
       <LinkTo to="/transit">다른 노선 보기</LinkTo>

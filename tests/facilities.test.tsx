@@ -108,3 +108,8 @@ test('한국어 응대 구분과 길 묻기 대화가 있다', async () => {
   expect(await screen.findByText('한국어: 통역기·전화 통역')).toBeTruthy()
   expect(screen.getByRole('link', { name: /물어볼 문장/ }).getAttribute('href')).toBe('/dialogue?id=where')
 })
+test('위치를 확인하지 못한 시설만 있으면 있음이라고 하지 않는다', async () => {
+  const facilities = detail.facilities.map(f => f.category === 'sim' ? { ...f, status: 'unverified' as const } : f)
+  renderApp('/facilities', { detail: { ...detail, facilities } })
+  expect(await screen.findByRole('link', { name: '유심·포켓 와이파이·로밍 확인 중' })).toBeTruthy()
+})

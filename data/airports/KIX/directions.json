@@ -1,4 +1,6 @@
 [
   {"exitId":"T1N","targetId":"KIX.delivery.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
-  {"exitId":"T1N","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"}
+  {"exitId":"T1S","targetId":"KIX.delivery.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
+  {"exitId":"T1N","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
+  {"exitId":"T1S","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"}
 ]

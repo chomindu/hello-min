@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { directionFor } from '@guide/core/directions'
 import { isOpen } from '@guide/core/time'
-import type { Checked, Hours } from '@guide/core/schema'
+import type { Area, Checked, Hours } from '@guide/core/schema'
 import { useNow, useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { DirectionLine } from './DirectionLine.tsx'
@@ -26,7 +26,9 @@ export function HoursLine({ hours, extra }: { hours: Hours; extra?: string }) {
   )
 }
 
-type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: 'public' | 'airside'; hours?: Hours }
+const AREA_NOTE = { airside: '출국 심사 후 이용', arrival: '로비로 나오기 전에만 이용', domestic: '국내선 보안검색 후 이용' } as const
+
+type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours }
 type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; hoursExtra?: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }
 
 export function PlaceCard({ item, name, maxDays, targetId, hoursExtra, note, children, helpLink = true }: Props) {
@@ -39,7 +41,7 @@ export function PlaceCard({ item, name, maxDays, targetId, hoursExtra, note, chi
     <Card>
       <Heading level={3}>{name}</Heading>
       {note}
-      {item.area === 'airside' ? <Tag>출국 심사 후 이용</Tag> : null}
+      {item.area === 'public' ? null : <Tag>{AREA_NOTE[item.area]}</Tag>}
       {known ? <>
         {here && item.area === 'public' ? <DirectionLine targetId={targetId} /> : null}
         {where ? <Txt>{where}</Txt> : null}

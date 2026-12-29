@@ -11,9 +11,14 @@ import { color, space } from '../theme.tsx'
 const KEY = 'airport-guide:selection'
 type Saved = { airportId: string; terminalId: string | null; exitId: string | null }
 
+/** 공항 와이파이가 연결만 되고 멈춰 있을 때 끝없이 기다리지 않는다. */
+const LOAD_TIMEOUT = 20_000
+
 export class DataLoadError extends Error {}
 const load = async <T,>(p: Platform, path: string): Promise<T> => {
-  try { return await p.loadJson(path) as T } catch (cause) { throw new DataLoadError(path, { cause }) }
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('응답이 없습니다')), LOAD_TIMEOUT) })
+  try { return await Promise.race([p.loadJson(path), late]) as T } catch (cause) { throw new DataLoadError(path, { cause }) } finally { clearTimeout(timer) }
 }
 export const loadContent = (p: Platform) => load<Content>(p, 'content.json')
 export const loadAirport = (p: Platform, id: string) => load<AirportDetail>(p, `airports/${id}.json`)
