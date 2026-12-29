@@ -1,7 +1,7 @@
-import { expect, test } from 'vitest'
+import type { Airport } from '../packages/core/src/schema.ts'
 import { readContent } from '../scripts/build-data.ts'
 
-const { airports } = readContent()
+const airports: Airport[] = readContent().airports
 const of = (c: string) => airports.filter(a => a.countryId === c)
 
 test('한국 공항 15곳이 모두 있다', () => expect(of('KR').map(a => a.code).sort()).toEqual(
