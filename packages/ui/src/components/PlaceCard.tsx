@@ -26,7 +26,7 @@ export function HoursLine({ hours, extra }: { hours: Hours; extra?: string }) {
   )
 }
 
-const AREA_NOTE = { airside: '출국 심사 후 이용', arrival: '로비로 나오기 전에만 이용', domestic: '국내선 보안검색 후 이용' } as const
+export const AREA_NOTE = { airside: '출국 심사 후 이용', arrival: '로비로 나오기 전에만 이용', domestic: '국내선 보안검색 후 이용' } as const
 
 type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours }
 type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; hoursExtra?: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }

@@ -4,7 +4,7 @@ import type { Airport, AirportDetail } from './schema.ts'
 import { normalize } from './text.ts'
 import { stopMatch } from './transit.ts'
 
-export type Hit = { type: 'category' | 'facility' | 'airline' | 'gate' | 'route' | 'stop'; id: string; label: string; to: string }
+export type Hit = { type: 'category' | 'facility' | 'airline' | 'gate' | 'route' | 'stop'; id: string; label: string; to: string; count?: number }
 
 const matches = (q: string, ...texts: (string | undefined)[]) => texts.some(t => t && normalize(t).includes(q))
 
@@ -17,7 +17,12 @@ export function searchAirports(airports: Airport[], q: string): Airport[] {
 }
 
 const SPECIAL: Record<string, string> = { info: '/info', food: '/food', airline: '/airlines', card: '/cards', rail: '/transit', bus: '/transit' }
-export const categoryPath = (id: string) => SPECIAL[id] ?? `/facility?category=${id}`
+/** 터미널마다 다른 목록을 보여주는 화면에만 터미널을 붙인다. */
+export function categoryPath(id: string, terminalId?: string): string {
+  const path = SPECIAL[id] ?? `/facility?category=${id}`
+  if (!terminalId || ['/airlines', '/cards', '/transit'].includes(path)) return path
+  return `${path}${path.includes('?') ? '&' : '?'}terminal=${terminalId}`
+}
 
 /** 코드와 편명은 정확히, 이름은 두 글자부터 일부만 맞아도 찾는다. */
 function isAirline(a: AirportDetail['airlines'][number], n: string, flight: string | undefined): boolean {
@@ -25,15 +30,32 @@ function isAirline(a: AirportDetail['airlines'][number], n: string, flight: stri
   return names.includes(n) || (flight !== undefined && names.includes(flight)) || (n.length > 1 && matches(n, a.nameKo, a.nameEn, ...(a.formerly ?? []).filter(x => x.length > 2)))
 }
 
-export function searchDetail(detail: AirportDetail, q: string): Hit[] {
+/** 이름, 분류, 터미널이 같은 시설은 한 줄로 묶는다. 고른 터미널이 먼저다. */
+function facilityHits(detail: AirportDetail, n: string, terminalId: string | undefined): Hit[] {
+  const groups = new Map<string, AirportDetail['facilities']>()
+  for (const f of detail.facilities.filter(x => matches(n, x.name, x.food?.nameLocal))) {
+    const key = JSON.stringify([f.name, f.category, f.terminalId])
+    groups.set(key, [...(groups.get(key) ?? []), f])
+  }
+  const other = (f: AirportDetail['facilities'][number]) => terminalId !== undefined && f.terminalId !== terminalId
+  return [...groups.values()].sort((a, b) => Number(other(a[0])) - Number(other(b[0]))).map(list => {
+    const [f] = list
+    const terminal = other(f) ? detail.terminals.find(t => t.id === f.terminalId)?.name : undefined
+    return {
+      type: 'facility', id: f.id, label: [f.name, list.length > 1 && `${list.length}곳`, terminal && `(${terminal})`].filter(Boolean).join(' '),
+      to: categoryPath(f.category, terminal && f.terminalId), ...(list.length > 1 ? { count: list.length } : {}),
+    }
+  })
+}
+
+export function searchDetail(detail: AirportDetail, q: string, { terminalId, limit = 20 }: { terminalId?: string; limit?: number } = {}): Hit[] {
   const n = normalize(q)
   if (!n) return []
   const flight = /^([a-z0-9]{2})\d{1,4}$/.exec(n)?.[1]
   const stops = new Map(detail.routes.flatMap(r => r.stops).filter(s => stopMatch(s, q) !== null).map(s => [s.nameKo, s]))
   const hits: Hit[] = [
     ...CATEGORIES.filter(c => matches(n, c.label)).map(c => ({ type: 'category' as const, id: c.id, label: c.label, to: categoryPath(c.id) })),
-    ...detail.facilities.filter(f => matches(n, f.name, f.food?.nameLocal))
-      .map(f => ({ type: 'facility' as const, id: f.id, label: f.name, to: categoryPath(f.category) })),
+    ...facilityHits(detail, n, terminalId),
     ...detail.airlines.filter(a => isAirline(a, n, flight))
       .map(a => ({ type: 'airline' as const, id: a.id, label: `${a.nameKo} (${a.code})`, to: `/airlines?q=${a.code}` })),
     ...findGates(detail.gates, q).map(g => ({ type: 'gate' as const, id: g.id, label: `탑승구 ${q.trim()}`, to: `/gates?q=${encodeURIComponent(q.trim())}` })),
@@ -41,5 +63,5 @@ export function searchDetail(detail: AirportDetail, q: string): Hit[] {
       .map(r => ({ type: 'route' as const, id: r.id, label: r.name, to: `/transit/route?id=${r.id}` })),
     ...[...stops.values()].map(s => ({ type: 'stop' as const, id: s.nameKo, label: `${s.nameKo} 가는 방법`, to: `/transit?q=${encodeURIComponent(s.nameKo)}` })),
   ]
-  return hits.slice(0, 20)
+  return hits.slice(0, limit)
 }

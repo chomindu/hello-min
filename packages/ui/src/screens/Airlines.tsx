@@ -16,7 +16,7 @@ import { ExitPicker } from './Home.tsx'
 export function Airlines() {
   const { detail, terminal } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
-  const found = searchDetail(detail, q).filter(h => h.type === 'airline').map(h => detail.airlines.find(a => a.id === h.id)!)
+  const found = searchDetail(detail, q, { limit: Infinity }).filter(h => h.type === 'airline').map(h => detail.airlines.find(a => a.id === h.id)!)
   const buyable = detail.airlines.filter(a => a.terminalIds.includes(terminal.id) && (a.purchase.method === 'airport' || a.purchase.method === 'agent'))
   return (
     <Page title="항공권 구매·체크인">

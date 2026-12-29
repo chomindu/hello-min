@@ -61,3 +61,13 @@ test('옛 이름과 터미널 초안의 출처를 함께 보여준다', async ()
   expect(r.getByText('구매 방법 확인 중')).toBeTruthy()
   expect(r.getAllByRole('link', { name: /출처/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/list')
 })
+test('항공사가 20곳이 넘어도 찾은 것을 모두 보여준다', async () => {
+  const airlines = Array.from({ length: 25 }, (_, i) => ({ ...detail.airlines[0], id: `A${i}`, code: `Z${String.fromCharCode(65 + i)}`, nameKo: `묶음항공 ${i}` }))
+  renderApp('/airlines?q=묶음항공', { detail: { ...detail, airlines: [...detail.airlines, ...airlines] } })
+  expect(await screen.findAllByTestId('airline-result')).toHaveLength(25)
+})
+test('살 수 있는 항공사 목록에서 구매 위치를 누르면 그 항공사가 나온다', async () => {
+  const { user } = renderApp('/airlines')
+  await user.click((await screen.findAllByRole('link', { name: /구매 위치 보기$/ }))[0])
+  expect(await screen.findByTestId('airline-result')).toBeTruthy()
+})

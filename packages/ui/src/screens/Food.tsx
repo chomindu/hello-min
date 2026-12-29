@@ -10,30 +10,34 @@ import { HowTo } from '../components/HowTo.tsx'
 import { Card, Check, Choices, ExternalLink, Fold, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { HoursLine, PlaceCard } from '../components/PlaceCard.tsx'
-import { useNow, useSelection } from '../state/selection.tsx'
-import { DirectionBase, NoPlace, useNearest } from './Facilities.tsx'
-import { ExitPicker } from './Home.tsx'
+import { useNow, useSelection, useViewTerminal } from '../state/selection.tsx'
+import { NoPlace, useNearest, ViewBar } from './Facilities.tsx'
 
 const DIET = { vegetarian: '채식', halal: '할랄' } as const
 const toggle = <T,>(list: T[], item: T, on: boolean) => on ? [...list, item] : list.filter(x => x !== item)
 
 export function Food() {
   const { detail, terminal, exit, airport } = useSelection()
+  const [view, setView] = useViewTerminal()
   const now = useNow()
-  const [f, setF] = useState<FoodFilter>({ area: 'public', kinds: [], openNow: false, takeout: false, diet: [] })
-  const change = (patch: Partial<FoodFilter>) => setF({ ...f, ...patch })
-  const all = detail.facilities.filter(x => x.terminalId === terminal.id && x.food)
+  const all = detail.facilities.filter(x => x.terminalId === view.id && x.food)
+  // 로비에 음식점이 없는 건물은 보안구역부터 보여준다
+  const first = all.length && !all.some(x => x.area === 'public') ? 'airside' : 'public'
+  const [picked, setF] = useState<Omit<FoodFilter, 'area'> & { area?: FoodFilter['area'] }>({ kinds: [], openNow: false, takeout: false, diet: [] })
+  const f: FoodFilter = { ...picked, area: picked.area ?? first }
+  const change = (patch: Partial<FoodFilter>) => setF({ ...picked, ...patch })
   const matched = filterFood(all, f, now, airport.timeZone)
   const courtIds = new Set(all.map(x => x.food!.foodCourtId).filter(Boolean))
   const stallsOf = (court: Facility) => matched.filter(x => x.food!.foodCourtId === court.id)
   // 조건에 맞는 매장이 안에 있으면 푸드코트도 보여준다
-  const shown = sortNearest(all.filter(x => x.food!.foodCourtId ? false : courtIds.has(x.id) ? matched.includes(x) || stallsOf(x).length > 0 : matched.includes(x)), detail.directions, exit)
+  const shown = sortNearest(all.filter(x => x.food!.foodCourtId ? false : courtIds.has(x.id) ? matched.includes(x) || stallsOf(x).length > 0 : matched.includes(x)), detail.directions, view.id === terminal.id ? exit : null)
   // 영업 시간을 모르는 곳은 닫힌 것으로 치지 않고 따로 보여준다
   const unsure = f.openNow ? filterFood(all, { ...f, openNow: false }, now, airport.timeZone).filter(x => isOpen(x.hours, now, airport.timeZone) === null) : []
   const unsurePlaces = all.filter(x => !x.food!.foodCourtId && !shown.includes(x) && (unsure.includes(x) || unsure.some(y => y.food!.foodCourtId === x.id)))
-  const stores = useNearest('convenience').filter(x => isOpen(x.hours, now, airport.timeZone))
+  const stores = useNearest('convenience', view).filter(x => isOpen(x.hours, now, airport.timeZone))
   return (
     <Page title="음식점">
+      <ViewBar view={view} onChange={id => { setView(id); change({ area: undefined }) }} />
       <Choices label="이용할 수 있는 때" value={f.area} onChange={area => change({ area })}
         options={[{ id: 'public', label: '지금 갈 수 있는 곳' }, { id: 'airside', label: '출국 심사 후' }]} />
       <Check label="지금 영업 중" checked={f.openNow} onChange={openNow => change({ openNow })} />
@@ -46,11 +50,9 @@ export function Food() {
             <Check key={t} label={label} checked={f.time === t} onChange={on => change({ time: on ? t : undefined })} />)}
         </View>
       </Fold></Card>
-      <ExitPicker />
-      <DirectionBase />
       <View testID="places" style={s.gapM}>
         {shown.map(x => <FoodCard key={x.id} item={x} stalls={stallsOf(x)} />)}
-        {!all.some(x => x.area === f.area) ? <NoPlace category="food" /> : shown.length ? null : f.openNow ? <>
+        {!all.some(x => x.area === f.area) ? <NoPlace category="food" view={view} /> : shown.length ? null : f.openNow ? <>
           <Notice>확인된 곳 중에는 지금 문 연 음식점이 없습니다. 다른 곳이 있을 수 있으니 안내소에 물어보세요.</Notice>
           {stores.map(x => <PlaceCard key={x.id} item={x} name={x.name} maxDays={180} targetId={x.id} />)}
         </> : <Notice>확인된 곳 중에는 조건에 맞는 음식점이 없습니다. 조건을 줄여 보세요.</Notice>}

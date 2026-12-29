@@ -1,4 +1,5 @@
 import { searchAirports, searchDetail } from '../packages/core/src/search.ts'
+import type { Facility } from '../packages/core/src/schema.ts'
 import { content, detail } from './fixtures/content.ts'
 test.each(['KE', 'ke', 'ＫＥ', 'ke 723', '대한항공', 'korean air'])('항공사 %s', q =>
   expect(searchDetail(detail, q)[0]).toMatchObject({ type: 'airline', id: 'KE' }))
@@ -27,4 +28,23 @@ test('같은 묶음에서는 자세한 안내가 있는 공항이 먼저', () =>
 test.each(['옛대한', 'OZ', 'oz 101'])('합쳐지거나 이름이 바뀐 항공사를 옛 이름과 코드로 찾는다: %s', q => {
   const renamed = { ...detail, airlines: detail.airlines.map(a => a.id === 'KE' ? { ...a, formerly: ['옛대한항공', 'OZ'] } : a) }
   expect(searchDetail(renamed, q)[0]).toMatchObject({ type: 'airline', id: 'KE' })
+})
+
+const withFacilities = (extra: Facility[]) => ({ ...detail, facilities: [...extra, ...detail.facilities] })
+const repeat = (name: string, category: Facility['category'], n: number, patch: Partial<Facility> = {}): Facility[] =>
+  Array.from({ length: n }, (_, i) => ({ ...detail.facilities[0], id: `${name}${i}`, name, category, ...patch }))
+test('같은 이름의 시설은 한 줄로 묶여 다른 결과를 밀어내지 않는다', () => {
+  const hits = searchDetail(withFacilities(repeat('시험환전소', 'exchange', 30)), '시험')
+  expect(hits.filter(h => h.type === 'facility' && h.label.startsWith('시험환전소'))).toEqual([expect.objectContaining({ label: '시험환전소 30곳', count: 30 })])
+  expect(hits.some(h => h.id === 'ex1')).toBe(true)
+})
+test('다른 터미널의 시설은 터미널 이름을 붙이고 그 터미널로 연결한다', () => {
+  const two = withFacilities([...repeat('둘째환전', 'exchange', 2, { terminalId: 'T2' }), ...repeat('둘째환전 본점', 'exchange', 1)])
+  const [mine, other] = searchDetail(two, '둘째환전', { terminalId: 'T1' })
+  expect(mine).toMatchObject({ label: '둘째환전 본점', to: '/facility?category=exchange' })
+  expect(other).toMatchObject({ label: '둘째환전 2곳 (제2터미널)', to: '/facility?category=exchange&terminal=T2' })
+})
+test('결과 개수를 정할 수 있다', () => {
+  const many = withFacilities(Array.from({ length: 30 }, (_, i) => repeat(`가게${i}`, 'shop', 1)[0]))
+  expect(searchDetail(many, '가게')).toHaveLength(20); expect(searchDetail(many, '가게', { limit: Infinity })).toHaveLength(30)
 })

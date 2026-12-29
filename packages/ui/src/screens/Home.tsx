@@ -23,10 +23,13 @@ export function ExitPicker() {
   )
 }
 
+const MAX_HITS = 20
+
 export function Home() {
   const { airport, terminal, detail } = useSelection()
   const [q, setQ] = useState('')
-  const hits = searchDetail(detail, q)
+  const found = searchDetail(detail, q, { terminalId: terminal.id, limit: MAX_HITS + 1 })
+  const hits = found.slice(0, MAX_HITS)
   return (
     <Page root title={`${airport.nameKo} · ${terminal.name}`}>
       <LinkTo to="/pick">공항·터미널 바꾸기</LinkTo>
@@ -35,6 +38,7 @@ export function Home() {
       {q.trim() ? (
         <Card>
           {hits.map(h => <LinkTo key={h.type + h.id} to={h.to}>{h.label}</LinkTo>)}
+          {found.length > MAX_HITS ? <Txt>결과가 더 있습니다. 더 긴 낱말로 찾아보세요.</Txt> : null}
           {hits.length ? null : <Txt>찾는 결과가 없습니다. 더 짧은 낱말로 찾거나 전체 시설을 보세요.</Txt>}
         </Card>
       ) : null}

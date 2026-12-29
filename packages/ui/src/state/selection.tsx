@@ -186,6 +186,13 @@ export function useSelection(): Selection {
   return selection
 }
 
+/** 목록에서 볼 터미널. 주소에 적힌 곳이 먼저고, 고른 터미널은 바꾸지 않는다. */
+export function useViewTerminal(): [Terminal, (id: string) => void] {
+  const { detail, terminal } = useSelection()
+  const [id, setId] = useState(usePlatform().useRoute().params.terminal)
+  return [detail.terminals.find(t => t.id === id) ?? terminal, setId]
+}
+
 /** 자료를 다 받은 뒤에 화면을 그린다. */
 export function Ready({ children }: { children(): ReactNode }) {
   const { status, retry } = useGuideState()

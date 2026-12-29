@@ -122,11 +122,11 @@ export function Notice({ children, tone = 'warn', role }: { children: ReactNode;
 }
 
 /** 눌러서 펼치는 묶음. */
-export function Fold({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
+export function Fold({ title, children, open = false, boxed }: { title: string; children: ReactNode; open?: boolean; boxed?: boolean }) {
   const [on, setOn] = useState(open)
   return (
-    <View style={s.gapS}>
-      <Pressable role="button" aria-expanded={on} onPress={() => setOn(!on)} style={s.fold}>
+    <View style={boxed ? s.gapM : s.gapS}>
+      <Pressable role="button" aria-expanded={on} onPress={() => setOn(!on)} style={[s.fold, boxed && s.foldBoxed]}>
         <Txt bold tone={color.link} style={s.flex}>{title}</Txt><Txt bold tone={color.link}>{on ? '닫기' : '펼치기'}</Txt>
       </Pressable>
       {on ? children : null}
@@ -153,4 +153,5 @@ export const s = StyleSheet.create({
   card: { backgroundColor: color.paper, padding: space.l, gap: space.s, borderRadius: 8 },
   notice: { padding: space.m, borderRadius: 6, gap: space.s },
   fold: { minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.s },
+  foldBoxed: { backgroundColor: color.paper, borderRadius: 8, paddingHorizontal: space.l, paddingVertical: space.s },
 })

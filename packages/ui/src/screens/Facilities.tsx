@@ -1,29 +1,42 @@
 import { View } from 'react-native'
 import { sortNearest } from '@guide/core/directions'
 import { CATEGORIES } from '@guide/core/schema'
-import type { CategoryId } from '@guide/core/schema'
+import type { CategoryId, Terminal } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
 import { isOpen } from '@guide/core/time'
+import { ByArea } from '../components/ByArea.tsx'
 import { HowTo } from '../components/HowTo.tsx'
-import { Card, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Choices, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { usePlatform } from '../platform.tsx'
-import { useNow, useSelection } from '../state/selection.tsx'
+import { useNow, useSelection, useViewTerminal } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { ExitPicker } from './Home.tsx'
 
-export function useNearest(category: CategoryId) {
+export function useNearest(category: CategoryId, view: Terminal) {
   const { detail, terminal, exit } = useSelection()
-  return sortNearest(detail.facilities.filter(f => f.terminalId === terminal.id && f.category === category), detail.directions, exit)
+  return sortNearest(detail.facilities.filter(f => f.terminalId === view.id && f.category === category), detail.directions, view.id === terminal.id ? exit : null)
 }
 
 export const DirectionBase = () => <Txt size={14} tone={color.muted}>화살표는 입국장 출구를 등지고 로비를 바라본 방향입니다.</Txt>
 
+function TerminalChooser({ view, onChange }: { view: Terminal; onChange(id: string): void }) {
+  const { terminals } = useSelection().detail
+  if (terminals.length < 2) return null
+  return <View style={s.gapS}><Txt bold>볼 터미널</Txt><Choices label="볼 터미널" options={terminals.map(t => ({ id: t.id, label: t.name }))} value={view.id} onChange={onChange} /></View>
+}
+
+/** 볼 터미널과 나온 출구. 다른 터미널을 볼 때는 출구 기준 방향이 맞지 않으므로 출구를 묻지 않는다. */
+export function ViewBar({ view, onChange }: { view: Terminal; onChange(id: string): void }) {
+  const here = view.id === useSelection().terminal.id
+  return <><TerminalChooser view={view} onChange={onChange} />{here ? <><ExitPicker /><DirectionBase /></> : null}</>
+}
+
 /** 등록된 시설이 없을 때: 없음으로 확인됐는지, 아직 모르는지 구분한다. */
-export function NoPlace({ category }: { category: CategoryId }) {
-  const { terminal, airport } = useSelection()
-  if (terminal.survey[category] === 'absent') return <Card><Txt bold>이 터미널에는 없음</Txt></Card>
+export function NoPlace({ category, view }: { category: CategoryId; view: Terminal }) {
+  const { airport } = useSelection()
+  if (view.survey[category] === 'absent') return <Card><Txt bold>이 터미널에는 없음</Txt></Card>
   return <Card><Tag tone={color.warn} bg={color.warnBg}>확인 중</Tag><Txt>이 시설의 위치는 아직 확인하지 못했습니다.</Txt>
     <ExternalLink url={airport.siteUrl}>공항 공식 사이트에서 확인</ExternalLink><LinkTo to="/info">가까운 안내소 보기</LinkTo></Card>
 }
@@ -36,32 +49,34 @@ export function Facility() {
 }
 
 function CategoryPage({ id, label }: { id: CategoryId; label: string }) {
-  const places = useNearest(id)
+  const [view, setView] = useViewTerminal()
+  const places = useNearest(id, view)
   return (
     <Page title={label}>
-      <ExitPicker />
-      <DirectionBase />
+      <ViewBar view={view} onChange={setView} />
       <View testID="places" style={s.gapM}>
-        {places.length ? places.map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />) : <NoPlace category={id} />}
+        {places.length ? <ByArea key={view.id} items={places}>{f => <PlaceCard item={f} name={f.name} maxDays={180} targetId={f.id} />}</ByArea> : <NoPlace category={id} view={view} />}
       </View>
-      {id === 'pharmacy' ? <PharmacyHelp /> : null}
+      {id === 'pharmacy' ? <PharmacyHelp view={view} /> : null}
       <HowTo topic={id} />
     </Page>
   )
 }
 
-function PharmacyHelp() {
+function PharmacyHelp({ view }: { view: Terminal }) {
   const { airport } = useSelection()
   const now = useNow()
-  const pharmacies = useNearest('pharmacy')
-  const clinics = useNearest('clinic')
-  const shops = useNearest('shop').filter(f => /의약품/.test(f.name + (f.description ?? '')))
-  const open = pharmacies.map(f => isOpen(f.hours, now, airport.timeZone))
+  const pharmacies = useNearest('pharmacy', view)
+  const clinics = useNearest('clinic', view)
+  const shops = useNearest('shop', view).filter(f => /의약품/.test(f.name + (f.description ?? '')))
+  // 로비로 나온 사람은 보안구역 약국에 갈 수 없다
+  const reachable = view.handlesArrivals ? pharmacies.filter(f => f.area === 'public') : pharmacies
+  const open = reachable.map(f => isOpen(f.hours, now, airport.timeZone))
   const allClosed = open.length > 0 && open.every(o => o === false)
   return (
     <View style={s.gapM}>
       {open.includes(true) ? null : <>
-        <Notice>{allClosed ? '지금 문 연 약국이 없습니다' : '문 연 약국을 확인하지 못했습니다. 아래 병원이나 안내소에 먼저 물어보세요.'}</Notice>
+        <Notice>{allClosed ? `${reachable.length < pharmacies.length ? '로비에는 ' : ''}지금 문 연 약국이 없습니다` : '문 연 약국을 확인하지 못했습니다. 아래 병원이나 안내소에 먼저 물어보세요.'}</Notice>
         {[...clinics, ...shops].map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} helpLink={false} />)}
         <LinkTo to="/info">안내소에 물어보기</LinkTo>
       </>}
@@ -77,10 +92,11 @@ function PharmacyHelp() {
 
 export function Facilities() {
   const { detail, terminal } = useSelection()
+  const [view, setView] = useViewTerminal()
   const groups = [...new Set(CATEGORIES.map(c => c.group))]
   const state = (id: CategoryId) => {
-    const survey = terminal.survey[id]
-    const known = detail.facilities.filter(f => f.terminalId === terminal.id && f.category === id).map(f => f.status)
+    const survey = view.survey[id]
+    const known = detail.facilities.filter(f => f.terminalId === view.id && f.category === id).map(f => f.status)
     if (known.some(x => x !== 'unverified' && x !== 'absent')) return '있음'
     if (survey === 'present' && !known.length) return '있음'
     return survey === 'absent' || known.includes('absent') ? '없음' : '확인 중'
@@ -88,13 +104,14 @@ export function Facilities() {
   const { Link } = usePlatform()
   return (
     <Page title="전체 시설">
+      <TerminalChooser view={view} onChange={setView} />
       {groups.map(g => (
         <Card key={g}>
           <Heading level={2}>{g}</Heading>
           {CATEGORIES.filter(c => c.group === g).map(c => {
             const now = state(c.id)
             return (
-              <Link key={c.id} to={categoryPath(c.id)}>
+              <Link key={c.id} to={categoryPath(c.id, view.id === terminal.id ? undefined : view.id)}>
                 <View style={[s.fold, { justifyContent: 'space-between' }]}><Txt bold tone={color.link} style={s.flex}>{c.label}</Txt>
                   <Tag tone={now === '있음' ? color.open : now === '없음' ? color.muted : color.warn} bg={now === '확인 중' ? color.warnBg : color.floor}>{now}</Tag></View>
               </Link>
