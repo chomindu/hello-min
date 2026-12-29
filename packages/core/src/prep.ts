@@ -1,0 +1,33 @@
+import type { CarryItem, Country, PrepItem } from './schema.ts'
+import { normalize } from './text.ts'
+
+export const USE_TOPICS = { arrival: '입국 순서', declareIn: '입국 신고', departure: '출국 순서', declareOut: '출국 신고', security: '보안검색', transfer: '환승', caution: '나라별 주의점' } as const
+export const PREP_TOPICS = { visa: '여권·비자', customs: '세관', currency: '화폐', power: '전압·플러그', emergency: '긴급 연락처' } as const
+export const TROUBLE_TOPICS = {
+  delay: '비행기가 늦어지거나 취소됐어요', missed: '비행기를 놓쳤어요', connection: '갈아탈 비행기를 놓쳤어요', baggage: '짐이 안 나오거나 부서졌어요',
+  lost: '물건을 잃어버렸어요', passport: '여권을 잃어버렸어요', secondary: '입국심사에서 추가 질문을 받았어요', ill: '몸이 아파요', crime: '범죄를 당했어요',
+  money: '돈이나 카드를 잃어버렸어요', disaster: '지진·태풍으로 공항이 멈췄어요', lasttrain: '막차가 끊겼어요',
+} as const
+
+export type Flow = PrepItem['flow']
+export const WHEN = { month: '한 달 전까지', week: '일주일 전까지', days3: '3일 전까지', day: '하루 전까지', airport: '공항 가는 날' } as const
+const LEVELS = ['required', 'conditional', 'optional']
+
+/** 갈 때는 한국을 떠나는 준비를, 돌아올 때는 한국 입국 준비를 목적지 항목과 합친다. */
+const forTrip = (items: PrepItem[], destination: Country['id'], flow: Flow) =>
+  items.filter(i => i.flow === flow && (i.countryId === destination || i.countryId === 'KR'))
+
+export function groupPrep(items: PrepItem[], destination: Country['id'], flow: Flow): { when: PrepItem['when']; items: PrepItem[] }[] {
+  const mine = forTrip(items, destination, flow).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level))
+  return (Object.keys(WHEN) as PrepItem['when'][]).map(when => ({ when, items: mine.filter(i => i.when === when) })).filter(g => g.items.length)
+}
+
+export function onlineItems(items: PrepItem[], destination: Country['id'], flow: Flow): { now: PrepItem[]; notYet: PrepItem[] } {
+  const mine = forTrip(items, destination, flow).filter(i => i.online)
+  return { now: mine.filter(i => i.online!.available === 'now'), notYet: mine.filter(i => i.online!.available === 'notyet') }
+}
+
+export function searchCarry(items: CarryItem[], countryId: Country['id'], q: string): CarryItem[] {
+  const n = normalize(q)
+  return items.filter(i => i.countryId === countryId && [i.name, ...i.aliases].some(t => normalize(t).includes(n)))
+}
