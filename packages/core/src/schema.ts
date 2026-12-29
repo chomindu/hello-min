@@ -35,7 +35,11 @@ const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
 const countryId = z.enum(['KR', 'JP', 'HK'])
 export const LangSchema = z.enum(['ja', 'yue', 'en'])
 
-const checkedShape = { status: z.enum(['verified', 'draft', 'unverified', 'absent']), sourceUrl: https.optional(), checkedAt: date.optional() }
+const checkedShape = {
+  status: z.enum(['verified', 'draft', 'unverified', 'absent']), sourceUrl: https.optional(), checkedAt: date.optional(),
+  /** 출처 사이트가 첫 화면 연결만 허용할 때, 그 안에서 찾아갈 메뉴. */
+  sourcePage: z.string().min(1).optional(),
+}
 const CheckedBase = z.object(checkedShape)
 type CheckedValue = z.infer<typeof CheckedBase>
 const needsSource = (v: CheckedValue, ctx: z.RefinementCtx) => {
@@ -59,10 +63,20 @@ const strings = z.array(z.string().min(1))
 const support = z.enum(['yes', 'no', 'unknown'])
 
 export const CountrySchema = z.strictObject({ id: countryId, name: z.string(), currency: z.string(), languages: z.array(LangSchema).min(1) })
-export const AirportSchema = z.strictObject({
-  id, countryId, code: z.string().optional(), nameKo: z.string(), nameLocal: z.string(), city: z.string(), timeZone: z.string(),
-  international: z.boolean(), operating: z.boolean(), notice: z.string().optional(), siteUrl: https, mapUrl: https.optional(),
+/** 지금 다니는 정기 여객편 기준. 고를 때 이 순서로 놓는다. */
+export const SERVICE_LABELS = { international: '국제선', domestic: '국내선만', none: '정기 여객편 없음' } as const
+export type Service = keyof typeof SERVICE_LABELS
+const services = Object.keys(SERVICE_LABELS) as [Service, ...Service[]]
+export const AirportSchema = checked({
+  id, countryId, code: z.string().optional(), nameKo: z.string(), nameLocal: z.string(),
+  /** 다른 이름과 공식 목록의 이름. 검색에만 쓴다. */
+  aliases: strings.optional(), city: z.string(), timeZone: z.string(),
+  service: z.enum(services), operating: z.boolean(), notice: z.string().optional(), siteUrl: https, mapUrl: https.optional(),
   flightStatusUrl: https.optional(), phone: z.string().optional(), transitSummary: z.string().optional(),
+  /** 상세 자료 파일이 있는지. 빌드가 정한다. */
+  hasDetail: z.boolean().default(false),
+}).superRefine((v, ctx) => {
+  if (!v.operating && !v.notice) ctx.addIssue({ code: 'custom', path: ['notice'], message: '운영하지 않는 공항에는 notice가 필요합니다' })
 })
 export const TerminalSchema = z.strictObject({
   id, name: z.string(), handlesArrivals: z.boolean(), exits: z.array(z.strictObject({ id, name: z.string(), floor: z.string() })),

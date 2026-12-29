@@ -9,13 +9,20 @@ export type Mode = 'public' | 'preview'
 export type Input = { content: unknown; details: unknown[] }
 
 export function buildData(input: Input, mode: Mode): { content: Content; details: AirportDetail[] } {
-  const content = parse(ContentSchema, input.content, '공통 자료')
-  const details = input.details.map(d => parse(AirportDetailSchema, d, `공항 ${(d as { airportId?: string }).airportId ?? '?'}`))
+  const parsed = parse(ContentSchema, input.content, '공통 자료')
+  const details = input.details.map(d => fillSurvey(parse(AirportDetailSchema, d, `공항 ${(d as { airportId?: string }).airportId ?? '?'}`)))
+  const content = { ...parsed, airports: parsed.airports.map(a => ({ ...a, hasDetail: details.some(d => d.airportId === a.id) })) }
   const problems = [...checkContent(content), ...details.flatMap(d => checkDetail(d, content))]
   const missing = missingHowTo(content)
   if (missing.length) problems.push(`이용 설명이 없습니다: ${missing.join(', ')}`)
   if (problems.length) throw new Error(problems.join('\n'))
   return mode === 'preview' ? { content, details } : { content: publicContent(content), details: details.map(publicDetail) }
+}
+
+/** 시설이 있으면 "있음", 적어 둔 것이 없으면 "확인 중"으로 조사표를 채운다. */
+function fillSurvey(d: AirportDetail): AirportDetail {
+  const has = (t: string, c: string) => d.facilities.some(f => f.terminalId === t && f.category === c && f.status !== 'absent')
+  return { ...d, terminals: d.terminals.map(t => ({ ...t, survey: Object.fromEntries(CATEGORIES.map(c => [c.id, has(t.id, c.id) ? 'present' : t.survey[c.id] ?? 'unknown'])) })) }
 }
 
 function parse<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
@@ -92,7 +99,11 @@ const bare = { status: 'unverified' as const }
 
 function publicContent(c: Content): Content {
   return {
-    ...c, guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown),
+    ...c, airports: c.airports.map(a => shown(a) ? a : {
+      ...bare, id: a.id, countryId: a.countryId, code: a.code, nameKo: a.nameKo, nameLocal: a.nameLocal, aliases: a.aliases, city: a.city, timeZone: a.timeZone,
+      service: a.service, operating: a.operating, siteUrl: a.siteUrl, hasDetail: a.hasDetail,
+    }),
+    guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown),
     phrases: c.phrases.filter(p => p.reviewed || !p.sensitive),
     cards: c.cards.map(k => shown(k) ? k : {
       ...bare, id: k.id, countryId: k.countryId, nameKo: k.nameKo, nameLocal: k.nameLocal, kind: k.kind, officialUrl: k.officialUrl,

@@ -15,12 +15,14 @@ test('시설 분류, 시설 이름, 노선, 정류장을 찾는다', () => {
 })
 test('공항 안 정류장은 가는 방법으로 권하지 않는다', () => expect(searchDetail(detail, '테스트공항역').filter(h => h.type === 'stop')).toEqual([]))
 test('같은 정류장은 한 번만 나온다', () => expect(searchDetail(detail, '종점역').filter(h => h.type === 'stop')).toHaveLength(1))
-test('국제선 공항이 먼저', () => {
+test('별칭으로 공항을 찾고 국제선, 국내선, 정기편 없음 순으로 놓는다', () => {
+  expect(searchAirports(content.airports, '옛기본').map(a => a.id)).toEqual(['TBS'])
+  expect(searchAirports([...content.airports].reverse(), '').map(a => a.service)).toEqual(['international', 'international', 'domestic', 'none'])
+  expect(searchAirports(content.airports, 'tst').map(a => a.id)).toEqual(['TST'])
+})
+test('같은 묶음에서는 자세한 안내가 있는 공항이 먼저', () => {
   const [a] = content.airports
-  const list = [{ ...a, id: 'D', international: false }, a]
-  expect(searchAirports(list, '테스트')[0].international).toBe(true)
-  expect(searchAirports(list, 'tst').length).toBe(2)
-  expect(searchAirports(list, '')).toHaveLength(2)
+  expect(searchAirports([{ ...a, id: 'A', hasDetail: false }, a], '').map(x => x.id)).toEqual(['TST', 'A'])
 })
 test.each(['옛대한', 'OZ', 'oz 101'])('합쳐지거나 이름이 바뀐 항공사를 옛 이름과 코드로 찾는다: %s', q => {
   const renamed = { ...detail, airlines: detail.airlines.map(a => a.id === 'KE' ? { ...a, formerly: ['옛대한항공', 'OZ'] } : a) }

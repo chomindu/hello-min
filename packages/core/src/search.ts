@@ -1,5 +1,5 @@
 import { findGates } from './gates.ts'
-import { CATEGORIES } from './schema.ts'
+import { CATEGORIES, SERVICE_LABELS } from './schema.ts'
 import type { Airport, AirportDetail } from './schema.ts'
 import { normalize } from './text.ts'
 import { stopMatch } from './transit.ts'
@@ -8,9 +8,12 @@ export type Hit = { type: 'category' | 'facility' | 'airline' | 'gate' | 'route'
 
 const matches = (q: string, ...texts: (string | undefined)[]) => texts.some(t => t && normalize(t).includes(q))
 
+/** 국제선, 국내선, 정기편 없음 순. 같은 묶음에서는 자세한 안내가 있는 공항이 먼저다. */
 export function searchAirports(airports: Airport[], q: string): Airport[] {
   const n = normalize(q)
-  return airports.filter(a => matches(n, a.nameKo, a.nameLocal, a.city, a.code)).sort((a, b) => Number(b.international) - Number(a.international))
+  const order = Object.keys(SERVICE_LABELS)
+  return airports.filter(a => matches(n, a.nameKo, a.nameLocal, a.city, a.code, ...(a.aliases ?? [])))
+    .sort((a, b) => order.indexOf(a.service) - order.indexOf(b.service) || Number(b.hasDetail) - Number(a.hasDetail))
 }
 
 const SPECIAL: Record<string, string> = { info: '/info', food: '/food', airline: '/airlines', card: '/cards', rail: '/transit', bus: '/transit' }

@@ -1,8 +1,28 @@
 import { buildData } from '../scripts/build-data.ts'
-import { missingHowTo } from '../packages/core/src/schema.ts'
+import { CATEGORIES, missingHowTo } from '../packages/core/src/schema.ts'
 import { content, detail } from './fixtures/content.ts'
 
 const withFacility = (patch: object) => ({ ...detail, facilities: detail.facilities.map((f, i) => i === 0 ? { ...f, ...patch } : f) })
+const withAirport = (id: string, patch: object) => ({ content: { ...content, airports: content.airports.map(a => a.id === id ? { ...a, ...patch } : a) }, details: [detail] })
+
+test('상세 자료가 있는 공항만 hasDetail이 켜진다', () => {
+  const input = withAirport('TBS', { hasDetail: true })
+  const { airports } = buildData({ ...input, details: [detail, { ...detail, airportId: 'THK' }] }, 'preview').content
+  expect(Object.fromEntries(airports.map(a => [a.id, a.hasDetail]))).toEqual({ TST: true, THK: true, TBS: false, TNO: false })
+})
+test('운영하지 않는 공항에 안내가 없으면 빌드가 실패한다', () =>
+  expect(() => buildData(withAirport('TNO', { notice: undefined }), 'preview')).toThrow(/TNO.*notice/))
+test('공개용은 확인 전 공항의 이름과 공식 사이트만 남기고 운영 중단은 숨기지 않는다', () => {
+  const a = buildData(withAirport('TNO', { status: 'draft', phone: '+81-1', mapUrl: 'https://example.com/m', transitSummary: '버스' }), 'public').content.airports.find(x => x.id === 'TNO')!
+  expect(a).toMatchObject({ nameKo: '중단공항', operating: false, status: 'unverified', siteUrl: 'https://example.com/tno' })
+  expect([a.notice, a.phone, a.transitSummary, a.mapUrl, a.flightStatusUrl]).toEqual([undefined, undefined, undefined, undefined, undefined])
+})
+test('시설이 있는 분류는 조사표에 없어도 있음이 되고, 나머지는 확인 중이 된다', () => {
+  const terminals = detail.terminals.map(t => ({ ...t, survey: { shower: 'absent' } }))
+  const t = buildData({ content, details: [{ ...detail, terminals }] }, 'preview').details[0].terminals[0]
+  expect([t.survey.exchange, t.survey.laundry, t.survey.shower]).toEqual(['present', 'unknown', 'absent'])
+  expect(Object.keys(t.survey)).toHaveLength(CATEGORIES.length)
+})
 
 test('출처 없는 확인됨 항목은 거부한다', () => {
   expect(() => buildData({ content, details: [withFacility({ status: 'verified', sourceUrl: undefined })] }, 'public')).toThrow(/sourceUrl/)

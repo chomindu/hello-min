@@ -42,11 +42,16 @@ export const content: Content = {
     { id: 'HK', name: '홍콩', currency: 'HKD', languages: ['yue', 'en'] },
   ],
   airports: [
-    { id: 'TST', countryId: 'JP', code: 'TST', nameKo: '테스트공항', nameLocal: 'テスト空港', city: '시험시', timeZone: 'Asia/Tokyo',
-      international: true, operating: true, siteUrl: 'https://example.com/tst', mapUrl: 'https://example.com/tst/map',
+    { ...ok, id: 'TST', countryId: 'JP', code: 'TST', nameKo: '테스트공항', nameLocal: 'テスト空港', city: '시험시', timeZone: 'Asia/Tokyo',
+      service: 'international', hasDetail: true, operating: true, siteUrl: 'https://example.com/tst', mapUrl: 'https://example.com/tst/map',
       flightStatusUrl: 'https://example.com/tst/flights', phone: '+81-0-0000-0000' },
-    { id: 'THK', countryId: 'HK', code: 'THK', nameKo: '홍콩테스트공항', nameLocal: '測試機場', city: '홍콩시험', timeZone: 'Asia/Hong_Kong',
-      international: true, operating: true, siteUrl: 'https://example.com/thk' },
+    { ...ok, id: 'THK', countryId: 'HK', code: 'THK', nameKo: '홍콩테스트공항', nameLocal: '測試機場', city: '홍콩시험', timeZone: 'Asia/Hong_Kong',
+      service: 'international', hasDetail: true, operating: true, siteUrl: 'https://example.com/thk' },
+    // 상세가 없는 공항
+    { ...ok, id: 'TBS', countryId: 'KR', code: 'TBS', nameKo: '기본공항', nameLocal: 'Basic Airport', aliases: ['옛기본'], city: '기본시', timeZone: 'Asia/Seoul',
+      service: 'domestic', hasDetail: false, operating: true, siteUrl: 'https://example.com/tbs', phone: '+82-0-2222', transitSummary: '버스로 시내까지 간다' },
+    { ...ok, id: 'TNO', countryId: 'JP', nameKo: '중단공항', nameLocal: '中断空港', city: '중단시', timeZone: 'Asia/Tokyo',
+      service: 'none', hasDetail: false, operating: false, notice: '활주로 공사로 쉽니다', siteUrl: 'https://example.com/tno' },
   ],
   guides: [
     ...COUNTRY_IDS.flatMap(c => [
