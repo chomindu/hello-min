@@ -1,8 +1,12 @@
 import type { ComponentType } from 'react'
+import { Facilities, Facility } from './screens/Facilities.tsx'
 import { Home } from './screens/Home.tsx'
+import { InfoDesks } from './screens/InfoDesks.tsx'
 import { Picker } from './screens/Picker.tsx'
 
-export const ROUTES: Record<string, ComponentType> = { '/': Home, '/pick': Picker }
+export const ROUTES: Record<string, ComponentType> = {
+  '/': Home, '/pick': Picker, '/facilities': Facilities, '/facility': Facility, '/info': InfoDesks,
+}
 
 /** 공항을 고르지 않아도 볼 수 있는 화면. */
 export const ANYTIME = ['/pick', '/use', '/use/security', '/prep', '/prep/checklist', '/prep/online', '/trouble', '/howto', '/cards', '/cards/detail', '/phrases', '/dialogue']

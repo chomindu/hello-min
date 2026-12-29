@@ -1,0 +1,107 @@
+// @vitest-environment jsdom
+import { screen, within } from '@testing-library/react'
+import { detail } from './fixtures/content.ts'
+import { renderApp, T1N } from './render.tsx'
+
+const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+const LATE = new Date('2026-12-29T14:30:00Z') // 도쿄 23:30
+
+test('첫 화면 버튼은 11개 분류와 전체 보기다', async () => {
+  renderApp('/')
+  const nav = await screen.findByRole('navigation', { name: '시설 찾기' })
+  expect(within(nav).getAllByRole('link').map(l => l.textContent)).toEqual(
+    ['환전', '유심', '화장실', '렌터카', '대중교통', '매표소', '식당', '편의점', '항공권 구매', '안내소', '약국', '전체 시설'])
+})
+test('환전을 한 번 누르면 위치가 보인다', async () => {
+  const { user } = renderApp('/')
+  await user.click(await screen.findByRole('link', { name: '환전' }))
+  expect(await screen.findByText('1층 시험은행 환전소 위치 설명')).toBeTruthy()
+})
+test.each(['exchange', 'sim', 'toilet', 'pharmacy', 'shower'])('%s 화면에 위치 다음으로 이용 방법이 있다', async category => {
+  renderApp(`/facility?category=${category}`)
+  const place = await screen.findByTestId('places')
+  expect(before(place, screen.getByRole('button', { name: /이용 방법/ }))).toBe(true)
+})
+test('출구를 바꾸면 방향 글이 바뀐다', async () => {
+  const { user } = renderApp('/facility?category=exchange')
+  expect(await screen.findByText('출구에서 오른쪽')).toBeTruthy()
+  await user.click(screen.getByRole('radio', { name: '남쪽 출구' }))
+  expect(await screen.findByText('출구에서 왼쪽')).toBeTruthy()
+  expect(screen.queryByText('출구에서 오른쪽')).toBeNull()
+})
+test('출구를 고르지 않으면 층과 설명만 보인다', async () => {
+  renderApp('/facility?category=exchange', { selection: { ...T1N, exitId: null } })
+  expect(await screen.findByText(/^1층 시험은행/)).toBeTruthy()
+  expect(screen.queryByTestId('arrow')).toBeNull()
+})
+test('방향 기준 문구가 보인다', async () => {
+  renderApp('/facility?category=exchange')
+  expect(await screen.findByText(/입국장 출구를 등지고 로비를 바라본 방향/)).toBeTruthy()
+})
+test('다른 터미널의 시설은 섞이지 않고, 조사하지 않은 분류는 확인 중이다', async () => {
+  renderApp('/facility?category=exchange', { selection: { airportId: 'TST', terminalId: 'T2', exitId: 'M' } })
+  expect(await screen.findByText('확인 중')).toBeTruthy()
+  expect(screen.queryByText('시험은행 환전소')).toBeNull()
+})
+test('없는 것으로 확인된 분류', async () => { renderApp('/facility?category=shower'); expect(await screen.findByText('이 터미널에는 없음')).toBeTruthy() })
+test('모르는 분류 주소는 전체 시설로 안내한다', async () => {
+  renderApp('/facility?category=nope'); expect(await screen.findByRole('link', { name: '전체 시설 보기' })).toBeTruthy()
+})
+test('약국이 닫혔으면 병원, 의약품 파는 가게, 안내소 순으로 안내한다', async () => {
+  renderApp('/facility?category=pharmacy', { now: LATE })
+  const none = await screen.findByText('지금 문 연 약국이 없습니다')
+  const [clinic, shop, info] = ['시험의원', '시험상점'].map(n => screen.getByRole('heading', { name: n })).concat(screen.getByRole('link', { name: '안내소에 물어보기' }))
+  expect(before(none, clinic) && before(clinic, shop) && before(shop, info)).toBe(true)
+})
+test('약국이 아예 없어도 대신 갈 곳을 안내한다', async () => {
+  renderApp('/facility?category=pharmacy', { detail: { ...detail, facilities: detail.facilities.filter(f => f.category !== 'pharmacy') } })
+  expect(await screen.findByRole('heading', { name: '시험의원' })).toBeTruthy()
+})
+test('약국 화면에서 문장, 긴급 연락처, 약 반입으로 갈 수 있다', async () => {
+  renderApp('/facility?category=pharmacy')
+  const hrefs = (await screen.findAllByRole('link')).map(l => l.getAttribute('href'))
+  for (const to of ['/phrases?situation=emergency', '/prep?topic=emergency', '/use/security']) expect(hrefs).toContain(to)
+  expect(screen.queryByText('지금 문 연 약국이 없습니다')).toBeNull()
+})
+test('전체 시설은 9개 묶음으로 나오고 조사 상태를 표시한다', async () => {
+  renderApp('/facilities')
+  await screen.findByRole('heading', { level: 1, name: '전체 시설' })
+  expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(9)
+  expect(screen.getByRole('link', { name: '환전, 있음' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: '샤워실, 없음' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: '라운지, 확인 중' })).toBeTruthy()
+})
+test('검색창에서 항공사를 찾으면 항공사 화면으로 간다', async () => {
+  const { user, path } = renderApp('/')
+  await user.type(await screen.findByLabelText(/검색/), 'ke')
+  await user.click(await screen.findByRole('link', { name: /대한항공/ }))
+  expect(path()).toBe('/airlines?q=KE')
+})
+test('검색 결과가 없으면 다음 할 일을 알려 준다', async () => {
+  const { user } = renderApp('/')
+  await user.type(await screen.findByLabelText(/검색/), '없는말')
+  expect(await screen.findByText(/찾는 결과가 없습니다/)).toBeTruthy()
+})
+test('안내소는 출구를 바꾸면 순서가 바뀐다', async () => {
+  const { user } = renderApp('/info')
+  const order = () => screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent).filter(t => /안내소$/.test(t ?? ''))
+  await screen.findByRole('heading', { name: '종합 안내소' })
+  expect(order()).toEqual(['종합 안내소', '관광 안내소'])
+  await user.click(screen.getByRole('radio', { name: '남쪽 출구' }))
+  expect(order()).toEqual(['관광 안내소', '종합 안내소'])
+})
+test('영업이 끝난 안내소가 있으면 대표 전화와 무인 안내기를 보여준다', async () => {
+  renderApp('/info', { now: LATE })
+  const box = await screen.findByTestId('after-hours')
+  expect(within(box).getByRole('link', { name: /대표 전화/ }).getAttribute('href')).toBe('tel:+81000000000')
+  expect(within(box).getByText('터치 안내기')).toBeTruthy()
+})
+test('안내소가 열려 있으면 영업 종료 안내가 없다', async () => {
+  renderApp('/info'); await screen.findByRole('heading', { name: '종합 안내소' })
+  expect(screen.queryByTestId('after-hours')).toBeNull()
+})
+test('한국어 응대 구분과 길 묻기 대화가 있다', async () => {
+  renderApp('/info')
+  expect(await screen.findByText('한국어: 통역기·전화 통역')).toBeTruthy()
+  expect(screen.getByRole('link', { name: /물어볼 문장/ }).getAttribute('href')).toBe('/dialogue?id=where')
+})
