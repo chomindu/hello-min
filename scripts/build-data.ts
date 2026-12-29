@@ -145,10 +145,17 @@ export function writeData(out: { content: Content; details: AirportDetail[] }, d
   for (const d of out.details) writeFileSync(join(dir, 'airports', `${d.airportId}.json`), JSON.stringify(d))
 }
 
+/** 화면 검사용 가짜 자료. */
+async function fixture(): Promise<Input> {
+  const { content, detail } = await import('../tests/fixtures/content.ts')
+  return { content, details: [detail, { ...detail, airportId: 'THK' }] }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mode = process.argv[2] === 'preview' ? 'preview' : 'public'
   try {
-    writeData(buildData(readAll(), mode))
+    if (process.env.E2E_FIXTURE && mode === 'public') throw new Error('가짜 자료로는 공개용을 만들 수 없습니다')
+    writeData(buildData(process.env.E2E_FIXTURE ? await fixture() : readAll(), mode))
     console.log(`자료를 내보냈습니다 (${mode})`)
   } catch (e) {
     console.error((e as Error).message)
