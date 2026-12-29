@@ -56,11 +56,12 @@ function PharmacyHelp() {
   const pharmacies = useNearest('pharmacy')
   const clinics = useNearest('clinic')
   const shops = useNearest('shop').filter(f => /의약품/.test(f.name + (f.description ?? '')))
-  const hasOpen = pharmacies.some(f => isOpen(f.hours, now, airport.timeZone) === true)
+  const open = pharmacies.map(f => isOpen(f.hours, now, airport.timeZone))
+  const allClosed = open.length > 0 && open.every(o => o === false)
   return (
     <View style={s.gapM}>
-      {hasOpen ? null : <>
-        <Notice>지금 문 연 약국이 없습니다</Notice>
+      {open.includes(true) ? null : <>
+        <Notice>{allClosed ? '지금 문 연 약국이 없습니다' : '문 연 약국을 확인하지 못했습니다. 아래 병원이나 안내소에 먼저 물어보세요.'}</Notice>
         {[...clinics, ...shops].map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} helpLink={false} />)}
         <LinkTo to="/info">안내소에 물어보기</LinkTo>
       </>}
@@ -91,7 +92,7 @@ export function Facilities() {
           {CATEGORIES.filter(c => c.group === g).map(c => {
             const now = state(c.id)
             return (
-              <Link key={c.id} to={categoryPath(c.id)} accessibilityLabel={`${c.label}, ${now}`}>
+              <Link key={c.id} to={categoryPath(c.id)}>
                 <View style={[s.fold, { justifyContent: 'space-between' }]}><Txt bold tone={color.link} style={s.flex}>{c.label}</Txt>
                   <Tag tone={now === '있음' ? color.open : now === '없음' ? color.muted : color.warn} bg={now === '확인 중' ? color.warnBg : color.floor}>{now}</Tag></View>
               </Link>

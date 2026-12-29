@@ -1,0 +1,57 @@
+# 공항 도착 안내
+
+한국·일본·홍콩 공항에 도착한 한국어 여행자를 위한 안내입니다. 지금은 간사이국제공항 자료가 들어 있습니다.
+화면은 휴대폰 앱을 기준으로 만들었고(React Native), 웹이 먼저입니다(Next.js). 한 번 열면 인터넷 없이도 볼 수 있습니다.
+
+## 실행
+
+```bash
+npm install
+npm run dev              # 만들면서 보기 (확인 전 자료 포함)
+npm run build:preview    # 확인 전 자료까지 담은 미리보기
+npm run preview          # http://localhost:4173 에서 열기
+npm run build            # 공개용. 확인 전 자료는 "확인 중"으로 나온다
+```
+
+## 자료 고치기
+
+자료는 모두 `data/` 폴더의 JSON입니다.
+
+| 폴더 | 내용 |
+|---|---|
+| `data/airports/KIX/` | 시설, 출구별 방향, 항공사, 탑승구, 교통 |
+| `data/guides`, `data/prep`, `data/carry`, `data/cards` | 나라별 안내, 준비 목록, 반입 물건, 교통카드 |
+| `data/phrases` | 일본어·영어 문장과 대화 |
+
+1. JSON을 고칩니다.
+2. `npm run data:preview`로 형식과 빠진 연결을 확인합니다. 틀린 곳이 있으면 어느 항목인지 알려 줍니다.
+3. `npm run review`로 `docs/review/`의 확인 목록을 새로 만듭니다.
+
+### 상태(`status`)
+
+| 값 | 뜻 | 공개용 화면 |
+|---|---|---|
+| `draft` | 조사했지만 사람이 확인하지 않음 | 확인 중 |
+| `verified` | 사람이 공식 출처와 맞춰 봄 | 그대로 보임 |
+| `unverified` | 공식 자료를 찾지 못함 | 확인 중 |
+| `absent` | 없다는 것을 확인함 | 없음 |
+
+`draft`를 `verified`로 바꾸는 것은 **사람만** 합니다. `sourceUrl`을 직접 열어 내용이 같은지 보고, `checkedAt`을 확인한 날로 고친 뒤 바꾸세요.
+외국어 문장은 그 언어를 잘 아는 사람이 보고 `reviewed`를 `true`로 바꿉니다.
+
+## 확인
+
+```bash
+npm test                 # 자료와 화면
+npm run typecheck
+npm run check:mobile     # 앱으로도 묶이는지
+npm run e2e              # 가짜 자료로 실제 브라우저 검사 (apps/web/out을 덮어씀)
+E2E_REAL=1 npm run e2e   # 실제 자료로 화면 넘침과 접근성 검사
+```
+
+검사 뒤 실제 자료로 보려면 `npm run build:preview`를 다시 실행하세요.
+
+## 문서
+
+- 설계: `docs/superpowers/specs/2026-12-29-airport-guide-design.md`
+- 확인할 자료: `docs/review/`

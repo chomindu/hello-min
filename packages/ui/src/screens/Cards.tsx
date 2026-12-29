@@ -40,7 +40,7 @@ export function Cards() {
             {c.goodFor.includes(need) ? <Txt bold>고른 상황에 맞는 카드</Txt> : null}
             {phone ? <Txt>{phoneText(c, phone)}</Txt> : null}
             <Txt>쓸 수 있는 곳</Txt><Bullets items={c.works} />
-            <LinkTo to={`/cards/detail?id=${c.id}`} label={`${c.nameKo} 사고 쓰는 법`}>사고 쓰는 법 보기</LinkTo>
+            <LinkTo to={`/cards/detail?id=${c.id}`} label={`${c.nameKo} 사고 쓰는 법 보기`}>사고 쓰는 법 보기</LinkTo>
             <StatusLine item={c} maxDays={90} absent="지금은 팔지 않음" />
           </Card></View>
         ))}

@@ -56,6 +56,9 @@ test('약국이 닫혔으면 병원, 의약품 파는 가게, 안내소 순으�
 test('약국이 아예 없어도 대신 갈 곳을 안내한다', async () => {
   renderApp('/facility?category=pharmacy', { detail: { ...detail, facilities: detail.facilities.filter(f => f.category !== 'pharmacy') } })
   expect(await screen.findByRole('heading', { name: '시험의원' })).toBeTruthy()
+  // 모르는 것을 닫혔다고 말하지 않는다
+  expect(screen.queryByText('지금 문 연 약국이 없습니다')).toBeNull()
+  expect(screen.getByText('문 연 약국을 확인하지 못했습니다. 아래 병원이나 안내소에 먼저 물어보세요.')).toBeTruthy()
 })
 test('약국 화면에서 문장, 긴급 연락처, 약 반입으로 갈 수 있다', async () => {
   renderApp('/facility?category=pharmacy')
@@ -67,9 +70,9 @@ test('전체 시설은 9개 묶음으로 나오고 조사 상태를 표시한다
   renderApp('/facilities')
   await screen.findByRole('heading', { level: 1, name: '전체 시설' })
   expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(9)
-  expect(screen.getByRole('link', { name: '환전, 있음' })).toBeTruthy()
-  expect(screen.getByRole('link', { name: '샤워실, 없음' })).toBeTruthy()
-  expect(screen.getByRole('link', { name: '라운지, 확인 중' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: '환전 있음' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: '샤워실 없음' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: '라운지 확인 중' })).toBeTruthy()
 })
 test('검색창에서 항공사를 찾으면 항공사 화면으로 간다', async () => {
   const { user, path } = renderApp('/')

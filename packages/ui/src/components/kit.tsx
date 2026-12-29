@@ -41,7 +41,7 @@ export function Btn({ children, onPress, label, kind = 'plain', expanded }: BtnP
 /** 화면 안에서 이동하는 링크. */
 export function LinkTo({ to, children, label }: { to: string; children: ReactNode; label?: string }) {
   const { Link } = usePlatform()
-  return <View style={s.link}><Link to={to} accessibilityLabel={label}>{typeof children === 'string' ? <Txt bold tone={color.link} style={s.linkText}>{children}</Txt> : children}</Link></View>
+  return <View style={s.link}><Link to={to} accessibilityLabel={label}>{typeof children === 'string' ? <View style={s.linkBox}><Txt bold tone={color.link} style={s.underline}>{children}</Txt></View> : children}</Link></View>
 }
 
 /** 공식 사이트나 전화. 인터넷이 없으면 그렇다고 적는다. */
@@ -140,6 +140,8 @@ export const s = StyleSheet.create({
   btn: { minHeight: TOUCH, minWidth: TOUCH, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.l, paddingVertical: space.s, borderRadius: 6, borderWidth: 1.5, borderColor: color.link, backgroundColor: color.paper, alignSelf: 'flex-start', maxWidth: '100%' },
   btnMain: { backgroundColor: color.board, borderColor: color.board },
   link: { minHeight: TOUCH, minWidth: TOUCH, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' },
+  // 웹의 글자는 inline이라 여백이 누르는 넓이에 들어가지 않는다. 칸으로 감싸 넓이를 만든다.
+  linkBox: { minHeight: TOUCH, minWidth: TOUCH, justifyContent: 'center', paddingVertical: space.s }, underline: { textDecorationLine: 'underline' },
   linkText: { textDecorationLine: 'underline', paddingVertical: space.m },
   choice: { minHeight: TOUCH, minWidth: TOUCH, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 14, paddingVertical: space.s, borderRadius: 6, borderWidth: 1.5, borderColor: color.muted, backgroundColor: color.paper, maxWidth: '100%' },
   choiceOn: { backgroundColor: color.board, borderColor: color.board },

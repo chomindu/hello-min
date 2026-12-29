@@ -68,7 +68,7 @@ export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?
       <Boardings route={route} />
       {route.caution ? <Notice>{route.caution}</Notice> : null}
       {lines.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
-      {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표`}>정류장 표 보기</LinkTo>}
+      {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표 보기`}>정류장 표 보기</LinkTo>}
       <ExternalLink url={route.officialUrl}>공식 노선 안내</ExternalLink>
       <StatusLine item={route} maxDays={90} />
     </Card></View>
