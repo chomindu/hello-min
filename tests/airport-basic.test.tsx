@@ -71,3 +71,8 @@ test('오늘 날짜는 고른 공항의 시각으로 정보가 오래됐는지 �
   renderApp('/airport', { selection: BASIC, content: { ...content, airports } })
   expect(await screen.findByText('오래된 정보일 수 있음')).toBeTruthy()
 })
+test('운영 중인 공항도 알려둘 것이 있으면 보여준다', async () => {
+  const airports = content.airports.map(a => a.id === 'TBS' ? { ...a, notice: '이 노선은 1월부터 3월까지만 다닙니다' } : a)
+  renderApp('/airport', { selection: BASIC, platform: { loadJson: async () => ({ ...content, airports }) } })
+  expect(await screen.findByText('이 노선은 1월부터 3월까지만 다닙니다')).toBeTruthy()
+})

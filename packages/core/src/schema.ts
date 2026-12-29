@@ -63,7 +63,7 @@ const strings = z.array(z.string().min(1))
 const support = z.enum(['yes', 'no', 'unknown'])
 
 export const CountrySchema = z.strictObject({ id: countryId, name: z.string(), currency: z.string(), languages: z.array(LangSchema).min(1) })
-/** 지금 다니는 정기 여객편 기준. 고를 때 이 순서로 놓는다. */
+/** 지금 다니는 여객편 기준. 요일을 정해 계속 다니는 전세편도 정기편으로 본다. 고를 때 이 순서로 놓는다. */
 export const SERVICE_LABELS = { international: '국제선', domestic: '국내선만', none: '정기 여객편 없음' } as const
 export type Service = keyof typeof SERVICE_LABELS
 const services = Object.keys(SERVICE_LABELS) as [Service, ...Service[]]

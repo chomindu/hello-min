@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { directionText } from '../packages/core/src/directions.ts'
-import { CATEGORIES, SITUATIONS } from '../packages/core/src/schema.ts'
+import { CATEGORIES, SERVICE_LABELS, SITUATIONS } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Area, Checked, Content, Country } from '../packages/core/src/schema.ts'
 import { buildData, readAll } from './build-data.ts'
 
@@ -32,6 +32,15 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), a.purchase.method === 'unknown' ? '확인 중' : a.purchase.method, source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도'], d.counters.filter(isDraft).map(c => [c.airlineId, where(c), c.use, source(c), '☐'])),
     section('탑승구', ['구역', '번호'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, source(g), '☐'])),
+  ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
+}
+
+export function reviewAirports(c: Content): string {
+  const drafts = c.airports.filter(isDraft), missing = (key: 'phone' | 'transitSummary') => drafts.filter(a => !a[key]).length
+  return [
+    '# 공항 기본 정보 확인 목록', '', `초안 ${drafts.length}곳, 전화가 없는 곳 ${missing('phone')}곳, 시내 교통이 없는 곳 ${missing('transitSummary')}곳`, '', HELP, '',
+    ...c.countries.map(k => section(k.name, ['공항', '코드', '정기편', '운영', '알림', '공식 사이트', '전화', '시내 교통'], c.airports.filter(a => a.countryId === k.id && a.status !== 'verified').map(a => [
+      a.nameKo, a.code, SERVICE_LABELS[a.service], a.operating ? '운영' : `중단: ${a.notice}`, a.operating ? a.notice : undefined, `[열기](${a.siteUrl})`, a.phone, a.transitSummary, source(a), '☐']))),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }
 
@@ -69,6 +78,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   mkdirSync('docs/review', { recursive: true })
   const write = (name: string, text: string) => { writeFileSync(`docs/review/${name}.md`, text); console.log(`docs/review/${name}.md: ${text.split('\n')[2]}`) }
   for (const d of details) write(d.airportId, reviewAirport(d, content.airports.find(a => a.id === d.airportId)!.nameKo))
+  write('airports', reviewAirports(content))
   for (const id of ['KR', 'JP', 'HK'] as const) write(id, reviewCountry(content, id))
   write('common', reviewCountry(content, null))
   write('phrases', reviewPhrases(content))

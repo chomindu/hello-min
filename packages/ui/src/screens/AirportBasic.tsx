@@ -1,6 +1,6 @@
 import { View } from 'react-native'
 import { SERVICE_LABELS } from '@guide/core/schema'
-import { Card, ExternalLink, Heading, LinkTo, LocalText, localLang, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, ExternalLink, Heading, LinkTo, LocalText, localLang, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { useAirport } from '../state/selection.tsx'
@@ -20,6 +20,7 @@ export function AirportBasic() {
         <Txt>{[a.code, a.city].filter(Boolean).join(', ')}</Txt>
         <Tag>{SERVICE_LABELS[a.service]}</Tag>
       </View>
+      {a.operating && a.notice ? <Notice tone="warn">{a.notice}</Notice> : null}
       <Card>
         <Heading level={2}>상세 안내 준비 중</Heading>
         <Txt>이 공항의 시설 위치, 교통편, 항공사 카운터는 아직 싣지 못했습니다. 공항 공식 사이트에서 확인하세요.</Txt>
