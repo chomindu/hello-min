@@ -51,6 +51,18 @@ E2E_REAL=1 npm run e2e   # 실제 자료로 화면 넘침과 접근성 검사
 
 검사 뒤 실제 자료로 보려면 `npm run build:preview`를 다시 실행하세요.
 
+## 수파베이스
+
+자료의 원본은 `data/` 폴더이고, 수파베이스에는 그 사본을 비공개로 보관합니다. 여행객 화면은 수파베이스에 접속하지 않습니다.
+
+```bash
+npm run supabase:check   # 연결, 비공개 상태, 파일과 같은지 확인
+npm run supabase:push    # 자료를 검사한 뒤 올리고 다시 읽어 견줌
+```
+
+주소와 키는 `.env.local`에만 적습니다. 키가 없으면 두 명령이 설정 순서를 알려 줍니다. 표의 모양은 `supabase/migrations/`에 있고 `npx supabase db push --remote`로 적용합니다.
+올릴 때는 수파베이스의 같은 자료를 파일 내용으로 덮어씁니다. 파일에 없는 자료는 지우지 않고 알려 주기만 합니다.
+
 ## 문서
 
 - 설계: `docs/superpowers/specs/2026-12-29-airport-guide-design.md`
