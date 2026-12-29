@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { screen, within } from '@testing-library/react'
-import { detail } from './fixtures/content.ts'
+import { cleanup, screen, within } from '@testing-library/react'
+import { content, detail } from './fixtures/content.ts'
 import { renderApp } from './render.tsx'
 
 const T2 = { airportId: 'TST', terminalId: 'T2', exitId: 'M' }
@@ -96,4 +96,20 @@ test('그 터미널의 시간을 모르면 어느 터미널 시간인지 적는�
   const unknown = { ...timed, routes: timed.routes.map(r => ({ ...r, boardings: r.boardings.map(b => ({ ...b, first: undefined, last: undefined })) })) }
   renderApp('/transit', { selection: T2, detail: unknown })
   expect((await card('r2')).getByText(/제1터미널 기준 첫차 06:50, 막차 00:15/)).toBeTruthy()
+})
+const bare = (n: number) => ({ ...detail.routes.find(r => r.id === 'r3')!, id: `b${n}`, number: `90${n}`, name: `표 없는 버스 ${n}` })
+test('정류장 표가 없는 번호 버스가 많으면 접어 두고, 찾으면 바로 보인다', async () => {
+  const many = { ...detail, routes: [...detail.routes, ...[1, 2, 3, 4].map(bare)] }
+  const { user } = renderApp('/transit', { detail: many })
+  await card('r2'); expect(screen.getByTestId('route-r3')).toBeTruthy(); expect(screen.queryByTestId('route-b1')).toBeNull()
+  await user.click(screen.getByRole('button', { name: /정류장 표가 없는 버스 4개/ })); expect(screen.getByTestId('route-b4')).toBeTruthy()
+  await user.type(screen.getByLabelText(/목적지/), '902'); expect(screen.getByTestId('route-b2')).toBeTruthy()
+})
+test('표 없는 버스가 몇 개뿐이면 접지 않는다', async () => {
+  renderApp('/transit', { detail: { ...detail, routes: [...detail.routes, bare(1), bare(2)] } }); expect(await screen.findByTestId('route-b2')).toBeTruthy()
+})
+test.each([['JP', '예: 난바, 교토', '예: 환전, KE, 12, 난바'], ['KR', '예: 서울역, 명동', '예: 환전, KE, 12, 서울역']] as const)('찾기 예시는 그 나라의 역 이름이다 (%s)', async (countryId, transit, home) => {
+  const there = { ...content, airports: content.airports.map(a => a.id === 'TST' ? { ...a, countryId } : a) }
+  renderApp('/transit', { content: there }); expect(await screen.findByPlaceholderText(transit)).toBeTruthy(); cleanup()
+  renderApp('/airport', { content: there }); expect(await screen.findByPlaceholderText(home)).toBeTruthy()
 })

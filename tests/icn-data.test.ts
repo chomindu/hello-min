@@ -2,7 +2,8 @@ import { findGates } from '../packages/core/src/gates.ts'
 import { directionFor } from '../packages/core/src/directions.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
-import { buildData, readAll } from '../scripts/build-data.ts'
+import { routesTo } from '../packages/core/src/transit.ts'
+import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 import { EXIT_DOORS } from '../scripts/icn/facilities.ts'
 
 const details = buildData(readAll(), 'preview').details
@@ -80,3 +81,45 @@ test('카운터는 3층 구역까지만 적고 항공편 정보를 담지 않는
 })
 test('국내선 체크인은 3층이 아니라 제1여객터미널 1층이라고 따로 적는다', () =>
   expect(icn.facilities.filter(f => f.category === 'airline')).toEqual([expect.objectContaining({ terminalId: 'T1', floor: '1층', door: 3, name: '국내선 체크인 카운터' })]))
+
+const route = (id: string) => icn.routes.find(r => r.id === id)!
+/** 첫 정류장은 시간을 재는 기준(0분)이라 비운다. */
+const stopsOf = (id: string) => route(id).stops.map(s => [s.nameKo, s.minutes?.all || undefined])
+const listed = () => icn.routes.filter(r => r.stops.length)
+test('공항철도 일반열차의 정류장과 시간', () => expect(stopsOf('arex')).toEqual([['인천공항2터미널', undefined], ['인천공항1터미널', 6], ['공항화물청사', 10], ['운서', 14], ['영종', 18],
+  ['청라국제도시', 27], ['검암', 31], ['계양', 37], ['김포공항', 44], ['마곡나루', 47], ['디지털미디어시티', 54], ['홍대입구', 58], ['공덕', 62], ['서울역', 66]]))
+test('직통열차는 공항 두 곳과 서울역에만 선다', () => expect(stopsOf('arex-express').map(([n]) => n)).toEqual(['인천공항2터미널', '인천공항1터미널', '서울역']))
+test('서울 심야버스 네 노선', () => {
+  expect(icn.routes.filter(r => r.kind === 'nightbus').map(r => r.number)).toEqual(expect.arrayContaining(['N6000', 'N6002', 'N6701', 'N6703']))
+  expect(stopsOf('bus-N6000')).toEqual([['인천공항2터미널', undefined], ['인천공항1터미널', undefined], ['송정역', 40], ['염창역', 50], ['강남고속버스터미널', 70]])
+})
+test.each([['서울역', ['arex', 'arex-express', 'bus-6001', 'bus-N6701']], ['홍대입구역', ['arex', 'bus-6002', 'bus-N6002']], ['명동', ['bus-6001', 'bus-6015']], ['코엑스', ['bus-6103', 'bus-N6703']], ['수원', ['bus-N4000']]])('%s 가는 노선', (q, ids) =>
+  expect(routesTo(icn.routes, q).map(w => w.route.id)).toEqual(expect.arrayContaining(ids)))
+test('버스와 택시 타는 곳은 터미널마다 있고 1층은 방향이 나온다', () => {
+  for (const r of icn.routes.filter(r => ['bus', 'nightbus', 'taxi'].includes(r.kind))) {
+    expect(new Set(r.boardings.map(b => b.terminalId)), r.id).toEqual(new Set(['T1', 'T2']))
+    for (const b of r.boardings) if (b.door && b.floor === '1층') expect(directionFor(icn.directions, icn.terminals.find(t => t.id === b.terminalId)!.exits[0].id, b.id), b.id).toBeTruthy()
+  }
+  for (const r of listed().filter(r => r.kind !== 'rail')) expect(r.boardings.find(b => b.terminalId === 'T1')!.door, r.id).toBeTruthy()
+})
+test('정류장 표는 공항에서 시작하고, 영문 이름이 있고, 시간이 줄지 않고, 터미널마다 첫차와 막차가 있다', () => {
+  const cards = readContent().cards.map((c: { id: string }) => c.id)
+  expect(listed().length).toBeGreaterThanOrEqual(11)
+  for (const r of listed()) {
+    expect(r.stops.length).toBeGreaterThan(1); expect(r.stops.slice(0, 2).map(s => s.terminalId), r.id).toEqual(['T2', 'T1'])
+    for (const s of r.stops) { expect(s.nameKo, r.id).not.toMatch(/\(중\)|\//); expect(s.nameLocal, `${r.id} ${s.nameKo}`).toMatch(/^[\x20-\x7e]+$/) }
+    const minutes = r.stops.flatMap(s => s.minutes?.all ?? []); expect(minutes, r.id).toEqual([...minutes].sort((a, b) => a - b))
+    if (r.kind !== 'rail') for (const b of r.boardings) expect(b.first && b.last, b.id).toBeTruthy()
+  }
+  for (const r of icn.routes) for (const c of r.cards) expect(cards, r.id).toContain(c)
+})
+test('정류장을 확인하지 못한 서울 버스는 번호, 방면, 공식 링크만 싣는다', () => {
+  const rest = icn.routes.filter(r => r.kind === 'bus' && r.number && !r.stops.length)
+  expect(rest.map(r => r.number)).toEqual(expect.arrayContaining(['6103', '6701', '6020']))
+  for (const r of rest) { expect(r.status, r.id).toBe('unverified'); expect([r.first, r.last, r.interval, r.cards.length, r.services.length]).toEqual([undefined, undefined, undefined, 0, 0]) }
+})
+test('택시 승차장 번호가 공식 표와 같다', () =>
+  expect(Object.fromEntries(icn.routes.filter(r => r.kind === 'taxi').map(r => [r.id, r.boardings.map(b => b.platform)]))).toEqual({
+    'taxi-seoul': ['5C, 6C, 6D 승차장', '7C 승차장'], 'taxi-gyeonggi': ['5C, 6C, 6D 승차장', '6D 승차장'], 'taxi-incheon': ['5C, 6C, 6D 승차장', '5D 승차장'],
+    'taxi-deluxe': ['7C, 8C 승차장', '7D 승차장'], 'taxi-foreign': ['4C 승차장', '3C 승차장'] }))
+test('두 터미널에 버스 표 사는 곳이 있다', () => { for (const t of ['T1', 'T2']) expect(has(t, 'ticket'), t).toBe(true) })

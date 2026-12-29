@@ -5,24 +5,27 @@ import { routesTo, timedFrom } from '@guide/core/transit'
 import type { Way } from '@guide/core/transit'
 import { HowTo } from '../components/HowTo.tsx'
 import { DirectionLine } from '../components/DirectionLine.tsx'
-import { Card, ExternalLink, Field, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
+import { Card, ExternalLink, Field, Fold, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useContent, useSelection } from '../state/selection.tsx'
 import { DirectionBase } from './Facilities.tsx'
-import { ExitPicker } from './Home.tsx'
+import { EXAMPLES, ExitPicker } from './Home.tsx'
 
 const KINDS: Record<Route['kind'], string> = { rail: '철도', metro: '지하철·모노레일', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배(페리)' }
 const RESERVE = { required: '예약해야 탈 수 있음', optional: '예약할 수 있음', none: '예약 없이 탐', unknown: '예약 여부 확인 중' }
 
+/** 정류장 표가 없는 번호 버스가 이보다 많으면 접어 둔다. */
+const MAX_BARE = 3
+
 export function Transit() {
-  const { detail, airport } = useSelection()
+  const { detail, airport, country } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const ways = routesTo(detail.routes, q)
   return (
     <Page title="대중교통">
-      <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint="예: 난바, 교토" />
+      <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint={`예: ${EXAMPLES[country.id].join(', ')}`} />
       <LinkTo to="/cards">교통카드 고르기와 쓰는 법</LinkTo>
       <ExitPicker />
       <DirectionBase />
@@ -32,7 +35,14 @@ export function Transit() {
         {ways.length ? null : <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 교통 안내소에 갈아타는 방법을 물어보세요.</Notice>}
       </> : (Object.keys(KINDS) as Route['kind'][]).map(kind => {
         const routes = detail.routes.filter(r => r.kind === kind)
-        return routes.length ? <View key={kind} style={s.gapM}><Heading level={2}>{KINDS[kind]}</Heading>{routes.map(r => <RouteCard key={r.id} route={r} />)}</View> : null
+        const bare = routes.filter(r => r.number && !r.stops.length)
+        const folded = bare.length > MAX_BARE ? bare : []
+        const cards = (list: Route[]) => list.map(r => <RouteCard key={r.id} route={r} />)
+        return routes.length ? <View key={kind} style={s.gapM}>
+          <Heading level={2}>{KINDS[kind]}</Heading>
+          {cards(routes.filter(r => !folded.includes(r)))}
+          {folded.length ? <Fold boxed title={`정류장 표가 없는 ${KINDS[kind]} ${folded.length}개 노선`}>{cards(folded)}</Fold> : null}
+        </View> : null
       })}
       {detail.routes.length ? null : <Notice>노선 확인 중</Notice>}
       <Card>
