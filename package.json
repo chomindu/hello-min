@@ -14,7 +14,7 @@
     "build:preview": "npm run data:preview && npm run build -w apps/web && tsx scripts/build-sw.ts",
     "preview": "serve apps/web/out -l 4173",
     "typecheck": "tsc --noEmit",
-    "check:mobile": "npm run bundle -w apps/mobile",
+    "check:mobile": "npm run data && npm run bundle -w apps/mobile",
     "test": "vitest run",
     "e2e": "playwright test",
     "review": "tsx scripts/review-list.ts"
