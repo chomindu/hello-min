@@ -1,0 +1,78 @@
+import { useState } from 'react'
+import { View } from 'react-native'
+import type { Airline, Counter } from '@guide/core/schema'
+import { searchDetail } from '@guide/core/search'
+import { AirlineLabel } from '../components/AirlineLabel.tsx'
+import { HowTo } from '../components/HowTo.tsx'
+import { Card, ExternalLink, Field, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
+import { Page } from '../components/Page.tsx'
+import { PlaceCard } from '../components/PlaceCard.tsx'
+import { StatusLine } from '../components/StatusLine.tsx'
+import { usePlatform } from '../platform.tsx'
+import { useSelection } from '../state/selection.tsx'
+import { color } from '../theme.tsx'
+import { ExitPicker } from './Home.tsx'
+
+export function Airlines() {
+  const { detail, terminal } = useSelection()
+  const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
+  const found = searchDetail(detail, q).filter(h => h.type === 'airline').map(h => detail.airlines.find(a => a.id === h.id)!)
+  const buyable = detail.airlines.filter(a => a.terminalIds.includes(terminal.id) && (a.purchase.method === 'airport' || a.purchase.method === 'agent'))
+  return (
+    <Page title="항공권 구매·체크인">
+      <Notice><Txt tone={color.warn}>카운터는 바뀔 수 있습니다. 출발 당일 공항 안내 화면을 확인하세요.</Txt>
+        <Txt tone={color.warn}>공동운항편은 항공권에 적힌 실제 운항 항공사의 카운터로 가세요.</Txt></Notice>
+      <Field label="항공사 검색" value={q} onChange={setQ} hint="항공사 이름, 코드, 편명 (예: KE)" />
+      <ExitPicker />
+      {q.trim() && !found.length ? <Txt>찾는 항공사가 없습니다. 항공권에 적힌 두 글자 코드로 찾아보세요.</Txt> : null}
+      {found.map(a => <AirlineResult key={a.id} airline={a} />)}
+      <View testID="buyable" style={s.gapM}>
+        <Heading level={2}>{`${terminal.name}에서 항공권을 살 수 있는 항공사`}</Heading>
+        {buyable.map(a => <Card key={a.id}><AirlineLabel airline={a} terminals={detail.terminals} /><LinkTo to={`/airlines?q=${a.code}`} label={`${a.nameKo} 구매 위치 보기`}>구매 위치 보기</LinkTo></Card>)}
+        {buyable.length ? null : <Txt>공식 안내로 판매를 확인한 항공사가 아직 없습니다. 항공사를 검색해 공식 사이트에서 확인하세요.</Txt>}
+      </View>
+      <HowTo topic="airline" />
+    </Page>
+  )
+}
+
+function AirlineResult({ airline }: { airline: Airline }) {
+  const { detail, terminal } = useSelection()
+  const counters = detail.counters.filter(c => c.airlineId === airline.id)
+  const buy = counters.filter(c => c.use !== 'checkin')
+  const checkin = counters.filter(c => c.use === 'checkin')
+  const shared = buy.some(c => c.use === 'both')
+  const elsewhere = airline.terminalIds.length > 0 && !airline.terminalIds.includes(terminal.id)
+  const names = airline.terminalIds.map(id => detail.terminals.find(t => t.id === id)?.name).join(', ')
+  const { method, agentName } = airline.purchase
+  return (
+    <View testID="airline-result" style={s.gapM}>
+      {elsewhere ? <Notice role="status">{`이 항공사는 ${names}을 씁니다. 지금 고른 ${terminal.name}과 다릅니다.`}</Notice> : null}
+      <Card><AirlineLabel airline={airline} terminals={detail.terminals} /></Card>
+      <Heading level={2}>항공권 구매·변경</Heading>
+      <Card>
+        <Tag tone={method === 'airport' || method === 'agent' ? color.open : color.warn} bg={color.floor}>
+          {{ airport: '공항에서 구매 가능', agent: '대행사 카운터에서 구매', none: '공항에서 판매하지 않음', unknown: '구매 방법 확인 중' }[method]}</Tag>
+        {agentName ? <Txt>{`대행사: ${agentName}`}</Txt> : null}
+        <ExternalLink url={airline.siteUrl}>항공사 공식 사이트</ExternalLink>
+        {airline.phone ? <PhoneLink phone={airline.phone} name="전화" /> : null}
+        {method === 'unknown' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
+      </Card>
+      {method === 'airport' || method === 'agent' ? buy.map(c => <CounterCard key={c.id} counter={c} />) : null}
+      <Heading level={2}>체크인·수하물</Heading>
+      {shared ? <Card><Txt>항공권 구매 카운터와 같은 곳입니다.</Txt></Card> : null}
+      {(shared && method !== 'airport' && method !== 'agent' ? [...buy, ...checkin] : checkin).map(c => <CounterCard key={c.id} counter={c} />)}
+      {counters.length ? null : <Card><Txt>카운터 위치 확인 중</Txt></Card>}
+    </View>
+  )
+}
+
+function CounterCard({ counter }: { counter: Counter }) {
+  const where = [counter.zone && `${counter.zone} 구역`, counter.description].filter(Boolean).join(' ')
+  const extra = [counter.deadline && `구매 마감: ${counter.deadline}`, counter.fee && `현장 수수료: ${counter.fee}`, counter.payment && `결제: ${counter.payment}`].filter(Boolean)
+  return (
+    <PlaceCard item={{ ...counter, description: where }} name={counter.use === 'checkin' ? '체크인 카운터' : '구매 카운터'} maxDays={90} targetId={counter.id}>
+      {extra.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
+    </PlaceCard>
+  )
+}

@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+import { screen, within } from '@testing-library/react'
+import { renderApp, T1N } from './render.tsx'
+
+const T2 = { airportId: 'TST', terminalId: 'T2', exitId: 'M' }
+const result = () => screen.findByTestId('airline-result')
+
+test('구매·변경과 체크인·수하물을 나누어 보여준다', async () => {
+  renderApp('/airlines?q=KE')
+  const r = within(await result())
+  expect(r.getByText('대한항공')).toBeTruthy(); expect(r.getByText('KE')).toBeTruthy()
+  expect(r.getByRole('heading', { name: '항공권 구매·변경' })).toBeTruthy()
+  expect(r.getByText('공항에서 구매 가능')).toBeTruthy()
+  expect(r.getByText(/4층 A 구역/)).toBeTruthy()
+  expect(r.getByRole('heading', { name: '체크인·수하물' })).toBeTruthy()
+  expect(r.getByText(/4층 B 구역/)).toBeTruthy()
+})
+test('편명으로 찾아도 항공사가 나온다', async () => {
+  const { user } = renderApp('/airlines')
+  await user.type(await screen.findByLabelText(/항공사 검색/), 'ke 723')
+  expect(within(await result()).getByText('대한항공')).toBeTruthy()
+})
+test('같은 카운터면 같은 곳이라고 적고 대행사 이름을 보여준다', async () => {
+  renderApp('/airlines?q=YY')
+  const r = within(await result())
+  expect(r.getByText(/같은 곳/)).toBeTruthy(); expect(r.getByText(/시험여행사/)).toBeTruthy()
+})
+test('판매하지 않는 항공사는 사이트와 전화를 보여준다', async () => {
+  renderApp('/airlines?q=ZZ', { selection: T2 })
+  const r = within(await result())
+  expect(r.getByText('공항에서 판매하지 않음')).toBeTruthy()
+  expect(r.getByRole('link', { name: /공식 사이트/ })).toBeTruthy()
+  expect(r.getByRole('link', { name: /전화/ }).getAttribute('href')).toMatch(/^tel:/)
+})
+test('체크인 카운터만 있고 구매 방법을 모르면 확인 중이다', async () => {
+  renderApp('/airlines?q=XX')
+  expect(within(await result()).getByText('구매 방법 확인 중')).toBeTruthy()
+})
+test('구매 가능 목록은 고른 터미널의 판매하는 항공사만 나온다', async () => {
+  renderApp('/airlines')
+  const list = within(await screen.findByTestId('buyable'))
+  expect(list.getByText('대한항공')).toBeTruthy(); expect(list.getByText('대행항공')).toBeTruthy()
+  expect(list.queryByText('시험저가항공')).toBeNull(); expect(list.queryByText('모름항공')).toBeNull()
+})
+test('다른 터미널 항공사는 터미널이 다르다고 먼저 알린다', async () => {
+  renderApp('/airlines?q=ZZ', { selection: T1N })
+  expect(within(await result()).getByRole('status').textContent).toContain('제2터미널')
+})
+test('항상 당일 확인과 공동운항 안내가 보인다', async () => {
+  renderApp('/airlines')
+  expect(await screen.findByText(/출발 당일 공항 안내 화면을 확인하세요/)).toBeTruthy()
+  expect(screen.getByText(/공동운항/)).toBeTruthy()
+})
+test('없는 항공사', async () => { renderApp('/airlines?q=QQ'); expect(await screen.findByText(/찾는 항공사가 없습니다/)).toBeTruthy() })
