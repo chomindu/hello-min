@@ -21,3 +21,7 @@ test('국제선 공항이 먼저', () => {
   expect(searchAirports(list, 'tst').length).toBe(2)
   expect(searchAirports(list, '')).toHaveLength(2)
 })
+test.each(['옛대한', 'OZ', 'oz 101'])('합쳐지거나 이름이 바뀐 항공사를 옛 이름과 코드로 찾는다: %s', q => {
+  const renamed = { ...detail, airlines: detail.airlines.map(a => a.id === 'KE' ? { ...a, formerly: ['옛대한항공', 'OZ'] } : a) }
+  expect(searchDetail(renamed, q)[0]).toMatchObject({ type: 'airline', id: 'KE' })
+})

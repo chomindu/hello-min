@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { screen, within } from '@testing-library/react'
+import { detail } from './fixtures/content.ts'
 import { renderApp, T1N } from './render.tsx'
 
 const T2 = { airportId: 'TST', terminalId: 'T2', exitId: 'M' }
@@ -52,3 +53,11 @@ test('항상 당일 확인과 공동운항 안내가 보인다', async () => {
   expect(screen.getByText(/공동운항/)).toBeTruthy()
 })
 test('없는 항공사', async () => { renderApp('/airlines?q=QQ'); expect(await screen.findByText(/찾는 항공사가 없습니다/)).toBeTruthy() })
+test('옛 이름과 터미널 초안의 출처를 함께 보여준다', async () => {
+  const airlines = detail.airlines.map(a => a.id === 'XX' ? { ...a, formerly: ['옛모름항공', 'OX'], purchase: { ...a.purchase, status: 'draft' as const, sourceUrl: 'https://example.com/list', checkedAt: '2026-12-29' } } : a)
+  renderApp('/airlines?q=OX', { detail: { ...detail, airlines } })
+  const r = within(await result())
+  expect(r.getByText('옛 이름: 옛모름항공, OX')).toBeTruthy()
+  expect(r.getByText('구매 방법 확인 중')).toBeTruthy()
+  expect(r.getAllByRole('link', { name: /출처/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/list')
+})

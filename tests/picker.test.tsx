@@ -79,3 +79,9 @@ test('공항 코드로 찾을 수 있다', async () => {
   expect(screen.getByRole('button', { name: /홍콩테스트공항/ })).toBeTruthy()
   expect(screen.queryByRole('button', { name: /^테스트공항/ })).toBeNull()
 })
+test('출구를 아직 모르는 터미널에서는 고르라고 하지 않는다', async () => {
+  renderApp('/', { selection: { ...T1N, exitId: null }, detail: { ...detail, directions: [], terminals: detail.terminals.map(t => t.id === 'T1' ? { ...t, exits: [] } : t) } })
+  await home()
+  expect(screen.getByTestId('exit').textContent).toBe('출구 이름 확인 중')
+  expect(screen.queryByText('나온 출구를 고르세요')).toBeNull()
+})

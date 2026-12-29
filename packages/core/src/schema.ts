@@ -83,6 +83,8 @@ export const DirectionSchema = checked({
 })
 export const AirlineSchema = z.strictObject({
   id, nameKo: z.string(), nameEn: z.string(), code: z.string().regex(/^[A-Z0-9]{2}$/), siteUrl: https, phone: z.string().optional(),
+  /** 합쳐지거나 바뀌기 전의 이름과 코드. 항공권에 남아 있을 수 있어 검색에 쓴다. */
+  formerly: strings.optional(),
   terminalIds: z.array(id), carrier: z.enum(['full', 'lowcost']), alliance: z.string().optional(),
   purchase: checked({ method: z.enum(['airport', 'agent', 'none', 'unknown']), agentName: z.string().optional() }),
 })

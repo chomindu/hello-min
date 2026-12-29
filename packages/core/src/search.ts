@@ -15,6 +15,12 @@ export function searchAirports(airports: Airport[], q: string): Airport[] {
 const SPECIAL: Record<string, string> = { info: '/info', food: '/food', airline: '/airlines', card: '/cards', rail: '/transit', bus: '/transit' }
 export const categoryPath = (id: string) => SPECIAL[id] ?? `/facility?category=${id}`
 
+/** 코드와 편명은 정확히, 이름은 두 글자부터 일부만 맞아도 찾는다. */
+function isAirline(a: AirportDetail['airlines'][number], n: string, flight: string | undefined): boolean {
+  const names = [a.code, ...(a.formerly ?? [])].map(normalize)
+  return names.includes(n) || (flight !== undefined && names.includes(flight)) || (n.length > 1 && matches(n, a.nameKo, a.nameEn, ...(a.formerly ?? []).filter(x => x.length > 2)))
+}
+
 export function searchDetail(detail: AirportDetail, q: string): Hit[] {
   const n = normalize(q)
   if (!n) return []
@@ -24,7 +30,7 @@ export function searchDetail(detail: AirportDetail, q: string): Hit[] {
     ...CATEGORIES.filter(c => matches(n, c.label)).map(c => ({ type: 'category' as const, id: c.id, label: c.label, to: categoryPath(c.id) })),
     ...detail.facilities.filter(f => matches(n, f.name, f.food?.nameLocal))
       .map(f => ({ type: 'facility' as const, id: f.id, label: f.name, to: categoryPath(f.category) })),
-    ...detail.airlines.filter(a => normalize(a.code) === n || normalize(a.code) === flight || (n.length > 1 && matches(n, a.nameKo, a.nameEn)))
+    ...detail.airlines.filter(a => isAirline(a, n, flight))
       .map(a => ({ type: 'airline' as const, id: a.id, label: `${a.nameKo} (${a.code})`, to: `/airlines?q=${a.code}` })),
     ...findGates(detail.gates, q).map(g => ({ type: 'gate' as const, id: g.id, label: `탑승구 ${q.trim()}`, to: `/gates?q=${encodeURIComponent(q.trim())}` })),
     ...detail.routes.filter(r => matches(n, r.name, r.nameLocal, r.number))

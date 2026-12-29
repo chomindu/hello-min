@@ -50,3 +50,8 @@ test('공개용은 초안 노선의 정류장과 초안 안내를 내보내지 �
   expect(out.details[0].routes[0].first).toBeUndefined()
   expect(out.content.guides.some(g => g.id === content.guides[0].id)).toBe(false)
 })
+test('공개용은 확인 전 항공사의 터미널을 내보내지 않는다', () => {
+  const airlines = detail.airlines.map((a, i) => i === 0 ? { ...a, purchase: { ...a.purchase, status: 'draft' as const } } : a)
+  const out = buildData({ content, details: [{ ...detail, airlines }] }, 'public').details[0].airlines
+  expect(out[0].terminalIds).toEqual([]); expect(out[1].terminalIds).toEqual(detail.airlines[1].terminalIds)
+})

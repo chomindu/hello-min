@@ -12,6 +12,7 @@ export function AirlineLabel({ airline, terminals }: { airline: Airline; termina
       <View style={s.flex}>
         <Txt bold size={18}>{airline.nameKo}</Txt>
         <Txt size={14} tone={color.muted}>{airline.nameEn}</Txt>
+        {airline.formerly?.length ? <Txt size={14}>{`옛 이름: ${airline.formerly.join(', ')}`}</Txt> : null}
         <Txt size={15}>{[where, airline.carrier === 'lowcost' ? '저비용항공사' : '일반 항공사', airline.alliance].filter(Boolean).join(', ')}</Txt>
       </View>
     </View>

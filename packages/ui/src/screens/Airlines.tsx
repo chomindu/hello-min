@@ -56,7 +56,7 @@ function AirlineResult({ airline }: { airline: Airline }) {
         {agentName ? <Txt>{`대행사: ${agentName}`}</Txt> : null}
         <ExternalLink url={airline.siteUrl}>항공사 공식 사이트</ExternalLink>
         {airline.phone ? <PhoneLink phone={airline.phone} name="전화" /> : null}
-        {method === 'unknown' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
+        {method === 'unknown' && airline.purchase.status === 'unverified' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
       </Card>
       {method === 'airport' || method === 'agent' ? buy.map(c => <CounterCard key={c.id} counter={c} />) : null}
       <Heading level={2}>체크인·수하물</Heading>
