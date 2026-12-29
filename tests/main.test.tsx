@@ -69,3 +69,7 @@ test('터미널이 하나인 공항은 고르자마자 홈으로 돌아온다', 
   await user.click(await screen.findByRole('button', { name: /테스트공항/ }))
   await main(); expect(screen.getByText('테스트공항, 제1터미널')).toBeTruthy()
 })
+test('홈은 자세한 안내가 있는 공항만 이름을 알려준다', async () => {
+  renderApp('/', { selection: null }); await main()
+  expect(screen.getByText('시설 위치까지 있는 공항: 테스트공항, 홍콩테스트공항')).toBeTruthy()
+})

@@ -37,7 +37,7 @@ export function Main() {
 function MyAirport() {
   const selection = useOptionalSelection()
   const here = useAirport()
-  const { airports } = useContent()
+  const detailed = useContent().airports.filter(a => a.hasDetail).map(a => a.nameKo)
   if (selection) return (
     <Card style={st.airport}>
       <Txt bold size={17} style={st.name}>{`${selection.airport.nameKo}, ${selection.terminal.name}`}</Txt>
@@ -55,7 +55,7 @@ function MyAirport() {
     <Card style={st.airport}>
       <View style={[st.name, s.gapS]}>
         <Txt bold size={17}>공항을 고르면 시설과 교통이 나옵니다</Txt>
-        {airports.length <= 3 ? <Txt size={15}>{`지금 볼 수 있는 공항: ${airports.map(a => a.nameKo).join(', ')}`}</Txt> : null}
+        {detailed.length ? <Txt size={15}>{`시설 위치까지 있는 공항: ${detailed.join(', ')}`}</Txt> : null}
       </View>
       <LinkTo to="/pick">공항 고르기</LinkTo>
     </Card>

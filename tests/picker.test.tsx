@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import { content, detail } from './fixtures/content.ts'
 import { renderApp, SELECTION_KEY, T1N } from './render.tsx'
 
@@ -92,4 +92,40 @@ test('자료가 오지 않고 멈춰 있으면 다시 시도할 수 있게 한�
     await act(async () => { await vi.advanceTimersByTimeAsync(21_000) })
     expect(screen.getByRole('button', { name: '다시 시도' })).toBeTruthy()
   } finally { vi.useRealTimers() }
+})
+
+describe('공항이 많을 때', () => {
+  const [tst] = content.airports
+  const jp = (id: string, nameKo: string, patch: object) => ({ ...tst, id, code: id, nameKo, nameLocal: nameKo, city: '여러시', hasDetail: false, ...patch })
+  const airports = [...content.airports, jp('D1', '국내하나', { service: 'domestic' }), jp('N2', '빈공항', { service: 'none' }), jp('I2', '국제둘', {}), jp('D2', '국내둘', { service: 'domestic' })]
+  const open = () => renderApp('/pick', { selection: null, content: { ...content, airports } })
+  const names = (label: string) => within(screen.getByRole('group', { name: label })).getAllByRole('button').map(b => b.textContent)
+
+  test('국제선, 국내선 순으로 나누고 정기편이 없는 공항은 접어 둔다', async () => {
+    const { user } = open()
+    await user.click(await screen.findByRole('button', { name: '일본' }))
+    expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['나라', '국제선이 오는 공항', '국내선 공항'])
+    expect(names('국제선이 오는 공항')[0]).toContain('테스트공항'); expect(names('국제선이 오는 공항')).toHaveLength(2)
+    expect(names('국내선 공항')).toHaveLength(2)
+    expect(screen.queryByRole('button', { name: /빈공항/ })).toBeNull()
+    await user.click(screen.getByRole('button', { name: /정기 여객편이 없는 공항 2곳/, expanded: false }))
+    expect(screen.getByRole('button', { name: /빈공항/ })).toBeTruthy()
+  })
+  test('공항이 없는 묶음의 제목은 만들지 않는다', async () => {
+    const { user } = open()
+    await user.click(await screen.findByRole('button', { name: '홍콩' }))
+    expect(screen.queryByText('국내선 공항')).toBeNull(); expect(screen.queryByText(/정기 여객편이 없는/)).toBeNull()
+  })
+  test('자세한 안내가 있는 공항과 쉬는 공항을 표시한다', async () => {
+    const { user } = open()
+    await user.type(await screen.findByLabelText('공항 검색'), '공항')
+    expect(screen.getByRole('button', { name: /^테스트공항/ }).textContent).toContain('자세한 안내')
+    expect(screen.getByRole('button', { name: /중단공항/ }).textContent).toContain('운영 중단')
+    expect(screen.getByRole('button', { name: /기본공항/ }).textContent).not.toMatch(/자세한 안내|운영 중단/)
+  })
+  test('없는 공항을 찾으면 다시 찾는 방법을 알려준다', async () => {
+    const { user } = open()
+    await user.type(await screen.findByLabelText('공항 검색'), '없는공항')
+    expect(await screen.findByText('찾는 공항이 없습니다. 도시 이름이나 공항 코드로 찾아보세요.')).toBeTruthy()
+  })
 })
