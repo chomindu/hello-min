@@ -6,7 +6,7 @@ import type { AirportDetail, Area, Checked, Content, Country } from '../packages
 import { buildData, readAll } from './build-data.ts'
 
 const cell = (text: string | undefined) => (text ?? '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|') || '—'
-const source = (x: Checked) => x.sourceUrl ? `[출처](${x.sourceUrl})` : '—'
+const source = (x: Checked) => x.sourceUrl ? [`[출처](${x.sourceUrl})`, x.sourcePage].filter(Boolean).join(' ') : '—'
 const table = (head: string[], rows: (string | undefined)[][]) => [
   `| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map(r => `| ${r.map(cell).join(' | ')} |`), ''].join('\n')
 const isDraft = (x: Checked) => x.status === 'draft'

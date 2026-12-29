@@ -86,6 +86,22 @@ export function toFacility(ko: Row, en: Row | undefined, today: string): Facilit
   }
 }
 
+const plain = (name: string) => name.replace(/\(.*?\)|\s/g, '')
+const isMenu = (f: Facility) => f.id.startsWith('ICN.menu.')
+/** 메뉴 파일(15178682)로 먼저 넣은 가게는 시설 자료에 같은 가게가 오면 필요 없다. 메뉴와 종류만 옮긴다. 전에 옮긴 메뉴도 지킨다. */
+export function carryMenus(old: Facility[], next: Facility[]): { old: Facility[]; next: Facility[]; unmatched: string[] } {
+  const menus = old.filter(isMenu)
+  const sameShop = (a: Facility, b: Facility) => a.terminalId === b.terminalId && a.floor === b.floor && a.area === b.area && plain(a.name) === plain(b.name)
+  return {
+    old: old.filter(f => !isMenu(f)),
+    next: next.map(f => {
+      const from = f.food && (old.find(x => x.id === f.id && plain(x.name) === plain(f.name)) ?? menus.find(m => sameShop(m, f)))?.food
+      return from ? { ...f, food: { ...f.food!, dishes: f.food!.dishes.length ? f.food!.dishes : from.dishes, kinds: f.food!.kinds.length ? f.food!.kinds : from.kinds } } : f
+    }),
+    unmatched: menus.filter(m => !next.some(f => sameShop(m, f))).map(m => `${m.terminalId} ${m.floor} ${m.name}`),
+  }
+}
+
 /** 공공데이터에서 받은 시설의 id는 ICN.번호다. 직접 넣은 시설은 ICN.분류.이름으로 적는다. */
 const isAuto = (id: string) => /^ICN\.\d+$/.test(id)
 export const mergeFacilities = (old: Facility[], next: Facility[]) => mergeChecked(old, next, isAuto)

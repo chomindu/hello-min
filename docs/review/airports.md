@@ -8,7 +8,7 @@
 
 | 공항 | 코드 | 정기편 | 운영 | 알림 | 공식 사이트 | 전화 | 시내 교통 | 출처 | 확인 |
 |---|---|---|---|---|---|---|---|---|---|
-| 인천국제공항 | ICN | 국제선 | 운영 | — | [열기](https://www.airport.kr/) | 1577-2600 | 공항철도, 공항버스, 택시로 서울과 인천 시내까지 갑니다. | [출처](https://www.airport.kr/) | ☐ |
+| 인천국제공항 | ICN | 국제선 | 운영 | — | [열기](https://www.airport.kr/) | 1577-2600 | 공항철도, 공항버스, 택시로 서울과 인천 시내까지 갑니다. | [출처](https://www.airport.kr/) 교통·주차 | ☐ |
 | 김포국제공항 | GMP | 국제선 | 운영 | — | [열기](https://www.airport.co.kr/gimpo/index.do) | 1661-2626 | 지하철, 공항철도, 버스, 택시로 서울 시내까지 갑니다. | [출처](https://mediahub.seoul.go.kr/archives/1108547) | ☐ |
 | 김해국제공항 | PUS | 국제선 | 운영 | — | [열기](https://www.airport.co.kr/gimhae/index.do) | 1661-2626 | 부산김해경전철, 공항리무진, 시내버스, 택시로 부산 시내까지 갑니다. | [출처](https://www.busan.go.kr/depart/khairportlm) | ☐ |
 | 제주국제공항 | CJU | 국제선 | 운영 | — | [열기](https://www.airport.co.kr/jeju/index.do) | 1661-2626 | 공항리무진, 급행버스, 시내버스, 택시로 제주시와 서귀포까지 갑니다. | [출처](https://bus.jeju.go.kr/publicTrafficInformation/airportBusInfo) | ☐ |

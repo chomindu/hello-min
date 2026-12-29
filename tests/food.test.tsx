@@ -59,10 +59,15 @@ test('문 연 음식점이 없으면 영업 중인 편의점을 보여준다', a
 test('현지 이름, 대표 음식, 마지막 주문, 알레르기 문구, 식사 대화가 있다', async () => {
   renderApp('/food')
   expect(await screen.findByText('昼うどん')).toBeTruthy()
-  expect(screen.getAllByText(/시험 요리/).length).toBeGreaterThan(0)
+  expect(screen.getAllByText(/메뉴 예: .*시험 요리/).length).toBeGreaterThan(0)
   expect(screen.getByText(/마지막 주문 20:30/)).toBeTruthy()
   expect(screen.getByText(/알레르기는 매장에 직접 확인하세요/)).toBeTruthy()
   expect(screen.getByRole('link', { name: /주문할 때 쓰는 문장/ }).getAttribute('href')).toBe('/dialogue?id=meal')
+})
+test('현지 이름이 한글 이름과 같으면 두 번 쓰지 않는다', async () => {
+  const facilities = detail.facilities.map(f => f.food ? { ...f, food: { ...f.food, nameLocal: f.name } } : f)
+  renderApp('/food', { detail: { ...detail, facilities } })
+  expect(await screen.findAllByText('낮 우동')).toHaveLength(1)
 })
 test('조사한 음식점이 없는 구역은 없다고 하지 않고 확인 중이라고 한다', async () => {
   const { user } = renderApp('/food', { detail: { ...detail, facilities: detail.facilities.filter(f => f.id !== 'food4') } })

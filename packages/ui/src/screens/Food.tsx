@@ -71,8 +71,8 @@ function Dish({ item }: { item: Facility }) {
   const food = item.food!
   const extras = [food.takeout ? '포장 가능' : null, ...(food.diet ?? []).map(d => DIET[d])].filter(Boolean)
   return <>
-    <LocalText lang={localLang(country.id)} size={16}>{food.nameLocal}</LocalText>
-    <Txt>{[food.kinds.map(k => FOOD_KINDS[k]).join('·'), food.dishes.length ? `대표 음식: ${food.dishes.join(', ')}` : null, ...extras].filter(Boolean).join(', ')}</Txt>
+    {food.nameLocal === item.name ? null : <LocalText lang={localLang(country.id)} size={16}>{food.nameLocal}</LocalText>}
+    <Txt>{[food.kinds.map(k => FOOD_KINDS[k]).join('·'), food.dishes.length ? `메뉴 예: ${food.dishes.join(', ')}` : null, ...extras].filter(Boolean).join(', ')}</Txt>
     {food.officialUrl ? <ExternalLink url={food.officialUrl}>공식 매장 안내</ExternalLink> : null}
   </>
 }

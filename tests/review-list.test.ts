@@ -6,6 +6,10 @@ const draft = { status: 'draft' as const, sourceUrl: 'https://example.com/a', ch
 const [first, ...rest] = detail.facilities
 const airport = { ...detail, facilities: [{ ...first, ...draft }, { ...rest[0], status: 'unverified' as const }, ...rest.slice(1)] }
 
+test('첫 화면만 연결하는 출처는 어느 메뉴인지 함께 적는다', () => {
+  const [first] = airport.facilities
+  expect(reviewAirport({ ...airport, facilities: [{ ...first, ...draft, sourcePage: '교통·주차 > 렌터카' }] }, '테스트공항')).toContain('[출처](https://example.com/a) 교통·주차 > 렌터카')
+})
 test('초안만 확인란과 출처가 있는 표에 넣고 개수를 맨 위에 적는다', () => {
   const md = reviewAirport(airport, '테스트공항')
   expect(md).toMatch(/초안 1개/)

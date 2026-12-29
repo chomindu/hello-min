@@ -3,7 +3,7 @@ import { FacilitySchema } from '../packages/core/src/schema.ts'
 import type { Facility } from '../packages/core/src/schema.ts'
 import { fetchAll } from '../scripts/icn/api.ts'
 import { mergeAirlines, summarize, toDeparture } from '../scripts/icn/departures.ts'
-import { mergeFacilities, tooFew, toFacility } from '../scripts/icn/facilities.ts'
+import { carryMenus, mergeFacilities, tooFew, toFacility } from '../scripts/icn/facilities.ts'
 import { detail } from './fixtures/content.ts'
 import { body, dep, items, reply, row } from './fixtures/icn.ts'
 
@@ -72,6 +72,22 @@ test('새 자료는 번호 순서로 놓고 더한 것을 알려준다', () => {
 test('자동으로 받은 것이 전보다 절반 아래로 줄면 쓰지 않는다', () => {
   const old = [...[1, 2, 3, 4, 5].map(n => ({ ...same, id: `ICN.${n}` })), { ...same, id: 'ICN.rental.sk' }]
   expect(tooFew(old, old.slice(0, 2))).toBe(true); expect(tooFew(old, old.slice(0, 3))).toBe(false); expect(tooFew([], [])).toBe(true)
+})
+
+const menuShop = (patch: Partial<Facility>): Facility => ({ ...same, id: 'ICN.menu.7', name: '시험 분식', category: 'food', food: { nameLocal: '시험 분식', kinds: ['light'], dishes: ['시험 떡볶이'] }, ...patch })
+const fromApi = (patch: Partial<Facility> = {}): Facility => ({ ...menuShop({}), id: 'ICN.7', name: '시험분식(동편)', food: { nameLocal: 'Test Snack', kinds: [], dishes: [] }, ...patch })
+test('시설 자료를 받으면 메뉴 파일의 가게는 빠지고 메뉴와 종류만 옮긴다', () => {
+  const out = carryMenus([menuShop({}), { ...same, id: 'ICN.rental.sk' }], [fromApi(), same])
+  expect(out.next).toEqual([fromApi({ food: { nameLocal: 'Test Snack', kinds: ['light'], dishes: ['시험 떡볶이'] } }), same])
+  expect(out.old.map(f => f.id)).toEqual(['ICN.rental.sk']); expect(out.unmatched).toEqual([])
+})
+test('층이나 구역이 다른 가게에는 메뉴를 옮기지 않고 알려준다', () => {
+  const out = carryMenus([menuShop({ floor: '3층' })], [fromApi()])
+  expect(out.next).toEqual([fromApi()]); expect(out.unmatched).toEqual(['T1 3층 시험 분식'])
+})
+test('다시 받아도 전에 옮긴 메뉴가 남는다', () => {
+  const before = fromApi({ food: { nameLocal: 'Test Snack', kinds: ['light'], dishes: ['시험 떡볶이'] } })
+  expect(carryMenus([before], [fromApi()]).next).toEqual([before])
 })
 
 test('여러 쪽을 모두 받아 합친다', async () => {

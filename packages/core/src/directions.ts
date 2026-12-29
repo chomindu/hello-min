@@ -22,7 +22,7 @@ export function doorDirections(terminals: Terminal[], places: Place[]): Directio
       const [low, high] = doorMap.spans[e.id]
       const side = door >= low && door <= high ? 'front' : (door < low) === (doorMap.lowSide === 'left') ? 'left' : 'right'
       const status = doorMap.status === 'verified' && p.status === 'verified' ? 'verified' : 'draft'
-      return { status, sourceUrl: doorMap.sourceUrl, checkedAt: doorMap.checkedAt, exitId: e.id, targetId: p.id, side }
+      return { status, sourceUrl: doorMap.sourceUrl, checkedAt: doorMap.checkedAt, ...(doorMap.sourcePage ? { sourcePage: doorMap.sourcePage } : {}), exitId: e.id, targetId: p.id, side }
     })
   }))
 }
