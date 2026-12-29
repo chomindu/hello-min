@@ -57,7 +57,11 @@ export const HoursSchema = z.discriminatedUnion('type', [
 /** public: 누구나, airside: 출국 심사 후, arrival: 입국해서 로비로 나오기 전, domestic: 국내선 보안검색 후 */
 export const AREAS = ['public', 'airside', 'arrival', 'domestic'] as const
 export type Area = (typeof AREAS)[number]
-const place = { terminalId: id, floor: z.string().optional(), description: z.string().optional(), area: z.enum(AREAS) }
+const place = {
+  terminalId: id, floor: z.string().optional(), description: z.string().optional(), area: z.enum(AREAS),
+  /** 바로 앞 건물 출입구의 번호. 터미널의 doorMap과 함께 방향을 계산하는 데 쓴다. */
+  door: z.number().int().positive().optional(),
+}
 const link = z.strictObject({ label: z.string(), url: https })
 const strings = z.array(z.string().min(1))
 const support = z.enum(['yes', 'no', 'unknown'])
@@ -81,6 +85,8 @@ export const AirportSchema = checked({
 export const TerminalSchema = z.strictObject({
   id, name: z.string(), handlesArrivals: z.boolean(), exits: z.array(z.strictObject({ id, name: z.string(), floor: z.string() })),
   survey: z.partialRecord(z.enum(categoryIds), z.enum(['present', 'absent', 'unknown'])),
+  /** 입국장 출구마다 바로 앞에 있는 건물 출입구 번호. lowSide는 출구를 등지고 섰을 때 작은 번호가 있는 쪽이다. */
+  doorMap: checked({ lowSide: z.enum(['left', 'right']), spans: z.record(id, z.tuple([z.number().int(), z.number().int()])) }).optional(),
 })
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
 export type FoodKind = keyof typeof FOOD_KINDS

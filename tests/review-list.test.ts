@@ -1,3 +1,4 @@
+import { doorDirections } from '../packages/core/src/directions.ts'
 import { reviewAirport, reviewAirports, reviewCountry, reviewPhrases } from '../scripts/review-list.ts'
 import { content, detail } from './fixtures/content.ts'
 
@@ -34,4 +35,13 @@ test('공항 기본 정보를 나라별 표로 만들고 비어 있는 것을 �
   expect(md).toContain('## 일본'); expect(md).toContain('## 홍콩')
   expect(md).toMatch(/\| 테스트공항 \| TST \| 국제선 \| 운영 \|.*\[출처\]\(https:\/\/example\.com\/a\) \| ☐ \|/)
   expect(md).toMatch(/\| 중단공항 \| — \| 정기 여객편 없음 \| 중단: /)
+})
+test('출입구 번호로 계산한 방향은 줄마다 세지 않고 배치도 표 하나로 보여준다', () => {
+  const terminals = detail.terminals.map((t, i) => i === 0 ? { ...t, doorMap: { ...draft, lowSide: 'left' as const, spans: { N: [1, 2] as [number, number] } } } : t)
+  const facilities = [{ ...first, ...draft, id: 'new1', door: 9 }, ...detail.facilities]
+  const directions = [...detail.directions, ...doorDirections(terminals, facilities)]
+  const md = reviewAirport({ ...detail, terminals, facilities, directions }, '테스트공항')
+  expect(md).toMatch(/초안 2개/)
+  expect(md).toMatch(/## 출입구 배치도[\s\S]*\| 제1터미널 \| 북쪽 출구 \| 1–2 \| 왼쪽 \|/)
+  expect(md).toMatch(/시험은행 환전소 \| .*9번 출입구.* \| 배치도로 계산 \|/)
 })

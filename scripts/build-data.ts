@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { z } from 'zod'
+import { doorDirections } from '../packages/core/src/directions.ts'
 import { AirportDetailSchema, CATEGORIES, ContentSchema, missingHowTo } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked, Content } from '../packages/core/src/schema.ts'
 
@@ -16,13 +17,21 @@ export function buildData(input: Input, mode: Mode): { content: Content; details
   const missing = missingHowTo(content)
   if (missing.length) problems.push(`이용 설명이 없습니다: ${missing.join(', ')}`)
   if (problems.length) throw new Error(problems.join('\n'))
-  return mode === 'preview' ? { content, details } : { content: publicContent(content), details: details.map(publicDetail) }
+  const full = details.map(fillDirections)
+  return mode === 'preview' ? { content, details: full } : { content: publicContent(content), details: full.map(publicDetail) }
 }
 
 /** 시설이 있으면 "있음", 적어 둔 것이 없으면 "확인 중"으로 조사표를 채운다. */
 function fillSurvey(d: AirportDetail): AirportDetail {
   const has = (t: string, c: string) => d.facilities.some(f => f.terminalId === t && f.category === c && f.status !== 'absent')
   return { ...d, terminals: d.terminals.map(t => ({ ...t, survey: Object.fromEntries(CATEGORIES.map(c => [c.id, has(t.id, c.id) ? 'present' : t.survey[c.id] ?? 'unknown'])) })) }
+}
+
+/** 출입구 번호로 계산한 방향을 더한다. 직접 적은 방향이 있으면 그것을 쓴다. */
+function fillDirections(d: AirportDetail): AirportDetail {
+  const written = new Set(d.directions.map(x => `${x.exitId} ${x.targetId}`))
+  const places = [...d.facilities, ...d.counters, ...d.routes.flatMap(r => r.boardings)]
+  return { ...d, directions: [...d.directions, ...doorDirections(d.terminals, places).filter(x => !written.has(`${x.exitId} ${x.targetId}`))] }
 }
 
 function parse<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
@@ -75,6 +84,10 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   ]
   if (!c.airports.some(a => a.id === d.airportId)) out.push(`${where}: 공항 목록에 없습니다`)
   for (const x of [...d.facilities, ...d.counters, ...boardings, ...d.gates]) if (!terminals.has(x.terminalId)) out.push(bad(x.id, '터미널', x.terminalId))
+  for (const t of d.terminals) for (const [exit, [low, high]] of Object.entries(t.doorMap?.spans ?? {})) {
+    if (!t.exits.some(e => e.id === exit)) out.push(bad(t.id, '출구', exit))
+    if (low > high) out.push(`${where} [${exit}]: 출입구 범위가 거꾸로입니다`)
+  }
   for (const f of d.facilities) if (f.food?.foodCourtId && !facilities.has(f.food.foodCourtId)) out.push(bad(f.id, '푸드코트', f.food.foodCourtId))
   for (const x of d.directions) {
     if (!exits.has(x.exitId)) out.push(bad(`방향 ${x.targetId}`, '출구', x.exitId))
@@ -123,7 +136,7 @@ function publicDetail(d: AirportDetail): AirportDetail {
   }
   return {
     ...d,
-    terminals: d.terminals.map(t => ({ ...t, survey: Object.fromEntries(CATEGORIES.map(c => [c.id, survey(t.id, c.id)])) })),
+    terminals: d.terminals.map(({ doorMap, ...t }) => ({ ...t, ...(doorMap && shown(doorMap) ? { doorMap } : {}), survey: Object.fromEntries(CATEGORIES.map(c => [c.id, survey(t.id, c.id)])) })),
     facilities: d.facilities.map(f => shown(f) ? f : { ...bare, id: f.id, category: f.category, name: f.name, terminalId: f.terminalId, area: f.area, hours: unknown }),
     directions: d.directions.filter(shown),
     airlines: d.airlines.map(a => shown(a.purchase) ? a : { ...a, terminalIds: [], purchase: { ...bare, method: 'unknown' as const } }),

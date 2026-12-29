@@ -1,5 +1,5 @@
-import { directionFor, directionText, sortNearest } from '../packages/core/src/directions.ts'
-import type { Direction } from '../packages/core/src/schema.ts'
+import { directionFor, directionText, doorDirections, sortNearest } from '../packages/core/src/directions.ts'
+import type { Direction, Terminal } from '../packages/core/src/schema.ts'
 const d = { status: 'verified', sourceUrl: 'https://example.com', checkedAt: '2026-12-01', targetId: 'x' } as const
 const dirs: Direction[] = [{ ...d, exitId: 'N', side: 'right', floorMove: '에스컬레이터로 3층' }, { ...d, exitId: 'S', side: 'left', distanceM: 50 }]
 test('출구마다 방향이 다르다', () => {
@@ -13,4 +13,26 @@ test('일반구역, 거리, 같은 층 순', () => {
   const items = [{ id: 'air', floor: '1층', area: 'airside' }, { id: 'up', floor: '2층', area: 'public' },
     { id: 'same', floor: '1층', area: 'public' }, { id: 'x', floor: '2층', area: 'public' }] as const
   expect(sortNearest([...items], dirs, { id: 'S', floor: '1층' }).map(i => i.id)).toEqual(['x', 'same', 'up', 'air'])
+})
+
+const ok = { status: 'verified', sourceUrl: 'https://example.com/map', checkedAt: '2026-12-29' } as const
+type DoorMap = NonNullable<Terminal['doorMap']>
+const from = (doorMap: DoorMap, patch: object, door = 1) => doorDirections(
+  [{ id: 'T1', name: '제1터미널', handlesArrivals: true, survey: {}, doorMap, exits: ['B', 'E'].map(id => ({ id, name: id, floor: '1층' })) }],
+  [{ ...d, id: 'x', terminalId: 'T1', floor: '1층', area: 'public', door, ...patch }])
+const sides = (doorMap: DoorMap, door: number) => Object.fromEntries(from(doorMap, {}, door).map(x => [x.exitId, x.side]))
+const map: DoorMap = { ...ok, lowSide: 'left', spans: { B: [3, 4], E: [11, 12] } }
+
+test.each([['B', 1, 'left'], ['B', 4, 'front'], ['B', 9, 'right'], ['E', 9, 'left'], ['E', 12, 'front'], ['E', 14, 'right']] as const)(
+  '%s 출구에서 %i번 출입구는 %s', (exit, door, side) => expect(sides(map, door)[exit]).toBe(side))
+test('큰 번호가 왼쪽인 터미널은 반대로 나온다', () => expect(sides({ ...map, lowSide: 'right' }, 9).B).toBe('left'))
+test('배치도에 없는 출구의 방향은 만들지 않는다', () => expect(sides({ ...map, spans: { B: [3, 4] } }, 9)).toEqual({ B: 'right' }))
+test('다른 층, 보안구역, 확인 중인 곳은 출입구 번호가 있어도 방향을 만들지 않는다', () => {
+  for (const patch of [{ floor: '3층' }, { floor: undefined }, { area: 'airside' }, { status: 'unverified' }, { door: undefined }]) expect(from(map, patch)).toEqual([])
+  expect(from({ ...map, status: 'unverified' }, {})).toEqual([])
+})
+test('배치도와 시설이 모두 확인됐을 때만 확인된 방향이다', () => {
+  expect(from(map, {})[0]).toEqual({ ...ok, exitId: 'B', targetId: 'x', side: 'left' })
+  expect(from({ ...map, status: 'draft' }, {})[0].status).toBe('draft')
+  expect(from(map, { status: 'draft' })[0].status).toBe('draft')
 })

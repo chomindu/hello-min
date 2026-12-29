@@ -87,3 +87,27 @@ test('공개용 조사표에는 확인된 시설만 있음으로 나온다', () 
   const survey = buildData({ content, details: [{ ...detail, facilities }] }, 'public').details[0].terminals[0].survey
   expect(survey.exchange).toBe('unknown'); expect(survey.sim).toBe('present'); expect(survey.shower).toBe('unknown')
 })
+
+const mapped = { status: 'verified', sourceUrl: 'https://example.com/map', checkedAt: '2026-12-29', lowSide: 'left' }
+const withDoors = (spans: object, status = 'verified') => ({
+  content, details: [{
+    ...detail, terminals: detail.terminals.map((t, i) => i === 0 ? { ...t, doorMap: { ...mapped, status, spans } } : t),
+    facilities: detail.facilities.map(f => ['ex1', 'sim1'].includes(f.id) ? { ...f, door: 9 } : f),
+  }],
+})
+test('출입구 번호로 계산한 방향을 더하되, 직접 적은 방향이 먼저다', () => {
+  const { directions } = buildData(withDoors({ N: [1, 2], S: [9, 10] }), 'public').details[0]
+  const side = (exitId: string, targetId: string) => directions.filter(d => d.exitId === exitId && d.targetId === targetId)
+  expect(side('N', 'ex1')).toEqual([detail.directions[0]])
+  expect(side('N', 'sim1').map(d => d.side)).toEqual(['right']); expect(side('S', 'sim1').map(d => d.side)).toEqual(['front'])
+})
+test('확인 전 배치도로 계산한 방향과 배치도는 공개용에 나오지 않는다', () => {
+  const d = buildData(withDoors({ N: [1, 2] }, 'draft'), 'public').details[0]
+  expect(d.directions.filter(x => x.targetId === 'sim1')).toEqual([]); expect(d.terminals[0].doorMap).toBeUndefined()
+  expect(buildData(withDoors({ N: [1, 2] }, 'draft'), 'preview').details[0].directions.filter(x => x.targetId === 'sim1')).toHaveLength(1)
+})
+test('배치도에 없는 출구나 거꾸로 된 번호를 적으면 빌드가 실패한다', () => {
+  expect(() => buildData(withDoors({ 없음: [1, 2] }), 'preview')).toThrow(/없는 출구 없음/)
+  expect(() => buildData(withDoors({ M: [1, 2] }), 'preview')).toThrow(/없는 출구 M/)
+  expect(() => buildData(withDoors({ N: [4, 3] }), 'preview')).toThrow(/출입구 범위가 거꾸로/)
+})
