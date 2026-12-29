@@ -1,0 +1,38 @@
+{
+  "name": "airport-guide",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "data": "tsx scripts/build-data.ts public",
+    "data:preview": "tsx scripts/build-data.ts preview",
+    "dev": "npm run data:preview && npm run dev -w apps/web",
+    "build": "npm run data && npm run build -w apps/web && tsx scripts/build-sw.ts",
+    "build:preview": "npm run data:preview && npm run build -w apps/web && tsx scripts/build-sw.ts",
+    "preview": "serve apps/web/out -l 4173",
+    "typecheck": "tsc --noEmit",
+    "check:mobile": "npm run bundle -w apps/mobile",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "review": "tsx scripts/review-list.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.1.1",
+    "jsdom": "^31.3.0",
+    "serve": "^14.2.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1",
+    "zod": "^4.6.7"
+  }
+}

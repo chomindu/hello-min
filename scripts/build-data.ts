@@ -1,0 +1,157 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import type { z } from 'zod'
+import { AirportDetailSchema, ContentSchema, missingHowTo } from '../packages/core/src/schema.ts'
+import type { AirportDetail, Checked, Content } from '../packages/core/src/schema.ts'
+
+export type Mode = 'public' | 'preview'
+export type Input = { content: unknown; details: unknown[] }
+
+export function buildData(input: Input, mode: Mode): { content: Content; details: AirportDetail[] } {
+  const content = parse(ContentSchema, input.content, '공통 자료')
+  const details = input.details.map(d => parse(AirportDetailSchema, d, `공항 ${(d as { airportId?: string }).airportId ?? '?'}`))
+  const problems = [...checkContent(content), ...details.flatMap(d => checkDetail(d, content))]
+  const missing = missingHowTo(content)
+  if (missing.length) problems.push(`이용 설명이 없습니다: ${missing.join(', ')}`)
+  if (problems.length) throw new Error(problems.join('\n'))
+  return mode === 'preview' ? { content, details } : { content: publicContent(content), details: details.map(publicDetail) }
+}
+
+function parse<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
+  const result = schema.safeParse(value)
+  if (result.success) return result.data
+  throw new Error(result.error.issues.map(i => `${where} ${describe(value, i.path)}: ${i.message}`).join('\n'))
+}
+
+/** 오류 경로에 가장 가까운 항목 id를 붙인다. */
+function describe(value: unknown, path: PropertyKey[]): string {
+  let at = value as Record<PropertyKey, unknown> | undefined
+  let itemId = ''
+  for (const key of path) {
+    at = at?.[key] as Record<PropertyKey, unknown> | undefined
+    if (at && typeof at === 'object' && typeof at.id === 'string') itemId = at.id
+  }
+  return `${itemId && `[${itemId}] `}${path.join('.')}`
+}
+
+function duplicates(ids: string[], where: string): string[] {
+  return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))].map(id => `${where}: id가 겹칩니다 ${id}`)
+}
+
+function checkContent(c: Content): string[] {
+  const keys = new Set(c.phrases.map(p => p.id.replace(/\.[^.]+$/, '')))
+  const currencies = c.countries.map(k => k.currency)
+  const hasPhrase = (ref: string) => ref.includes('{currency}')
+    ? currencies.some(cur => keys.has(ref.replace('{currency}', cur))) : keys.has(ref)
+  return [
+    ...(['airports', 'guides', 'prep', 'carry', 'cards', 'phrases', 'dialogues'] as const).flatMap(k => duplicates(c[k].map(x => x.id), k)),
+    ...c.dialogues.flatMap(d => [...d.ask, ...d.replies, ...d.follow].filter(r => !hasPhrase(r)).map(r => `대화 ${d.id}: 없는 문장 ${r}`)),
+    ...c.cards.flatMap(k => k.problems.filter(p => p.phraseId && !hasPhrase(p.phraseId)).map(p => `교통카드 ${k.id}: 없는 문장 ${p.phraseId}`)),
+    ...c.guides.filter(g => g.dialogueId && !c.dialogues.some(d => d.id === g.dialogueId)).map(g => `안내 ${g.id}: 없는 대화 ${g.dialogueId}`),
+  ]
+}
+
+function checkDetail(d: AirportDetail, c: Content): string[] {
+  const where = `공항 ${d.airportId}`
+  const terminals = new Set(d.terminals.map(t => t.id))
+  const exits = new Set(d.terminals.flatMap(t => t.exits.map(e => e.id)))
+  const airlines = new Set(d.airlines.map(a => a.id))
+  const boardings = d.routes.flatMap(r => r.boardings)
+  const targets = new Set([...d.facilities, ...d.counters, ...boardings].map(x => x.id))
+  const facilities = new Set(d.facilities.map(f => f.id))
+  const bad = (id: string, name: string, ref: string) => `${where} [${id}]: 없는 ${name} ${ref}`
+  const out = [
+    ...duplicates([...d.facilities, ...d.counters, ...boardings].map(x => x.id), where),
+    ...duplicates(d.routes.map(r => r.id), where), ...duplicates(d.airlines.map(a => a.id), where), ...duplicates(d.gates.map(g => g.id), where),
+    ...duplicates(d.terminals.map(t => t.id), where), ...duplicates(d.terminals.flatMap(t => t.exits.map(e => e.id)), where),
+  ]
+  if (!c.airports.some(a => a.id === d.airportId)) out.push(`${where}: 공항 목록에 없습니다`)
+  for (const x of [...d.facilities, ...d.counters, ...boardings, ...d.gates]) if (!terminals.has(x.terminalId)) out.push(bad(x.id, '터미널', x.terminalId))
+  for (const f of d.facilities) if (f.food?.foodCourtId && !facilities.has(f.food.foodCourtId)) out.push(bad(f.id, '푸드코트', f.food.foodCourtId))
+  for (const x of d.directions) {
+    if (!exits.has(x.exitId)) out.push(bad(`방향 ${x.targetId}`, '출구', x.exitId))
+    if (!targets.has(x.targetId)) out.push(bad(`방향 ${x.exitId}`, '대상', x.targetId))
+  }
+  for (const a of d.airlines) for (const t of a.terminalIds) if (!terminals.has(t)) out.push(bad(a.id, '터미널', t))
+  for (const x of d.counters) if (!airlines.has(x.airlineId)) out.push(bad(x.id, '항공사', x.airlineId))
+  for (const g of d.gates) if (g.from > g.to) out.push(`${where} [${g.id}]: 탑승구 범위가 거꾸로입니다`)
+  for (const r of d.routes) {
+    const services = new Set(r.services.map(s => s.id))
+    for (const s of r.stops) {
+      if (s.terminalId && !terminals.has(s.terminalId)) out.push(bad(r.id, '터미널', s.terminalId))
+      for (const v of [...s.serves, ...Object.keys(s.minutes ?? {})]) if (!services.has(v)) out.push(bad(r.id, '열차 종류', v))
+    }
+  }
+  return out
+}
+
+const shown = (x: Checked) => x.status !== 'draft'
+const bare = { status: 'unverified' as const }
+
+function publicContent(c: Content): Content {
+  return {
+    ...c, guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown),
+    phrases: c.phrases.filter(p => p.reviewed || !p.sensitive),
+    cards: c.cards.map(k => shown(k) ? k : {
+      ...bare, id: k.id, countryId: k.countryId, nameKo: k.nameKo, nameLocal: k.nameLocal, kind: k.kind, officialUrl: k.officialUrl,
+      goodFor: [], works: [], notWorks: [], buy: { who: '', where: [], payment: [], facilityIds: [] }, charge: { where: [], payment: [] },
+      phone: { iphone: 'unknown', android: 'unknown' }, ride: { rail: [], bus: [], extraTicket: [], sharing: '' }, refund: { possible: 'unknown', where: [] }, problems: [],
+    }),
+  }
+}
+
+function publicDetail(d: AirportDetail): AirportDetail {
+  const unknown = { type: 'unknown' as const }
+  const boarding = (b: AirportDetail['routes'][number]['boardings'][number]) => shown(b) ? b : { ...bare, id: b.id, terminalId: b.terminalId, area: b.area }
+  return {
+    ...d,
+    facilities: d.facilities.map(f => shown(f) ? f : { ...bare, id: f.id, category: f.category, name: f.name, terminalId: f.terminalId, area: f.area, hours: unknown }),
+    directions: d.directions.filter(shown),
+    airlines: d.airlines.map(a => shown(a.purchase) ? a : { ...a, purchase: { ...bare, method: 'unknown' as const } }),
+    counters: d.counters.map(x => shown(x) ? x : { ...bare, id: x.id, airlineId: x.airlineId, terminalId: x.terminalId, area: x.area, use: x.use, hours: unknown }),
+    gates: d.gates.filter(shown),
+    routes: d.routes.map(r => shown(r) ? { ...r, boardings: r.boardings.map(boarding) } : {
+      ...bare, id: r.id, kind: r.kind, name: r.name, nameLocal: r.nameLocal, number: r.number, operator: r.operator, toward: r.toward, officialUrl: r.officialUrl,
+      cards: [], reservation: 'unknown' as const, services: [], reverse: 'unknown' as const, stops: [], boardings: [],
+    }),
+  }
+}
+
+const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+const readList = (dir: string) => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().flatMap(f => readJson(join(dir, f))) : []
+
+/** data/ 폴더를 읽어 buildData의 입력을 만든다. */
+export function readAll(root = 'data'): Input {
+  const airportsDir = join(root, 'airports')
+  const phrases = readList(join(root, 'phrases'))
+  return {
+    content: {
+      countries: readJson(join(root, 'countries.json')), airports: readJson(join(root, 'airports.json')), guides: readList(join(root, 'guides')),
+      prep: readList(join(root, 'prep')), carry: readList(join(root, 'carry')), cards: readList(join(root, 'cards')),
+      phrases: phrases.filter(p => 'lang' in p), dialogues: phrases.filter(p => 'ask' in p),
+    },
+    details: readdirSync(airportsDir).map(airportId => {
+      const file = (name: string) => readJson(join(airportsDir, airportId, `${name}.json`))
+      return { airportId, terminals: file('terminals'), facilities: file('facilities'), directions: file('directions'), ...file('airlines'), gates: file('gates'), routes: file('transit') }
+    }),
+  }
+}
+
+export function writeData(out: { content: Content; details: AirportDetail[] }, dir = 'apps/web/public/data') {
+  rmSync(dir, { recursive: true, force: true })
+  mkdirSync(join(dir, 'airports'), { recursive: true })
+  writeFileSync(join(dir, 'content.json'), JSON.stringify(out.content))
+  for (const d of out.details) writeFileSync(join(dir, 'airports', `${d.airportId}.json`), JSON.stringify(d))
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const mode = process.argv[2] === 'preview' ? 'preview' : 'public'
+  try {
+    writeData(buildData(readAll(), mode))
+    console.log(`자료를 내보냈습니다 (${mode})`)
+  } catch (e) {
+    console.error((e as Error).message)
+    process.exit(1)
+  }
+}

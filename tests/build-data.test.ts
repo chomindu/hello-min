@@ -1,0 +1,52 @@
+import { buildData } from '../scripts/build-data.ts'
+import { missingHowTo } from '../packages/core/src/schema.ts'
+import { content, detail } from './fixtures/content.ts'
+
+const withFacility = (patch: object) => ({ ...detail, facilities: detail.facilities.map((f, i) => i === 0 ? { ...f, ...patch } : f) })
+
+test('출처 없는 확인됨 항목은 거부한다', () => {
+  expect(() => buildData({ content, details: [withFacility({ status: 'verified', sourceUrl: undefined })] }, 'public')).toThrow(/sourceUrl/)
+})
+test('확인 날짜 없는 확인됨 항목은 거부한다', () => {
+  expect(() => buildData({ content, details: [withFacility({ status: 'verified', checkedAt: undefined })] }, 'public')).toThrow(/checkedAt/)
+})
+test('공개용은 초안의 위치를 내보내지 않는다', () => {
+  const f = buildData({ content, details: [withFacility({ status: 'draft', floor: '1층', description: '비밀' })] }, 'public').details[0].facilities[0]
+  expect(f.status).toBe('unverified'); expect(f.floor).toBeUndefined(); expect(f.description).toBeUndefined()
+})
+test('미리보기는 초안을 그대로 둔다', () => {
+  expect(buildData({ content, details: [withFacility({ status: 'draft', floor: '1층' })] }, 'preview').details[0].facilities[0].floor).toBe('1층')
+})
+test('공개용은 검수 전 민감 문장만 뺀다', () => {
+  const p = content.phrases[0]
+  const phrases = [{ ...p, id: 'a.ja', sensitive: true, reviewed: false }, { ...p, id: 'b.ja', sensitive: false, reviewed: false }]
+  expect(buildData({ content: { ...content, phrases, dialogues: [], cards: [] }, details: [] }, 'public').content.phrases.map(x => x.id)).toEqual(['b.ja'])
+})
+test('이용 설명이 빠진 분류를 찾아낸다', () => {
+  const without = (id: string) => ({ ...content, guides: content.guides.filter(g => g.topic !== id) })
+  expect(missingHowTo(content)).toEqual([])
+  expect(missingHowTo(without('pharmacy'))).toContain('JP.pharmacy')
+})
+test('첫 화면 분류는 공통 글로 대신할 수 없다', () => {
+  const guides = content.guides.map(g => g.section === 'howto' && g.topic === 'rental' ? { ...g, countryId: null } : g)
+  expect(missingHowTo({ ...content, guides })).toContain('JP.rental')
+})
+test('일부만 해당하는 준비 항목에는 대상이 있어야 한다', () =>
+  expect(() => buildData({ content: { ...content, prep: [{ ...content.prep[0], level: 'conditional', who: undefined }] }, details: [] }, 'public')).toThrow(/who/))
+test('없는 시설을 가리키는 방향은 거부한다', () => {
+  expect(() => buildData({ content, details: [{ ...detail, directions: [{ ...detail.directions[0], targetId: 'nope' }] }] }, 'public')).toThrow(/nope/)
+})
+test('같은 id가 두 번 나오면 거부한다', () => {
+  expect(() => buildData({ content, details: [{ ...detail, facilities: [detail.facilities[0], ...detail.facilities] }] }, 'public')).toThrow(/ex1/)
+})
+test('없는 문장을 가리키는 대화는 거부한다', () => {
+  expect(() => buildData({ content: { ...content, dialogues: [{ id: 'd', title: 'd', ask: ['nope.ask'], replies: [], follow: [] }] }, details: [] }, 'public')).toThrow(/nope.ask/)
+})
+test('공개용은 초안 노선의 정류장과 초안 안내를 내보내지 않는다', () => {
+  const routes = [{ ...detail.routes[0], status: 'draft' }]
+  const guides = content.guides.map((g, i) => i === 0 ? { ...g, status: 'draft' } : g)
+  const out = buildData({ content: { ...content, guides }, details: [{ ...detail, routes, directions: [] }] }, 'public')
+  expect(out.details[0].routes[0].stops).toEqual([])
+  expect(out.details[0].routes[0].first).toBeUndefined()
+  expect(out.content.guides.some(g => g.id === content.guides[0].id)).toBe(false)
+})
