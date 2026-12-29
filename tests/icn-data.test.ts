@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { findGates } from '../packages/core/src/gates.ts'
 import { directionFor } from '../packages/core/src/directions.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
@@ -123,3 +124,7 @@ test('택시 승차장 번호가 공식 표와 같다', () =>
     'taxi-seoul': ['5C, 6C, 6D 승차장', '7C 승차장'], 'taxi-gyeonggi': ['5C, 6C, 6D 승차장', '6D 승차장'], 'taxi-incheon': ['5C, 6C, 6D 승차장', '5D 승차장'],
     'taxi-deluxe': ['7C, 8C 승차장', '7D 승차장'], 'taxi-foreign': ['4C 승차장', '3C 승차장'] }))
 test('두 터미널에 버스 표 사는 곳이 있다', () => { for (const t of ['T1', 'T2']) expect(has(t, 'ticket'), t).toBe(true) })
+test('상세 자료가 있는 공항은 모두 앱에도 담긴다', () => {
+  const source = readFileSync('apps/mobile/src/platform.tsx', 'utf8')
+  for (const id of readdirSync('data/airports')) expect(source, id).toContain(`'airports/${id}.json'`)
+})

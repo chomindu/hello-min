@@ -2,16 +2,20 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const real = Boolean(process.env.E2E_REAL)
-const selection = real ? { airportId: 'KIX', terminalId: 'T1', exitId: 'T1N' } : { airportId: 'TST', terminalId: 'T1', exitId: 'N' }
-const PATHS = [
-  '/', '/airport', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/food', '/info', '/gates', '/gates?q=12', '/transit', '/transit?q=난바',
-  `/transit/route?id=${real ? 'nankai' : 'r1'}`, '/airlines', '/airlines?q=KE', '/use', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
-  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${real ? 'ICOCA' : 'ALPHA'}`, '/phrases', '/dialogue?id=exchange',
+const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; card: string; gate?: string }) => [
+  '/', '/airport', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
+  `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
+  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]
+// 상세가 있는 두 공항과, 기본 정보만 있는 공항
+const AIRPORTS = real ? [
+  { selection: { airportId: 'KIX', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '난바', route: 'nankai', card: 'ICOCA' }) },
+  { selection: { airportId: 'ICN', terminalId: 'T1', exitId: 'T1B' }, list: paths({ to: '홍대', route: 'arex', card: 'TMONEY', gate: '110' }) },
+  { selection: { airportId: 'GMP', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/use', '/prep', '/cards'] },
+] : [{ selection: { airportId: 'TST', terminalId: 'T1', exitId: 'N' }, list: paths({ to: '난바', route: 'r1', card: 'ALPHA' }) }]
 
-test.beforeEach(({ context }) => context.addInitScript(s => localStorage.setItem('airport-guide:selection', s), JSON.stringify(selection)))
-
-for (const path of PATHS) test(`${path} 화면이 넘치지 않고 누구나 쓸 수 있다`, async ({ page }) => {
+for (const { selection, list } of AIRPORTS) for (const path of list) test(`${selection.airportId} ${path} 화면이 넘치지 않고 누구나 쓸 수 있다`, async ({ page, context }) => {
+  await context.addInitScript(s => localStorage.setItem('airport-guide:selection', s), JSON.stringify(selection))
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
