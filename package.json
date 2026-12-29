@@ -17,7 +17,8 @@
     "check:mobile": "npm run data && npm run bundle -w apps/mobile",
     "test": "vitest run",
     "e2e": "playwright test",
-    "review": "tsx scripts/review-list.ts"
+    "review": "tsx scripts/review-list.ts",
+    "import:icn": "tsx scripts/icn/import.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
