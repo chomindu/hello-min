@@ -1,6 +1,6 @@
 # 간사이국제공항 확인 목록
 
-초안 37개, 확인 중 0개, 방향을 모르는 곳 33개
+초안 164개, 확인 중 0개, 방향을 모르는 곳 73개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -143,3 +143,101 @@
 | 이름 | 위치 | 시간 | 방향 | 출처 | 확인 |
 |---|---|---|---|---|---|
 | 긴키대학 의학부 간사이공항 클리닉 | 제1터미널, 2층, 내과, 외과. 전화 +81-72-456-7185 | 09:00–17:00 | 방향 확인 중 | [출처](https://www.med.kindai.ac.jp/kanku/) | ☐ |
+
+
+## 대중교통 노선
+
+| 노선 | 방향 | 첫차–막차 | 서는 곳 | 타는 곳 | 출처 | 확인 |
+|---|---|---|---|---|---|---|
+| 난카이 공항선 | 난바 | 05:45–23:55 | 간사이공항역(제1터미널) → 린쿠타운 5분 → 이즈미사노 8분 → 가이즈카 → 기시와다 → 하루키 → 이즈미오쓰 → 하고로모 → 사카이 → 덴가차야 40분 → 신이마미야 42분 → 난바 45분 | 제1터미널 2층 | [출처](https://www.nankai.co.jp/library/company/news/pdf/221129.pdf) | ☐ |
+| JR 특급 하루카 | 덴노지, 오사카, 교토 | 06:31–22:16 | 간사이공항역(제1터미널) → 덴노지 34분 여행자용 1,600엔 → 오사카 47분 여행자용 1,900엔 → 신오사카 52분 여행자용 1,900엔 → 교토 80분 여행자용 2,700엔 | 제1터미널 2층 | [출처](https://timetable.jr-odekake.net/station-timetable/3162069001) | ☐ |
+| JR 관공쾌속 | 덴노지, 오사카, 교바시 | 05:50–23:09(이후 히네노까지만 가는 보통열차 23:24, 23:43) | 간사이공항역(제1터미널) → 린쿠타운 5분 → 히네노 11분 → 구마토리 19분 → 히가시키시와다 26분 → 이즈미후추 31분 → 오토리 37분 → 미쿠니가오카 42분 → 사카이시 44분 → 덴노지 53분 → 신이마미야 56분 → 다이쇼 60분 → 벤텐초 63분 → 니시쿠조 65분 → 후쿠시마 69분 → 오사카 71분 → 덴마 74분 → 사쿠라노미야 76분 → 교바시 79분 | 제1터미널 2층 | [출처](https://timetable.jr-odekake.net/station-timetable/3162069001) | ☐ |
+| 오사카역앞 리무진 | 오사카역앞 | 06:50–00:15 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 한큐 3번가 60분 1,800엔 → 호텔 한큐 레스파이어 60분 1,800엔 → 하비스 오사카 70분 1,800엔 → 도지마(하루 2편) 87분 1,800엔 | 제1터미널 1층 5번 정류장 / 제2터미널 1층 1번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/UM) | ☐ |
+| 우에혼마치·신사이바시 리무진 | 긴테쓰우에혼마치, 신사이바시 | 07:25–21:35 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 긴테쓰우에혼마치 61분 1,800엔 → 신사이바시(하루 2편) 74분 1,800엔 | 제1터미널 1층 7번 정류장 / 제2터미널 1층 8번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/UH) | ☐ |
+| 난코·USJ 리무진 | 유니버설 스튜디오 재팬 | 08:20–17:10 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 포트타운히가시 41분 1,800엔 → 그랜드 프린스 호텔 47분 1,800엔 → 덴포잔 57분 1,800엔 → 유니버설 스튜디오 재팬 70분 1,800엔 → 리버호텔(하루 2편) 78분 1,800엔 | 제1터미널 1층 3번 정류장 / 제2터미널 1층 7번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/NU) | ☐ |
+| 고베 리무진 | 고베 산노미야 | 06:20–23:00 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 롯코아일랜드(일부) 57분 2,400엔 → 고베 산노미야 75분 2,400엔 → 신고베(일부) 75분 2,400엔 | 제1터미널 1층 6번 정류장 / 제2터미널 1층 4번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/KB) | ☐ |
+| 히메지 리무진 | 히메지 | 08:50–20:25 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 가코가와 110분 3,500엔 → 히메지 140분 3,700엔 | 제1터미널 1층 6번 정류장 / 제2터미널 1층 4번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/HM) | ☐ |
+| 교토 리무진 | 교토역 | 06:45–23:20 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 고속 교타나베 68분 2,800엔 → 교토역 하치조구치 88분 2,800엔 | 제1터미널 1층 8번 정류장 / 제2터미널 1층 2번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/KY) | ☐ |
+| 나라 리무진 | 나라 | 07:45–21:45 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 다이니한나 이코마 64분 2,400엔 → 야마토사이다이지 77분 2,400엔 → 나라현 컨벤션센터 90분 2,400엔 → JR나라 100분 2,400엔 | 제1터미널 1층 9번 정류장 / 제2터미널 1층 5번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/NR) | ☐ |
+| 니시노미야 리무진 | 니시노미야 | 08:35–19:55 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 한신 니시노미야 55분 2,200엔 → JR니시노미야 63분 2,200엔 → 한큐 니시노미야기타구치 75분 2,200엔 | 제1터미널 1층 4번 정류장 / 제2터미널 1층 3번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/NS) | ☐ |
+| 아마가사키 리무진 | 아마가사키 | 09:45–21:45 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 한신 아마가사키 52분 2,000엔 → JR아마가사키 65분 2,000엔 | 제1터미널 1층 4번 정류장 / 제2터미널 1층 3번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/AM) | ☐ |
+| 오사카공항(이타미) 리무진 | 오사카공항, 호타루가이케 | 07:30–19:10 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 오사카공항 남쪽 70분 2,200엔 → 오사카공항 북쪽 75분 2,200엔 → 호타루가이케 85분 2,200엔 | 제1터미널 1층 8번 정류장 / 제2터미널 1층 2번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/ITM) | ☐ |
+| 난바(OCAT) 리무진 | 난바 | 06:10–21:25 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 난바(OCAT) 50분 1,400엔 | 제1터미널 1층 11번 정류장 / 제2터미널 1층 6번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/OC) | ☐ |
+| 오카야마 고속버스 | 오카야마 | 11:35–17:25 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 산요IC 202분 5,000엔 → 오카야마IC 221분 5,000엔 → 오카야마역 서쪽 238분 5,000엔 | 제1터미널 1층 9번 정류장 / 제2터미널 1층 5번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/OK) | ☐ |
+| 오사카성·닛폰바시 리무진 | 닛폰바시, 오사카성 | 08:30–17:20 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 도톤 플라자 54분 1,800엔 → 호텔 뉴오타니(하루 2편) 74분 1,800엔 → 데이코쿠호텔(하루 1편) 89분 1,800엔 | 제1터미널 1층 10번 정류장 / 제2터미널 1층 10번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/ON) | ☐ |
+| 요도야바시·덴마바시 리무진 | 덴마바시 | 08:40–19:00 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 요도야바시 55분 1,800엔 → 덴마바시 65분 1,800엔 | 제1터미널 1층 10번 정류장 / 제2터미널 1층 10번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/TB) | ☐ |
+| 린쿠 프리미엄 아울렛 셔틀 | 린쿠 프리미엄 아울렛 | 09:40–18:00 | 간사이공항 제1터미널 → 린쿠 프리미엄 아울렛 15분 300엔 | 제1터미널 1층 12번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/SKYB) | ☐ |
+| 도쿠시마·아와지 고속버스 | 도쿠시마 | 10:05–18:20 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 아와지IC 91분 → 히가시우라 95분 → 쓰나이치노미야 108분 3,500엔 → 스모토IC 117분 → 시치 125분 4,000엔 → 나루토공원입구 135분 → 고속 나루토 140분 → 마쓰시게 150분 → 도쿠시마역 165분 5,000엔 | 제1터미널 1층 2번 정류장 / 제2터미널 1층 9번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/TS) | ☐ |
+| 와카야마 리무진 | 와카야마 | 09:00–22:50 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → JR와카야마 40분 1,400엔 | 제1터미널 1층 3번 정류장 / 제2터미널 1층 7번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/WK) | ☐ |
+| 야마토야기 리무진 | 야마토야기 | 08:15–20:15 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 야마토야기 65분 2,400엔 → 사쿠라이역 북쪽(하루 1편) 85분 2,400엔 | 제1터미널 1층 9번 정류장 / 제2터미널 1층 5번 정류장 | [출처](https://www.kate.co.jp/timetable/detail/YG) | ☐ |
+| 베이셔틀(고베행 배) | 고베공항 | 06:20–23:50 | 간사이공항 제2터미널 → 간사이공항 제1터미널 → 간사이공항 배 타는 곳 10분 → 고베공항 배 타는 곳 41분 1,880엔 | 제1터미널 1층 12번 정류장 / 제2터미널 1층 | [출처](https://www.kobe-access.jp/ticket) | ☐ |
+
+## 항공사와 터미널
+
+| 항공사 | 코드 | 터미널 | 구매 | 출처 | 확인 |
+|---|---|---|---|---|---|
+| 대한항공 | KE | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 진에어 | LJ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 트리니티항공 | TW | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어부산 | BX | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어서울 | RS | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 이스타항공 | ZE | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어로케이항공 | RF | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 파라타항공 | WE | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 제주항공 | 7C | 제2터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 피치항공 | MM | 제2터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 춘추항공 | 9C | 제2터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 일본항공 | JL | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 전일본공수 | NH | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 제트스타 재팬 | GK | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 제트스타 | JQ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 스타플라이어 | 7G | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 캐세이퍼시픽항공 | CX | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 홍콩익스프레스 | UO | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 홍콩항공 | HX | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 그레이터베이항공 | HB | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어마카오 | NX | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에바항공 | BR | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 중화항공 | CI | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 스타럭스항공 | JX | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 타이거에어 타이완 | IT | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 중국국제항공 | CA | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 중국동방항공 | MU | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 상하이항공 | FM | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 중국남방항공 | CZ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 하이난항공 | HU | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 수도항공 | JD | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 톈진항공 | GS | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 산둥항공 | SC | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 칭다오항공 | QW | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 길상항공 | HO | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 선전항공 | ZH | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 룽에어 | GJ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 지우위안항공 | AQ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 샤먼항공 | MF | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 필리핀항공 | PR | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 세부퍼시픽항공 | 5J | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 필리핀 에어아시아 | Z2 | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어아시아 | AK | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어아시아 엑스 | D7 | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 타이 에어아시아 엑스 | XJ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 베트남항공 | VN | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 비엣젯항공 | VJ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 타이 비엣젯항공 | VZ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 타이항공 | TG | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 타이 라이온에어 | SL | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 말레이시아항공 | MH | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 바틱에어 말레이시아 | OD | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 싱가포르항공 | SQ | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 스쿠트 | TR | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에미레이트항공 | EK | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에티하드항공 | EY | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 카타르항공 | QR | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 튀르키예항공 | TK | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 핀에어 | AY | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 루프트한자 | LH | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| KLM 네덜란드항공 | KL | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어프랑스 | AF | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 에어캐나다 | AC | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 유나이티드항공 | UA | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
+| 알래스카항공 | AS | 제1터미널 | 확인 중 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
