@@ -1,0 +1,4 @@
+{ "name": "@guide/ui", "version": "0.0.0", "private": true, "type": "module",
+  "exports": { "./*": "./src/*.tsx" },
+  "dependencies": { "@guide/core": "*" },
+  "peerDependencies": { "react": "19.3.0", "react-native": "0.88.2" } }

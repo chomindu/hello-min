@@ -1,0 +1,58 @@
+'use client'
+import NextLink from 'next/link'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useMemo, useSyncExternalStore } from 'react'
+import type { ReactNode } from 'react'
+import type { Lang } from '@guide/core/schema'
+import type { Platform } from '@guide/ui/platform'
+
+const TAGS: Record<Lang, string> = { ja: 'ja', en: 'en', yue: 'zh-HK' }
+const voiceFor = (lang: Lang) => window.speechSynthesis?.getVoices().find(v => v.lang.replace('_', '-').startsWith(TAGS[lang]))
+
+const watchOnline = (notify: () => void) => {
+  window.addEventListener('online', notify)
+  window.addEventListener('offline', notify)
+  return () => { window.removeEventListener('online', notify); window.removeEventListener('offline', notify) }
+}
+
+function useRoute() {
+  const path = usePathname()
+  const search = useSearchParams()
+  return { path: path.replace(/(.)\/$/, '$1'), params: Object.fromEntries(search) }
+}
+
+function Link({ to, children, accessibilityLabel }: { to: string; children: ReactNode; accessibilityLabel?: string }) {
+  return <NextLink href={to} prefetch={false} aria-label={accessibilityLabel} className="link">{children}</NextLink>
+}
+
+export function useWebPlatform(): Platform {
+  const router = useRouter()
+  return useMemo<Platform>(() => ({
+    storage: { get: async key => window.localStorage.getItem(key), set: async (key, value) => window.localStorage.setItem(key, value) },
+    loadJson: async path => {
+      const res = await fetch(`/data/${path}`)
+      if (!res.ok) throw new Error(`${res.status} ${path}`)
+      return res.json()
+    },
+    useRoute, Link,
+    go: to => router.push(to),
+    back: () => window.history.length > 1 ? router.back() : router.push('/'),
+    openUrl: url => { if (/^(https|tel):/.test(url)) window.open(url, '_blank', 'noopener') },
+    speech: {
+      available: async lang => {
+        if (!('speechSynthesis' in window)) return false
+        if (!window.speechSynthesis.getVoices().length)
+          await new Promise(done => { window.speechSynthesis.addEventListener('voiceschanged', done, { once: true }); setTimeout(done, 1000) })
+        return Boolean(voiceFor(lang))
+      },
+      speak: (text, lang) => {
+        const utterance = new SpeechSynthesisUtterance(text)
+        utterance.lang = TAGS[lang]
+        utterance.voice = voiceFor(lang) ?? null
+        window.speechSynthesis.cancel()
+        window.speechSynthesis.speak(utterance)
+      },
+    },
+    useOnline: () => useSyncExternalStore(watchOnline, () => navigator.onLine, () => true),
+  }), [router])
+}

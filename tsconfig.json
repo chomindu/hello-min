@@ -5,6 +5,6 @@
     "allowImportingTsExtensions": true, "esModuleInterop": true, "resolveJsonModule": true, "isolatedModules": true,
     "types": ["node", "vitest/globals"]
   },
-  "include": ["packages", "scripts", "tests"],
+  "include": ["packages", "scripts", "tests", "apps/web/app", "apps/web/src", "apps/mobile/app", "apps/mobile/src"],
   "exclude": ["node_modules", "**/out", "**/.next", "**/dist"]
 }

@@ -1,0 +1,165 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import { ActivityIndicator, View } from 'react-native'
+import { localDate } from '@guide/core/time'
+import type { Airport, AirportDetail, Content, Country, Exit, Terminal } from '@guide/core/schema'
+import { Btn, Heading, s, Txt } from '../components/kit.tsx'
+import { usePlatform } from '../platform.tsx'
+import type { Platform } from '../platform.tsx'
+import { color, space } from '../theme.tsx'
+
+const KEY = 'airport-guide:selection'
+type Saved = { airportId: string; terminalId: string | null; exitId: string | null }
+
+export class DataLoadError extends Error {}
+const load = async <T,>(p: Platform, path: string): Promise<T> => {
+  try { return await p.loadJson(path) as T } catch (cause) { throw new DataLoadError(path, { cause }) }
+}
+export const loadContent = (p: Platform) => load<Content>(p, 'content.json')
+export const loadAirport = (p: Platform, id: string) => load<AirportDetail>(p, `airports/${id}.json`)
+
+export const NowContext = createContext<Date | null>(null)
+/** 1분마다 바뀌는 현재 시각. */
+export function useNow(): Date {
+  const fixed = useContext(NowContext)
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    if (fixed) return
+    const timer = setInterval(() => setNow(new Date()), 60_000)
+    return () => clearInterval(timer)
+  }, [fixed])
+  return fixed ?? now
+}
+
+type State = {
+  status: 'loading' | 'error' | 'ready'
+  content: Content | null
+  airport: Airport | null
+  detail: AirportDetail | null
+  saved: Saved | null
+  retry(): void
+  choose(airportId: string): void
+  setTerminal(id: string): void
+  setExit(id: string | null): void
+  reset(): void
+}
+const StateContext = createContext<State | null>(null)
+
+const parse = (raw: string | null): Saved | null => {
+  try {
+    const v = JSON.parse(raw ?? 'null')
+    return v && typeof v.airportId === 'string' ? { airportId: v.airportId, terminalId: v.terminalId ?? null, exitId: v.exitId ?? null } : null
+  } catch { return null }
+}
+
+/** 없어진 터미널과 출구를 비우고, 하나뿐이면 자동으로 고른다. */
+function settle(saved: Saved, detail: AirportDetail): Saved {
+  const arrivals = detail.terminals.filter(t => t.handlesArrivals)
+  const terminal = detail.terminals.find(t => t.id === saved.terminalId) ?? (arrivals.length === 1 ? arrivals[0] : undefined)
+  const exit = terminal?.exits.find(e => e.id === saved.exitId) ?? (terminal?.exits.length === 1 ? terminal.exits[0] : undefined)
+  return { airportId: saved.airportId, terminalId: terminal?.id ?? null, exitId: exit?.id ?? null }
+}
+
+export function SelectionProvider({ children }: { children: ReactNode }) {
+  const platform = usePlatform()
+  const [content, setContent] = useState<Content | null>(null)
+  const [detail, setDetail] = useState<AirportDetail | null>(null)
+  const [saved, setSaved] = useState<Saved | null>(null)
+  const [status, setStatus] = useState<State['status']>('loading')
+  const [attempt, setAttempt] = useState(0)
+
+  const save = useCallback((next: Saved | null) => {
+    setSaved(next)
+    platform.storage.set(KEY, JSON.stringify(next)).catch(() => {}) // 저장이 막혀도 이번 이용에는 지장이 없다
+  }, [platform])
+
+  const open = useCallback(async (wanted: Saved, isCurrent: () => boolean = () => true) => {
+    setStatus('loading')
+    try {
+      const next = await loadAirport(platform, wanted.airportId)
+      if (!isCurrent()) return
+      setDetail(next)
+      save(settle(wanted, next))
+      setStatus('ready')
+    } catch {
+      if (!isCurrent()) return
+      setSaved(wanted)
+      setStatus('error')
+    }
+  }, [platform, save])
+
+  useEffect(() => {
+    let current = true
+    const run = async () => {
+      setStatus('loading')
+      try {
+        const next = content ?? await loadContent(platform)
+        if (!current) return
+        setContent(next)
+        const wanted = saved ?? parse(await platform.storage.get(KEY).catch(() => null))
+        if (!current) return
+        if (wanted && next.airports.some(a => a.id === wanted.airportId)) await open(wanted, () => current)
+        else setStatus('ready')
+      } catch { if (current) setStatus('error') }
+    }
+    void run()
+    return () => { current = false }
+    // 처음과 "다시 시도"를 눌렀을 때만 실행한다
+  }, [attempt])
+
+  const value = useMemo<State>(() => ({
+    status, content, detail, saved,
+    airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
+    retry: () => setAttempt(n => n + 1),
+    choose: airportId => { void open({ airportId, terminalId: null, exitId: null }) },
+    setTerminal: id => { if (saved && detail) save(settle({ ...saved, terminalId: id, exitId: null }, detail)) },
+    setExit: id => { if (saved) save({ ...saved, exitId: id }) },
+    reset: () => { setDetail(null); save(null) },
+  }), [status, content, detail, saved, open, save])
+  return <StateContext.Provider value={value}>{children}</StateContext.Provider>
+}
+
+export function useGuideState(): State {
+  const state = useContext(StateContext)
+  if (!state) throw new Error('SelectionProvider가 필요합니다')
+  return state
+}
+
+export function useContent(): Content {
+  const { content } = useGuideState()
+  if (!content) throw new Error('자료를 받은 뒤에만 쓸 수 있습니다')
+  return content
+}
+
+export type Selection = {
+  airport: Airport; country: Country; detail: AirportDetail; terminal: Terminal; exit: Exit | null; today: string
+  setTerminal(id: string): void; setExit(id: string | null): void; reset(): void
+}
+/** 공항을 아직 고르지 않았으면 null. */
+export function useOptionalSelection(): Selection | null {
+  const { content, airport, detail, saved, setTerminal, setExit, reset } = useGuideState()
+  const now = useNow()
+  const terminal = detail?.terminals.find(t => t.id === saved?.terminalId)
+  const country = content?.countries.find(c => c.id === airport?.countryId)
+  if (!airport || !detail || !terminal || !country) return null
+  return { airport, country, detail, terminal, exit: terminal.exits.find(e => e.id === saved?.exitId) ?? null, today: localDate(now, airport.timeZone), setTerminal, setExit, reset }
+}
+export function useSelection(): Selection {
+  const selection = useOptionalSelection()
+  if (!selection) throw new Error('공항을 고른 뒤에만 쓸 수 있습니다')
+  return selection
+}
+
+/** 자료를 다 받은 뒤에 화면을 그린다. */
+export function Ready({ children }: { children(): ReactNode }) {
+  const { status, retry } = useGuideState()
+  if (status === 'loading') return <View role="status" style={{ padding: space.xl, gap: space.m }}><ActivityIndicator color={color.board} /><Txt>공항 정보를 불러오는 중입니다</Txt></View>
+  if (status === 'error') return (
+    <View style={[{ padding: space.xl }, s.gapM]}>
+      <Heading level={1}>정보를 불러오지 못했습니다</Heading>
+      <Txt>인터넷 연결을 확인하고 다시 시도하세요. 공항 무료 와이파이는 접속 화면에서 동의해야 연결될 수 있습니다.</Txt>
+      <Btn kind="main" onPress={retry}>다시 시도</Btn>
+    </View>
+  )
+  return <>{children()}</>
+}

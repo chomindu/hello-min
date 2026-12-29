@@ -1,0 +1,11 @@
+import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
+import { Shell } from '../src/Shell.tsx'
+import './reset.css'
+
+export const metadata: Metadata = { title: '공항 도착 안내', description: '한국, 일본, 홍콩 공항의 시설, 교통, 회화를 오프라인에서도 찾는 안내' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1B3358', viewportFit: 'cover' }
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <html lang="ko"><body><Shell>{children}</Shell></body></html>
+}

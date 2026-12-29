@@ -1,0 +1,53 @@
+import type { ReactNode } from 'react'
+import { View } from 'react-native'
+import { directionFor } from '@guide/core/directions'
+import { isOpen } from '@guide/core/time'
+import type { Checked, Hours } from '@guide/core/schema'
+import { useNow, useSelection } from '../state/selection.tsx'
+import { color } from '../theme.tsx'
+import { DirectionLine } from './DirectionLine.tsx'
+import { Card, Heading, LinkTo, s, Tag, Txt } from './kit.tsx'
+import { StatusLine } from './StatusLine.tsx'
+
+export function hoursText(h: Hours): string {
+  if (h.type === 'always') return '24시간'
+  if (h.type === 'daily') return `${h.open}–${h.close}`
+  return h.type === 'text' ? h.text : '운영 시간 확인 중'
+}
+
+export function HoursLine({ hours, extra }: { hours: Hours; extra?: string }) {
+  const { airport } = useSelection()
+  const open = isOpen(hours, useNow(), airport.timeZone)
+  return (
+    <View style={[s.wrap, { alignItems: 'center' }]}>
+      {open === null ? null : <Tag tone={open ? color.open : color.stop} bg={open ? '#E3F2E8' : color.stopBg}>{open ? '영업 중' : '영업 종료'}</Tag>}
+      <Txt>{[hoursText(hours), extra].filter(Boolean).join(', ')}</Txt>
+    </View>
+  )
+}
+
+type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: 'public' | 'airside'; hours?: Hours }
+type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; hoursExtra?: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }
+
+export function PlaceCard({ item, name, maxDays, targetId, hoursExtra, note, children, helpLink = true }: Props) {
+  const { detail, exit, terminal } = useSelection()
+  const known = item.status !== 'unverified' && item.status !== 'absent'
+  const here = item.terminalId === terminal.id
+  const lost = item.status === 'unverified' || (known && here && exit !== null && !directionFor(detail.directions, exit.id, targetId))
+  const where = [here ? null : detail.terminals.find(t => t.id === item.terminalId)?.name, item.floor, item.description].filter(Boolean).join(' ')
+  return (
+    <Card>
+      <Heading level={3}>{name}</Heading>
+      {note}
+      {item.area === 'airside' ? <Tag>출국 심사 후 이용</Tag> : null}
+      {known ? <>
+        {here && item.area === 'public' ? <DirectionLine targetId={targetId} /> : null}
+        {where ? <Txt>{where}</Txt> : null}
+        {item.hours ? <HoursLine hours={item.hours} extra={hoursExtra} /> : null}
+        {children}
+      </> : null}
+      <StatusLine item={item} maxDays={maxDays} />
+      {helpLink && lost && item.area === 'public' ? <LinkTo to="/info">가까운 안내소 보기</LinkTo> : null}
+    </Card>
+  )
+}

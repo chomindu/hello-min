@@ -1,0 +1,8 @@
+html, body { height: 100%; margin: 0; background: #edf1f5; }
+html { -webkit-text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; padding-bottom: env(safe-area-inset-bottom); }
+/* react-native-web의 기본 글꼴 대신 휴대폰의 한글 글꼴을 쓴다 */
+body [class*='css-'] { font-family: inherit; overflow-wrap: anywhere; }
+.link { color: inherit; text-decoration: none; display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #0a549e; outline-offset: 2px; }
