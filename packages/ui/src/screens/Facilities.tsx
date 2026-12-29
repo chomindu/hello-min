@@ -6,7 +6,7 @@ import { categoryPath } from '@guide/core/search'
 import { isOpen } from '@guide/core/time'
 import { ByArea } from '../components/ByArea.tsx'
 import { HowTo } from '../components/HowTo.tsx'
-import { Card, Choices, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Choices, ExternalLink, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -35,10 +35,13 @@ export function ViewBar({ view, onChange }: { view: Terminal; onChange(id: strin
 
 /** 등록된 시설이 없을 때: 없음으로 확인됐는지, 아직 모르는지 구분한다. */
 export function NoPlace({ category, view }: { category: CategoryId; view: Terminal }) {
-  const { airport } = useSelection()
+  const { airport, terminal } = useSelection()
+  const desk = category === 'info'
+    ? airport.phone ? <PhoneLink phone={airport.phone} name="공항 대표 전화" /> : null
+    : <LinkTo to={categoryPath('info', view.id === terminal.id ? undefined : view.id)}>가까운 안내소 보기</LinkTo>
   if (view.survey[category] === 'absent') return <Card><Txt bold>이 터미널에는 없음</Txt></Card>
   return <Card><Tag tone={color.warn} bg={color.warnBg}>확인 중</Tag><Txt>이 시설의 위치는 아직 확인하지 못했습니다.</Txt>
-    <ExternalLink url={airport.siteUrl}>공항 공식 사이트에서 확인</ExternalLink><LinkTo to="/info">가까운 안내소 보기</LinkTo></Card>
+    <ExternalLink url={airport.siteUrl}>공항 공식 사이트에서 확인</ExternalLink>{desk}</Card>
 }
 
 export function Facility() {

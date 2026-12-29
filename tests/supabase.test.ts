@@ -24,6 +24,8 @@ test('주소나 비밀 키가 없으면 무엇이 없는지 알려 준다', () =
   expect(settings({ SUPABASE_URL: url, SUPABASE_SECRET_KEY: key })).toEqual({ url, key, open: undefined })
   expect(settings({ SUPABASE_URL: `${url}/`, SUPABASE_SECRET_KEY: key, SUPABASE_PUBLISHABLE_KEY: open })).toEqual({ url, key, open })
 })
+test.each(['http://test.supabase.co', 'test.supabase.co'])('암호화되지 않는 주소 %s로는 비밀 키를 보내지 않는다', wrong =>
+  expect(settings({ SUPABASE_URL: wrong, SUPABASE_SECRET_KEY: key })).toEqual({ problem: expect.stringContaining('https://') }))
 test.each([open, 'eyJhbGciOi.test.key'])('비밀 키 자리에 다른 키를 넣으면 값을 보여주지 않고 멈춘다', wrong => {
   const got = settings({ SUPABASE_URL: url, SUPABASE_SECRET_KEY: wrong }) as { problem: string }
   expect(got.problem).toContain('sb_secret_'); expect(got.problem).not.toContain(wrong)

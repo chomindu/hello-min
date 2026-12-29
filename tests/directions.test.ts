@@ -25,6 +25,10 @@ const map: DoorMap = { ...ok, lowSide: 'left', spans: { B: [3, 4], E: [11, 12] }
 
 test.each([['B', 1, 'left'], ['B', 4, 'front'], ['B', 9, 'right'], ['E', 9, 'left'], ['E', 12, 'front'], ['E', 14, 'right']] as const)(
   '%s 출구에서 %i번 출입구는 %s', (exit, door, side) => expect(sides(map, door)[exit]).toBe(side))
+test('어느 출구 부근이라고만 적힌 곳은 그 출구에서 정면이라고 하지 않고, 다른 출구에서만 왼쪽과 오른쪽을 말한다', () => {
+  const near = (exit: string) => Object.fromEntries(from(map, { nearExit: exit, door: undefined }).map(x => [x.exitId, x.side]))
+  expect(near('B')).toEqual({ E: 'left' }); expect(near('E')).toEqual({ B: 'right' }); expect(near('Z')).toEqual({})
+})
 test('큰 번호가 왼쪽인 터미널은 반대로 나온다', () => expect(sides({ ...map, lowSide: 'right' }, 9).B).toBe('left'))
 test('배치도에 없는 출구의 방향은 만들지 않는다', () => expect(sides({ ...map, spans: { B: [3, 4] } }, 9)).toEqual({ B: 'right' }))
 test('다른 층, 보안구역, 확인 중인 곳은 출입구 번호가 있어도 방향을 만들지 않는다', () => {

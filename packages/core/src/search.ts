@@ -1,6 +1,6 @@
 import { findGates } from './gates.ts'
-import { CATEGORIES, SERVICE_LABELS } from './schema.ts'
-import type { Airport, AirportDetail } from './schema.ts'
+import { AREA_LABELS, CATEGORIES, SERVICE_LABELS } from './schema.ts'
+import type { Airport, AirportDetail, Area } from './schema.ts'
 import { normalize } from './text.ts'
 import { stopMatch } from './transit.ts'
 
@@ -17,11 +17,11 @@ export function searchAirports(airports: Airport[], q: string): Airport[] {
 }
 
 const SPECIAL: Record<string, string> = { info: '/info', food: '/food', airline: '/airlines', card: '/cards', rail: '/transit', bus: '/transit' }
-/** 터미널마다 다른 목록을 보여주는 화면에만 터미널을 붙인다. */
-export function categoryPath(id: string, terminalId?: string): string {
+/** 터미널마다 다른 목록을 보여주는 화면에만 터미널을, 구역을 골라서 보는 음식점 화면에만 구역을 붙인다. */
+export function categoryPath(id: string, terminalId?: string, area: Area = 'public'): string {
   const path = SPECIAL[id] ?? `/facility?category=${id}`
-  if (!terminalId || ['/airlines', '/cards', '/transit'].includes(path)) return path
-  return `${path}${path.includes('?') ? '&' : '?'}terminal=${terminalId}`
+  const more = [terminalId && !['/airlines', '/cards', '/transit'].includes(path) && `terminal=${terminalId}`, path === '/food' && area !== 'public' && `area=${area}`].filter(Boolean).join('&')
+  return more ? `${path}${path.includes('?') ? '&' : '?'}${more}` : path
 }
 
 /** 코드와 편명은 정확히, 이름은 두 글자부터 일부만 맞아도 찾는다. */
@@ -30,20 +30,21 @@ function isAirline(a: AirportDetail['airlines'][number], n: string, flight: stri
   return names.includes(n) || (flight !== undefined && names.includes(flight)) || (n.length > 1 && matches(n, a.nameKo, a.nameEn, ...(a.formerly ?? []).filter(x => x.length > 2)))
 }
 
-/** 이름, 분류, 터미널이 같은 시설은 한 줄로 묶는다. 고른 터미널이 먼저다. */
+/** 이름, 분류, 터미널이 같은 시설은 한 줄로 묶는다. 음식점은 구역마다 다른 목록이라 구역도 나눈다. 고른 터미널이 먼저다. */
 function facilityHits(detail: AirportDetail, n: string, terminalId: string | undefined): Hit[] {
   const groups = new Map<string, AirportDetail['facilities']>()
   for (const f of detail.facilities.filter(x => matches(n, x.name, x.food?.nameLocal))) {
-    const key = JSON.stringify([f.name, f.category, f.terminalId])
+    const key = JSON.stringify([f.name, f.category, f.terminalId, f.category === 'food' && f.area])
     groups.set(key, [...(groups.get(key) ?? []), f])
   }
   const other = (f: AirportDetail['facilities'][number]) => terminalId !== undefined && f.terminalId !== terminalId
   return [...groups.values()].sort((a, b) => Number(other(a[0])) - Number(other(b[0]))).map(list => {
     const [f] = list
     const terminal = other(f) ? detail.terminals.find(t => t.id === f.terminalId)?.name : undefined
+    const notes = [terminal, f.category === 'food' && f.area !== 'public' && AREA_LABELS[f.area]].filter(Boolean).join(', ')
     return {
-      type: 'facility', id: f.id, label: [f.name, list.length > 1 && `${list.length}곳`, terminal && `(${terminal})`].filter(Boolean).join(' '),
-      to: categoryPath(f.category, terminal && f.terminalId), ...(list.length > 1 ? { count: list.length } : {}),
+      type: 'facility', id: f.id, label: [f.name, list.length > 1 && `${list.length}곳`, notes && `(${notes})`].filter(Boolean).join(' '),
+      to: categoryPath(f.category, terminal && f.terminalId, f.area), ...(list.length > 1 ? { count: list.length } : {}),
     }
   })
 }

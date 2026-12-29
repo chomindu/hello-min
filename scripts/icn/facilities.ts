@@ -5,8 +5,8 @@ export type Row = Record<'sn' | 'facilitynm' | 'lcnm' | 'lcategorynm' | 'mcatego
 const SOURCE = 'https://www.data.go.kr/data/15095064/openapi.do'
 
 const TERMINALS: Record<string, string> = { P01: 'T1', G02: 'T1', P02: 'CA', G01: 'CA', P03: 'T2', G03: 'T2' }
-/** 1층 입국장 출구 바로 앞의 첫 출입구 번호. 여객터미널 건물에만 있다. */
-export const EXIT_DOORS: Record<string, Record<string, number>> = { P01: { A: 1, B: 3, C: 5, D: 9, E: 11, F: 13 }, P03: { A: 3, B: 7 } }
+/** 1층 입국장 출구. 여객터미널 건물에만 있다. */
+export const EXITS: Record<string, string> = { P01: 'ABCDEF', P03: 'AB' }
 
 /** 위에서부터 먼저 맞는 것을 쓴다. 짧은 낱말일수록 아래에 둔다. */
 const RULES: [CategoryId, RegExp][] = [
@@ -44,11 +44,13 @@ function floorOf(r: Row): string | undefined {
   return low ? `지하 ${low}층` : high ? `${high}층` : undefined
 }
 
-function doorOf(r: Row): number | undefined {
-  const near = EXIT_DOORS[r.terminalid]
-  if (!near || r.lcduty !== 'N' || floorOf(r) !== '1층') return undefined
+/** 출입구 번호가 적혀 있으면 번호를, "B입국장 부근"처럼만 적혀 있으면 가까운 출구를 옮긴다. 번호를 짐작하지 않는다. */
+function doorOf(r: Row): Pick<Facility, 'door' | 'nearExit'> {
+  const exits = EXITS[r.terminalid]
+  if (!exits || r.lcduty !== 'N' || floorOf(r) !== '1층') return {}
   const door = /(\d+)번?(?:\s*[-~,]\s*\d+번?)*\s*출입구/.exec(r.lcnm)?.[1]
-  return door ? Number(door) : near[/([A-F])\s*입국장/.exec(r.lcnm)?.[1] ?? '']
+  const near = /([A-F])\s*입국장/.exec(r.lcnm)?.[1]
+  return door ? { door: Number(door) } : near && exits.includes(near) ? { nearExit: `${TERMINALS[r.terminalid]}${near}` } : {}
 }
 
 function placeText(r: Row): string {
@@ -69,7 +71,7 @@ export function hoursOf(text: string): Hours {
 }
 
 export function toFacility(ko: Row, en: Row | undefined, today: string): Facility | { skipped: string } {
-  const [category, area, terminalId, floor, door] = [categoryOf(ko), areaOf(ko), TERMINALS[ko.terminalid], floorOf(ko), doorOf(ko)]
+  const [category, area, terminalId, floor] = [categoryOf(ko), areaOf(ko), TERMINALS[ko.terminalid], floorOf(ko)]
   const kinds = [ko.lcategorynm, ko.mcategorynm, ko.scategorynm].filter(Boolean)
   if (!category || !area || !terminalId) {
     const why = [!category && '분류', !area && '구역', !terminalId && '건물'].filter(Boolean).join('·')
@@ -78,7 +80,7 @@ export function toFacility(ko: Row, en: Row | undefined, today: string): Facilit
   const description = [placeText(ko), ko.tel && `전화 ${ko.tel}`].filter(Boolean).join('. ')
   const tour = /관광|여행/.test(ko.facilitynm)
   return {
-    id: `ICN.${ko.sn}`, category, name: ko.facilitynm, terminalId, ...(floor ? { floor } : {}), area, ...(door ? { door } : {}), ...(description ? { description } : {}),
+    id: `ICN.${ko.sn}`, category, name: ko.facilitynm, terminalId, ...(floor ? { floor } : {}), area, ...doorOf(ko), ...(description ? { description } : {}),
     hours: hoursOf(ko.servicetime),
     ...(category === 'food' ? { food: { nameLocal: en?.facilitynm || ko.facilitynm, kinds: KINDS.filter(([, re]) => re.test(kinds.join(' '))).map(([k]) => k), dishes: [] } } : {}),
     ...(category === 'info' ? { desk: { kind: tour ? 'tourism' as const : 'airport' as const, topics: [tour ? '관광 안내' : '공항 안내'], korean: 'staff' as const, ...(ko.tel ? { phone: ko.tel } : {}) } } : {}),
@@ -88,22 +90,25 @@ export function toFacility(ko: Row, en: Row | undefined, today: string): Facilit
 
 const plain = (name: string) => name.replace(/\(.*?\)|\s/g, '')
 const isMenu = (f: Facility) => f.id.startsWith('ICN.menu.')
-/** 메뉴 파일(15178682)로 먼저 넣은 가게는 시설 자료에 같은 가게가 오면 필요 없다. 메뉴와 종류만 옮긴다. 전에 옮긴 메뉴도 지킨다. */
+/** 메뉴 파일(15178682)로 먼저 넣은 가게는 시설 자료에 같은 가게가 오면 필요 없다. 메뉴와 종류만 옮긴다. 전에 옮긴 메뉴도 지킨다. 짝이 없는 가게는 그대로 둔다. */
 export function carryMenus(old: Facility[], next: Facility[]): { old: Facility[]; next: Facility[]; unmatched: string[] } {
   const menus = old.filter(isMenu)
   const sameShop = (a: Facility, b: Facility) => a.terminalId === b.terminalId && a.floor === b.floor && a.area === b.area && plain(a.name) === plain(b.name)
+  const unmatched = menus.filter(m => !next.some(f => sameShop(m, f)))
   return {
-    old: old.filter(f => !isMenu(f)),
+    old: old.filter(f => !isMenu(f) || unmatched.includes(f)),
     next: next.map(f => {
       const from = f.food && (old.find(x => x.id === f.id && plain(x.name) === plain(f.name)) ?? menus.find(m => sameShop(m, f)))?.food
       return from ? { ...f, food: { ...f.food!, dishes: f.food!.dishes.length ? f.food!.dishes : from.dishes, kinds: f.food!.kinds.length ? f.food!.kinds : from.kinds } } : f
     }),
-    unmatched: menus.filter(m => !next.some(f => sameShop(m, f))).map(m => `${m.terminalId} ${m.floor} ${m.name}`),
+    unmatched: unmatched.map(m => `${m.terminalId} ${m.floor} ${m.name}`),
   }
 }
 
 /** 공공데이터에서 받은 시설의 id는 ICN.번호다. 직접 넣은 시설은 ICN.분류.이름으로 적는다. */
 const isAuto = (id: string) => /^ICN\.\d+$/.test(id)
 export const mergeFacilities = (old: Facility[], next: Facility[]) => mergeChecked(old, next, isAuto)
+/** 음식점과 카페의 수. 메뉴 파일로 넣은 곳도 센다. */
+export const countFood = (list: Facility[]) => list.filter(f => (isAuto(f.id) || isMenu(f)) && (f.category === 'food' || f.category === 'cafe')).length
 /** 받은 것이 없거나 전보다 절반 아래로 줄었으면 자료가 잘못 온 것으로 본다. */
 export const tooFew = (old: Facility[], next: Facility[]) => !next.length || next.filter(f => isAuto(f.id)).length < old.filter(f => isAuto(f.id)).length / 2

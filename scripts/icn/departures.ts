@@ -34,11 +34,20 @@ export function summarize(rows: Departure[]): { code: string; airline: string; t
   })
 }
 
+const isAuto = (id: string) => id.startsWith('ICN.checkin.')
+export const countAuto = (list: Counter[]) => list.filter(c => isAuto(c.id)).length
+
 export function mergeAirlines(old: { airlines: Airline[]; counters: Counter[] }, rows: Departure[], today: string) {
   const seen = new Map(summarize(rows).map(s => [s.code, s]))
-  const airlines = old.airlines.map(a => ({ ...a, terminalIds: seen.get(a.code)?.terminalIds ?? a.terminalIds }))
+  const moved: string[] = []
+  const airlines = old.airlines.map((a): Airline => {
+    const terminalIds = seen.get(a.code)?.terminalIds
+    if (!terminalIds || terminalIds.join() === a.terminalIds.toSorted().join()) return a
+    moved.push(`${a.nameKo}: ${a.terminalIds.join('·') || '모름'} → ${terminalIds.join('·')}`)
+    // 사람이 확인한 것은 전의 터미널이다
+    return { ...a, terminalIds, purchase: a.purchase.status === 'verified' ? { ...a.purchase, status: 'draft' } : a.purchase }
+  })
   // 두 터미널을 쓰는 항공사는 터미널마다 구역이 다르다
-  const isAuto = (id: string) => id.startsWith('ICN.checkin.')
   const written = new Set(old.counters.filter(c => !isAuto(c.id) && c.use !== 'purchase').map(c => `${c.airlineId} ${c.terminalId} ${c.zone}`))
   const next = airlines.flatMap(a => a.terminalIds.flatMap(terminalId =>
     summarize(rows.filter(r => r.code === a.code && (r.terminalId === 'CA' ? 'T1' : r.terminalId) === terminalId)).flatMap(s => s.zones).map((zone): Counter => ({
@@ -47,5 +56,5 @@ export function mergeAirlines(old: { airlines: Airline[]; counters: Counter[] },
     })))).filter(c => !written.has(`${c.airlineId} ${c.terminalId} ${c.zone}`))
   const { list, added, changed, removed } = mergeChecked(old.counters, next, isAuto, ['description'])
   const known = new Set(airlines.map(a => a.code))
-  return { airlines, counters: list, added, changed, removed, unknown: [...seen.values()].filter(s => !known.has(s.code)).map(s => `${s.code} ${s.airline}`) }
+  return { airlines, counters: list, moved, added, changed, removed, unknown: [...seen.values()].filter(s => !known.has(s.code)).map(s => `${s.code} ${s.airline}`) }
 }

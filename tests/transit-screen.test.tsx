@@ -113,3 +113,9 @@ test.each([['JP', '예: 난바, 교토', '예: 환전, KE, 12, 난바'], ['KR', 
   renderApp('/transit', { content: there }); expect(await screen.findByPlaceholderText(transit)).toBeTruthy(); cleanup()
   renderApp('/airport', { content: there }); expect(await screen.findByPlaceholderText(home)).toBeTruthy()
 })
+
+test('돌아올 때 서는 곳이 다르면 없는 표를 말하지 않고 공식 노선 안내로 연결한다', async () => {
+  renderApp('/transit/route?id=r2', { detail: { ...detail, routes: detail.routes.map(r => r.id === 'r2' ? { ...r, reverse: 'separate' as const } : r) } })
+  expect(await screen.findByText(/공항으로 돌아올 때는 서는 곳이 다릅니다/)).toBeTruthy(); expect(screen.queryByText(/표를 따로 보세요/)).toBeNull()
+  expect(screen.getByRole('link', { name: /공항 방향 정류장/ }).getAttribute('href')).toBe('https://example.com/bus')
+})

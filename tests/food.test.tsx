@@ -74,3 +74,22 @@ test('조사한 음식점이 없는 구역은 없다고 하지 않고 확인 중
   await user.click(await screen.findByRole('radio', { name: '출국 심사 후' }))
   expect(await screen.findByText('확인 중')).toBeTruthy(); expect(screen.queryByText(/조건을 줄여/)).toBeNull()
 })
+
+test('찾기에서 보안구역 음식점을 누르면 그 음식점이 보이는 상태로 열린다', async () => {
+  renderApp('/food?area=airside')
+  expect(await screen.findByRole('heading', { name: '탑승구 카페' })).toBeTruthy(); expect(screen.queryByRole('heading', { name: '낮 우동' })).toBeNull()
+})
+test('국내선 구역의 음식점도 고를 수 있고, 없는 구역은 고르는 칸에 나오지 않는다', async () => {
+  const facilities = detail.facilities.map(f => f.id === 'food3' ? { ...f, area: 'domestic' as const } : f)
+  renderApp('/food?area=domestic', { detail: { ...detail, facilities } })
+  expect(await screen.findByRole('heading', { name: '채식 식당' })).toBeTruthy(); expect(screen.queryByRole('radio', { name: /로비로 나오기 전/ })).toBeNull()
+})
+const cafe = { ...detail.facilities.find(f => f.id === 'conv1')!, id: 'cafe1', category: 'cafe' as const, name: '로비 카페' }
+test('음식 정보가 없는 카페도 카페·디저트로 거르면 나온다', async () => {
+  expect(filterFood([...items, cafe], { ...all, kinds: ['cafe'] }, NOON, 'Asia/Tokyo').map(f => f.id)).toEqual(['cafe1'])
+  expect(filterFood([cafe], { ...all, kinds: ['korean'] }, NOON, 'Asia/Tokyo')).toEqual([])
+  const { user } = renderApp('/food', { detail: { ...detail, facilities: [...detail.facilities, cafe] } })
+  await user.click(await screen.findByRole('button', { name: /음식 종류와 조건/ }))
+  await user.click(screen.getByRole('checkbox', { name: '카페·디저트' }))
+  expect(screen.getByRole('heading', { name: '로비 카페' })).toBeTruthy(); expect(screen.queryByText(/조건에 맞는 음식점이 없습니다/)).toBeNull()
+})

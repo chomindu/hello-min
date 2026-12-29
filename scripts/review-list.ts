@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { directionText, doorDirections, SIDES } from '../packages/core/src/directions.ts'
-import { CATEGORIES, SERVICE_LABELS, SITUATIONS } from '../packages/core/src/schema.ts'
+import { AREA_LABELS, CATEGORIES, FOOD_KINDS, SERVICE_LABELS, SITUATIONS } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Area, Checked, Content, Country } from '../packages/core/src/schema.ts'
 import { buildData, readAll } from './build-data.ts'
 
@@ -11,13 +11,55 @@ const table = (head: string[], rows: (string | undefined)[][]) => [
   `| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map(r => `| ${r.map(cell).join(' | ')} |`), ''].join('\n')
 const isDraft = (x: Checked) => x.status === 'draft'
 const section = (title: string, head: string[], rows: (string | undefined)[][]) => rows.length ? `## ${title}\n\n${table([...head, '출처', '확인'], rows)}` : ''
+const PLACE = ['terminalId', 'floor', 'description', 'area', 'door', 'nearExit']
 const HELP = '출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.'
+
+/** 고르는 값을 말로 푼다. 항목 이름마다 뜻이 다르다. */
+const VALUES: Record<string, Record<string, string>> = {
+  kinds: FOOD_KINDS, diet: { vegetarian: '채식', halal: '할랄' }, korean: { staff: '직원', interpreter: '통역기·전화 통역', none: '안 됨', unknown: '확인 중' },
+  kind: { airport: '공항 종합 안내소', tourism: '관광 안내소', transit: '교통 안내소', airline: '항공사 안내', rail: '철도', metro: '지하철', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배', prepaid: '충전식', mobile: '휴대폰', contactless: '신용카드 터치', pass: '정기·관광권' },
+  reservation: { required: '예약해야 탈 수 있음', optional: '예약할 수 있음', none: '예약 없이 탐', unknown: '확인 중' }, reverse: { same: '반대 순서', separate: '서는 곳이 다름', unknown: '확인 중' },
+  carrier: { full: '일반 항공사', lowcost: '저비용 항공사' }, method: { airport: '공항에서 구매', agent: '대행사 카운터', none: '공항에서 팔지 않음', unknown: '확인 중' }, use: { purchase: '구매', checkin: '체크인', both: '구매·체크인' },
+  flights: { international: '국제선', domestic: '국내선', both: '국제선·국내선' }, flow: { outbound: '가기 전', return: '돌아올 때' }, when: { month: '한 달 전', week: '일주일 전', days3: '3일 전', day: '하루 전', airport: '공항에서' },
+  level: { required: '필수', conditional: '일부만', optional: '선택' }, sector: { government: '정부', private: '민간' }, available: { now: '신청 가능', notyet: '아직 시작 안 함' }, cost: { free: '무료', paid: '유료', unknown: '확인 중' },
+  ...Object.fromEntries(['iphone', 'android', 'possible'].map(k => [k, { yes: '됨', no: '안 됨', unknown: '확인 중' }])),
+}
+const LABELS: Record<string, string> = {
+  nameLocal: '현지 이름', nameEn: '영문 이름', kinds: '음식 종류', dishes: '메뉴 예', lastOrder: '마지막 주문', takeout: '포장', diet: '채식·할랄', officialUrl: '공식 안내', siteUrl: '공식 사이트', phone: '전화', topics: '안내 내용', korean: '한국어', kind: '종류',
+  desk: '안내소', food: '음식', caution: '주의', ticketPlace: '표 사는 곳', cards: '쓸 수 있는 카드', reservation: '예약', interval: '간격', number: '번호', operator: '운영', reverse: '돌아올 때', services: '열차·버스 종류', buildingExit: '건물 출구',
+  formerly: '옛 이름', alliance: '동맹', carrier: '구분', agentName: '대행사', zone: '구역', deadline: '마감', fee: '수수료', payment: '결제', floor: '층', suffixes: '붙는 글자', flights: '항공편', officialMinutes: '걸리는 시간(분)',
+  situation: '상황', need: '필요한 것', links: '링크', link: '링크', compare: '비교', columns: '항목', rows: '내용', flow: '언제 쓰는지', when: '시기', level: '필요한 정도', online: '온라인 신청', sector: '기관', available: '신청', opens: '신청 시작', needs: '필요한 것', cost: '비용', duration: '걸리는 시간', result: '받는 것', fallback: '안 될 때',
+  works: '쓸 수 있는 곳', notWorks: '쓸 수 없는 곳', goodFor: '맞는 사람', buy: '사기', who: '대상', where: '곳', upfront: '처음 내는 돈', usable: '쓸 수 있는 금액', deposit: '보증금', charge: '충전', limits: '한도', iphone: '아이폰', android: '안드로이드', note: '알림',
+  ride: '타는 방법', rail: '철도', bus: '버스', transfer: '갈아타기', extraTicket: '따로 사는 표', sharing: '함께 쓰기', child: '어린이', expiry: '유효기간', refund: '환불', possible: '가능한지', problems: '문제가 생기면', steps: '순서',
+}
+const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase']
+function words(v: unknown, key = ''): string {
+  if (Array.isArray(v)) return v.map(x => words(x, key)).filter(Boolean).join(', ')
+  if (v && typeof v === 'object') return extra(v, key === 'services' ? [] : ['nameKo'], '; ')
+  return typeof v === 'boolean' ? (v ? '가능' : '안 됨') : VALUES[key]?.[String(v)] ?? String(v ?? '')
+}
+/** 표의 다른 칸에 없는 내용을 모두 적는다. 여기에 안 나온 글이 확인됨으로 공개되는 일을 막는다. */
+function extra(x: object, shown: string[] = [], by = ' / '): string {
+  return Object.entries(x).filter(([k]) => !META.includes(k) && !shown.includes(k)).map(([k, v]) => [LABELS[k], words(v, k)]).filter(([, text]) => text).map(([label, text]) => label ? `${label}: ${text}` : text).join(by)
+}
+type Route = AirportDetail['routes'][number]
+function stopsText(r: Route): string {
+  const fares = new Set(r.stops.slice(1).filter(s => !s.terminalId).map(s => s.fare)), [fare] = fares
+  const one = fares.size === 1 && fare
+  const list = r.stops.map(s => {
+    const times = r.services.flatMap(v => s.minutes?.[v.id] === undefined ? [] : [`${r.services.length > 1 ? `${v.name} ` : ''}${s.minutes[v.id]}분`])
+    const only = r.services.length > 1 && s.serves.length < r.services.length && `${r.services.filter(v => s.serves.includes(v.id)).map(v => v.name).join('·')}만 섬`
+    return [`${s.nameKo}(${s.nameLocal})`, s.number, only, ...times, s.fare !== one && s.fare, s.transfers.length > 0 && `갈아타기 ${s.transfers.join(', ')}`].filter(Boolean).join(' ')
+  }).join(' → ')
+  return [one && `어디서 내려도 ${one}.`, list].filter(Boolean).join(' ')
+}
 
 export function reviewAirport(d: AirportDetail, name: string): string {
   const terminal = (id: string) => d.terminals.find(t => t.id === id)?.name ?? id
   const exit = (id: string) => d.terminals.flatMap(t => t.exits).find(e => e.id === id)?.name ?? id
-  const where = (x: { terminalId: string; floor?: string; description?: string; area: Area; door?: number }) => [terminal(x.terminalId), x.floor, x.description, x.door && `${x.door}번 출입구`, { public: '', airside: '출국 심사 후', arrival: '로비로 나오기 전', domestic: '국내선 보안구역' }[x.area]].filter(Boolean).join(', ')
+  const where = (x: { terminalId: string; floor?: string; description?: string; area: Area; door?: number }) => [terminal(x.terminalId), x.floor, x.description, x.door && `${x.door}번 출입구`, x.area !== 'public' && AREA_LABELS[x.area]].filter(Boolean).join(', ')
   const hours = (h: AirportDetail['facilities'][number]['hours']) => ({ always: () => '24시간', daily: () => h.type === 'daily' ? `${h.open}–${h.close}` : '', text: () => h.type === 'text' ? h.text : '', unknown: () => '시간 확인 중' })[h.type]()
+  const times = (x: { first?: string; last?: string }) => [x.first && `첫차 ${x.first}`, x.last && `막차 ${x.last}`].filter(Boolean).join(', ')
   const boardings = d.routes.flatMap(r => r.boardings)
   const targets = [...d.facilities, ...d.counters, ...boardings]
   // 출입구 번호로 계산한 방향은 배치도 표 하나만 확인하면 된다
@@ -34,12 +76,12 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     '## 아직 위치를 찾지 못한 것', '', ...missing, ...(d.gates.length ? [] : ['- 탑승구 구역 전체']), ...(d.counters.length ? [] : ['- 항공사 카운터 전체']), '',
     section('출입구 배치도', ['터미널', '입국장 출구', '바로 앞 출입구 번호', '작은 번호가 있는 쪽'], maps.filter(m => isDraft(m.map)).flatMap(({ t, map }) =>
       Object.entries(map.spans).map(([id, [low, high]]) => [t.name, exit(id), `${low}–${high}`, SIDES[map.lowSide], source(map), '☐']))),
-    ...CATEGORIES.map(c => section(c.label, ['이름', '위치', '시간', '방향'], d.facilities.filter(f => f.category === c.id && isDraft(f)).map(f => [f.name, where(f), hours(f.hours), direction(f.id), source(f), '☐']))),
-    section('대중교통 노선', ['노선', '방향', '첫차–막차', '서는 곳', '타는 곳'], d.routes.filter(isDraft).map(r => [r.name, r.toward, [r.first, r.last].filter(Boolean).join('–'),
-      r.stops.map(s => [s.nameKo, Object.values(s.minutes ?? {})[0] && `${Object.values(s.minutes ?? {})[0]}분`, s.fare].filter(Boolean).join(' ')).join(' → '), r.boardings.map(b => [terminal(b.terminalId), b.floor, b.platform, b.first && `첫차 ${b.first}`, b.last && `막차 ${b.last}`].filter(Boolean).join(' ')).join(' / '), source(r), '☐'])),
-    section('항공사와 터미널', ['항공사', '코드', '터미널', '구매'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), a.purchase.method === 'unknown' ? '확인 중' : a.purchase.method, source(a.purchase), '☐'])),
-    section('항공사 카운터', ['항공사', '위치', '용도'], d.counters.filter(isDraft).map(c => [c.airlineId, where(c), c.use, source(c), '☐'])),
-    section('탑승구', ['구역', '번호'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, source(g), '☐'])),
+    ...CATEGORIES.map(c => section(c.label, ['이름', '위치', '시간', '방향', '그 밖의 내용'], d.facilities.filter(f => f.category === c.id && isDraft(f)).map(f => [f.name, where(f), hours(f.hours), direction(f.id), extra(f, [...PLACE, 'name', 'hours']), source(f), '☐']))),
+    section('대중교통 노선', ['노선', '방향', '첫차–막차', '서는 곳', '그 밖의 내용'], d.routes.filter(isDraft).map(r => [r.name, r.toward, times(r), stopsText(r), extra(r, ['name', 'toward', 'first', 'last', 'stops', 'boardings', 'services'], ' / '), source(r), '☐'])),
+    section('대중교통 타는 곳', ['노선', '타는 곳', '첫차–막차', '방향'], d.routes.flatMap(r => r.boardings.filter(isDraft).map(b => [[r.name, r.number].filter(Boolean).join(' '), [where(b), b.buildingExit, b.platform].filter(Boolean).join(', '), times(b), direction(b.id), source(b), '☐']))),
+    section('항공사와 터미널', ['항공사', '코드', '터미널', '구매', '그 밖의 내용'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), [VALUES.method[a.purchase.method], a.purchase.agentName].filter(Boolean).join(': '), extra(a, ['nameKo', 'code', 'terminalIds']), source(a.purchase), '☐'])),
+    section('항공사 카운터', ['항공사', '위치', '용도', '시간', '그 밖의 내용'], d.counters.filter(isDraft).map(c => [d.airlines.find(a => a.id === c.airlineId)?.nameKo ?? c.airlineId, where(c), VALUES.use[c.use], hours(c.hours), extra(c, [...PLACE, 'airlineId', 'use', 'hours']), source(c), '☐'])),
+    section('탑승구', ['구역', '번호', '가는 방법', '그 밖의 내용'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, g.steps.map((s, i) => [`${i + 1}) ${s.text}`, s.shuttle && '[셔틀 이용]', s.noReturn && '[되돌아올 수 없음]'].filter(Boolean).join(' ')).join(' '), extra(g, ['terminalId', 'concourse', 'from', 'to', 'steps']), source(g), '☐'])),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }
 
@@ -62,10 +104,10 @@ export function reviewCountry(c: Content, id: Country['id'] | null): string {
   return [
     `# ${c.countries.find(k => k.id === id)?.name ?? '나라 공통'} 안내 확인 목록`, '', `초안 ${guides.length + prep.length + carry.length + cards.length}개, 확인 중 ${unverified.length}개`, '', HELP, '',
     ...(unverified.length ? ['## 원문을 확인하지 못한 것', '', ...unverified.map(x => `- ${'nameKo' in x ? x.nameKo : 'title' in x ? x.title : x.name}`), ''] : []),
-    ...Object.entries(SECTIONS).map(([key, title]) => section(title, ['제목', '순서', '주의'], guides.filter(g => g.section === key).map(g => [g.title, g.steps.map((s, i) => `${i + 1}) ${s}`).join(' '), g.cautions.join(' / '), source(g), '☐']))),
-    section('준비 목록', ['제목', '대상', '내용', '온라인'], prep.map(p => [p.title, p.who, p.how, p.online ? { now: '가능', notyet: '아직 시작 안 함' }[p.online.available] : '—', source(p), '☐'])),
+    ...Object.entries(SECTIONS).map(([key, title]) => section(title, ['제목', '순서', '주의', '그 밖의 내용'], guides.filter(g => g.section === key).map(g => [g.title, g.steps.map((s, i) => `${i + 1}) ${s}`).join(' '), g.cautions.join(' / '), extra(g, ['title', 'steps', 'cautions']), source(g), '☐']))),
+    section('준비 목록', ['제목', '대상', '내용', '그 밖의 내용'], prep.map(p => [p.title, p.who, p.how, extra(p, ['title', 'who', 'how']), source(p), '☐'])),
     section('반입 물건', ['물건', '기내', '위탁', '규정'], carry.map(x => [x.name, BAG[x.cabin], BAG[x.checkedBag], x.rule, source(x), '☐'])),
-    section('교통카드', ['카드', '처음 내는 돈', '보증금', '환불'], cards.map(k => [k.nameKo, k.buy.upfront, k.buy.deposit, [k.refund.fee, k.refund.note].filter(Boolean).join(' / '), source(k), '☐'])),
+    section('교통카드', ['카드', '내용'], cards.map(k => [k.nameKo, extra(k, ['nameKo']), source(k), '☐'])),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }
 

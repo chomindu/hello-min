@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import type { Stop } from '@guide/core/schema'
 import { stopsFor, timedFrom } from '@guide/core/transit'
-import { Card, Choices, Heading, LinkTo, LocalText, localLang, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Choices, ExternalLink, Heading, LinkTo, LocalText, localLang, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useSelection } from '../state/selection.tsx'
 import { color, space, TOUCH } from '../theme.tsx'
 import { minutesText, RouteCard } from './Transit.tsx'
 
-const REVERSE = { same: '공항으로 돌아올 때는 반대 순서입니다.', separate: '공항으로 돌아올 때는 서는 곳이 다릅니다. 공항 방향 표를 따로 보세요.', unknown: '공항으로 돌아올 때의 순서는 확인 중입니다.' }
+const REVERSE = { same: '공항으로 돌아올 때는 반대 순서입니다.', separate: '공항으로 돌아올 때는 서는 곳이 다릅니다. 이 표를 거꾸로 보지 말고 공식 노선 안내에서 확인하세요.', unknown: '공항으로 돌아올 때의 순서는 확인 중입니다.' }
 
 export function RouteStops() {
   const id = usePlatform().useRoute().params.id
@@ -34,6 +34,7 @@ export function RouteStops() {
         </Card>
         {from && from !== terminal.id ? <Txt>{`걸리는 시간은 ${detail.terminals.find(t => t.id === from)?.name}에서 떠날 때 기준입니다.`}</Txt> : null}
         <Txt>{REVERSE[route.reverse]}</Txt>
+        {route.reverse === 'separate' ? <ExternalLink url={route.officialUrl}>공항 방향 정류장 확인</ExternalLink> : null}
       </> : <Notice>정류장 순서를 확인하지 못했습니다. 위의 공식 노선 안내에서 확인하세요.</Notice>}
       <LinkTo to="/transit">다른 노선 보기</LinkTo>
     </Page>

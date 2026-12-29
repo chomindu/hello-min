@@ -1,4 +1,5 @@
 import { doorDirections } from '../packages/core/src/directions.ts'
+import { buildData, readAll } from '../scripts/build-data.ts'
 import { reviewAirport, reviewAirports, reviewCountry, reviewPhrases } from '../scripts/review-list.ts'
 import { content, detail } from './fixtures/content.ts'
 
@@ -48,4 +49,29 @@ test('출입구 번호로 계산한 방향은 줄마다 세지 않고 배치도 
   expect(md).toMatch(/초안 2개/)
   expect(md).toMatch(/## 출입구 배치도[\s\S]*\| 제1터미널 \| 북쪽 출구 \| 1–2 \| 왼쪽 \|/)
   expect(md).toMatch(/시험은행 환전소 \| .*9번 출입구.* \| 배치도로 계산 \|/)
+})
+
+/** 화면에 글로 나오는 값만 모은다. 번호와 고르는 값은 뺀다. */
+const HIDDEN = new Set(['id', 'status', 'checkedAt', 'sourceUrl', 'countryId', 'category', 'terminalId', 'terminalIds', 'area', 'kind', 'kinds', 'serves', 'cards', 'reverse', 'reservation', 'section', 'topic', 'flow', 'when', 'level', 'sector', 'available',
+  'cost', 'side', 'exitId', 'nearExit', 'targetId', 'type', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'diet', 'korean', 'airlineId', 'use', 'method', 'carrier', 'flights', 'goodFor', 'iphone', 'android', 'possible', 'cabin', 'checkedBag', 'services', 'aliases', 'boardings'])
+const texts = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(texts) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => HIDDEN.has(k) ? [] : texts(x)) : []
+const real = buildData(readAll(), 'preview')
+const plain = (t: string) => t.replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|')
+test.each(real.details.map(d => [d.airportId, d] as const))('%s: 확인하면 공개될 글이 확인 목록에 모두 있다', (id, d) => {
+  const md = reviewAirport(d, id)
+  const items = [...d.facilities, ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
+  expect(items.length).toBeGreaterThan(0)
+  expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
+})
+test.each(['KR', 'JP', 'HK', null] as const)('나라 %s: 확인하면 공개될 글이 확인 목록에 모두 있다', id => {
+  const md = reviewCountry(real.content, id), { guides, prep, carry, cards } = real.content
+  const items = [...guides, ...prep, ...carry, ...cards].filter(x => x.countryId === id && x.status === 'draft')
+  expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
+})
+test('고르는 값도 말로 풀어서 보여준다', () => {
+  const [route] = detail.routes
+  const facilities = [{ ...detail.facilities.find(f => f.id === 'food1')!, ...draft }, { ...detail.facilities.find(f => f.id === 'info1')!, ...draft }]
+  const gates = [{ ...detail.gates[0], ...draft }]
+  const md = reviewAirport({ ...detail, facilities, gates, routes: [{ ...route, ...draft, caution: '심야 할증 20%', boardings: route.boardings.map(b => ({ ...b, ...draft, description: '기둥 옆' })) }] }, '테스트공항')
+  for (const text of ['일식', '포장', '마지막 주문', '통역기', '예약 없이 탐', '반대 순서', '심야 할증 20%', '셔틀', '되돌아올 수 없음', '국제선·국내선', '기둥 옆', '급행']) expect(md, text).toContain(text)
 })

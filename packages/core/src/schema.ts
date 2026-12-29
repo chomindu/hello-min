@@ -57,10 +57,13 @@ export const HoursSchema = z.discriminatedUnion('type', [
 /** public: 누구나, airside: 출국 심사 후, arrival: 입국해서 로비로 나오기 전, domestic: 국내선 보안검색 후 */
 export const AREAS = ['public', 'airside', 'arrival', 'domestic'] as const
 export type Area = (typeof AREAS)[number]
+export const AREA_LABELS: Record<Area, string> = { public: '지금 갈 수 있는 곳', airside: '출국 심사 후', arrival: '로비로 나오기 전', domestic: '국내선 보안검색 후' }
 const place = {
   terminalId: id, floor: z.string().optional(), description: z.string().optional(), area: z.enum(AREAS),
   /** 바로 앞 건물 출입구의 번호. 터미널의 doorMap과 함께 방향을 계산하는 데 쓴다. */
   door: z.number().int().positive().optional(),
+  /** 출입구 번호 없이 "이 출구 부근"이라고만 알려진 곳의 출구. 그 출구에서는 방향을 말하지 않는다. */
+  nearExit: id.optional(),
 }
 const link = z.strictObject({ label: z.string(), url: https })
 const strings = z.array(z.string().min(1))

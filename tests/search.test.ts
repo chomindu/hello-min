@@ -48,3 +48,10 @@ test('결과 개수를 정할 수 있다', () => {
   const many = withFacilities(Array.from({ length: 30 }, (_, i) => repeat(`가게${i}`, 'shop', 1)[0]))
   expect(searchDetail(many, '가게')).toHaveLength(20); expect(searchDetail(many, '가게', { limit: Infinity })).toHaveLength(30)
 })
+
+test('보안구역 음식점은 그 구역이 열린 화면으로 연결하고, 로비의 같은 가게와 묶지 않는다', () => {
+  const food = detail.facilities.find(f => f.id === 'food1')!
+  const both = withFacilities([{ ...food, id: 'lobby', name: '두곳식당' }, { ...food, id: 'inside', name: '두곳식당', area: 'airside' }, { ...food, id: 'far', name: '두곳식당', area: 'airside', terminalId: 'T2' }])
+  expect(searchDetail(both, '두곳식당', { terminalId: 'T1' }).map(h => [h.label, h.to])).toEqual([
+    ['두곳식당', '/food'], ['두곳식당 (출국 심사 후)', '/food?area=airside'], ['두곳식당 (제2터미널, 출국 심사 후)', '/food?terminal=T2&area=airside']])
+})

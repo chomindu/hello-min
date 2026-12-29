@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process'
 import { FacilitySchema } from '../packages/core/src/schema.ts'
-import type { Facility } from '../packages/core/src/schema.ts'
+import type { Airline, Counter, Facility } from '../packages/core/src/schema.ts'
 import { fetchAll } from '../scripts/icn/api.ts'
+import { applyImport } from '../scripts/icn/apply.ts'
 import { mergeAirlines, summarize, toDeparture } from '../scripts/icn/departures.ts'
 import { carryMenus, mergeFacilities, tooFew, toFacility } from '../scripts/icn/facilities.ts'
 import { detail } from './fixtures/content.ts'
@@ -25,9 +26,12 @@ test('위치 글에서 층, 구역, 출입구를 나누고 되풀이되는 말�
   expect(() => FacilitySchema.parse(f)).not.toThrow()
 })
 test('전화번호가 있으면 위치 뒤에 적는다', () => expect(one({ tel: '032-000-0000' }).description).toBe('4번 출입구 부근. 전화 032-000-0000'))
-test.each([['제1여객터미널 1층 일반지역 13-14번 출입구 사이', 'P01', 13], ['제1여객터미널 1층 일반지역 2번,3번 출입구 사이', 'P01', 2], ['제1여객터미널 1층 서편 F 입국장 부근', 'P01', 13],
-  ['제1여객터미널 1층 일반지역 B입국장 부근', 'P01', 3], ['제2여객터미널 1층 일반지역 B 입국장 부근', 'P03', 7], ['제1여객터미널 1층 일반지역 중앙', 'P01', undefined]])('%s → 출입구 %s %s', (lcnm, terminalid, door) =>
+test.each([['제1여객터미널 1층 일반지역 13-14번 출입구 사이', 'P01', 13], ['제1여객터미널 1층 일반지역 2번,3번 출입구 사이', 'P01', 2], ['제1여객터미널 1층 일반지역 중앙', 'P01', undefined]])('%s → 출입구 %s %s', (lcnm, terminalid, door) =>
   expect(one({ lcnm, terminalid }).door).toBe(door))
+test.each([['제1여객터미널 1층 서편 F 입국장 부근', 'P01', 'T1F'], ['제1여객터미널 1층 일반지역 B입국장 부근', 'P01', 'T1B'], ['제2여객터미널 1층 일반지역 B 입국장 부근', 'P03', 'T2B'],
+  ['제2여객터미널 1층 일반지역 C 입국장 부근', 'P03', undefined], ['제1여객터미널 1층 일반지역 4번 출입구, B입국장 부근', 'P01', undefined]])('%s: 출입구 번호를 짐작하지 않고 가까운 출구 %s %s만 적는다', (lcnm, terminalid, nearExit) => {
+  const f = one({ lcnm, terminalid }); expect(f.nearExit).toBe(nearExit); expect(f.door).toBe(/4번/.test(lcnm) ? 4 : undefined)
+})
 test('3층 출입구 번호는 door로 옮기지 않는다', () => expect(one({ lcnm: '제1여객터미널 3층 일반지역 11번 출입구 부근', floorinfo: '3F' })).not.toHaveProperty('door'))
 test.each([['P01', 'T1'], ['G02', 'T1'], ['P03', 'T2'], ['G03', 'T2'], ['G01', 'CA'], ['P02', 'CA']])('건물 %s → %s', (terminalid, id) => expect(one({ terminalid, lcnm: '중앙' }).terminalId).toBe(id))
 test('교통센터는 건물 이름을 남기고 출입구 번호를 옮기지 않는다', () => {
@@ -76,14 +80,14 @@ test('자동으로 받은 것이 전보다 절반 아래로 줄면 쓰지 않는
 
 const menuShop = (patch: Partial<Facility>): Facility => ({ ...same, id: 'ICN.menu.7', name: '시험 분식', category: 'food', food: { nameLocal: '시험 분식', kinds: ['light'], dishes: ['시험 떡볶이'] }, ...patch })
 const fromApi = (patch: Partial<Facility> = {}): Facility => ({ ...menuShop({}), id: 'ICN.7', name: '시험분식(동편)', food: { nameLocal: 'Test Snack', kinds: [], dishes: [] }, ...patch })
-test('시설 자료를 받으면 메뉴 파일의 가게는 빠지고 메뉴와 종류만 옮긴다', () => {
+test('시설 자료를 받으면 짝이 맞는 메뉴 파일의 가게는 빠지고 메뉴와 종류만 옮긴다', () => {
   const out = carryMenus([menuShop({}), { ...same, id: 'ICN.rental.sk' }], [fromApi(), same])
   expect(out.next).toEqual([fromApi({ food: { nameLocal: 'Test Snack', kinds: ['light'], dishes: ['시험 떡볶이'] } }), same])
   expect(out.old.map(f => f.id)).toEqual(['ICN.rental.sk']); expect(out.unmatched).toEqual([])
 })
-test('층이나 구역이 다른 가게에는 메뉴를 옮기지 않고 알려준다', () => {
+test('짝이 없는 메뉴 파일의 가게는 메뉴를 옮기지 않고 그대로 두며 알려준다', () => {
   const out = carryMenus([menuShop({ floor: '3층' })], [fromApi()])
-  expect(out.next).toEqual([fromApi()]); expect(out.unmatched).toEqual(['T1 3층 시험 분식'])
+  expect(out.next).toEqual([fromApi()]); expect(out.old).toEqual([menuShop({ floor: '3층' })]); expect(out.unmatched).toEqual(['T1 3층 시험 분식'])
 })
 test('다시 받아도 전에 옮긴 메뉴가 남는다', () => {
   const before = fromApi({ food: { nameLocal: 'Test Snack', kinds: ['light'], dishes: ['시험 떡볶이'] } })
@@ -132,7 +136,7 @@ test('아는 항공사에만 터미널과 카운터를 넣고, 모르는 항공�
   const manual = { ...detail.counters[0], id: 'ICN.manual', airlineId: ke.id }
   const old = { airlines: [{ ...ke, terminalIds: ['T1'] }], counters: [manual, { ...manual, id: `ICN.checkin.${ke.code}.T1.Z`, use: 'checkin' as const }] }
   const out = mergeAirlines(old, [dep(ke.code, 'T2', 'B01-B09'), dep('QQ', 'T1', 'A01')], today)
-  expect(out.airlines).toEqual([{ ...ke, terminalIds: ['T2'] }]); expect(out.unknown).toEqual(['QQ QQ항공'])
+  expect(out.airlines).toEqual([{ ...ke, terminalIds: ['T2'], purchase: { ...ke.purchase, status: 'draft' } }]); expect(out.unknown).toEqual(['QQ QQ항공'])
   expect(out.counters).toEqual([manual, { id: `ICN.checkin.${ke.code}.T2.B`, airlineId: ke.id, use: 'checkin', terminalId: 'T2', floor: '3층', area: 'public', zone: 'B', hours: { type: 'unknown' },
     description: '2026-12-29부터 7일 동안 쓴 구역', status: 'draft', sourceUrl: 'https://www.data.go.kr/data/15140153/openapi.do', checkedAt: today }])
 })
@@ -151,3 +155,38 @@ test('인증키가 없으면 신청 방법을 알려주고 끝난다', () => {
   const run = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/icn/import.ts'], { env, encoding: 'utf8' })
   expect(run.status).toBe(1); expect(run.stdout + run.stderr).toMatch(/15095064[\s\S]*15140153[\s\S]*\.env\.local/)
 }, 20_000)
+
+const shops = (n: number) => Array.from({ length: n }, (_, i) => menuShop({ id: `ICN.menu.${i}`, name: `가게${i}` }))
+const shopRow = (i: number, patch = {}) => row({ sn: String(100 + i), facilitynm: `가게${i}`, scategorynm: '분식', ...patch })
+const [korean] = detail.airlines
+const carrier: Airline = { ...korean, terminalIds: ['T1'] }
+const flight = (code: string, terminalId: string, chkinRange: string) => ({ flightId: `${code}123`, airline: `${code}항공`, codeshare: 'Master', terminalId, chkinRange, typeOfFlight: 'I' })
+const week = (...day: Record<string, string>[]) => Array.from({ length: 7 }, () => day)
+const run = ({ rows = Array.from({ length: 10 }, (_, i) => shopRow(i)), days = week(flight(korean.code, 'P01', 'A01-A05')), facilities = shops(10), airlines = [carrier], counters = [] as Counter[] } = {}) =>
+  applyImport({ ko: rows, en: [], days }, { facilities, air: { airlines, counters } }, today)
+const said = (out: ReturnType<typeof run>, title: string) => out.report.find(([t]) => t.includes(title))![1]
+
+test('메뉴 파일로 넣은 음식점까지 세어, 받은 음식점이 절반 아래면 쓰지 않는다', () => {
+  expect(() => run({ rows: [shopRow(0)] })).toThrow(/음식점.*10곳.*1곳/)
+  expect(run({ rows: Array.from({ length: 6 }, (_, i) => shopRow(i)) }).facilities.filter(f => f.food)).toHaveLength(10)
+})
+test('분류 항목의 이름이 달라 음식점을 못 읽으면 쓰지 않고 이유를 보여준다', () =>
+  expect(() => run({ rows: [row(), ...Array.from({ length: 10 }, (_, i) => shopRow(i, { scategorynm: '' }))] })).toThrow(/음식점.*0곳[\s\S]*가게0/))
+test('출발편이 하나도 없는 날이 있으면 쓰지 않는다', () => expect(() => run({ days: [...week(flight(korean.code, 'P01', 'A01')).slice(1), []] })).toThrow(/출발편이 없는 날/))
+test('카운터가 전보다 절반 아래로 줄면 쓰지 않는다', () => {
+  const counters = run({ days: week(flight(korean.code, 'P01', 'A01-D05')) }).air.counters
+  expect(counters).toHaveLength(4)
+  expect(() => run({ counters })).toThrow(/카운터.*4곳.*1곳/)
+})
+test('확인 표시가 풀리거나 사라진 것을 따로 알려준다', () => {
+  const facilities = shops(10).map((f, i) => i === 3 ? { ...f, status: 'verified' as const } : f)
+  const out = run({ facilities, airlines: [{ ...carrier, terminalIds: ['T2'] }] })
+  expect(said(out, '다시 확인')).toEqual([expect.stringContaining('가게3'), expect.stringContaining(korean.nameKo)])
+  expect(said(run(), '다시 확인')).toEqual([])
+})
+test('확인된 항공사의 터미널이 바뀌면 초안으로 돌아가고 바뀐 목록에 나온다', () => {
+  const out = mergeAirlines({ airlines: [carrier], counters: [] }, [dep(korean.code, 'T2', 'B01')], today)
+  expect(out.airlines[0]).toMatchObject({ terminalIds: ['T2'], purchase: { status: 'draft' } }); expect(out.moved).toEqual([`${korean.nameKo}: T1 → T2`])
+  const same = mergeAirlines({ airlines: [carrier], counters: [] }, [dep(korean.code, 'T1', 'B01')], today)
+  expect(same.airlines[0].purchase.status).toBe('verified'); expect(same.moved).toEqual([])
+})

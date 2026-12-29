@@ -10,15 +10,15 @@ export function directionText(d: Direction): string {
   return [`출구에서 ${SIDES[d.side]}`, d.floorMove, d.distanceM && `약 ${d.distanceM}m`].filter(Boolean).join(', ')
 }
 
-type Place = Checked & { id: string; terminalId: string; floor?: string; area: Area; door?: number }
+type Place = Checked & { id: string; terminalId: string; floor?: string; area: Area; door?: number; nearExit?: string }
 const known = (x: Checked) => x.status === 'verified' || x.status === 'draft'
 
-/** 출입구 번호 순서로 왼쪽, 정면, 오른쪽을 정한다. 출구와 같은 층의 누구나 가는 곳만 계산하고, 거리는 만들지 않는다. */
+/** 출입구 번호 순서로 왼쪽, 정면, 오른쪽을 정한다. 출구와 같은 층의 누구나 가는 곳만 계산하고, 거리는 만들지 않는다. 출구 부근이라고만 알려진 곳은 다른 출구에서 본 왼쪽과 오른쪽만 정한다. */
 export function doorDirections(terminals: Terminal[], places: Place[]): Direction[] {
   return terminals.flatMap(({ id, exits, doorMap }) => !doorMap || !known(doorMap) ? [] : places.flatMap(p => {
-    const { door } = p
+    const door = p.door ?? doorMap.spans[p.nearExit ?? '']?.[0]
     if (p.terminalId !== id || door === undefined || p.area !== 'public' || !known(p)) return []
-    return exits.filter(e => doorMap.spans[e.id] && e.floor === p.floor).map(e => {
+    return exits.filter(e => doorMap.spans[e.id] && e.floor === p.floor && (p.door !== undefined || e.id !== p.nearExit)).map(e => {
       const [low, high] = doorMap.spans[e.id]
       const side = door >= low && door <= high ? 'front' : (door < low) === (doorMap.lowSide === 'left') ? 'left' : 'right'
       const status = doorMap.status === 'verified' && p.status === 'verified' ? 'verified' : 'draft'

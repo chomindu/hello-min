@@ -175,3 +175,10 @@ test('보안구역 약국만 열려 있으면 로비에서 갈 수 있는 곳을
   renderApp('/facility?category=pharmacy', { detail: { ...detail, facilities: [...detail.facilities, inside] }, now: LATE })
   expect(await screen.findByText('로비에는 지금 문 연 약국이 없습니다')).toBeTruthy(); expect(screen.getByRole('heading', { name: '시험의원' })).toBeTruthy()
 })
+
+test('안내소를 모르는 공항에서는 자기 화면으로 다시 보내지 않고 공항 전화를 보여준다', async () => {
+  const noDesk = { ...detail, facilities: detail.facilities.filter(f => f.category !== 'info') }
+  renderApp('/info', { detail: noDesk })
+  expect(await screen.findByText('확인 중')).toBeTruthy(); expect(screen.queryByRole('link', { name: '가까운 안내소 보기' })).toBeNull()
+  expect(screen.getByRole('link', { name: /공항 대표 전화/ })).toBeTruthy()
+})

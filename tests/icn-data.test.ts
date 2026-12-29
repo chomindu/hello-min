@@ -5,7 +5,7 @@ import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
-import { EXIT_DOORS } from '../scripts/icn/facilities.ts'
+import { EXITS } from '../scripts/icn/facilities.ts'
 
 const details = buildData(readAll(), 'preview').details
 const icn = details.find(d => d.airportId === 'ICN')!
@@ -18,10 +18,18 @@ test('터미널과 출구', () => {
   expect(icn.terminals.map(t => [t.id, t.name, t.handlesArrivals, t.exits.length])).toEqual([['T1', '제1여객터미널', true, 6], ['CA', '탑승동', false, 0], ['T2', '제2여객터미널', true, 2]])
   expect(icn.terminals.flatMap(t => t.exits).map(e => [e.id, e.name, e.floor])).toEqual([...'ABCDEF'].map(x => [`T1${x}`, `${x} 입국장`, '1층']).concat([['T2A', 'A 입국장', '1층'], ['T2B', 'B 입국장', '1층']]))
 })
-test('출구 앞 출입구 번호가 자료를 바꾸는 규칙과 같다', () => {
+test('자료를 바꾸는 규칙이 아는 출구가 배치도의 출구와 같다', () => {
   for (const [building, id] of [['P01', 'T1'], ['P03', 'T2']]) {
     const { spans, lowSide } = icn.terminals.find(t => t.id === id)!.doorMap!
-    expect(Object.fromEntries(Object.entries(spans).map(([exit, [low]]) => [exit.slice(2), low]))).toEqual(EXIT_DOORS[building]); expect(lowSide).toBe('left')
+    expect(Object.keys(spans).map(exit => exit.slice(2)).join('')).toBe(EXITS[building]); expect(lowSide).toBe('left')
+  }
+})
+test('입국장 부근이라고만 적힌 가게에는 출입구 번호와 정면을 적지 않는다', () => {
+  const near = icn.facilities.filter(f => /입국장/.test(f.description ?? '') && f.area === 'public')
+  expect(near.length).toBe(11)
+  for (const f of near) {
+    expect(f.door, f.id).toBeUndefined(); expect(f.nearExit, f.id).toMatch(/^T[12][A-F]$/)
+    expect(icn.directions.filter(d => d.targetId === f.id && (d.side === 'front' || d.exitId === f.nearExit)), f.id).toEqual([])
   }
 })
 test('모든 분류에 조사 상태가 있고, 모든 자료에 출처와 확인 날짜가 있다', () => {

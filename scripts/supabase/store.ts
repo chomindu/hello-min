@@ -14,6 +14,8 @@ export function settings(env: Record<string, string | undefined>): { url: string
   const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, SUPABASE_PUBLISHABLE_KEY: open } = env
   const missing = Object.entries({ SUPABASE_URL: url, SUPABASE_SECRET_KEY: key }).filter(([, v]) => !v).map(([k]) => k)
   if (!url || !key) return { problem: `.env.local 파일에 ${missing.join(', ')} 값이 없습니다.` }
+  // 암호화되지 않는 연결로는 비밀 키를 보내지 않는다
+  if (!url.startsWith('https://')) return { problem: 'SUPABASE_URL은 https:// 로 시작해야 합니다.' }
   if (!key.startsWith('sb_secret_')) return { problem: 'SUPABASE_SECRET_KEY에는 sb_secret_ 으로 시작하는 비밀 키를 넣어야 합니다.' }
   return { url: url.replace(/\/+$/, ''), key, open }
 }
