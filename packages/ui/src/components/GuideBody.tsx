@@ -19,11 +19,11 @@ export function GuideBody({ guide, children }: { guide: Guide; children?: React.
         </View>
       ))}
       {guide.compare ? <Compare {...guide.compare} /> : null}
-      {children}
       <View><Heading level={3}>{guide.section === 'trouble' ? '연락할 곳' : '이어서'}</Heading>
         {guide.links.map(l => <ExternalLink key={l.url + l.label} url={l.url}>{l.label}</ExternalLink>)}
         {guide.dialogueId ? <LinkTo to={`/dialogue?id=${guide.dialogueId}`}>필요한 문장 보기</LinkTo> : null}
       </View>
+      {children}
       <StatusLine item={guide} maxDays={NINETY.includes(guide.topic) ? 90 : 180} />
     </View>
   )

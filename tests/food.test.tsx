@@ -44,7 +44,8 @@ test('푸드코트는 한 줄로 묶이고 누르면 매장이 펼쳐진다', as
 })
 test('거르기에 맞는 매장이 푸드코트 안에 있으면 푸드코트를 보여준다', async () => {
   const { user } = renderApp('/food')
-  await user.click(await screen.findByRole('checkbox', { name: '일식' }))
+  await user.click(await screen.findByRole('button', { name: /음식 종류와 조건/ }))
+  await user.click(screen.getByRole('checkbox', { name: '일식' }))
   expect(screen.getByRole('heading', { name: '시험 푸드코트' })).toBeTruthy()
   expect(screen.queryByRole('heading', { name: '밤 주점' })).toBeNull()
 })

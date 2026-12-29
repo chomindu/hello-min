@@ -47,5 +47,5 @@ const st = StyleSheet.create({
   body: { width: '100%', maxWidth: MAX_WIDTH, padding: space.l, gap: space.l },
   nav: { flexDirection: 'row', backgroundColor: color.board, paddingHorizontal: space.xs, paddingVertical: space.xs },
   tab: { flex: 1, minHeight: TOUCH, justifyContent: 'center', borderRadius: 4, minWidth: 0 }, tabOn: { backgroundColor: color.paper },
-  tabText: { textAlign: 'center', paddingVertical: space.m },
+  tabText: { textAlign: 'center', width: '100%', display: 'flex', justifyContent: 'center', paddingVertical: space.m },
 })

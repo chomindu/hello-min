@@ -34,7 +34,7 @@ export function Food() {
       <Choices label="이용할 수 있는 때" value={f.area} onChange={area => change({ area })}
         options={[{ id: 'public', label: '지금 갈 수 있는 곳' }, { id: 'airside', label: '출국 심사 후' }]} />
       <Check label="지금 영업 중" checked={f.openNow} onChange={openNow => change({ openNow })} />
-      <Card><Fold title="음식 종류와 조건" open>
+      <Card><Fold title="음식 종류와 조건">
         <View style={[s.wrap, { columnGap: 20 }]}>
           {(Object.keys(FOOD_KINDS) as FoodKind[]).map(k => <Check key={k} label={FOOD_KINDS[k]} checked={f.kinds.includes(k)} onChange={on => change({ kinds: toggle(f.kinds, k, on) })} />)}
           <Check label="포장" checked={f.takeout} onChange={takeout => change({ takeout })} />

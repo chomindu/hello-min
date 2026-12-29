@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { localDate } from '@guide/core/time'
-import type { Airport, AirportDetail, Content, Country, Exit, Terminal } from '@guide/core/schema'
+import type { Airport, AirportDetail, Content, Country, Exit, Lang, Terminal } from '@guide/core/schema'
 import { Btn, Heading, s, Txt } from '../components/kit.tsx'
 import { usePlatform } from '../platform.tsx'
 import type { Platform } from '../platform.tsx'
@@ -42,6 +42,11 @@ type State = {
   setTerminal(id: string): void
   setExit(id: string | null): void
   reset(): void
+  /** 여행 준비 화면에서 공항과 따로 고른 나라. */
+  viewCountry: Country['id'] | null
+  setViewCountry(id: Country['id']): void
+  phraseLang: Lang | null
+  setPhraseLang(lang: Lang): void
 }
 const StateContext = createContext<State | null>(null)
 
@@ -67,6 +72,8 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Saved | null>(null)
   const [status, setStatus] = useState<State['status']>('loading')
   const [attempt, setAttempt] = useState(0)
+  const [viewCountry, setViewCountry] = useState<Country['id'] | null>(null)
+  const [phraseLang, setPhraseLang] = useState<Lang | null>(null)
 
   const save = useCallback((next: Saved | null) => {
     setSaved(next)
@@ -111,11 +118,12 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     status, content, detail, saved,
     airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
     retry: () => setAttempt(n => n + 1),
-    choose: airportId => { void open({ airportId, terminalId: null, exitId: null }) },
+    choose: airportId => { setViewCountry(null); void open({ airportId, terminalId: null, exitId: null }) },
     setTerminal: id => { if (saved && detail) save(settle({ ...saved, terminalId: id, exitId: null }, detail)) },
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
-  }), [status, content, detail, saved, open, save])
+    viewCountry, setViewCountry, phraseLang, setPhraseLang,
+  }), [status, content, detail, saved, open, save, viewCountry, phraseLang])
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>
 }
 
@@ -129,6 +137,14 @@ export function useContent(): Content {
   const { content } = useGuideState()
   if (!content) throw new Error('자료를 받은 뒤에만 쓸 수 있습니다')
   return content
+}
+
+/** 나라별 안내에서 볼 나라. 따로 고르지 않았으면 공항의 나라다. */
+export function useViewCountry(): Country {
+  const { viewCountry } = useGuideState()
+  const { countries } = useContent()
+  const airportCountry = useOptionalSelection()?.country
+  return countries.find(c => c.id === viewCountry) ?? airportCountry ?? countries.find(c => c.id === 'JP') ?? countries[0]
 }
 
 export type Selection = {

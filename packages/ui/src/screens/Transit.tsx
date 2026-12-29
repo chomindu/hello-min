@@ -1,0 +1,92 @@
+import { useState } from 'react'
+import { View } from 'react-native'
+import type { Route } from '@guide/core/schema'
+import { routesTo } from '@guide/core/transit'
+import type { Way } from '@guide/core/transit'
+import { HowTo } from '../components/HowTo.tsx'
+import { DirectionLine } from '../components/DirectionLine.tsx'
+import { Card, ExternalLink, Field, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
+import { Page } from '../components/Page.tsx'
+import { StatusLine } from '../components/StatusLine.tsx'
+import { usePlatform } from '../platform.tsx'
+import { useContent, useSelection } from '../state/selection.tsx'
+import { DirectionBase } from './Facilities.tsx'
+import { ExitPicker } from './Home.tsx'
+
+const KINDS: Record<Route['kind'], string> = { rail: '철도', metro: '지하철·모노레일', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배(페리)' }
+const RESERVE = { required: '예약해야 탈 수 있음', optional: '예약할 수 있음', none: '예약 없이 탐', unknown: '예약 여부 확인 중' }
+
+export function Transit() {
+  const { detail, airport } = useSelection()
+  const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
+  const ways = routesTo(detail.routes, q)
+  return (
+    <Page title="대중교통">
+      <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint="예: 난바, 교토" />
+      <LinkTo to="/cards">교통카드 고르기와 쓰는 법</LinkTo>
+      <ExitPicker />
+      <DirectionBase />
+      {q.trim() ? <>
+        <Heading level={2}>{`${q.trim()} 가는 방법`}</Heading>
+        {ways.map(w => <RouteCard key={w.route.id} route={w.route} way={w} />)}
+        {ways.length ? null : <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 교통 안내소에 갈아타는 방법을 물어보세요.</Notice>}
+      </> : (Object.keys(KINDS) as Route['kind'][]).map(kind => {
+        const routes = detail.routes.filter(r => r.kind === kind)
+        return routes.length ? <View key={kind} style={s.gapM}><Heading level={2}>{KINDS[kind]}</Heading>{routes.map(r => <RouteCard key={r.id} route={r} />)}</View> : null
+      })}
+      {detail.routes.length ? null : <Notice>노선 확인 중</Notice>}
+      <Card>
+        <Txt>빠진 노선이 있을 수 있습니다. 시간과 요금은 바뀔 수 있고, 실시간 운행 중단은 이 안내에 나오지 않습니다.</Txt>
+        <ExternalLink url={airport.siteUrl}>공항 공식 교통 안내</ExternalLink>
+        <LinkTo to="/dialogue?id=ticket">표 살 때 쓰는 문장</LinkTo>
+      </Card>
+      <HowTo topic="rail" />
+      <HowTo topic="bus" />
+    </Page>
+  )
+}
+
+export const minutesText = (n: number | undefined) => n === undefined ? '시간 확인 중' : `약 ${n}분`
+
+export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?: boolean }) {
+  const { cards } = useContent()
+  const { country } = useSelection()
+  const cardNames = route.cards.map(id => cards.find(c => c.id === id)?.nameKo ?? id).join(', ')
+  const times = [route.first && `첫차 ${route.first}`, route.last && `막차 ${route.last}`, route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
+  const lines = [route.ticketPlace && `표 사는 곳: ${route.ticketPlace}`, cardNames && `쓸 수 있는 카드: ${cardNames}`, RESERVE[route.reservation], times].filter(Boolean)
+  return (
+    <View testID={`route-${route.id}`}><Card>
+      <Heading level={3}>{[route.name, route.number && `${route.number}번`].filter(Boolean).join(' ')}</Heading>
+      <LocalText lang={localLang(country.id)} size={16}>{route.nameLocal}</LocalText>
+      <Txt bold>{`${route.toward} 방향`}</Txt>
+      {way ? <>
+        {way.services.map(id => (
+          <Txt key={id}>{[route.services.length > 1 && route.services.find(x => x.id === id)?.name, minutesText(way.stop.minutes?.[id])].filter(Boolean).join(' ')}</Txt>
+        ))}
+        <Txt>{way.stop.fare ? `요금 ${way.stop.fare}` : '요금 확인 중'}</Txt>
+      </> : null}
+      <Boardings route={route} />
+      {route.caution ? <Notice>{route.caution}</Notice> : null}
+      {lines.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
+      {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표`}>정류장 표 보기</LinkTo>}
+      <ExternalLink url={route.officialUrl}>공식 노선 안내</ExternalLink>
+      <StatusLine item={route} maxDays={90} />
+    </Card></View>
+  )
+}
+
+function Boardings({ route }: { route: Route }) {
+  const { terminal, detail } = useSelection()
+  const here = route.boardings.filter(b => b.terminalId === terminal.id)
+  if (!route.boardings.length) return <Txt>타는 위치 확인 중</Txt>
+  if (!here.length) {
+    const names = [...new Set(route.boardings.map(b => detail.terminals.find(t => t.id === b.terminalId)?.name))].join(', ')
+    return <Notice><Txt bold>{`${names}에서 탑니다`}</Txt></Notice>
+  }
+  return <>{here.map(b => (
+    <View key={b.id} style={s.gapS}>
+      <DirectionLine targetId={b.id} />
+      <Txt bold>{`타는 곳: ${[b.floor, b.buildingExit, b.platform, b.description].filter(Boolean).join(', ') || '확인 중'}`}</Txt>
+    </View>
+  ))}</>
+}
