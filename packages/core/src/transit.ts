@@ -1,4 +1,4 @@
-import type { Route, Stop } from './schema.ts'
+import type { CategoryId, Route, Stop } from './schema.ts'
 import { normalize } from './text.ts'
 
 /** stop이 없으면 노선 이름만 맞은 것이다. */
@@ -31,6 +31,13 @@ export function routesTo(routes: Route[], q: string): Way[] {
     return named ? [{ route, stop: null, services: [] }] : []
   })
 }
+
+/** 교통편이 드는 시설 분류. 배는 맞는 분류가 없다. */
+const ROUTE_CATEGORY: Partial<Record<Route['kind'], CategoryId>> = { rail: 'rail', metro: 'rail', bus: 'bus', nightbus: 'bus', taxi: 'taxi' }
+
+/** 이 터미널에 타는 곳이 알려진, 그 분류의 교통편. */
+export const routesAt = (routes: Route[], terminalId: string, category: CategoryId): Route[] =>
+  routes.filter(r => r.status !== 'absent' && ROUTE_CATEGORY[r.kind] === category && r.boardings.some(b => b.terminalId === terminalId && b.status !== 'unverified' && b.status !== 'absent'))
 
 /** 걸리는 시간을 재기 시작한 공항 정류장의 터미널. 모르면 null. */
 export const timedFrom = (route: Route): string | null =>

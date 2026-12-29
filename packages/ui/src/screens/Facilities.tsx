@@ -4,7 +4,9 @@ import { CATEGORIES } from '@guide/core/schema'
 import type { CategoryId, Terminal } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
 import { isOpen } from '@guide/core/time'
+import { routesAt } from '@guide/core/transit'
 import { ByArea } from '../components/ByArea.tsx'
+import { DirectionBase } from '../components/DirectionLine.tsx'
 import { HowTo } from '../components/HowTo.tsx'
 import { Card, Choices, ExternalLink, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
@@ -13,13 +15,12 @@ import { usePlatform } from '../platform.tsx'
 import { useNow, useSelection, useViewTerminal } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { ExitPicker } from './Home.tsx'
+import { RouteCard } from './Transit.tsx'
 
 export function useNearest(category: CategoryId, view: Terminal) {
   const { detail, terminal, exit } = useSelection()
   return sortNearest(detail.facilities.filter(f => f.terminalId === view.id && f.category === category), detail.directions, view.id === terminal.id ? exit : null)
 }
-
-export const DirectionBase = () => <Txt size={14} tone={color.muted}>화살표는 입국장 출구를 등지고 로비를 바라본 방향입니다.</Txt>
 
 function TerminalChooser({ view, onChange }: { view: Terminal; onChange(id: string): void }) {
   const { terminals } = useSelection().detail
@@ -54,11 +55,14 @@ export function Facility() {
 function CategoryPage({ id, label }: { id: CategoryId; label: string }) {
   const [view, setView] = useViewTerminal()
   const places = useNearest(id, view)
+  const rides = routesAt(useSelection().detail.routes, view.id, id)
   return (
     <Page title={label}>
       <ViewBar view={view} onChange={setView} />
       <View testID="places" style={s.gapM}>
-        {places.length ? <ByArea key={view.id} items={places}>{f => <PlaceCard item={f} name={f.name} maxDays={180} targetId={f.id} />}</ByArea> : <NoPlace category={id} view={view} />}
+        {places.length ? <ByArea key={view.id} items={places}>{f => <PlaceCard item={f} name={f.name} maxDays={180} targetId={f.id} />}</ByArea> : null}
+        {rides.map(r => <RouteCard key={r.id} route={r} at={view} />)}
+        {places.length || rides.length ? null : <NoPlace category={id} view={view} />}
       </View>
       {id === 'pharmacy' ? <PharmacyHelp view={view} /> : null}
       <HowTo topic={id} />

@@ -85,11 +85,21 @@ export const AirportSchema = checked({
 }).superRefine((v, ctx) => {
   if (!v.operating && !v.notice) ctx.addIssue({ code: 'custom', path: ['notice'], message: '운영하지 않는 공항에는 notice가 필요합니다' })
 })
+/** 걸어서 걸리는 시간표. minutes는 도착하는 곳(탑승구 번호나 카운터 구역)마다 걸리는 분이다. */
+export const WalkSchema = checked({
+  /** 자료를 만든 날. 우리가 조사한 날보다 훨씬 오래됐을 수 있다. */
+  asOf: date,
+  /** 무엇을 기준으로 잰 시간인지. */
+  note: z.string().optional(),
+  from: z.array(z.strictObject({ name: z.string().min(1), minutes: z.record(z.string(), z.number().int().positive()) })).min(1),
+})
 export const TerminalSchema = z.strictObject({
   id, name: z.string(), handlesArrivals: z.boolean(), exits: z.array(z.strictObject({ id, name: z.string(), floor: z.string() })),
   survey: z.partialRecord(z.enum(categoryIds), z.enum(['present', 'absent', 'unknown'])),
   /** 입국장 출구마다 바로 앞에 있는 건물 출입구 번호. lowSide는 출구를 등지고 섰을 때 작은 번호가 있는 쪽이다. */
   doorMap: checked({ lowSide: z.enum(['left', 'right']), spans: z.record(id, z.tuple([z.number().int(), z.number().int()])) }).optional(),
+  /** 역에서 체크인 카운터 구역까지 걷는 시간. */
+  counterWalk: WalkSchema.optional(),
 })
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
 export type FoodKind = keyof typeof FOOD_KINDS
@@ -122,6 +132,8 @@ export const GateZoneSchema = checked({
   id, terminalId: id, concourse: z.string().optional(), floor: z.string().optional(), from: z.number().int().positive(), to: z.number().int().positive(),
   suffixes: z.array(z.string().regex(/^[A-Z]$/)).optional(), flights: z.enum(['international', 'domestic', 'both']),
   steps: z.array(z.strictObject({ text: z.string(), shuttle: z.boolean().optional(), noReturn: z.boolean().optional() })), officialMinutes: z.number().optional(),
+  /** 출국장에서 탑승구까지 걷는 시간. 가는 방법과 출처가 달라 따로 확인한다. */
+  walk: WalkSchema.optional(),
 })
 export const StopSchema = z.strictObject({
   nameKo: z.string(), nameLocal: z.string(), number: z.string().optional(), terminalId: id.optional(), serves: z.array(id),
@@ -194,6 +206,7 @@ export type Hours = z.infer<typeof HoursSchema>
 export type Country = z.infer<typeof CountrySchema>
 export type Airport = z.infer<typeof AirportSchema>
 export type Terminal = z.infer<typeof TerminalSchema>
+export type Walk = z.infer<typeof WalkSchema>
 export type Exit = Terminal['exits'][number]
 export type Facility = z.infer<typeof FacilitySchema>
 export type Direction = z.infer<typeof DirectionSchema>

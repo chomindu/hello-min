@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import type { Airline, Counter } from '@guide/core/schema'
+import type { Airline, Counter, Walk } from '@guide/core/schema'
 import { searchDetail } from '@guide/core/search'
+import { walkGroups, walkTo } from '@guide/core/walk'
 import { AirlineLabel } from '../components/AirlineLabel.tsx'
 import { HowTo } from '../components/HowTo.tsx'
 import { Card, ExternalLink, Field, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
+import { walkDate, WalkNote, walkText } from '../components/WalkNote.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
@@ -33,8 +35,28 @@ export function Airlines() {
         {buyable.map(a => <Card key={a.id}><AirlineLabel airline={a} terminals={detail.terminals} /><LinkTo to={`/airlines?q=${a.code}`} label={`${a.nameKo} 구매 위치 보기`}>구매 위치 보기</LinkTo></Card>)}
         {buyable.length ? null : <Txt>공식 안내로 판매를 확인한 항공사가 아직 없습니다. 항공사를 검색해 공식 사이트에서 확인하세요.</Txt>}
       </View>
+      {terminal.counterWalk ? <CounterWalk walk={terminal.counterWalk} /> : null}
       <HowTo topic="airline" />
     </Page>
+  )
+}
+
+function CounterWalk({ walk }: { walk: Walk }) {
+  return (
+    <>{walk.from.map(f => {
+      const title = `${f.name}에서 체크인 카운터까지`
+      return (
+        <Card key={f.name}>
+          <Heading level={2}>{title}</Heading>
+          <View role="list" aria-label={title} style={s.gapS}>
+            {walkGroups(f.minutes).map(g => (
+              <View role="listitem" key={g.minutes} style={[s.row, { justifyContent: 'space-between' }]}><Txt bold>{`${g.places.join(', ')} 구역`}</Txt><Txt>{`약 ${g.minutes}분`}</Txt></View>
+            ))}
+          </View>
+          <WalkNote walk={walk} />
+        </Card>
+      )
+    })}</>
   )
 }
 
@@ -71,11 +93,13 @@ function AirlineResult({ airline }: { airline: Airline }) {
 }
 
 function CounterCard({ counter }: { counter: Counter }) {
+  const walk = useSelection().detail.terminals.find(t => t.id === counter.terminalId)?.counterWalk
+  const walks = walk && counter.zone ? walkTo(walk, counter.zone).map(w => `${walkText(w)} (${walkDate(walk)})`) : []
   const where = [counter.zone && `${counter.zone} 구역`, counter.description].filter(Boolean).join(' ')
   const extra = [counter.deadline && `구매 마감: ${counter.deadline}`, counter.fee && `현장 수수료: ${counter.fee}`, counter.payment && `결제: ${counter.payment}`].filter(Boolean)
   return (
     <PlaceCard item={{ ...counter, description: where }} name={counter.use === 'checkin' ? '체크인 카운터' : '구매 카운터'} maxDays={90} targetId={counter.id}>
-      {extra.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
+      {[...walks, ...extra].map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
     </PlaceCard>
   )
 }

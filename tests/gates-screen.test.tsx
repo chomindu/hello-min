@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { screen, within } from '@testing-library/react'
+import { detail } from './fixtures/content.ts'
 import { renderApp } from './render.tsx'
 
 test('단계가 순서대로 나오고 셔틀과 되돌아올 수 없는 구간을 글로 표시한다', async () => {
@@ -24,4 +25,21 @@ test('없는 번호는 위치를 지어내지 않고 공식 운항 조회만 보
 test('항상 바뀔 수 있다는 안내가 있다', async () => {
   renderApp('/gates?q=5')
   expect(await screen.findByText('탑승구는 바뀔 수 있으니 공항 안내 화면을 확인하세요')).toBeTruthy()
+})
+
+const walk = { status: 'draft' as const, sourceUrl: 'https://example.com/walk', checkedAt: '2026-12-29', asOf: '2019-07-11', note: '보안검색을 기다리는 시간은 빠져 있습니다.', from: [{ name: '2번 출국장', minutes: { 5: 7 } }] }
+const walking = { ...detail, gates: detail.gates.map((g, i) => i === 0 ? { ...g, walk } : g) }
+test('찾은 탑승구까지 걷는 시간과 자료 날짜, 재는 기준을 보여준다', async () => {
+  renderApp('/gates?q=5', { detail: walking })
+  expect(await screen.findByText('2번 출국장에서 걸어서 약 7분')).toBeTruthy()
+  expect(screen.getByText(/2019년 7월 자료/).textContent).toMatch(/보안검색을 기다리는 시간은 빠져/)
+  expect(screen.getAllByRole('link', { name: /출처/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/walk')
+})
+test('시간표에 없는 탑승구는 걷는 시간을 짐작하지 않는다', async () => {
+  renderApp('/gates?q=6', { detail: walking })
+  expect(await screen.findByText('걷는 시간 확인 중')).toBeTruthy(); expect(screen.queryByText(/걸어서 약/)).toBeNull()
+})
+test('시간표가 없는 구역에는 걷는 시간 이야기를 꺼내지 않는다', async () => {
+  renderApp('/gates?q=85', { detail: walking })
+  expect(await screen.findByRole('heading', { name: /80–90번/ })).toBeTruthy(); expect(screen.queryByText(/걷는 시간|걸어서/)).toBeNull()
 })

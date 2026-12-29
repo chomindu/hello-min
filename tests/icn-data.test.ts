@@ -4,6 +4,7 @@ import { directionFor } from '../packages/core/src/directions.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
+import { walkTo } from '../packages/core/src/walk.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 import { EXITS } from '../scripts/icn/facilities.ts'
 
@@ -11,7 +12,7 @@ const details = buildData(readAll(), 'preview').details
 const icn = details.find(d => d.airportId === 'ICN')!
 /** 공공데이터 인증키로 시설을 받기 전에는 직접 넣은 시설과 음식점만 있다. 받고 나면 아래 검사가 저절로 켜진다. */
 const imported = icn?.facilities.some(f => /^ICN\.\d+$/.test(f.id))
-const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.directions, ...d.terminals.flatMap(t => t.doorMap ?? []), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.boardings)]
+const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.directions, ...d.terminals.flatMap(t => [t.doorMap ?? [], t.counterWalk ?? []].flat()), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.gates.flatMap(g => g.walk ?? []), ...d.routes, ...d.routes.flatMap(r => r.boardings)]
 const has = (t: string, c: string) => icn.facilities.some(f => f.terminalId === t && f.category === c)
 
 test('터미널과 출구', () => {
@@ -135,4 +136,23 @@ test('두 터미널에 버스 표 사는 곳이 있다', () => { for (const t of
 test('상세 자료가 있는 공항은 모두 앱에도 담긴다', () => {
   const source = readFileSync('apps/mobile/src/platform.tsx', 'utf8')
   for (const id of readdirSync('data/airports')) expect(source, id).toContain(`'airports/${id}.json'`)
+})
+
+test('탑승구까지 걷는 시간은 공식 표의 117곳뿐이고, 표에 없는 탑승구는 비워 둔다', () => {
+  const minutes = (q: string) => findGates(icn.gates, q).flatMap(g => walkTo(g.walk, q))
+  expect(icn.gates.map(g => g.walk!.from.reduce((n, f) => n + Object.keys(f.minutes).length, 0))).toEqual([47, 30, 40])
+  expect(minutes('12')).toEqual([{ name: '2번 출국장', minutes: 3 }]); expect(minutes('50')).toEqual([{ name: '3번 출국장', minutes: 7 }])
+  expect(minutes('101')).toEqual([{ name: '제1여객터미널 2번 출국장', minutes: 19 }]); expect(minutes('118')).toEqual([{ name: '제1여객터미널 3번 출국장', minutes: 12 }])
+  expect(minutes('250')).toEqual([{ name: '1번 출국장', minutes: 2 }]); expect(minutes('270')).toEqual([{ name: '2번 출국장', minutes: 5 }])
+  for (const q of ['4', '13', '44', '116', '208', '229', '271', '290']) expect(minutes(q), q).toEqual([])
+})
+test('공항철도역에서 카운터까지 걷는 시간은 초를 올려 적는다', () => {
+  const [t1, ca, t2] = icn.terminals.map(t => t.counterWalk)
+  expect(ca).toBeUndefined()
+  expect(t1!.from).toEqual([{ name: '공항철도 인천공항1터미널역', minutes: { A: 16, B: 15, C: 14, D: 13, E: 12, F: 11, G: 10, H: 11, J: 12, K: 13, L: 14, M: 15, N: 16 } }])
+  expect(t2!.from).toEqual([{ name: '공항철도 인천공항2터미널역', minutes: { A: 9, B: 8, C: 7, D: 6, E: 6, F: 7, G: 8, H: 9 } }])
+  expect([t1!.asOf, icn.gates[0].walk!.asOf]).toEqual(['2022-07-12', '2019-07-11'])
+})
+test('철도, 버스, 택시는 두 터미널의 시설 목록에서 있음이다', () => {
+  for (const t of icn.terminals.filter(x => x.handlesArrivals)) expect([t.survey.rail, t.survey.bus, t.survey.taxi], t.id).toEqual(['present', 'present', 'present'])
 })

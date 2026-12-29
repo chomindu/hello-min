@@ -4,7 +4,8 @@ import { pathToFileURL } from 'node:url'
 import type { z } from 'zod'
 import { doorDirections } from '../packages/core/src/directions.ts'
 import { AirportDetailSchema, CATEGORIES, ContentSchema, missingHowTo } from '../packages/core/src/schema.ts'
-import type { AirportDetail, Checked, Content } from '../packages/core/src/schema.ts'
+import type { AirportDetail, CategoryId, Checked, Content } from '../packages/core/src/schema.ts'
+import { routesAt } from '../packages/core/src/transit.ts'
 
 export type Mode = 'public' | 'preview'
 export type Input = { content: unknown; details: unknown[] }
@@ -21,9 +22,9 @@ export function buildData(input: Input, mode: Mode): { content: Content; details
   return mode === 'preview' ? { content, details: full } : { content: publicContent(content), details: full.map(publicDetail) }
 }
 
-/** 시설이 있으면 "있음", 적어 둔 것이 없으면 "확인 중"으로 조사표를 채운다. */
+/** 시설이나 교통편 타는 곳이 있으면 "있음", 적어 둔 것이 없으면 "확인 중"으로 조사표를 채운다. */
 function fillSurvey(d: AirportDetail): AirportDetail {
-  const has = (t: string, c: string) => d.facilities.some(f => f.terminalId === t && f.category === c && f.status !== 'absent')
+  const has = (t: string, c: CategoryId) => d.facilities.some(f => f.terminalId === t && f.category === c && f.status !== 'absent') || routesAt(d.routes, t, c).length > 0
   return { ...d, terminals: d.terminals.map(t => ({ ...t, survey: Object.fromEntries(CATEGORIES.map(c => [c.id, has(t.id, c.id) ? 'present' : t.survey[c.id] ?? 'unknown'])) })) }
 }
 
@@ -96,7 +97,10 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   }
   for (const a of d.airlines) for (const t of a.terminalIds) if (!terminals.has(t)) out.push(bad(a.id, '터미널', t))
   for (const x of d.counters) if (!airlines.has(x.airlineId)) out.push(bad(x.id, '항공사', x.airlineId))
-  for (const g of d.gates) if (g.from > g.to) out.push(`${where} [${g.id}]: 탑승구 범위가 거꾸로입니다`)
+  for (const g of d.gates) {
+    if (g.from > g.to) out.push(`${where} [${g.id}]: 탑승구 범위가 거꾸로입니다`)
+    for (const n of (g.walk?.from ?? []).flatMap(f => Object.keys(f.minutes))) if (!(Number(n) >= g.from && Number(n) <= g.to)) out.push(`${where} [${g.id}]: 구역에 없는 탑승구 ${n}`)
+  }
   for (const r of d.routes) {
     const services = new Set(r.services.map(s => s.id))
     for (const s of r.stops) {
@@ -130,19 +134,21 @@ function publicContent(c: Content): Content {
 function publicDetail(d: AirportDetail): AirportDetail {
   const unknown = { type: 'unknown' as const }
   const boarding = (b: AirportDetail['routes'][number]['boardings'][number]) => shown(b) ? b : { ...bare, id: b.id, terminalId: b.terminalId, area: b.area }
-  // 조사표에는 출처가 없으므로, 확인된 시설에서 다시 만든다
-  const survey = (terminalId: string, category: string) => {
+  const verified = (x: Checked) => x.status === 'verified'
+  const rides = d.routes.filter(verified).map(r => ({ ...r, boardings: r.boardings.filter(verified) }))
+  // 조사표에는 출처가 없으므로, 확인된 시설과 교통편에서 다시 만든다
+  const survey = (terminalId: string, category: CategoryId) => {
     const found = d.facilities.filter(f => f.terminalId === terminalId && f.category === category)
-    return found.some(f => f.status === 'verified') ? 'present' as const : found.some(f => f.status === 'absent') ? 'absent' as const : 'unknown' as const
+    return found.some(verified) || routesAt(rides, terminalId, category).length ? 'present' as const : found.some(f => f.status === 'absent') ? 'absent' as const : 'unknown' as const
   }
   return {
     ...d,
-    terminals: d.terminals.map(({ doorMap, ...t }) => ({ ...t, ...(doorMap && shown(doorMap) ? { doorMap } : {}), survey: Object.fromEntries(CATEGORIES.map(c => [c.id, survey(t.id, c.id)])) })),
+    terminals: d.terminals.map(({ doorMap, counterWalk, ...t }) => ({ ...t, ...(doorMap && shown(doorMap) ? { doorMap } : {}), ...(counterWalk && shown(counterWalk) ? { counterWalk } : {}), survey: Object.fromEntries(CATEGORIES.map(c => [c.id, survey(t.id, c.id)])) })),
     facilities: d.facilities.map(f => shown(f) ? f : { ...bare, id: f.id, category: f.category, name: f.name, terminalId: f.terminalId, area: f.area, hours: unknown }),
     directions: d.directions.filter(shown),
     airlines: d.airlines.map(a => shown(a.purchase) ? a : { ...a, terminalIds: [], purchase: { ...bare, method: 'unknown' as const } }),
     counters: d.counters.map(x => shown(x) ? x : { ...bare, id: x.id, airlineId: x.airlineId, terminalId: x.terminalId, area: x.area, use: x.use, hours: unknown }),
-    gates: d.gates.filter(shown),
+    gates: d.gates.filter(shown).map(({ walk, ...g }) => ({ ...g, ...(walk && shown(walk) ? { walk } : {}) })),
     routes: d.routes.map(r => shown(r) ? { ...r, boardings: r.boardings.map(boarding) } : {
       ...bare, id: r.id, kind: r.kind, name: r.name, nameLocal: r.nameLocal, number: r.number, operator: r.operator, toward: r.toward, officialUrl: r.officialUrl,
       cards: [], reservation: 'unknown' as const, services: [], reverse: 'unknown' as const, stops: [], boardings: [],

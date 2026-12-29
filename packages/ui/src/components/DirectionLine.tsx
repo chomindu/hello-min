@@ -23,3 +23,5 @@ const st = StyleSheet.create({
   sign: { flexDirection: 'row', alignItems: 'center', gap: space.m, backgroundColor: color.sign, borderRadius: 4, paddingHorizontal: space.m, paddingVertical: space.s },
   arrow: { minWidth: 32, alignItems: 'center' },
 })
+
+export const DirectionBase = () => <Txt size={14} tone={color.muted}>화살표는 입국장 출구를 등지고 로비를 바라본 방향입니다.</Txt>

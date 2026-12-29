@@ -115,3 +115,31 @@ test('배치도에 없는 출구나 거꾸로 된 번호를 적으면 빌드가 
 test('시설 이름에 층이나 출입구 번호를 넣지 않는다. 이름은 확인 전에도 공개된다', () => {
   for (const d of buildData(readAll(), 'preview').details) for (const f of d.facilities) expect(f.name, f.id).not.toMatch(/\d\s*번|\d\s*층|\dF|출입구/)
 })
+
+const boardingAt = (status: string, kind = 'taxi') => ({
+  ...detail, routes: [...detail.routes, { ...detail.routes[1], id: 'cab', kind, status: 'verified', stops: [], services: [], boardings: [{ ...detail.routes[1].boardings[0], id: 'cab.t1', status }] }],
+})
+test('타는 곳이 있는 교통편은 시설 목록에서도 있음이 된다', () => {
+  const survey = (d: object, mode: 'public' | 'preview' = 'preview') => buildData({ content, details: [d] }, mode).details[0].terminals.map(t => t.survey)
+  const [t1, t2] = survey(boardingAt('draft'))
+  expect([t1.rail, t1.bus, t1.taxi]).toEqual(['present', 'present', 'present'])
+  expect([t2.rail, t2.bus, t2.taxi]).toEqual(['unknown', 'present', 'unknown'])
+  expect(survey(boardingAt('unverified'))[0].taxi).toBe('unknown'); expect(survey(boardingAt('absent'))[0].taxi).toBe('unknown')
+  expect(survey({ ...detail, directions: [], routes: boardingAt('draft', 'nightbus').routes.filter(r => r.id === 'cab') })[0].bus).toBe('present')
+  // 공개용에는 노선과 타는 곳이 모두 확인된 것만 있음으로 나온다
+  expect(survey(boardingAt('verified'), 'public')[0].taxi).toBe('present'); expect(survey(boardingAt('draft'), 'public')[0].taxi).toBe('unknown')
+})
+
+const walk = (status: string, minutes: object) => ({ status, sourceUrl: 'https://example.com/walk', checkedAt: '2026-12-29', asOf: '2019-07-11', from: [{ name: '2번 출국장', minutes }] })
+const withWalks = (status: string, gate = '5') => ({ content, details: [{
+  ...detail, gates: detail.gates.map((g, i) => i === 0 ? { ...g, walk: walk(status, { [gate]: 7 }) } : g),
+  terminals: detail.terminals.map((t, i) => i === 0 ? { ...t, counterWalk: walk(status, { A: 9 }) } : t),
+}] })
+test('공개용은 확인 전 걷는 시간을 내보내지 않는다', () => {
+  const walks = (status: string, mode: 'public' | 'preview') => { const d = buildData(withWalks(status), mode).details[0]; return [d.gates[0].walk, d.terminals[0].counterWalk].map(w => w?.from[0].name) }
+  expect(walks('draft', 'preview')).toEqual(['2번 출국장', '2번 출국장'])
+  expect(walks('verified', 'public')).toEqual(['2번 출국장', '2번 출국장'])
+  expect(walks('draft', 'public')).toEqual([undefined, undefined])
+  expect(buildData(withWalks('draft'), 'public').details[0].gates[0].steps).toHaveLength(3)
+})
+test('구역 밖의 탑승구에 걷는 시간을 적으면 빌드가 실패한다', () => expect(() => buildData(withWalks('draft', '16'), 'preview')).toThrow(/g1.*탑승구 16/))

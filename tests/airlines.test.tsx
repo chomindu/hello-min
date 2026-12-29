@@ -81,3 +81,26 @@ test('항공사와 관계없는 체크인 장소도 보여준다', async () => {
   renderApp('/airlines', { detail: { ...detail, facilities: [...detail.facilities, domestic, { ...domestic, id: 'dom2', name: '다른 터미널 카운터', terminalId: 'T2' }] } })
   expect(await screen.findByRole('heading', { name: '국내선 체크인 카운터' })).toBeTruthy(); expect(screen.queryByText('다른 터미널 카운터')).toBeNull()
 })
+
+const counterWalk = { status: 'draft' as const, sourceUrl: 'https://example.com/walk', checkedAt: '2026-12-29', asOf: '2022-07-12', from: [{ name: '시험공항역', minutes: { A: 16, B: 10, E: 10 } }] }
+const walking = { ...detail, terminals: detail.terminals.map((t, i) => i === 0 ? { ...t, counterWalk } : t) }
+test('카운터마다 역에서 걷는 시간을 보여주고, 모르는 구역은 비워 둔다', async () => {
+  renderApp('/airlines?q=KE', { detail: walking })
+  const r = within(await result())
+  expect(r.getByText('시험공항역에서 걸어서 약 16분 (2022년 7월 자료)')).toBeTruthy(); expect(r.getByText('시험공항역에서 걸어서 약 10분 (2022년 7월 자료)')).toBeTruthy()
+})
+test('시간표에 없는 카운터 구역은 걷는 시간을 짐작하지 않는다', async () => {
+  renderApp('/airlines?q=YY', { detail: walking })
+  expect(within(await result()).queryByText(/걸어서/)).toBeNull()
+})
+test('고른 터미널의 역에서 구역마다 걷는 시간을 가까운 순서로 보여준다', async () => {
+  renderApp('/airlines', { detail: walking })
+  const list = await screen.findByRole('list', { name: '시험공항역에서 체크인 카운터까지' })
+  expect(within(list).getAllByRole('listitem').map(i => i.textContent)).toEqual(['B, E 구역약 10분', 'A 구역약 16분'])
+  expect(screen.getByText(/2022년 7월 자료/)).toBeTruthy()
+  expect(screen.getAllByRole('link', { name: /출처/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/walk')
+})
+test('시간표가 없는 터미널에는 걷는 시간 표가 없다', async () => {
+  renderApp('/airlines', { detail: walking, selection: T2 })
+  expect(await screen.findByTestId('buyable')).toBeTruthy(); expect(screen.queryByRole('list', { name: /체크인 카운터까지/ })).toBeNull()
+})

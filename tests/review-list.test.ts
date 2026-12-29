@@ -59,7 +59,7 @@ const real = buildData(readAll(), 'preview')
 const plain = (t: string) => t.replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|')
 test.each(real.details.map(d => [d.airportId, d] as const))('%s: 확인하면 공개될 글이 확인 목록에 모두 있다', (id, d) => {
   const md = reviewAirport(d, id)
-  const items = [...d.facilities, ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
+  const items = [...d.facilities, ...d.counters, ...d.gates, ...d.gates.flatMap(g => g.walk ? [{ ...g.walk, id: g.id }] : []), ...d.terminals.flatMap(t => t.counterWalk ? [{ ...t.counterWalk, id: t.id }] : []), ...d.routes, ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
   expect(items.length).toBeGreaterThan(0)
   expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
 })
@@ -74,4 +74,13 @@ test('고르는 값도 말로 풀어서 보여준다', () => {
   const gates = [{ ...detail.gates[0], ...draft }]
   const md = reviewAirport({ ...detail, facilities, gates, routes: [{ ...route, ...draft, caution: '심야 할증 20%', boardings: route.boardings.map(b => ({ ...b, ...draft, description: '기둥 옆' })) }] }, '테스트공항')
   for (const text of ['일식', '포장', '마지막 주문', '통역기', '예약 없이 탐', '반대 순서', '심야 할증 20%', '셔틀', '되돌아올 수 없음', '국제선·국내선', '기둥 옆', '급행']) expect(md, text).toContain(text)
+})
+test('걷는 시간은 숫자까지 모두 확인 목록에 나온다', () => {
+  const walk = (name: string, minutes: Record<string, number>) => ({ ...draft, asOf: '2019-07-11', note: '재는 기준 시험', from: [{ name, minutes }] })
+  const gates = [{ ...detail.gates[0], walk: walk('2번 출국장', { 1: 7, 2: 7, 5: 6 }) }]
+  const terminals = detail.terminals.map((t, i) => i === 0 ? { ...t, counterWalk: walk('시험공항역', { A: 16, B: 10 }) } : t)
+  const md = reviewAirport({ ...detail, gates, terminals }, '테스트공항')
+  expect(md).toMatch(/초안 2개/)
+  expect(md).toMatch(/## 걷는 시간[\s\S]*\| 제1터미널 북쪽 탑승동 탑승구 \| 2번 출국장 \| 6분: 5 \/ 7분: 1, 2 \| 재는 기준 시험 \| 2019-07-11 \| \[출처\]/)
+  expect(md).toMatch(/\| 제1터미널 체크인 카운터 \| 시험공항역 \| 10분: B \/ 16분: A \| 재는 기준 시험 \| 2019-07-11 \|/)
 })

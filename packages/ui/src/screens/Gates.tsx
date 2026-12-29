@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { findGates } from '@guide/core/gates'
+import { findGates, parseGate } from '@guide/core/gates'
 import type { GateZone } from '@guide/core/schema'
+import { walkTo } from '@guide/core/walk'
 import { Card, ExternalLink, Field, Heading, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
+import { WalkNote, walkText } from '../components/WalkNote.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
@@ -15,11 +17,12 @@ export function Gates() {
   const { detail, airport } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const zones = findGates(detail.gates, q)
+  const gate = String(parseGate(q)?.number ?? '')
   return (
     <Page title="탑승구 찾기">
       <Notice>탑승구는 바뀔 수 있으니 공항 안내 화면을 확인하세요</Notice>
       <Field label="탑승구 번호" value={q} onChange={setQ} hint="탑승권에 적힌 번호 (예: 12)" numeric />
-      {zones.map(z => <Zone key={z.id} zone={z} />)}
+      {zones.map(z => <Zone key={z.id} zone={z} gate={gate} />)}
       {q.trim() && !zones.length ? <Card><Txt bold>확인되지 않은 탑승구입니다</Txt><Txt>번호를 다시 확인하거나 공항의 운항 안내를 보세요.</Txt></Card> : null}
       <Card>
         <Heading level={2}>탑승구 번호를 모를 때</Heading>
@@ -30,8 +33,9 @@ export function Gates() {
   )
 }
 
-function Zone({ zone }: { zone: GateZone }) {
+function Zone({ zone, gate }: { zone: GateZone; gate: string }) {
   const { detail } = useSelection()
+  const walks = walkTo(zone.walk, gate)
   const terminal = detail.terminals.find(t => t.id === zone.terminalId)?.name ?? ''
   return (
     <Card>
@@ -49,6 +53,9 @@ function Zone({ zone }: { zone: GateZone }) {
       </View>
       {zone.officialMinutes ? <Txt>{`공항 안내 이동 시간: 약 ${zone.officialMinutes}분`}</Txt> : null}
       <StatusLine item={zone} maxDays={180} />
+      {walks.map(w => <Txt bold key={w.name}>{walkText(w)}</Txt>)}
+      {zone.walk && !walks.length ? <Txt>걷는 시간 확인 중</Txt> : null}
+      {zone.walk && walks.length ? <WalkNote walk={zone.walk} /> : null}
     </Card>
   )
 }

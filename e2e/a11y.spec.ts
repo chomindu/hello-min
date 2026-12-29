@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 const real = Boolean(process.env.E2E_REAL)
 const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; card: string; gate?: string }) => [
-  '/', '/airport', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
+  '/', '/airport', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
   `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
   '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]

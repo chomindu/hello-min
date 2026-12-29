@@ -182,3 +182,21 @@ test('안내소를 모르는 공항에서는 자기 화면으로 다시 보내�
   expect(await screen.findByText('확인 중')).toBeTruthy(); expect(screen.queryByRole('link', { name: '가까운 안내소 보기' })).toBeNull()
   expect(screen.getByRole('link', { name: /공항 대표 전화/ })).toBeTruthy()
 })
+
+const cab: AirportDetail['routes'][number] = { ...detail.routes[2], id: 'cab', kind: 'taxi', name: '시험택시', toward: '시내', boardings: [
+  { ...detail.routes[1].boardings[0], id: 'cab.t1', platform: '4번 승차장' }, { ...detail.routes[1].boardings[1], id: 'cab.t2', platform: '8번 승차장' }] }
+const withCab: AirportDetail = { ...detail, routes: [...detail.routes, cab], terminals: detail.terminals.map(t => ({ ...t, survey: { ...t.survey, taxi: 'present' } })) }
+test('시설로 적지 않은 택시도 타는 곳을 바로 보여준다', async () => {
+  renderApp('/facility?category=taxi', { detail: withCab })
+  expect(await screen.findByRole('heading', { name: '시험택시' })).toBeTruthy()
+  expect(screen.getByText('타는 곳: 1층, 4번 승차장')).toBeTruthy()
+  expect(within(screen.getByTestId('places')).queryByText('이 시설의 위치는 아직 확인하지 못했습니다.')).toBeNull()
+})
+test('다른 터미널을 보면 그 터미널의 타는 곳이 나온다', async () => {
+  renderApp('/facility?category=taxi&terminal=T2', { detail: withCab })
+  expect(await screen.findByText('타는 곳: 1층, 8번 승차장')).toBeTruthy(); expect(screen.queryByText(/4번 승차장/)).toBeNull()
+})
+test('노선도 없는 교통편은 확인 중으로 둔다', async () => {
+  renderApp('/facility?category=taxi')
+  expect(await screen.findByText('이 시설의 위치는 아직 확인하지 못했습니다.')).toBeTruthy()
+})

@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import type { Route } from '@guide/core/schema'
+import type { Route, Terminal } from '@guide/core/schema'
 import { routesTo, timedFrom } from '@guide/core/transit'
 import type { Way } from '@guide/core/transit'
 import { HowTo } from '../components/HowTo.tsx'
-import { DirectionLine } from '../components/DirectionLine.tsx'
+import { DirectionBase, DirectionLine } from '../components/DirectionLine.tsx'
 import { Card, ExternalLink, Field, Fold, Heading, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useContent, useSelection } from '../state/selection.tsx'
-import { DirectionBase } from './Facilities.tsx'
 import { EXAMPLES, ExitPicker } from './Home.tsx'
 
 const KINDS: Record<Route['kind'], string> = { rail: '철도', metro: '지하철·모노레일', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배(페리)' }
@@ -58,9 +57,11 @@ export function Transit() {
 
 export const minutesText = (n: number | undefined) => n === undefined ? '시간 확인 중' : `약 ${n}분`
 
-export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?: boolean }) {
+/** at은 고른 터미널이 아닌 다른 터미널의 타는 곳을 볼 때만 준다. */
+export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; full?: boolean; at?: Terminal }) {
   const { cards } = useContent()
-  const { country, detail, terminal } = useSelection()
+  const { country, detail, terminal: chosen } = useSelection()
+  const terminal = at ?? chosen
   const from = timedFrom(route)
   // 시간은 한 터미널 기준이라, 다른 터미널을 골랐으면 기준을 밝힌다
   const fromName = from && from !== terminal.id ? detail.terminals.find(t => t.id === from)?.name : undefined
@@ -82,7 +83,7 @@ export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?
         ))}
         <Txt>{way.stop.fare ? `요금 ${way.stop.fare}` : '요금 확인 중'}</Txt>
       </> : null}
-      <Boardings route={route} />
+      <Boardings route={route} terminal={terminal} />
       {route.caution ? <Notice>{route.caution}</Notice> : null}
       {lines.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
       {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표 보기`}>정류장 표 보기</LinkTo>}
@@ -92,8 +93,8 @@ export function RouteCard({ route, way, full }: { route: Route; way?: Way; full?
   )
 }
 
-function Boardings({ route }: { route: Route }) {
-  const { terminal, detail } = useSelection()
+function Boardings({ route, terminal }: { route: Route; terminal: Terminal }) {
+  const { detail, terminal: chosen } = useSelection()
   const here = route.boardings.filter(b => b.terminalId === terminal.id)
   if (!route.boardings.length) return <Txt>타는 위치 확인 중</Txt>
   if (!here.length) {
@@ -102,7 +103,7 @@ function Boardings({ route }: { route: Route }) {
   }
   return <>{here.map(b => (
     <View key={b.id} style={s.gapS}>
-      <DirectionLine targetId={b.id} />
+      {terminal.id === chosen.id ? <DirectionLine targetId={b.id} /> : null}
       <Txt bold>{`타는 곳: ${[b.floor, b.buildingExit, b.platform, b.description].filter(Boolean).join(', ') || '확인 중'}`}</Txt>
     </View>
   ))}</>

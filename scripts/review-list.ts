@@ -2,7 +2,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { directionText, doorDirections, SIDES } from '../packages/core/src/directions.ts'
 import { AREA_LABELS, CATEGORIES, FOOD_KINDS, SERVICE_LABELS, SITUATIONS } from '../packages/core/src/schema.ts'
-import type { AirportDetail, Area, Checked, Content, Country } from '../packages/core/src/schema.ts'
+import type { AirportDetail, Area, Checked, Content, Country, Walk } from '../packages/core/src/schema.ts'
+import { walkGroups } from '../packages/core/src/walk.ts'
 import { buildData, readAll } from './build-data.ts'
 
 const cell = (text: string | undefined) => (text ?? '').replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|') || '—'
@@ -32,7 +33,7 @@ const LABELS: Record<string, string> = {
   works: '쓸 수 있는 곳', notWorks: '쓸 수 없는 곳', goodFor: '맞는 사람', buy: '사기', who: '대상', where: '곳', upfront: '처음 내는 돈', usable: '쓸 수 있는 금액', deposit: '보증금', charge: '충전', limits: '한도', iphone: '아이폰', android: '안드로이드', note: '알림',
   ride: '타는 방법', rail: '철도', bus: '버스', transfer: '갈아타기', extraTicket: '따로 사는 표', sharing: '함께 쓰기', child: '어린이', expiry: '유효기간', refund: '환불', possible: '가능한지', problems: '문제가 생기면', steps: '순서',
 }
-const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase']
+const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase', 'walk']
 function words(v: unknown, key = ''): string {
   if (Array.isArray(v)) return v.map(x => words(x, key)).filter(Boolean).join(', ')
   if (v && typeof v === 'object') return extra(v, key === 'services' ? [] : ['nameKo'], '; ')
@@ -69,7 +70,11 @@ export function reviewAirport(d: AirportDetail, name: string): string {
   const maps = d.terminals.flatMap(t => t.doorMap ? [{ t, map: t.doorMap }] : [])
   const direction = (id: string) => written.filter(x => x.targetId === id).map(x => `${exit(x.exitId)}: ${directionText(x)}`).join(' / ')
     || (d.directions.some(x => x.targetId === id) ? '배치도로 계산' : '방향 확인 중')
-  const all: Checked[] = [...d.facilities, ...written, ...maps.map(m => m.map), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.routes, ...boardings]
+  const walks: { to: string; walk: Walk }[] = [
+    ...d.gates.flatMap(g => g.walk ? [{ to: [terminal(g.terminalId), g.concourse, '탑승구'].filter(Boolean).join(' '), walk: g.walk }] : []),
+    ...d.terminals.flatMap(t => t.counterWalk ? [{ to: `${t.name} 체크인 카운터`, walk: t.counterWalk }] : []),
+  ]
+  const all: Checked[] = [...d.facilities, ...written, ...maps.map(m => m.map), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...walks.map(w => w.walk), ...d.routes, ...boardings]
   const missing = d.terminals.map(t => `- ${t.name}: ${CATEGORIES.filter(c => t.survey[c.id] === 'unknown').map(c => c.label).join(', ') || '없음'}`)
   return [
     `# ${name} 확인 목록`, '', `초안 ${all.filter(isDraft).length}개, 확인 중 ${all.filter(x => x.status === 'unverified').length}개, 방향을 모르는 곳 ${targets.filter(t => !d.directions.some(x => x.targetId === t.id)).length}개`, '', HELP, '',
@@ -82,6 +87,7 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매', '그 밖의 내용'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), [VALUES.method[a.purchase.method], a.purchase.agentName].filter(Boolean).join(': '), extra(a, ['nameKo', 'code', 'terminalIds']), source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도', '시간', '그 밖의 내용'], d.counters.filter(isDraft).map(c => [d.airlines.find(a => a.id === c.airlineId)?.nameKo ?? c.airlineId, where(c), VALUES.use[c.use], hours(c.hours), extra(c, [...PLACE, 'airlineId', 'use', 'hours']), source(c), '☐'])),
     section('탑승구', ['구역', '번호', '가는 방법', '그 밖의 내용'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, g.steps.map((s, i) => [`${i + 1}) ${s.text}`, s.shuttle && '[셔틀 이용]', s.noReturn && '[되돌아올 수 없음]'].filter(Boolean).join(' ')).join(' '), extra(g, ['terminalId', 'concourse', 'from', 'to', 'steps']), source(g), '☐'])),
+    section('걷는 시간', ['어디까지', '출발하는 곳', '걸리는 시간', '재는 기준', '자료 날짜'], walks.filter(w => isDraft(w.walk)).flatMap(({ to, walk }) => walk.from.map(f => [to, f.name, walkGroups(f.minutes).map(g => `${g.minutes}분: ${g.places.join(', ')}`).join(' / '), walk.note, walk.asOf, source(walk), '☐']))),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }
 
