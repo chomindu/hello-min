@@ -33,7 +33,7 @@ const LABELS: Record<string, string> = {
   works: '쓸 수 있는 곳', notWorks: '쓸 수 없는 곳', goodFor: '맞는 사람', buy: '사기', who: '대상', where: '곳', upfront: '처음 내는 돈', usable: '쓸 수 있는 금액', deposit: '보증금', charge: '충전', limits: '한도', iphone: '아이폰', android: '안드로이드', note: '알림',
   ride: '타는 방법', rail: '철도', bus: '버스', transfer: '갈아타기', extraTicket: '따로 사는 표', sharing: '함께 쓰기', child: '어린이', expiry: '유효기간', refund: '환불', possible: '가능한지', problems: '문제가 생기면', steps: '순서',
 }
-const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase', 'walk']
+const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase', 'walk', 'fare']
 function words(v: unknown, key = ''): string {
   if (Array.isArray(v)) return v.map(x => words(x, key)).filter(Boolean).join(', ')
   if (v && typeof v === 'object') return extra(v, key === 'services' ? [] : ['nameKo'], '; ')
@@ -74,7 +74,8 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     ...d.gates.flatMap(g => g.walk ? [{ to: [terminal(g.terminalId), g.concourse, '탑승구'].filter(Boolean).join(' '), walk: g.walk }] : []),
     ...d.terminals.flatMap(t => t.counterWalk ? [{ to: `${t.name} 체크인 카운터`, walk: t.counterWalk }] : []),
   ]
-  const all: Checked[] = [...d.facilities, ...written, ...maps.map(m => m.map), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...walks.map(w => w.walk), ...d.routes, ...boardings]
+  const fares = d.routes.flatMap(r => r.fare ? [{ r, fare: r.fare }] : [])
+  const all: Checked[] = [...d.facilities, ...written, ...maps.map(m => m.map), ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...walks.map(w => w.walk), ...d.routes, ...fares.map(f => f.fare), ...boardings]
   const missing = d.terminals.map(t => `- ${t.name}: ${CATEGORIES.filter(c => t.survey[c.id] === 'unknown').map(c => c.label).join(', ') || '없음'}`)
   return [
     `# ${name} 확인 목록`, '', `초안 ${all.filter(isDraft).length}개, 확인 중 ${all.filter(x => x.status === 'unverified').length}개, 방향을 모르는 곳 ${targets.filter(t => !d.directions.some(x => x.targetId === t.id)).length}개`, '', HELP, '',
@@ -83,6 +84,7 @@ export function reviewAirport(d: AirportDetail, name: string): string {
       Object.entries(map.spans).map(([id, [low, high]]) => [t.name, exit(id), `${low}–${high}`, SIDES[map.lowSide], source(map), '☐']))),
     ...CATEGORIES.map(c => section(c.label, ['이름', '위치', '시간', '방향', '그 밖의 내용'], d.facilities.filter(f => f.category === c.id && isDraft(f)).map(f => [f.name, where(f), hours(f.hours), direction(f.id), extra(f, [...PLACE, 'name', 'hours']), source(f), '☐']))),
     section('대중교통 노선', ['노선', '방향', '첫차–막차', '서는 곳', '그 밖의 내용'], d.routes.filter(isDraft).map(r => [r.name, r.toward, times(r), stopsText(r), extra(r, ['name', 'toward', 'first', 'last', 'stops', 'boardings', 'services'], ' / '), source(r), '☐'])),
+    ...(fares.length ? [section('대중교통 요금', ['노선', '방향', '요금'], fares.filter(f => isDraft(f.fare)).map(({ r, fare }) => [[r.name, r.number].filter(Boolean).join(' '), r.toward, fare.text, source(fare), '☐']))] : []),
     section('대중교통 타는 곳', ['노선', '타는 곳', '첫차–막차', '방향'], d.routes.flatMap(r => r.boardings.filter(isDraft).map(b => [[r.name, r.number].filter(Boolean).join(' '), [where(b), b.buildingExit, b.platform].filter(Boolean).join(', '), times(b), direction(b.id), source(b), '☐']))),
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매', '그 밖의 내용'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), [VALUES.method[a.purchase.method], a.purchase.agentName].filter(Boolean).join(': '), extra(a, ['nameKo', 'code', 'terminalIds']), source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도', '시간', '그 밖의 내용'], d.counters.filter(isDraft).map(c => [d.airlines.find(a => a.id === c.airlineId)?.nameKo ?? c.airlineId, where(c), VALUES.use[c.use], hours(c.hours), extra(c, [...PLACE, 'airlineId', 'use', 'hours']), source(c), '☐'])),

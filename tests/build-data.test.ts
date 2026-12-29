@@ -143,3 +143,12 @@ test('공개용은 확인 전 걷는 시간을 내보내지 않는다', () => {
   expect(buildData(withWalks('draft'), 'public').details[0].gates[0].steps).toHaveLength(3)
 })
 test('구역 밖의 탑승구에 걷는 시간을 적으면 빌드가 실패한다', () => expect(() => buildData(withWalks('draft', '16'), 'preview')).toThrow(/g1.*탑승구 16/))
+
+const withFare = (status: string) => ({ content, details: [{ ...detail, routes: detail.routes.map((r, i) => i === 0 ? { ...r, status: 'verified', fare: { status, sourceUrl: 'https://example.com/fare', checkedAt: '2026-12-29', text: '어른 1,500엔(전 구간 요금)' } } : r) }] })
+test('공개용은 노선을 확인했어도 확인 전 요금은 내보내지 않는다', () => {
+  const fare = (status: string, mode: 'public' | 'preview') => buildData(withFare(status), mode).details[0].routes[0].fare?.text
+  expect(fare('draft', 'preview')).toBe('어른 1,500엔(전 구간 요금)')
+  expect(fare('verified', 'public')).toBe('어른 1,500엔(전 구간 요금)')
+  expect(fare('draft', 'public')).toBeUndefined()
+  expect(buildData(withFare('draft'), 'public').details[0].routes[0].stops.length).toBeGreaterThan(0)
+})

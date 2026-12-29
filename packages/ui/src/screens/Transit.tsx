@@ -76,7 +76,8 @@ export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; f
   const firstLast = [first && `첫차 ${first}`, last && `막차 ${last}`].filter(Boolean).join(', ')
   const cardNames = route.cards.map(id => cards.find(c => c.id === id)?.nameKo ?? id).join(', ')
   const times = [firstLast && (!here && fromName ? `${fromName} 기준 ${firstLast}` : firstLast), route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
-  const lines = [route.ticketPlace && `표 사는 곳: ${route.ticketPlace}`, cardNames && `쓸 수 있는 카드: ${cardNames}`, RESERVE[route.reservation], times].filter(Boolean)
+  const fare = way?.stop?.fare ?? route.fare?.text
+  const lines = [!way?.stop && fare && `요금: ${fare}`, route.ticketPlace && `표 사는 곳: ${route.ticketPlace}`, cardNames && `쓸 수 있는 카드: ${cardNames}`, RESERVE[route.reservation], times].filter(Boolean)
   return (
     <View testID={`route-${route.id}`}><Card>
       <Heading level={3}>{[route.name, route.number && `${route.number}번`].filter(Boolean).join(' ')}</Heading>
@@ -87,7 +88,7 @@ export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; f
         {way.services.map(id => (
           <Txt key={id}>{[route.services.length > 1 && route.services.find(x => x.id === id)?.name, fromName && way.stop?.minutes?.[id] !== undefined && `${fromName}에서`, minutesText(way.stop?.minutes?.[id])].filter(Boolean).join(' ')}</Txt>
         ))}
-        <Txt>{way.stop.fare ? `요금 ${way.stop.fare}` : '요금 확인 중'}</Txt>
+        <Txt>{fare ? `요금: ${fare}` : '요금 확인 중'}</Txt>
       </> : null}
       <Boardings route={route} terminal={terminal} />
       {route.caution ? <Notice>{route.caution}</Notice> : null}
@@ -95,6 +96,7 @@ export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; f
       {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표 보기`}>정류장 표 보기</LinkTo>}
       <ExternalLink url={route.officialUrl}>공식 노선 안내</ExternalLink>
       <StatusLine item={route} maxDays={90} />
+      {full && route.fare ? <><Txt bold>요금 자료</Txt><StatusLine item={route.fare} maxDays={90} /></> : null}
     </Card></View>
   )
 }

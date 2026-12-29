@@ -127,3 +127,27 @@ test('돌아올 때 서는 곳이 다르면 없는 표를 말하지 않고 공�
   expect(await screen.findByText(/공항으로 돌아올 때는 서는 곳이 다릅니다/)).toBeTruthy(); expect(screen.queryByText(/표를 따로 보세요/)).toBeNull()
   expect(screen.getByRole('link', { name: /공항 방향 정류장/ }).getAttribute('href')).toBe('https://example.com/bus')
 })
+
+const priced = { ...detail, routes: detail.routes.map(r => ['r1', 'r2'].includes(r.id) ? { ...r, fare: { status: 'draft' as const, sourceUrl: 'https://example.com/fare', checkedAt: '2026-12-29', text: '어른 1,500엔(전 구간 요금)' } } : r) }
+test('노선 전체 요금은 찾지 않아도 카드에 보인다', async () => {
+  renderApp('/transit', { detail: priced })
+  expect((await card('r1')).getByText('요금: 어른 1,500엔(전 구간 요금)')).toBeTruthy()
+  expect((await card('r3')).queryByText(/요금:/)).toBeNull()
+})
+test('찾은 정류장의 요금을 먼저 쓰고, 없으면 노선 전체 요금을 한 번만 쓴다', async () => {
+  renderApp('/transit?q=종점', { detail: priced })
+  expect((await card('r1')).getAllByText(/요금/).map(x => x.textContent)).toEqual(['요금: 어른 1,500엔(전 구간 요금)'])
+  expect((await card('r2')).getAllByText(/요금/).map(x => x.textContent)).toEqual(['요금: 1,000엔'])
+})
+test('정류장 표에서도 요금이 없으면 노선 전체 요금을 쓰고 출처를 따로 보여준다', async () => {
+  const { user } = renderApp('/transit/route?id=r1', { detail: priced })
+  const row = async (name: RegExp) => { await user.click(await screen.findByRole('button', { name })); return within(screen.getByRole('button', { name }).closest('[role=listitem]') as HTMLElement) }
+  expect((await row(/종점역/)).getByText('요금: 어른 1,500엔(전 구간 요금)')).toBeTruthy()
+  expect((await row(/중간역/)).getByText('요금: 500엔')).toBeTruthy()
+  expect(screen.getAllByRole('link', { name: /출처 보기/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/fare')
+})
+test('떠나는 공항 정류장에는 요금을 적지 않는다', async () => {
+  const { user } = renderApp('/transit/route?id=r1', { detail: priced })
+  await user.click(within(await screen.findByRole('list', { name: '정류장' })).getAllByRole('button')[0])
+  expect(within(screen.getByRole('list', { name: '정류장' })).queryByText(/요금/)).toBeNull()
+})

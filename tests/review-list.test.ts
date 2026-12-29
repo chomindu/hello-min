@@ -59,7 +59,7 @@ const real = buildData(readAll(), 'preview')
 const plain = (t: string) => t.replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|')
 test.each(real.details.map(d => [d.airportId, d] as const))('%s: 확인하면 공개될 글이 확인 목록에 모두 있다', (id, d) => {
   const md = reviewAirport(d, id)
-  const items = [...d.facilities, ...d.counters, ...d.gates, ...d.gates.flatMap(g => g.walk ? [{ ...g.walk, id: g.id }] : []), ...d.terminals.flatMap(t => t.counterWalk ? [{ ...t.counterWalk, id: t.id }] : []), ...d.routes, ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
+  const items = [...d.facilities, ...d.counters, ...d.gates, ...d.gates.flatMap(g => g.walk ? [{ ...g.walk, id: g.id }] : []), ...d.terminals.flatMap(t => t.counterWalk ? [{ ...t.counterWalk, id: t.id }] : []), ...d.routes, ...d.routes.flatMap(r => r.fare ? [{ ...r.fare, id: r.id }] : []), ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
   expect(items.length).toBeGreaterThan(0)
   expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
 })
@@ -83,4 +83,10 @@ test('걷는 시간은 숫자까지 모두 확인 목록에 나온다', () => {
   expect(md).toMatch(/초안 2개/)
   expect(md).toMatch(/## 걷는 시간[\s\S]*\| 제1터미널 북쪽 탑승동 탑승구 \| 2번 출국장 \| 6분: 5 \/ 7분: 1, 2 \| 재는 기준 시험 \| 2019-07-11 \| \[출처\]/)
   expect(md).toMatch(/\| 제1터미널 체크인 카운터 \| 시험공항역 \| 10분: B \/ 16분: A \| 재는 기준 시험 \| 2019-07-11 \|/)
+})
+test('노선 전체 요금은 요금 자체의 출처와 함께 확인 목록에 나온다', () => {
+  const fare = { ...draft, sourceUrl: 'https://example.com/fare', text: '어른 1,500엔(전 구간 요금)' }
+  const md = reviewAirport({ ...detail, routes: detail.routes.map((r, i) => i === 0 ? { ...r, fare } : r) }, '테스트공항')
+  expect(md).toMatch(/초안 1개/)
+  expect(md).toMatch(/## 대중교통 요금[\s\S]*어른 1,500엔\(전 구간 요금\) \| \[출처\]\(https:\/\/example\.com\/fare\) \| ☐/)
 })

@@ -28,7 +28,7 @@ export function RouteStops() {
         <Card>
           <View role="list" aria-label="정류장">
             {stopsFor(route, service).map(({ stop, stopsHere }, i) => (
-              <StopRow key={stop.nameKo + i} stop={stop} index={i} stopsHere={stopsHere} current={stop.terminalId === terminal.id} minutes={service ? stop.minutes?.[service] : undefined} />
+              <StopRow key={stop.nameKo + i} stop={stop} fare={stop.fare ?? route.fare?.text} index={i} stopsHere={stopsHere} current={stop.terminalId === terminal.id} minutes={service ? stop.minutes?.[service] : undefined} />
             ))}
           </View>
         </Card>
@@ -41,7 +41,7 @@ export function RouteStops() {
   )
 }
 
-function StopRow({ stop, index, stopsHere, current, minutes }: { stop: Stop; index: number; stopsHere: boolean; current: boolean; minutes?: number }) {
+function StopRow({ stop, fare, index, stopsHere, current, minutes }: { stop: Stop; fare?: string; index: number; stopsHere: boolean; current: boolean; minutes?: number }) {
   const { country } = useSelection()
   const [on, setOn] = useState(false)
   const marked = current ? { 'aria-current': 'location' } : {}
@@ -59,7 +59,7 @@ function StopRow({ stop, index, stopsHere, current, minutes }: { stop: Stop; ind
       {on ? (
         <View style={st.more}>
           {stop.number ? <Txt>{`역 번호: ${stop.number}`}</Txt> : null}
-          <Txt>{`요금: ${stop.fare ?? '확인 중'}`}</Txt>
+          {stop.terminalId ? null : <Txt>{`요금: ${fare ?? '확인 중'}`}</Txt>}
           <Txt>{`갈아탈 수 있는 노선: ${stop.transfers.join(', ') || '확인된 노선 없음'}`}</Txt>
         </View>
       ) : null}

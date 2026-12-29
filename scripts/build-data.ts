@@ -149,7 +149,7 @@ function publicDetail(d: AirportDetail): AirportDetail {
     airlines: d.airlines.map(a => shown(a.purchase) ? a : { ...a, terminalIds: [], purchase: { ...bare, method: 'unknown' as const } }),
     counters: d.counters.map(x => shown(x) ? x : { ...bare, id: x.id, airlineId: x.airlineId, terminalId: x.terminalId, area: x.area, use: x.use, hours: unknown }),
     gates: d.gates.filter(shown).map(({ walk, ...g }) => ({ ...g, ...(walk && shown(walk) ? { walk } : {}) })),
-    routes: d.routes.map(r => shown(r) ? { ...r, boardings: r.boardings.map(boarding) } : {
+    routes: d.routes.map(({ fare, ...r }) => shown(r) ? { ...r, boardings: r.boardings.map(boarding), ...(fare && shown(fare) ? { fare } : {}) } : {
       ...bare, id: r.id, kind: r.kind, name: r.name, nameLocal: r.nameLocal, number: r.number, operator: r.operator, toward: r.toward, officialUrl: r.officialUrl,
       cards: [], reservation: 'unknown' as const, services: [], reverse: 'unknown' as const, stops: [], boardings: [],
     }),

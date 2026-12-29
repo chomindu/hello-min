@@ -1,6 +1,6 @@
 # 홍콩국제공항 확인 목록
 
-초안 431개, 확인 중 0개, 방향을 모르는 곳 278개
+초안 498개, 확인 중 0개, 방향을 모르는 곳 278개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -459,6 +459,78 @@
 | 초록 택시(신계 택시) | 신계 북쪽(샤틴 북쪽, 췬완 북쪽)과 디즈니랜드 | — | — | 종류: 택시 / 현지 이름: 新界的士 New Territories Taxi (Green) / 운영: 허가받은 택시 / 주의: 기본요금 HK$25.5(처음 2km), 그 뒤 200m마다 HK$1.9. 요금이 HK$82.5가 되면 HK$1.4씩 오릅니다. 홍콩섬과 구룡 시내로는 가지 않습니다. 큰 짐은 하나에 HK$6이 붙습니다. HK$500과 HK$1,000 지폐는 거슬러 주지 않을 수 있으니 작은 돈을 준비하세요. 2026년 4월부터 기사는 전자결제를 두 가지 이상 받아야 하니, 어떤 것이 되는지 타기 전에 물어보세요. 영수증은 달라고 하면 줍니다. / 예약: 예약 없이 탐 / 공식 안내: https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/index.html / 돌아올 때: 확인 중 | [출처](https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/taxi_fare_of_hong_kong/index.html) | ☐ |
 | 파란 택시(란타우 택시) | 란타우섬과 공항 섬 | — | — | 종류: 택시 / 현지 이름: 大嶼山的士 Lantau Taxi (Blue) / 운영: 허가받은 택시 / 주의: 기본요금 HK$24(처음 2km), 그 뒤 200m마다 HK$1.9. 요금이 HK$195가 되면 HK$1.6씩 오릅니다. 란타우섬 밖으로는 가지 않습니다. 큰 짐은 하나에 HK$6이 붙습니다. HK$500과 HK$1,000 지폐는 거슬러 주지 않을 수 있으니 작은 돈을 준비하세요. 2026년 4월부터 기사는 전자결제를 두 가지 이상 받아야 하니, 어떤 것이 되는지 타기 전에 물어보세요. 영수증은 달라고 하면 줍니다. / 예약: 예약 없이 탐 / 공식 안내: https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/index.html / 돌아올 때: 확인 중 | [출처](https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/taxi_fare_of_hong_kong/index.html) | ☐ |
 | 스카이피어 배(중국·마카오 환승) | 마카오와 중국 광둥성 항구 | — | — | 종류: 배 / 현지 이름: 海天客運碼頭 SkyPier Terminal / 운영: 여러 배 회사 / 주의: 비행기에서 내려 바로 갈아타는 사람만 탑니다. 홍콩 입국심사를 받으면 이 배를 탈 수 없습니다. 짐을 찾지 말고 환승 구역 E2의 배 매표소로 가세요. 배가 떠나기 60분 전까지, 부친 짐이 없으면 30분 전까지 가야 합니다. / 표 사는 곳: 입국심사 전 환승 구역 E2의 배 매표소 / 예약: 확인 중 / 공식 안내: https://www.hongkongairport.com/en/transport/mainland-connection/index.page / 돌아올 때: 확인 중 | [출처](https://www.hongkongairport.com/en/transport/mainland-connection/index.page) | ☐ |
+
+## 대중교통 요금
+
+| 노선 | 방향 | 요금 | 출처 | 확인 |
+|---|---|---|---|---|
+| 몽콕·조던·침사추이 버스 A21 | 홍함역 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 센트럴·완차이·코즈웨이베이 버스 A11 | 노스포인트 페리 부두 | 어른 HK$41.9(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 카우룽베이·쿤통 버스 A22 | 람틴역 | 어른 HK$40.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 침사추이·홍함 버스 A25 | 카이탁 | 어른 HK$40.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 노스포인트·타이쿠 버스 A12 | 시우사이완 | 어른 HK$47.1(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 애드미럴티·오션파크 버스 A17 | 삼완 | 어른 HK$47.1(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 애버딘·압레이차우 버스 A10 | 압레이차우 | 어른 HK$49.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡타이신·카우룽베이·쿤통 버스 A29 | 포람역(청콴오) | 어른 HK$44(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 샤틴 버스 A41 | 섹문 | 어른 HK$23.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 칭이·췬완 버스 A31 | 췬완(니나 타워) | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문(푸타이 단지) 버스 A33X | 튄문(푸타이 단지) | 어른 HK$15.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 공항 섬·퉁충 버스 S1 | 퉁충역 | 어른 HK$3.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·몽콕·조던 심야버스 N21 | 침사추이(스타페리) | 어른 HK$23.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 코즈웨이베이·완차이·센트럴 심야버스 N11 | 센트럴(마카오 페리) | 어른 HK$32.1(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 삼수이포·몽콕 심야버스 NA21 | 남청 | 어른 HK$39.3(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 센트럴·완차이·코즈웨이베이 심야버스 NA11 | 노스포인트 페리 부두 | 어른 HK$54.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 삼수이포·몽콕·호만틴 버스 A20 | 호만틴 단지 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 청사완·삼수이포·웡타이신 버스 A23 | 츠완산 | 어른 HK$40.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡타이신·다이아몬드힐 버스 A26 | 야우통 | 어른 HK$44(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡타이신·다이아몬드힐 버스 A28 | 로하스 파크 | 어른 HK$44(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 레이 묵 수 버스 A30 | 레이 묵 수 | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 칭이 버스 A32 | 콰이충 단지 | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문 버스 A33 | 튄문 로드 환승정류장 | 어른 HK$15.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 훙수이키우 버스 A34 | 훙수이키우 | 어른 HK$15.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 윈롱 버스 A36 | 캄셩로드역 | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 롱핑역 버스 A37 | 롱핑역 | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 췬완(올웨이 가든) 버스 A38 | 췬완(올웨이 가든) | 어른 HK$19.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 우카이사역 버스 A41P | 우카이사역 | 어른 HK$29(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡 나이 타우 버스 A42 | 웡 나이 타우 | 어른 HK$23.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 셩수이 버스 A43 | 판링(륀워후이) | 어른 HK$32.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 셩수이 버스 A43P | 판링(륀워후이) | 어른 HK$32.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 샤틴 버스 A46 | 포탄(로열 애스콧) | 어른 HK$23.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 타이포 버스 A47X | 타이워 | 어른 HK$29(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 센트럴·완차이·코즈웨이베이 버스 E11 | 틴하우역 | 어른 HK$21.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 삼수이포·몽콕 버스 E21 | 타이콕추이 | 어른 HK$14.5(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·다이아몬드힐·쿤통 버스 E22 | 람틴 | 어른 HK$18.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·다이아몬드힐·쿤통 버스 E22A | 청콴오(홍싱 가든) | 어른 HK$24.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·홍함·웡타이신 버스 E23 | 츠완산 | 어른 HK$18.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·홍함·웡타이신 버스 E23A | 츠완산 | 어른 HK$18.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충 버스 E33 | 튄문 시내 | 어른 HK$12.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충 버스 E33P | 시우홍역 | 어른 HK$12.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·윈롱 버스 E36 | 팟 헝 로드 | 어른 HK$14.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충 버스 E36S | 윈롱(마왕 로드) | 어른 HK$14.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충 버스 E37 | 틴수이와이 타운 센터 | 어른 HK$14.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·샤틴 버스 E42 | 폭 홍 | 어른 HK$14.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·몽콕·조던 심야버스 N21A | 침사추이(스타페리) | 어른 HK$23.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 홍함·웡타이신 심야버스 N23 | 츠완산 | 어른 HK$23.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 다이아몬드힐 심야버스 N26 | 야우통 | 어른 HK$23.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡타이신·카우룽베이·쿤통 심야버스 N29 | 청콴오(홍싱 가든) | 어른 HK$24.8(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·튄문 심야버스 N30 | 윈롱역 | 어른 HK$29(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충·칭이 심야버스 N31 | 췬완(디스커버리 파크) | 어른 HK$22.3(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 퉁충 심야버스 N64 | 퉁충(얏퉁 단지) | 어른 HK$5.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 애버딘·압레이차우 심야버스 NA10 | 압레이차우 | 어른 HK$60.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 셩완·노스포인트·타이쿠 심야버스 NA12 | 헹파췬 | 어른 HK$60.7(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 청사완·조던·홍함 심야버스 NA20 | 왐포아 가든 | 어른 HK$39.3(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 웡타이신·카우룽베이·쿤통 심야버스 NA29 | 포람역(청콴오) | 어른 HK$54.4(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 레이 묵 수 심야버스 NA30 | 레이 묵 수 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 칭이 심야버스 NA31 | 췬완(니나 타워) | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 칭이 심야버스 NA32 | 콰이충 단지 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문(푸타이 단지) 심야버스 NA33 | 튄문(푸타이 단지) | 어른 HK$29.3(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문·윈롱 심야버스 NA36 | 캄셩로드역 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문 심야버스 NA37 | 틴수이와이 타운 센터 | 어른 HK$34.6(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 샤틴 심야버스 NA40 | 우카이사역 | 어른 HK$41.9(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 샤틴 심야버스 NA41 | 수이췬오 | 어른 HK$41.9(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 셩수이 심야버스 NA43 | 판링(륀워후이) | 어른 HK$47.2(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 타이포 심야버스 NA47 | 타이워 | 어른 HK$44.5(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
+| 튄문 심야버스 NA52 | 튄문 로드 환승정류장 | 어른 HK$29.3(전 구간 요금) | [출처](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml) | ☐ |
 
 ## 대중교통 타는 곳
 

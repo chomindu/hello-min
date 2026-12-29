@@ -146,12 +146,14 @@ export const BoardingSchema = checked({
   /** 이 터미널에서 떠나는 첫차와 막차. 터미널마다 다르면 여기에 적는다. */
   first: z.string().optional(), last: z.string().optional(),
 })
+/** 어디서 내려도 같거나, 끝까지 갈 때만 아는 요금. 출처가 노선과 달라서 따로 확인한다. */
+export const FareSchema = checked({ text: z.string().min(1) })
 export const RouteSchema = checked({
   id, kind: z.enum(['rail', 'metro', 'bus', 'nightbus', 'taxi', 'ferry']), name: z.string(), nameLocal: z.string(), number: z.string().optional(),
   operator: z.string(), toward: z.string(), caution: z.string().optional(), ticketPlace: z.string().optional(), cards: strings,
   reservation: z.enum(['required', 'optional', 'none', 'unknown']), first: z.string().optional(), last: z.string().optional(), interval: z.string().optional(),
   officialUrl: https, services: z.array(z.strictObject({ id, name: z.string() })), reverse: z.enum(['same', 'separate', 'unknown']),
-  stops: z.array(StopSchema), boardings: z.array(BoardingSchema),
+  stops: z.array(StopSchema), boardings: z.array(BoardingSchema), fare: FareSchema.optional(),
 })
 export const GuideSchema = checked({
   id, countryId: countryId.nullable(), section: z.enum(['use', 'prep', 'howto', 'trouble']), topic: z.string(), title: z.string(),

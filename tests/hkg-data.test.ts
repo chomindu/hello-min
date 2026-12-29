@@ -7,7 +7,7 @@ import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 const details = buildData(readAll(), 'preview').details
 const hkg = details.find(d => d.airportId === 'HKG')!
 const others = details.filter(d => d.airportId !== 'HKG')
-const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.directions, ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.boardings)]
+const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.directions, ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.fare ? [r.fare] : []), ...d.routes.flatMap(r => r.boardings)]
 const has = (t: string, c: string) => hkg.facilities.some(f => f.terminalId === t && f.category === c)
 const route = (id: string) => hkg.routes.find(r => r.id === id)!
 
@@ -75,7 +75,7 @@ test('공항철도의 역, 시간, 요금', () => {
 test.each([['침사추이', ['bus-A21', 'bus-N21']], ['몽콕', ['bus-A21', 'bus-N21', 'bus-NA20']], ['센트럴', ['ael', 'bus-A11', 'bus-N11']], ['코즈웨이베이', ['bus-A11', 'bus-N11']],
   ['완차이', ['bus-A11']], ['샤틴', ['bus-A41']], ['퉁충역', ['bus-S1']], ['옹핑360', ['bus-S1']], ['오션파크', ['bus-A17']], ['홍콩역', ['ael']]])('%s 가는 노선', (q, ids) =>
   expect(routesTo(hkg.routes, q).filter(w => w.stop).map(w => w.route.id)).toEqual(expect.arrayContaining(ids)))
-test('버스 정류장 표는 공항에서 시작하고, 한글 이름과 한자·영어 이름이 있고, 지어낸 시간과 요금이 없다', () => {
+test('버스 정류장 표는 공항에서 시작하고, 한글 이름과 한자·영어 이름이 있고, 지어낸 시간이 없다', () => {
   const buses = hkg.routes.filter(r => ['bus', 'nightbus'].includes(r.kind)), cards = readContent().cards.map((c: { id: string }) => c.id)
   expect(buses.length).toBeGreaterThanOrEqual(60)
   for (const r of buses) {
@@ -84,6 +84,15 @@ test('버스 정류장 표는 공항에서 시작하고, 한글 이름과 한자
     expect([r.first, r.last, r.interval], r.id).toEqual([undefined, undefined, undefined])
     for (const c of r.cards) expect(cards, r.id).toContain(c)
   }
+})
+test('번호 버스마다 운수국 자료의 전 구간 요금이 있다', () => {
+  const buses = hkg.routes.filter(r => r.number)
+  expect(buses).toHaveLength(67)
+  for (const r of buses) {
+    expect(r.fare?.text, r.id).toMatch(/^어른 HK\$\d+(\.\d)?\(전 구간 요금\)$/); expect(r.fare?.sourceUrl, r.id).toBe('https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml')
+    for (const s of r.stops) expect(s.fare, r.id).toBeUndefined()
+  }
+  expect(['A21', 'A11', 'A29', 'E33', 'S1', 'N21A', 'NA10'].map(n => route(`bus-${n}`).fare!.text.match(/[\d.]+/)![0])).toEqual(['34.6', '41.9', '44', '12.4', '3.7', '23.8', '60.7'])
 })
 test('교통카드 설명의 사는 곳이 실제 시설로 이어진다', () => {
   const cards = readContent().cards as { id: string; buy: { facilityIds: string[] } }[], places = new Set(details.flatMap(d => d.facilities.map(f => f.id)))
