@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 const pick = async (page: Page) => {
-  await page.goto('/')
+  await page.goto('/airport')
   await page.getByRole('button', { name: '일본' }).click()
   await page.getByRole('button', { name: /테스트공항/ }).click()
   await page.getByRole('button', { name: '제1터미널' }).click()
@@ -16,6 +16,22 @@ test('공항 선택 후 두 번 안에 환전 위치를 본다', async ({ page }
   await page.getByRole('navigation', { name: '시설 찾기' }).getByRole('link', { name: '환전' }).click()
   await expect(page.getByRole('heading', { name: '시험은행 환전소' })).toBeVisible()
   await expect(page.getByText(/출구에서 오른쪽/).first()).toBeVisible()
+})
+
+test('홈에서 공항을 고르고, 안내를 본 뒤 한 번에 홈으로 돌아온다', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+  await page.getByRole('link', { name: '공항 고르기' }).click()
+  await page.getByRole('button', { name: '일본' }).click()
+  await page.getByRole('button', { name: /테스트공항/ }).click()
+  await page.getByRole('button', { name: '제1터미널' }).click()
+  await expect(page.getByText('테스트공항, 제1터미널')).toBeVisible()
+  for (const [link, title] of [['환전', '환전'], ['대중교통', '대중교통'], ['긴급 연락처', '여행 준비'], ['공항 회화', '회화']]) {
+    await page.getByRole('navigation', { name: '한눈에 보기' }).getByRole('link', { name: link }).click()
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    await tab(page, '홈')
+    await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+  }
 })
 
 test('목적지 검색에서 정류장 표까지 간다', async ({ page }) => {

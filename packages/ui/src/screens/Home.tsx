@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { searchDetail } from '@guide/core/search'
 import { Card, Choices, Field, LinkTo, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
-import { usePlatform } from '../platform.tsx'
+import { Tiles } from '../components/Tiles.tsx'
 import { useSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 
@@ -25,7 +25,6 @@ export function ExitPicker() {
 
 export function Home() {
   const { airport, terminal, detail } = useSelection()
-  const { Link } = usePlatform()
   const [q, setQ] = useState('')
   const hits = searchDetail(detail, q)
   return (
@@ -40,9 +39,7 @@ export function Home() {
         </Card>
       ) : null}
       <View role="navigation" aria-label="시설 찾기" style={st.board}>
-        {BOARD.map(([label, to]) => (
-          <View key={label} style={st.cell}><Link to={to}><View style={st.tile}><Txt bold size={17} tone={color.paper} style={{ textAlign: 'center' }}>{label}</Txt></View></Link></View>
-        ))}
+        <Tiles items={BOARD} />
       </View>
       <LinkTo to="/gates">비행기 탑승구 찾기</LinkTo>
       <LinkTo to="/trouble">문제가 생겼어요</LinkTo>
@@ -50,7 +47,5 @@ export function Home() {
   )
 }
 const st = StyleSheet.create({
-  board: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: color.board, borderRadius: 8, padding: space.xs },
-  cell: { width: '33.333%', padding: 2 },
-  tile: { minHeight: 72, alignItems: 'center', justifyContent: 'center', padding: space.xs, borderRadius: 4, backgroundColor: '#2A4873' },
+  board: { backgroundColor: color.board, borderRadius: 8, padding: space.xs },
 })

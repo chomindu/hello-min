@@ -6,14 +6,14 @@ import { renderApp, T1N } from './render.tsx'
 const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
 const LATE = new Date('2026-12-29T14:30:00Z') // 도쿄 23:30
 
-test('첫 화면 버튼은 11개 분류와 전체 보기다', async () => {
-  renderApp('/')
+test('시설 화면 버튼은 11개 분류와 전체 보기다', async () => {
+  renderApp('/airport')
   const nav = await screen.findByRole('navigation', { name: '시설 찾기' })
   expect(within(nav).getAllByRole('link').map(l => l.textContent)).toEqual(
     ['환전', '유심', '화장실', '렌터카', '대중교통', '매표소', '식당', '편의점', '항공권 구매', '안내소', '약국', '전체 시설'])
 })
 test('환전을 한 번 누르면 위치가 보인다', async () => {
-  const { user } = renderApp('/')
+  const { user } = renderApp('/airport')
   await user.click(await screen.findByRole('link', { name: '환전' }))
   expect(await screen.findByText('1층 시험은행 환전소 위치 설명')).toBeTruthy()
 })
@@ -75,13 +75,13 @@ test('전체 시설은 9개 묶음으로 나오고 조사 상태를 표시한다
   expect(screen.getByRole('link', { name: '라운지 확인 중' })).toBeTruthy()
 })
 test('검색창에서 항공사를 찾으면 항공사 화면으로 간다', async () => {
-  const { user, path } = renderApp('/')
+  const { user, path } = renderApp('/airport')
   await user.type(await screen.findByLabelText(/검색/), 'ke')
   await user.click(await screen.findByRole('link', { name: /대한항공/ }))
   expect(path()).toBe('/airlines?q=KE')
 })
 test('검색 결과가 없으면 다음 할 일을 알려 준다', async () => {
-  const { user } = renderApp('/')
+  const { user } = renderApp('/airport')
   await user.type(await screen.findByLabelText(/검색/), '없는말')
   expect(await screen.findByText(/찾는 결과가 없습니다/)).toBeTruthy()
 })

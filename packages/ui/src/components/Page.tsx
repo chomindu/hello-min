@@ -5,9 +5,9 @@ import { useOptionalSelection } from '../state/selection.tsx'
 import { color, MAX_WIDTH, space, TOUCH } from '../theme.tsx'
 import { Btn, Heading, Notice, Txt } from './kit.tsx'
 
-const TABS = [['/', '시설'], ['/use', '공항 이용'], ['/prep', '여행 준비'], ['/phrases', '회화']] as const
+const TABS = [['/', '홈'], ['/airport', '시설'], ['/use', '공항 이용'], ['/prep', '여행 준비'], ['/phrases', '회화']] as const
 const tabOf = (path: string) =>
-  /^\/(use|trouble)/.test(path) ? '/use' : /^\/(prep|cards|howto)/.test(path) ? '/prep' : /^\/(phrases|dialogue)/.test(path) ? '/phrases' : '/'
+  path === '/' ? '/' : /^\/(use|trouble)/.test(path) ? '/use' : /^\/(prep|cards|howto)/.test(path) ? '/prep' : /^\/(phrases|dialogue)/.test(path) ? '/phrases' : '/airport'
 
 export function BottomNav() {
   const { useRoute, Link } = usePlatform()
@@ -17,7 +17,7 @@ export function BottomNav() {
       {TABS.map(([to, label]) => (
         <View key={to} style={[st.tab, active === to && st.tabOn]}>
           <Link to={to} accessibilityLabel={active === to ? `${label}, 현재 메뉴` : undefined}>
-            <Txt bold={active === to} size={15} tone={active === to ? color.ink : color.paper} style={st.tabText}>{label}</Txt>
+            <Txt bold={active === to} size={14} tone={active === to ? color.ink : color.paper} style={st.tabText}>{label}</Txt>
           </Link>
         </View>
       ))}

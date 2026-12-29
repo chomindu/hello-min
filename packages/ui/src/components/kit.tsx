@@ -25,8 +25,8 @@ export function LocalText({ lang, children, size = 18, bold, tone = color.ink }:
 /** 현지 글자의 언어. 홍콩은 번체, 일본은 일본어다. */
 export const localLang = (countryId: 'KR' | 'JP' | 'HK'): Lang => countryId === 'JP' ? 'ja' : countryId === 'HK' ? 'yue' : 'en'
 
-export function Heading({ level, children }: { level: 1 | 2 | 3; children: ReactNode }) {
-  return <Text role="heading" aria-level={level} style={[type([26, 20, 17][level - 1], 1.35), { color: color.ink, fontWeight: '700' }]}>{children}</Text>
+export function Heading({ level, children, tone = color.ink }: { level: 1 | 2 | 3; children: ReactNode; tone?: string }) {
+  return <Text role="heading" aria-level={level} style={[type([26, 20, 17][level - 1], 1.35), { color: tone, fontWeight: '700' }]}>{children}</Text>
 }
 
 type BtnProps = { children: string; onPress(): void; label?: string; kind?: 'main' | 'plain'; expanded?: boolean }

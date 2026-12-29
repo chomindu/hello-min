@@ -16,7 +16,7 @@ function Current() {
   const selection = useOptionalSelection()
   const clean = path.length > 1 ? path.replace(/\/$/, '') : path
   const Screen = ROUTES[clean]
-  if (!Screen) return <Page title="없는 화면입니다"><Txt>주소가 바뀌었거나 잘못되었습니다.</Txt><LinkTo to="/">시설 화면으로</LinkTo></Page>
+  if (!Screen) return <Page title="없는 화면입니다"><Txt>주소가 바뀌었거나 잘못되었습니다.</Txt><LinkTo to="/">홈으로</LinkTo></Page>
   return selection || ANYTIME.includes(clean) ? <Screen /> : <Picker />
 }
 

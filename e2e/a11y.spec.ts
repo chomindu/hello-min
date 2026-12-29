@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 const real = Boolean(process.env.E2E_REAL)
 const selection = real ? { airportId: 'KIX', terminalId: 'T1', exitId: 'T1N' } : { airportId: 'TST', terminalId: 'T1', exitId: 'N' }
 const PATHS = [
-  '/', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/food', '/info', '/gates', '/gates?q=12', '/transit', '/transit?q=난바',
+  '/', '/airport', '/pick', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/food', '/info', '/gates', '/gates?q=12', '/transit', '/transit?q=난바',
   `/transit/route?id=${real ? 'nankai' : 'r1'}`, '/airlines', '/airlines?q=KE', '/use', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
   '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${real ? 'ICOCA' : 'ALPHA'}`, '/phrases', '/dialogue?id=exchange',
 ]
