@@ -1,0 +1,14 @@
+[
+  {"id":"where","title":"길 묻기","ask":["where.ask"],"replies":["reply.left","reply.right","reply.straight","reply.up","reply.down","reply.floor","reply.there"],"follow":["where.walk","where.map"]},
+  {"id":"wifi","title":"와이파이","ask":["wifi.ask"],"replies":["reply.yes","reply.password","reply.none"],"follow":["wifi.connect"]},
+  {"id":"exchange","title":"환전","ask":["exchange.ask.{currency}"],"replies":["reply.howmuch","reply.passport"],"follow":["exchange.small","exchange.fee"]},
+  {"id":"sim","title":"유심","ask":["sim.ask"],"replies":["reply.gb","reply.soldout","reply.passport"],"follow":["sim.setup"]},
+  {"id":"ticket","title":"교통 표","ask":["transit.ticket"],"replies":["reply.waytype","reply.price"],"follow":["transit.where","transit.change"]},
+  {"id":"taxi","title":"택시","ask":["taxi.address"],"replies":["reply.highway","reply.minutes"],"follow":["taxi.cost","taxi.card","taxi.receipt"]},
+  {"id":"rental","title":"렌터카","ask":["rental.ask"],"replies":["reply.licence","reply.shuttle"],"follow":["rental.shuttle"]},
+  {"id":"luggage","title":"짐 보관","ask":["bag.store"],"replies":["reply.howmanybags","reply.whenback"],"follow":["bag.back"]},
+  {"id":"pickup","title":"마중","ask":["pickup.ask"],"replies":["reply.name","reply.wait"],"follow":["pickup.announce"]},
+  {"id":"meal","title":"식사","ask":["food.near"],"replies":["reply.floor","reply.closed"],"follow":["food.open"]},
+  {"id":"latenight","title":"늦은 밤 도착","ask":["transit.missed"],"replies":["reply.nightbus","reply.taxi"],"follow":["late.stay"]},
+  {"id":"airline","title":"항공권 구매","ask":["airline.buy"],"replies":["reply.flight","reply.full"],"follow":["airline.next"]}
+]
