@@ -11,6 +11,7 @@ const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; ca
 const AIRPORTS = real ? [
   { selection: { airportId: 'KIX', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '난바', route: 'nankai', card: 'ICOCA' }) },
   { selection: { airportId: 'ICN', terminalId: 'T1', exitId: 'T1B' }, list: paths({ to: '홍대', route: 'arex', card: 'TMONEY', gate: '110' }) },
+  { selection: { airportId: 'HKG', terminalId: 'T1', exitId: 'T1A' }, list: paths({ to: '침사추이', route: 'bus-A21', card: 'OCTOPUS', gate: '215' }) },
   { selection: { airportId: 'GMP', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/use', '/prep', '/cards'] },
 ] : [{ selection: { airportId: 'TST', terminalId: 'T1', exitId: 'N' }, list: paths({ to: '난바', route: 'r1', card: 'ALPHA' }) }]
 

@@ -105,6 +105,14 @@ test('정류장 표가 없는 번호 버스가 많으면 접어 두고, 찾으�
   await user.click(screen.getByRole('button', { name: /정류장 표가 없는 버스 4개/ })); expect(screen.getByTestId('route-b4')).toBeTruthy()
   await user.type(screen.getByLabelText(/목적지/), '902'); expect(screen.getByTestId('route-b2')).toBeTruthy()
 })
+const listed = (n: number) => ({ ...detail.routes.find(r => r.id === 'r2')!, id: `s${n}`, number: `A${n}`, name: `표 있는 버스 ${n}` })
+test('정류장 표가 있는 버스도 아주 많으면 앞의 8개만 펼치고, 찾은 결과도 그렇게 한다', async () => {
+  const { user } = renderApp('/transit', { detail: { ...detail, routes: [...detail.routes, ...Array.from({ length: 12 }, (_, i) => listed(i + 1))] } })
+  await card('r2'); expect(screen.getByTestId('route-s6')).toBeTruthy(); expect(screen.queryByTestId('route-s12')).toBeNull()
+  await user.click(screen.getByRole('button', { name: /다른 버스 \d+개 노선/ })); expect(screen.getByTestId('route-s12')).toBeTruthy()
+  await user.type(screen.getByLabelText(/목적지/), '종점'); expect(screen.queryByTestId('route-s12')).toBeNull()
+  await user.click(screen.getByRole('button', { name: /다른 노선 \d+개 더/ })); expect(screen.getByTestId('route-s12')).toBeTruthy()
+})
 test('표 없는 버스가 몇 개뿐이면 접지 않는다', async () => {
   renderApp('/transit', { detail: { ...detail, routes: [...detail.routes, bare(1), bare(2)] } }); expect(await screen.findByTestId('route-b2')).toBeTruthy()
 })

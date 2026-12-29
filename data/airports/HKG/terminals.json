@@ -1,0 +1,4 @@
+[
+  {"id":"T1","name":"제1터미널","handlesArrivals":true,"exits":[{"id":"T1A","name":"A 도착홀(Arrivals Hall A)","floor":"5층"},{"id":"T1B","name":"B 도착홀(Arrivals Hall B)","floor":"5층"}],"survey":{"taxrefund":"absent"}},
+  {"id":"T2","name":"제2터미널(출발 전용)","handlesArrivals":false,"exits":[],"survey":{"taxrefund":"absent"}}
+]

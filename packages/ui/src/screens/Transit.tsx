@@ -17,11 +17,14 @@ const RESERVE = { required: '예약해야 탈 수 있음', optional: '예약할 
 
 /** 정류장 표가 없는 번호 버스가 이보다 많으면 접어 둔다. */
 const MAX_BARE = 3
+/** 한 번에 펼쳐 두는 노선 수. 자료에 적힌 순서대로 보이므로 많이 타는 노선을 앞에 적는다. */
+const MAX_OPEN = 8
 
 export function Transit() {
   const { detail, airport, country } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const ways = routesTo(detail.routes, q)
+  const found = (list: Way[]) => list.map(w => <RouteCard key={w.route.id} route={w.route} way={w} />)
   return (
     <Page title="대중교통">
       <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint={`예: ${EXAMPLES[country.id].join(', ')}`} />
@@ -30,16 +33,19 @@ export function Transit() {
       <DirectionBase />
       {q.trim() ? <>
         <Heading level={2}>{`${q.trim()} 가는 방법`}</Heading>
-        {ways.map(w => <RouteCard key={w.route.id} route={w.route} way={w} />)}
+        {found(ways.slice(0, MAX_OPEN))}
+        {ways.length > MAX_OPEN ? <Fold boxed title={`다른 노선 ${ways.length - MAX_OPEN}개 더 보기`}>{found(ways.slice(MAX_OPEN))}</Fold> : null}
         {ways.length ? null : <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 교통 안내소에 갈아타는 방법을 물어보세요.</Notice>}
       </> : (Object.keys(KINDS) as Route['kind'][]).map(kind => {
         const routes = detail.routes.filter(r => r.kind === kind)
         const bare = routes.filter(r => r.number && !r.stops.length)
         const folded = bare.length > MAX_BARE ? bare : []
+        const open = routes.filter(r => !folded.includes(r))
         const cards = (list: Route[]) => list.map(r => <RouteCard key={r.id} route={r} />)
         return routes.length ? <View key={kind} style={s.gapM}>
           <Heading level={2}>{KINDS[kind]}</Heading>
-          {cards(routes.filter(r => !folded.includes(r)))}
+          {cards(open.slice(0, MAX_OPEN))}
+          {open.length > MAX_OPEN ? <Fold boxed title={`다른 ${KINDS[kind]} ${open.length - MAX_OPEN}개 노선`}>{cards(open.slice(MAX_OPEN))}</Fold> : null}
           {folded.length ? <Fold boxed title={`정류장 표가 없는 ${KINDS[kind]} ${folded.length}개 노선`}>{cards(folded)}</Fold> : null}
         </View> : null
       })}
