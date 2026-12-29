@@ -1,11 +1,12 @@
 import type { ComponentType } from 'react'
 import { Facilities, Facility } from './screens/Facilities.tsx'
+import { Food } from './screens/Food.tsx'
 import { Home } from './screens/Home.tsx'
 import { InfoDesks } from './screens/InfoDesks.tsx'
 import { Picker } from './screens/Picker.tsx'
 
 export const ROUTES: Record<string, ComponentType> = {
-  '/': Home, '/pick': Picker, '/facilities': Facilities, '/facility': Facility, '/info': InfoDesks,
+  '/': Home, '/pick': Picker, '/facilities': Facilities, '/facility': Facility, '/info': InfoDesks, '/food': Food,
 }
 
 /** 공항을 고르지 않아도 볼 수 있는 화면. */

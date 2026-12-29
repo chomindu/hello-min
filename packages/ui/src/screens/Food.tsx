@@ -1,0 +1,84 @@
+import { useState } from 'react'
+import { View } from 'react-native'
+import { sortNearest } from '@guide/core/directions'
+import { filterFood } from '@guide/core/food'
+import type { FoodFilter } from '@guide/core/food'
+import { FOOD_KINDS } from '@guide/core/schema'
+import type { Facility, FoodKind } from '@guide/core/schema'
+import { isOpen } from '@guide/core/time'
+import { HowTo } from '../components/HowTo.tsx'
+import { Card, Check, Choices, ExternalLink, Fold, LinkTo, LocalText, localLang, Notice, s, Txt } from '../components/kit.tsx'
+import { Page } from '../components/Page.tsx'
+import { HoursLine, PlaceCard } from '../components/PlaceCard.tsx'
+import { useNow, useSelection } from '../state/selection.tsx'
+import { DirectionBase, NoPlace, useNearest } from './Facilities.tsx'
+import { ExitPicker } from './Home.tsx'
+
+const DIET = { vegetarian: '채식', halal: '할랄' } as const
+const toggle = <T,>(list: T[], item: T, on: boolean) => on ? [...list, item] : list.filter(x => x !== item)
+
+export function Food() {
+  const { detail, terminal, exit, airport } = useSelection()
+  const now = useNow()
+  const [f, setF] = useState<FoodFilter>({ area: 'public', kinds: [], openNow: false, takeout: false, diet: [] })
+  const change = (patch: Partial<FoodFilter>) => setF({ ...f, ...patch })
+  const all = detail.facilities.filter(x => x.terminalId === terminal.id && x.food)
+  const matched = filterFood(all, f, now, airport.timeZone)
+  const courtIds = new Set(all.map(x => x.food!.foodCourtId).filter(Boolean))
+  const stallsOf = (court: Facility) => matched.filter(x => x.food!.foodCourtId === court.id)
+  // 조건에 맞는 매장이 안에 있으면 푸드코트도 보여준다
+  const shown = sortNearest(all.filter(x => x.food!.foodCourtId ? false : courtIds.has(x.id) ? matched.includes(x) || stallsOf(x).length > 0 : matched.includes(x)), detail.directions, exit)
+  const stores = useNearest('convenience').filter(x => isOpen(x.hours, now, airport.timeZone))
+  return (
+    <Page title="음식점">
+      <Choices label="이용할 수 있는 때" value={f.area} onChange={area => change({ area })}
+        options={[{ id: 'public', label: '지금 갈 수 있는 곳' }, { id: 'airside', label: '출국 심사 후' }]} />
+      <Check label="지금 영업 중" checked={f.openNow} onChange={openNow => change({ openNow })} />
+      <Card><Fold title="음식 종류와 조건" open>
+        <View style={[s.wrap, { columnGap: 20 }]}>
+          {(Object.keys(FOOD_KINDS) as FoodKind[]).map(k => <Check key={k} label={FOOD_KINDS[k]} checked={f.kinds.includes(k)} onChange={on => change({ kinds: toggle(f.kinds, k, on) })} />)}
+          <Check label="포장" checked={f.takeout} onChange={takeout => change({ takeout })} />
+          {(['vegetarian', 'halal'] as const).map(d => <Check key={d} label={DIET[d]} checked={f.diet.includes(d)} onChange={on => change({ diet: toggle(f.diet, d, on) })} />)}
+          {([['allday', '24시간'], ['late', '밤 11시에도'], ['early', '아침 6시부터']] as const).map(([t, label]) =>
+            <Check key={t} label={label} checked={f.time === t} onChange={on => change({ time: on ? t : undefined })} />)}
+        </View>
+      </Fold></Card>
+      <ExitPicker />
+      <DirectionBase />
+      <View testID="places" style={s.gapM}>
+        {shown.map(x => <FoodCard key={x.id} item={x} stalls={stallsOf(x)} />)}
+        {!all.length ? <NoPlace category="food" /> : shown.length ? null : f.openNow ? <>
+          <Notice>지금 문 연 음식점이 없습니다</Notice>
+          {stores.map(x => <PlaceCard key={x.id} item={x} name={x.name} maxDays={180} targetId={x.id} />)}
+        </> : <Notice>조건에 맞는 음식점이 없습니다. 조건을 줄여 보세요.</Notice>}
+      </View>
+      <Txt>알레르기는 매장에 직접 확인하세요. 재료가 바뀌거나 같은 주방을 쓸 수 있습니다.</Txt>
+      <LinkTo to="/dialogue?id=meal">주문할 때 쓰는 문장</LinkTo>
+      <HowTo topic="food" />
+    </Page>
+  )
+}
+
+function Dish({ item }: { item: Facility }) {
+  const { country } = useSelection()
+  const food = item.food!
+  const extras = [food.takeout ? '포장 가능' : null, ...(food.diet ?? []).map(d => DIET[d])].filter(Boolean)
+  return <>
+    <LocalText lang={localLang(country.id)} size={16}>{food.nameLocal}</LocalText>
+    <Txt>{[food.kinds.map(k => FOOD_KINDS[k]).join('·'), food.dishes.length ? `대표 음식: ${food.dishes.join(', ')}` : null, ...extras].filter(Boolean).join(', ')}</Txt>
+    {food.officialUrl ? <ExternalLink url={food.officialUrl}>공식 매장 안내</ExternalLink> : null}
+  </>
+}
+
+const lastOrder = (f: Facility) => f.food?.lastOrder ? `마지막 주문 ${f.food.lastOrder}` : undefined
+
+function FoodCard({ item, stalls }: { item: Facility; stalls: Facility[] }) {
+  return (
+    <PlaceCard item={item} name={item.name} maxDays={90} targetId={item.id} hoursExtra={lastOrder(item)}>
+      <Dish item={item} />
+      {stalls.length ? <Fold title={`매장 ${stalls.length}곳`}>{stalls.map(x => (
+        <View key={x.id} style={s.gapS}><Txt bold>{x.name}</Txt><Dish item={x} />{x.status === 'unverified' ? null : <HoursLine hours={x.hours} extra={lastOrder(x)} />}</View>
+      ))}</Fold> : null}
+    </PlaceCard>
+  )
+}
