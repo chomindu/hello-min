@@ -4,6 +4,8 @@ import { groupPrep, PREP_TOPICS, searchCarry, TROUBLE_TOPICS, USE_TOPICS } from 
 import { CARD_NEEDS } from '../packages/core/src/cards.ts'
 import { readContent } from '../scripts/build-data.ts'
 
+/** 사람이 원문과 비교해 확인한 항목. 확인을 받았을 때만 늘린다. */
+const CONFIRMED = ['HK', 'JP', 'KR'].map(c => `${c.toLowerCase()}.prep.emergency`) // 2026-12-29
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
 let content: Content
 beforeAll(() => { content = ContentSchema.parse(readContent()) })
@@ -15,10 +17,10 @@ test('나라마다 공항 이용 7개, 여행 준비 5개 주제가 있다', () 
     for (const t of Object.keys(PREP_TOPICS)) expect(guideFor(content.guides, c, 'prep', t), `${c} ${t}`).toBeTruthy()
   }
 })
-test('모든 설명은 상황, 순서, 출처를 갖고 초안이다', () => {
+test('모든 설명은 상황, 순서, 출처를 갖는다', () => {
   for (const g of content.guides) {
     expect(g.situation.length, g.id).toBeGreaterThan(0); expect(g.steps.length, g.id).toBeGreaterThan(0)
-    expect(g.sourceUrl, g.id).toBeTruthy(); expect(g.checkedAt, g.id).toBeTruthy(); expect(g.status, g.id).toBe('draft')
+    expect(g.sourceUrl, g.id).toBeTruthy(); expect(g.checkedAt, g.id).toBeTruthy()
   }
 })
 test('유심 설명은 네 가지 방법을 비교한다', () => {
@@ -52,6 +54,8 @@ test('나라마다 스펙의 반입 물건 10종이 있다', () => {
   for (const c of COUNTRIES) for (const q of ['액체', '보조배터리', '라이터', '칼', '약', '음식', '화장품', '노트북', '스프레이', '면세 액체'])
     expect(searchCarry(content.carry, c, q).length, `${c} ${q}`).toBeGreaterThan(0)
 })
-test('나라 자료에는 확인됨이 없다', () => {
-  for (const x of [...content.guides, ...content.prep, ...content.carry, ...content.cards]) expect(x.status).not.toBe('verified')
+test('사람이 확인한 항목만 확인됨이다', () => {
+  const all = [...content.guides, ...content.prep, ...content.carry, ...content.cards]
+  expect(all.filter(x => x.status === 'verified').map(x => x.id).sort()).toEqual(CONFIRMED)
+  expect(content.guides.filter(g => g.status === 'unverified')).toEqual([])
 })
