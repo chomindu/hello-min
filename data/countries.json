@@ -1,0 +1,5 @@
+[
+  {"id":"KR","name":"한국","currency":"KRW","languages":["ja","yue","en"]},
+  {"id":"JP","name":"일본","currency":"JPY","languages":["ja","en"]},
+  {"id":"HK","name":"홍콩","currency":"HKD","languages":["yue","en"]}
+]

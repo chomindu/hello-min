@@ -121,16 +121,21 @@ function publicDetail(d: AirportDetail): AirportDetail {
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 const readList = (dir: string) => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json')).sort().flatMap(f => readJson(join(dir, f))) : []
 
+/** 공항과 관계없는 공통 자료만 읽는다. */
+export function readContent(root = 'data') {
+  const phrases = readList(join(root, 'phrases'))
+  return {
+    countries: readJson(join(root, 'countries.json')), airports: readJson(join(root, 'airports.json')), guides: readList(join(root, 'guides')),
+    prep: readList(join(root, 'prep')), carry: readList(join(root, 'carry')), cards: readList(join(root, 'cards')),
+    phrases: phrases.filter(p => 'lang' in p), dialogues: phrases.filter(p => 'ask' in p),
+  }
+}
+
 /** data/ 폴더를 읽어 buildData의 입력을 만든다. */
 export function readAll(root = 'data'): Input {
   const airportsDir = join(root, 'airports')
-  const phrases = readList(join(root, 'phrases'))
   return {
-    content: {
-      countries: readJson(join(root, 'countries.json')), airports: readJson(join(root, 'airports.json')), guides: readList(join(root, 'guides')),
-      prep: readList(join(root, 'prep')), carry: readList(join(root, 'carry')), cards: readList(join(root, 'cards')),
-      phrases: phrases.filter(p => 'lang' in p), dialogues: phrases.filter(p => 'ask' in p),
-    },
+    content: readContent(root),
     details: readdirSync(airportsDir).map(airportId => {
       const file = (name: string) => readJson(join(airportsDir, airportId, `${name}.json`))
       return { airportId, terminals: file('terminals'), facilities: file('facilities'), directions: file('directions'), ...file('airlines'), gates: file('gates'), routes: file('transit') }

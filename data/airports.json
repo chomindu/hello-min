@@ -1,0 +1,3 @@
+[
+  {"id":"KIX","countryId":"JP","code":"KIX","nameKo":"간사이국제공항","nameLocal":"関西国際空港","city":"오사카","timeZone":"Asia/Tokyo","international":true,"operating":true,"siteUrl":"https://www.kansai-airport.or.jp/kr/","mapUrl":"https://www.kansai-airport.or.jp/kr/map/t1_new","flightStatusUrl":"https://www.kansai-airport.or.jp/kr/flight/search?direction=DEP","transitSummary":"난카이 전철과 JR 기차, 리무진버스"}
+]
