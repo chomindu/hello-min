@@ -85,7 +85,14 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     platform.storage.set(KEY, JSON.stringify(next)).catch(() => {}) // 저장이 막혀도 이번 이용에는 지장이 없다
   }, [platform])
 
-  const open = useCallback(async (wanted: Saved, isCurrent: () => boolean = () => true) => {
+  const open = useCallback(async (wanted: Saved, airports: Airport[], isCurrent: () => boolean = () => true) => {
+    // 상세 자료가 없는 공항은 받을 파일이 없다. 기본 정보만으로 연다.
+    if (!airports.find(a => a.id === wanted.airportId)?.hasDetail) {
+      setDetail(null)
+      save({ airportId: wanted.airportId, terminalId: null, exitId: null })
+      setStatus('ready')
+      return
+    }
     setStatus('loading')
     try {
       const next = await loadAirport(platform, wanted.airportId)
@@ -110,7 +117,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
         setContent(next)
         const wanted = saved ?? parse(await platform.storage.get(KEY).catch(() => null))
         if (!current) return
-        if (wanted && next.airports.some(a => a.id === wanted.airportId)) await open(wanted, () => current)
+        if (wanted && next.airports.some(a => a.id === wanted.airportId)) await open(wanted, next.airports, () => current)
         else setStatus('ready')
       } catch { if (current) setStatus('error') }
     }
@@ -123,7 +130,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     status, content, detail, saved,
     airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
     retry: () => setAttempt(n => n + 1),
-    choose: airportId => { setViewCountry(null); void open({ airportId, terminalId: null, exitId: null }) },
+    choose: airportId => { setViewCountry(null); void open({ airportId, terminalId: null, exitId: null }, content?.airports ?? []) },
     setTerminal: id => { if (saved && detail) save(settle({ ...saved, terminalId: id, exitId: null }, detail)) },
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
@@ -148,21 +155,29 @@ export function useContent(): Content {
 export function useViewCountry(): Country {
   const { viewCountry } = useGuideState()
   const { countries } = useContent()
-  const airportCountry = useOptionalSelection()?.country
+  const airportCountry = useAirport()?.country
   return countries.find(c => c.id === viewCountry) ?? airportCountry ?? countries.find(c => c.id === 'JP') ?? countries[0]
+}
+
+/** 고른 공항. 상세 자료가 없는 공항도 돌려준다. */
+export function useAirport(): { airport: Airport; country: Country } | null {
+  const { content, airport } = useGuideState()
+  const country = content?.countries.find(c => c.id === airport?.countryId)
+  return airport && country ? { airport, country } : null
 }
 
 export type Selection = {
   airport: Airport; country: Country; detail: AirportDetail; terminal: Terminal; exit: Exit | null; today: string
   setTerminal(id: string): void; setExit(id: string | null): void; reset(): void
 }
-/** 공항을 아직 고르지 않았으면 null. */
+/** 시설까지 볼 수 있는 선택. 공항을 고르지 않았거나 상세 자료가 없으면 null. */
 export function useOptionalSelection(): Selection | null {
-  const { content, airport, detail, saved, setTerminal, setExit, reset } = useGuideState()
+  const { detail, saved, setTerminal, setExit, reset } = useGuideState()
+  const here = useAirport()
   const now = useNow()
   const terminal = detail?.terminals.find(t => t.id === saved?.terminalId)
-  const country = content?.countries.find(c => c.id === airport?.countryId)
-  if (!airport || !detail || !terminal || !country) return null
+  if (!here || !detail || !terminal) return null
+  const { airport, country } = here
   return { airport, country, detail, terminal, exit: terminal.exits.find(e => e.id === saved?.exitId) ?? null, today: localDate(now, airport.timeZone), setTerminal, setExit, reset }
 }
 export function useSelection(): Selection {

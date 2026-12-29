@@ -3,14 +3,14 @@ import { Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { LangPicker, PhraseCard, ReplyButton, usePhraseLangs } from '../components/PhraseCard.tsx'
 import { usePlatform } from '../platform.tsx'
-import { useContent, useOptionalSelection, useViewCountry } from '../state/selection.tsx'
+import { useAirport, useContent, useViewCountry } from '../state/selection.tsx'
 
 export function Dialogue() {
   const id = usePlatform().useRoute().params.id
   const content = useContent()
   const langs = usePhraseLangs()
   const view = useViewCountry()
-  const country = useOptionalSelection()?.country ?? view
+  const country = useAirport()?.country ?? view
   const d = content.dialogues.find(x => x.id === id)
   if (!d) return <Page title="없는 대화입니다"><LinkTo to="/phrases">회화 전체 보기</LinkTo></Page>
   const sets = (keys: string[]) => keys.map(k => phraseSet(content, k, langs, country.currency)).filter(set => set.length)

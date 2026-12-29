@@ -6,16 +6,21 @@ import { CATEGORIES } from '@guide/core/schema'
 import type { Lang, Phrase } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
 import { usePlatform } from '../platform.tsx'
-import { useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
+import { useAirport, useContent, useGuideState } from '../state/selection.tsx'
 import { useStoredList } from '../state/stored.ts'
 import { color, MAX_WIDTH, space } from '../theme.tsx'
 import { Btn, Card, Choices, Field, Heading, LinkTo, LocalText, s, Tag, Txt } from './kit.tsx'
 
+function usePhraseCountry() {
+  const { viewCountry } = useGuideState()
+  const { countries } = useContent()
+  return useAirport()?.country ?? countries.find(c => c.id === (viewCountry ?? 'JP'))
+}
+
 /** 공항의 나라에 맞는 언어. 한국에서는 볼 언어를 직접 고른다. */
 export function usePhraseLangs(): Lang[] {
-  const { phraseLang, viewCountry } = useGuideState()
-  const { countries } = useContent()
-  const here = useOptionalSelection()?.country ?? countries.find(c => c.id === (viewCountry ?? 'JP'))
+  const { phraseLang } = useGuideState()
+  const here = usePhraseCountry()
   if (!here) return ['en']
   return here.id === 'KR' ? [phraseLang ?? here.languages[0]] : here.languages
 }
@@ -23,7 +28,7 @@ export function usePhraseLangs(): Lang[] {
 export function LangPicker() {
   const { setPhraseLang } = useGuideState()
   const langs = usePhraseLangs()
-  if (useOptionalSelection()?.country.id !== 'KR') return null
+  if (usePhraseCountry()?.id !== 'KR') return null
   return <Choices label="볼 언어" options={(Object.keys(LANG_NAMES) as Lang[]).map(l => ({ id: l, label: LANG_NAMES[l] }))} value={langs[0]} onChange={setPhraseLang} />
 }
 

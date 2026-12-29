@@ -23,6 +23,9 @@ const card = (patch: Partial<Facility> = {}, targetId = 'ex1') => {
   return <PlaceCard item={item} name={item.name} maxDays={180} targetId={targetId} />
 }
 
+test('첫 화면으로만 연결하는 출처는 찾아갈 메뉴를 알려준다', async () => {
+  show(card({ sourcePage: '교통·주차 > 버스' })); expect(await screen.findByText('메뉴: 교통·주차 > 버스')).toBeTruthy()
+})
 test('확인됨: 날짜와 출처, 위치, 방향, 영업시간', async () => {
   show(card())
   expect(await screen.findByText('확인 2026-12-01')).toBeTruthy()

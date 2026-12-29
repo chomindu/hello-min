@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { usePlatform } from '../platform.tsx'
-import { useOptionalSelection } from '../state/selection.tsx'
+import { useAirport } from '../state/selection.tsx'
 import { color, MAX_WIDTH, space, TOUCH } from '../theme.tsx'
 import { Btn, Heading, Notice, Txt } from './kit.tsx'
 
@@ -27,7 +27,7 @@ export function BottomNav() {
 
 export function Page({ title, children, root }: { title: string; children: ReactNode; root?: boolean }) {
   const { back } = usePlatform()
-  const airport = useOptionalSelection()?.airport
+  const airport = useAirport()?.airport
   return (
     <View style={st.screen}>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={st.scroll}>

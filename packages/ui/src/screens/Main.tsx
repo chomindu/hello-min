@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import { Card, Heading, LinkTo, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { Tiles } from '../components/Tiles.tsx'
-import { useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
+import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 import { Picker } from './Picker.tsx'
 
@@ -16,9 +16,9 @@ const STAGES = [
 ] as const
 
 export function Main() {
-  const { saved } = useGuideState()
+  const { saved, detail } = useGuideState()
   // 공항만 고르고 터미널이 남았으면 마저 고른다
-  if (saved && !saved.terminalId) return <Picker />
+  if (detail && saved && !saved.terminalId) return <Picker />
   return (
     <Page root title="공항 도착 안내">
       <MyAirport />
@@ -36,11 +36,19 @@ export function Main() {
 
 function MyAirport() {
   const selection = useOptionalSelection()
+  const here = useAirport()
   const { airports } = useContent()
   if (selection) return (
     <Card style={st.airport}>
       <Txt bold size={17} style={st.name}>{`${selection.airport.nameKo}, ${selection.terminal.name}`}</Txt>
       <LinkTo to="/pick" label="공항·터미널 바꾸기">바꾸기</LinkTo>
+    </Card>
+  )
+  if (here) return (
+    <Card style={st.airport}>
+      <View style={st.name}><Txt bold size={17}>{here.airport.nameKo}</Txt><Txt size={15}>시설 위치는 아직 준비 중입니다</Txt></View>
+      <LinkTo to="/airport">기본 정보 보기</LinkTo>
+      <LinkTo to="/pick" label="공항 바꾸기">바꾸기</LinkTo>
     </Card>
   )
   return (
