@@ -1,3 +1,4 @@
+import { findGates } from '../packages/core/src/gates.ts'
 import { directionFor } from '../packages/core/src/directions.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
@@ -53,3 +54,29 @@ test('인천 홈페이지를 출처로 쓰면 첫 화면으로 연결하고 메�
   for (const x of everyChecked(icn)) if (x.sourceUrl?.includes('airport.kr')) { expect(x.sourceUrl).toBe('https://www.airport.kr/'); expect(x.sourcePage).toBeTruthy() }
 })
 test('사람이 확인하기 전에는 확인됨이 없다', () => expect(everyChecked(icn).filter(x => x.status === 'verified')).toEqual([]))
+
+const kix = details.find(d => d.airportId === 'KIX')!
+test.each([['50', 'T1'], ['101', 'CA'], ['132', 'CA'], ['208', 'T2'], ['290', 'T2']])('탑승구 %s은 %s', (q, t) => expect(findGates(icn.gates, q).map(g => g.terminalId)).toEqual([t]))
+test.each(['60', '133', '200', '291'])('공식 표에 없는 탑승구 %s은 추측하지 않는다', q => expect(findGates(icn.gates, q)).toEqual([]))
+test('탑승동은 셔틀트레인을 타고 되돌아올 수 없다고 알린다', () => {
+  const steps = findGates(icn.gates, '110')[0].steps
+  expect(steps.some(s => s.shuttle)).toBe(true); expect(steps.some(s => s.noReturn)).toBe(true)
+})
+test('음식점 옆 탑승구 번호는 그 건물의 탑승구 범위 안에 있다', () => {
+  for (const f of icn.facilities) for (const [, n] of (f.description ?? '').matchAll(/(\d+)번 (?:게이트|탑승구)/g)) expect(findGates(icn.gates, n).map(g => g.terminalId), `${f.name} ${n}`).toEqual([f.terminalId])
+})
+test('공식 안내대로 항공사가 두 터미널에 나뉜다', () => {
+  const at = (t: string) => icn.airlines.filter(a => a.terminalIds.includes(t)).map(a => a.code)
+  expect(at('T2')).toEqual(expect.arrayContaining(['KE', 'LJ', 'RS', 'BX', 'DL', 'KL', 'AF', 'CI', 'MF', 'GA', 'AM', 'VS', 'SK'])); expect(at('T1')).toEqual(expect.arrayContaining(['7C', 'TW', 'ZE', 'YP', 'WE', 'RF']))
+  expect(at('CA')).toEqual([]); expect(icn.airlines.length).toBeGreaterThan(70)
+})
+test('간사이에도 있는 항공사는 이름과 주소가 같다', () => {
+  const pick = ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly }: (typeof icn.airlines)[number]) => ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly })
+  for (const a of icn.airlines) { const k = kix.airlines.find(x => x.code === a.code); if (k) expect(pick(a)).toEqual(pick(k)) }
+})
+test('카운터는 3층 구역까지만 적고 항공편 정보를 담지 않는다', () => {
+  expect(icn.counters.length).toBeGreaterThan(0)
+  for (const c of icn.counters) { expect(c.floor).toBe('3층'); expect(c.zone).toMatch(/^[A-N]$/); expect(JSON.stringify(c)).not.toMatch(/\d{2}:\d{2}/) }
+})
+test('국내선 체크인은 3층이 아니라 제1여객터미널 1층이라고 따로 적는다', () =>
+  expect(icn.facilities.filter(f => f.category === 'airline')).toEqual([expect.objectContaining({ terminalId: 'T1', floor: '1층', door: 3, name: '국내선 체크인 카운터' })]))

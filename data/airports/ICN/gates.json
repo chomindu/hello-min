@@ -1,1 +1,5 @@
-[]
+[
+  {"id":"ICN.gate.T1","terminalId":"T1","floor":"3층","from":1,"to":50,"flights":"international","steps":[{"text":"제1여객터미널 3층 출국장에서 보안검색과 출국심사를 받습니다. 마치면 로비로 돌아갈 수 없습니다.","noReturn":true},{"text":"탑승구 번호 안내판을 따라 걸어갑니다."}],"status":"draft","sourceUrl":"https://www.airport.kr/","sourcePage":"출발 > 출국절차","checkedAt":"2026-12-29"},
+  {"id":"ICN.gate.CA","terminalId":"CA","floor":"3층","from":101,"to":132,"flights":"international","steps":[{"text":"제1여객터미널 3층 출국장에서 보안검색과 출국심사를 받습니다. 마치면 로비로 돌아갈 수 없습니다.","noReturn":true},{"text":"셔틀트레인을 타고 탑승동으로 갑니다. 24시간 다니며, 타고 나면 제1여객터미널로 돌아올 수 없습니다.","shuttle":true,"noReturn":true},{"text":"탑승구 번호 안내판을 따라 걸어갑니다."}],"status":"draft","sourceUrl":"https://www.airport.kr/","sourcePage":"출발 > 출국절차","checkedAt":"2026-12-29"},
+  {"id":"ICN.gate.T2","terminalId":"T2","floor":"3층","from":208,"to":290,"flights":"international","steps":[{"text":"제2여객터미널 3층 출국장에서 보안검색과 출국심사를 받습니다. 마치면 로비로 돌아갈 수 없습니다.","noReturn":true},{"text":"탑승구 번호 안내판을 따라 걸어갑니다."}],"status":"draft","sourceUrl":"https://www.airport.kr/","sourcePage":"출발 > 출국절차","checkedAt":"2026-12-29"}
+]

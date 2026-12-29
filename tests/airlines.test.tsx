@@ -71,3 +71,13 @@ test('살 수 있는 항공사 목록에서 구매 위치를 누르면 그 항�
   await user.click((await screen.findAllByRole('link', { name: /구매 위치 보기$/ }))[0])
   expect(await screen.findByTestId('airline-result')).toBeTruthy()
 })
+test('터미널을 모르는 항공사는 항공권에 적힌 터미널을 보라고 한다', async () => {
+  const [ke, ...rest] = detail.airlines
+  renderApp('/airlines?q=KE', { detail: { ...detail, airlines: [{ ...ke, terminalIds: [] }, ...rest] } })
+  expect(await screen.findByText('터미널을 아직 확인하지 못했습니다. 항공권에 적힌 터미널을 먼저 확인하세요.')).toBeTruthy()
+})
+test('항공사와 관계없는 체크인 장소도 보여준다', async () => {
+  const domestic = { ...detail.facilities[0], id: 'dom', category: 'airline' as const, name: '국내선 체크인 카운터', description: '국내선 자리' }
+  renderApp('/airlines', { detail: { ...detail, facilities: [...detail.facilities, domestic, { ...domestic, id: 'dom2', name: '다른 터미널 카운터', terminalId: 'T2' }] } })
+  expect(await screen.findByRole('heading', { name: '국내선 체크인 카운터' })).toBeTruthy(); expect(screen.queryByText('다른 터미널 카운터')).toBeNull()
+})

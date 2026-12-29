@@ -17,6 +17,7 @@ export function Airlines() {
   const { detail, terminal } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const found = searchDetail(detail, q, { limit: Infinity }).filter(h => h.type === 'airline').map(h => detail.airlines.find(a => a.id === h.id)!)
+  const places = detail.facilities.filter(f => f.terminalId === terminal.id && f.category === 'airline')
   const buyable = detail.airlines.filter(a => a.terminalIds.includes(terminal.id) && (a.purchase.method === 'airport' || a.purchase.method === 'agent'))
   return (
     <Page title="항공권 구매·체크인">
@@ -26,6 +27,7 @@ export function Airlines() {
       <ExitPicker />
       {q.trim() && !found.length ? <Txt>찾는 항공사가 없습니다. 항공권에 적힌 두 글자 코드로 찾아보세요.</Txt> : null}
       {found.map(a => <AirlineResult key={a.id} airline={a} />)}
+      {places.map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
       <View testID="buyable" style={s.gapM}>
         <Heading level={2}>{`${terminal.name}에서 항공권을 살 수 있는 항공사`}</Heading>
         {buyable.map(a => <Card key={a.id}><AirlineLabel airline={a} terminals={detail.terminals} /><LinkTo to={`/airlines?q=${a.code}`} label={`${a.nameKo} 구매 위치 보기`}>구매 위치 보기</LinkTo></Card>)}
@@ -47,6 +49,7 @@ function AirlineResult({ airline }: { airline: Airline }) {
   const { method, agentName } = airline.purchase
   return (
     <View testID="airline-result" style={s.gapM}>
+      {airline.terminalIds.length ? null : <Notice role="status">터미널을 아직 확인하지 못했습니다. 항공권에 적힌 터미널을 먼저 확인하세요.</Notice>}
       {elsewhere ? <Notice role="status">{`이 항공사는 ${names}을 씁니다. 지금 고른 ${terminal.name}과 다릅니다.`}</Notice> : null}
       <Card><AirlineLabel airline={airline} terminals={detail.terminals} /></Card>
       <Heading level={2}>항공권 구매·변경</Heading>

@@ -38,12 +38,14 @@ export function mergeAirlines(old: { airlines: Airline[]; counters: Counter[] },
   const seen = new Map(summarize(rows).map(s => [s.code, s]))
   const airlines = old.airlines.map(a => ({ ...a, terminalIds: seen.get(a.code)?.terminalIds ?? a.terminalIds }))
   // 두 터미널을 쓰는 항공사는 터미널마다 구역이 다르다
+  const isAuto = (id: string) => id.startsWith('ICN.checkin.')
+  const written = new Set(old.counters.filter(c => !isAuto(c.id) && c.use !== 'purchase').map(c => `${c.airlineId} ${c.terminalId} ${c.zone}`))
   const next = airlines.flatMap(a => a.terminalIds.flatMap(terminalId =>
     summarize(rows.filter(r => r.code === a.code && (r.terminalId === 'CA' ? 'T1' : r.terminalId) === terminalId)).flatMap(s => s.zones).map((zone): Counter => ({
       id: `ICN.checkin.${a.code}.${terminalId}.${zone}`, airlineId: a.id, use: 'checkin', terminalId, floor: '3층', area: 'public', zone, hours: { type: 'unknown' },
       description: `${today}부터 ${DAYS}일 동안 쓴 구역`, status: 'draft', sourceUrl: SOURCE, checkedAt: today,
-    }))))
-  const { list, added, changed, removed } = mergeChecked(old.counters, next, id => id.startsWith('ICN.checkin.'), ['description'])
+    })))).filter(c => !written.has(`${c.airlineId} ${c.terminalId} ${c.zone}`))
+  const { list, added, changed, removed } = mergeChecked(old.counters, next, isAuto, ['description'])
   const known = new Set(airlines.map(a => a.code))
   return { airlines, counters: list, added, changed, removed, unknown: [...seen.values()].filter(s => !known.has(s.code)).map(s => `${s.code} ${s.airline}`) }
 }

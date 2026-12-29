@@ -136,6 +136,11 @@ test('아는 항공사에만 터미널과 카운터를 넣고, 모르는 항공�
   expect(out.counters).toEqual([manual, { id: `ICN.checkin.${ke.code}.T2.B`, airlineId: ke.id, use: 'checkin', terminalId: 'T2', floor: '3층', area: 'public', zone: 'B', hours: { type: 'unknown' },
     description: '2026-12-29부터 7일 동안 쓴 구역', status: 'draft', sourceUrl: 'https://www.data.go.kr/data/15140153/openapi.do', checkedAt: today }])
 })
+test('직접 적은 체크인 카운터와 같은 구역은 다시 더하지 않는다', () => {
+  const [ke] = detail.airlines
+  const manual = { ...detail.counters[0], id: 'ICN.manual', airlineId: ke.id, use: 'checkin' as const, terminalId: 'T2', zone: 'B' }
+  expect(mergeAirlines({ airlines: [ke], counters: [manual] }, [dep(ke.code, 'T2', 'B01-C09')], today).counters.map(c => c.zone)).toEqual(['B', 'C'])
+})
 test('확인된 카운터는 조회 기간만 바뀌었으면 확인됨을 지킨다', () => {
   const [ke] = detail.airlines
   const first = mergeAirlines({ airlines: [ke], counters: [] }, [dep(ke.code, 'T2', 'B01')], '2026-12-01').counters.map(c => ({ ...c, status: 'verified' as const }))
