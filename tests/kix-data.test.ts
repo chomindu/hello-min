@@ -21,6 +21,10 @@ test('초안에도 출처와 확인 날짜가 있다', () => {
 })
 test('사람이 확인하기 전에는 확인됨이 없다', () => {
   expect([...kix.facilities, ...kix.directions].filter(x => x.status === 'verified')).toEqual([])
+  // 사람이 원문과 비교해 확인한 노선. 확인을 받았을 때만 늘린다. (2026-12-29)
+  const confirmed = ['bus-KY', 'bus-NU', 'bus-OC', 'bus-UM']
+  expect(kix.routes.filter(r => r.status === 'verified').map(r => r.id).sort()).toEqual(confirmed)
+  expect(kix.routes.filter(r => r.boardings.some(b => b.status === 'verified')).map(r => r.id).sort()).toEqual(confirmed)
 })
 
 test('철도 두 회사의 노선이 모두 있다', () =>
