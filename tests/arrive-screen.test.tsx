@@ -1,0 +1,63 @@
+// @vitest-environment jsdom
+import { screen, within } from '@testing-library/react'
+import { content, detail } from './fixtures/content.ts'
+import { renderApp } from './render.tsx'
+
+const time = () => screen.findByLabelText('로비로 나오는 시각')
+
+test('시각을 적지 않으면 지금을 기준으로 알려 준다', async () => {
+  renderApp('/arrive')
+  expect(await screen.findByText('12:00 기준')).toBeTruthy()
+  expect(within(await screen.findByTestId('service-exchange')).getByText(/시험은행 환전소/)).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: /밤에 도착할 때/ })).toBeNull()
+})
+test('밤늦은 시각을 적으면 닫힌 곳과 끊긴 노선, 밤을 보낼 곳을 알려 준다', async () => {
+  const { user } = renderApp('/arrive')
+  await user.type(await time(), '0200')
+  expect(screen.getByText('02:00 기준')).toBeTruthy()
+  expect(within(screen.getByTestId('service-exchange')).getByText(/이 시각에 연 곳이 없습니다/)).toBeTruthy()
+  expect(within(screen.getByTestId('rides-waiting')).getByText(/첫차 05:30/)).toBeTruthy()
+  expect(screen.getByRole('heading', { name: /밤에 도착할 때/ })).toBeTruthy()
+  expect(within(screen.getByTestId('night')).getByText(/시험편의점/)).toBeTruthy()
+  expect(screen.getByRole('link', { name: '막차가 끊겼을 때 할 일' }).getAttribute('href')).toBe('/trouble?topic=lasttrain')
+})
+test('막차가 가까우면 남은 시간을 알린다', async () => {
+  const { user } = renderApp('/arrive')
+  await user.type(await time(), '22:50')
+  expect(within(screen.getByTestId('rides-running')).getByText(/막차 23:30까지 40분/)).toBeTruthy()
+})
+test('시각이 잘못되면 고쳐 달라고 하고 결과를 지어내지 않는다', async () => {
+  const { user } = renderApp('/arrive')
+  await user.type(await time(), '99:99')
+  expect(screen.getByRole('status').textContent).toMatch(/23:30처럼/); expect(screen.queryByTestId('service-exchange')).toBeNull()
+})
+test('목적지를 적으면 그곳으로 가는 노선만 남는다', async () => {
+  const { user } = renderApp('/arrive')
+  await user.type(await screen.findByLabelText('가려는 곳'), '중간역')
+  expect(within(screen.getByTestId('rides-running')).getByText('시험공항선')).toBeTruthy(); expect(screen.queryByText('종점 리무진')).toBeNull()
+})
+test('다른 터미널에서 타는 노선은 그렇다고 알린다', async () => {
+  renderApp('/arrive', { selection: { airportId: 'TST', terminalId: 'T2', exitId: 'M' } })
+  expect(within(await screen.findByTestId('rides-running')).getByText('제1터미널에서 탑니다')).toBeTruthy()
+})
+
+test('이동 화면은 셔틀과 다른 공항으로 가는 길을 보여준다', async () => {
+  const shuttle = { ...detail.facilities[0], id: 'sh1', category: 'shuttle' as const, name: '시험 셔틀' }
+  const airports = content.airports.map(a => a.id === 'TST' ? { ...a, id: 'HND' } : a.id === 'THK' ? { ...a, id: 'NRT', nameKo: '나리타국제공항' } : a)
+  const routes = [{ ...detail.routes[1], id: 'nrt', name: '공항 사이 버스', toward: '나리타공항' }]
+  renderApp('/move', { content: { ...content, airports }, detail: { ...detail, airportId: 'HND', facilities: [shuttle], routes }, selection: { airportId: 'HND', terminalId: 'T1', exitId: 'N' } })
+  expect(await screen.findByRole('heading', { name: '시험 셔틀' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: '나리타국제공항으로' })).toBeTruthy(); expect(screen.getByText(/공항 사이 버스/)).toBeTruthy()
+})
+test('셔틀 자료가 없으면 안내소로 보낸다', async () => {
+  renderApp('/move'); expect(await screen.findByText(/셔틀을 아직 확인하지 못했습니다/)).toBeTruthy()
+  expect(screen.getByRole('link', { name: '내 항공사 터미널 찾기' }).getAttribute('href')).toBe('/airlines')
+})
+
+test('시설 목록에서 지금 연 곳만 볼 수 있다', async () => {
+  const shops = ['가', '나', '다', '라'].map((n, i) => ({ ...detail.facilities[0], id: `s${i}`, category: 'shop' as const, name: `${n}상점`, hours: i === 0 ? { type: 'unknown' as const } : { type: 'daily' as const, open: i === 1 ? '20:00' : '08:00', close: '22:00' } }))
+  const { user } = renderApp('/facility?category=shop', { detail: { ...detail, facilities: shops } })
+  await user.click(await screen.findByRole('checkbox', { name: '지금 연 곳만' }))
+  expect(screen.queryByRole('heading', { name: '나상점' })).toBeNull(); expect(screen.getByRole('heading', { name: '다상점' })).toBeTruthy()
+  expect(screen.getByText('영업 시간을 모르는 1곳은 빠졌습니다.')).toBeTruthy()
+})

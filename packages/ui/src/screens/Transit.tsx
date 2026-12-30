@@ -10,7 +10,7 @@ import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useContent, useSelection } from '../state/selection.tsx'
-import { EXAMPLES, ExitPicker } from './Home.tsx'
+import { examplesFor, ExitPicker } from './Home.tsx'
 
 const KINDS: Record<Route['kind'], string> = { rail: '철도', metro: '지하철·모노레일', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배(페리)' }
 const RESERVE = { required: '예약해야 탈 수 있음', optional: '예약할 수 있음', none: '예약 없이 탐', unknown: '예약 여부 확인 중' }
@@ -21,13 +21,13 @@ const MAX_BARE = 3
 const MAX_OPEN = 8
 
 export function Transit() {
-  const { detail, airport, country } = useSelection()
+  const { detail, airport } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const ways = routesTo(detail.routes, q)
   const found = (list: Way[]) => list.map(w => <RouteCard key={w.route.id} route={w.route} way={w} />)
   return (
     <Page title="대중교통">
-      <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint={`예: ${EXAMPLES[country.id].join(', ')}`} />
+      <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint={`예: ${examplesFor(airport).join(', ')}`} />
       <LinkTo to="/cards">교통카드 고르기와 쓰는 법</LinkTo>
       <ExitPicker />
       <DirectionBase />

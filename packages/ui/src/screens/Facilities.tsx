@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { View } from 'react-native'
 import { sortNearest } from '@guide/core/directions'
 import { CATEGORIES } from '@guide/core/schema'
@@ -8,7 +9,7 @@ import { routesAt } from '@guide/core/transit'
 import { ByArea } from '../components/ByArea.tsx'
 import { DirectionBase } from '../components/DirectionLine.tsx'
 import { HowTo } from '../components/HowTo.tsx'
-import { Card, Choices, ExternalLink, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -52,17 +53,30 @@ export function Facility() {
   return <CategoryPage id={category.id} label={category.label} />
 }
 
+/** 이보다 적으면 거르지 않아도 한눈에 보인다. */
+const MANY = 4
+
 function CategoryPage({ id, label }: { id: CategoryId; label: string }) {
   const [view, setView] = useViewTerminal()
-  const places = useNearest(id, view)
+  const all = useNearest(id, view)
+  const now = useNow()
+  const [openOnly, setOpenOnly] = useState(false)
+  const { timeZone } = useSelection().airport
+  const canFilter = all.length >= MANY && all.some(f => isOpen(f.hours, now, timeZone) !== null)
+  const filtering = canFilter && openOnly
+  const places = filtering ? all.filter(f => isOpen(f.hours, now, timeZone)) : all
+  const unsure = filtering ? all.filter(f => isOpen(f.hours, now, timeZone) === null).length : 0
   const rides = routesAt(useSelection().detail.routes, view.id, id)
   return (
     <Page title={label}>
       <ViewBar view={view} onChange={setView} />
+      {canFilter ? <Check label="지금 연 곳만" checked={openOnly} onChange={setOpenOnly} /> : null}
+      {unsure ? <Txt>{`영업 시간을 모르는 ${unsure}곳은 빠졌습니다.`}</Txt> : null}
       <View testID="places" style={s.gapM}>
+        {filtering && !places.length ? <Notice>지금 연 곳을 확인하지 못했습니다.</Notice> : null}
         {places.length ? <ByArea key={view.id} items={places}>{f => <PlaceCard item={f} name={f.name} maxDays={180} targetId={f.id} />}</ByArea> : null}
         {rides.map(r => <RouteCard key={r.id} route={r} at={view} />)}
-        {places.length || rides.length ? null : <NoPlace category={id} view={view} />}
+        {all.length || rides.length ? null : <NoPlace category={id} view={view} />}
       </View>
       {id === 'pharmacy' ? <PharmacyHelp view={view} /> : null}
       <HowTo topic={id} />

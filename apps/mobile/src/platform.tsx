@@ -6,9 +6,14 @@ import type { Platform } from '@guide/ui/platform'
 // 앱에 함께 담는 자료. `npm run data:preview`나 `npm run data`가 만든다.
 const FILES: Record<string, () => unknown> = {
   'content.json': () => require('../../web/public/data/content.json'),
+  'airports/FUK.json': () => require('../../web/public/data/airports/FUK.json'),
+  'airports/GMP.json': () => require('../../web/public/data/airports/GMP.json'),
   'airports/HKG.json': () => require('../../web/public/data/airports/HKG.json'),
+  'airports/HND.json': () => require('../../web/public/data/airports/HND.json'),
   'airports/ICN.json': () => require('../../web/public/data/airports/ICN.json'),
   'airports/KIX.json': () => require('../../web/public/data/airports/KIX.json'),
+  'airports/NRT.json': () => require('../../web/public/data/airports/NRT.json'),
+  'airports/PUS.json': () => require('../../web/public/data/airports/PUS.json'),
 }
 
 /** 앱 출시 계획에서 기기 저장소, 음성, 연결 상태를 붙인다. 지금은 같은 화면이 앱으로 묶이는지 확인하는 용도다. */

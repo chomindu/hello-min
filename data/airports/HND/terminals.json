@@ -1,0 +1,5 @@
+[
+  {"id":"T3","name":"제3터미널(국제선)","handlesArrivals":true,"exits":[{"id":"T3A","name":"국제선 도착 출구","floor":"2층"}],"survey":{}},
+  {"id":"T2","name":"제2터미널(국제선 일부·국내선)","handlesArrivals":true,"exits":[{"id":"T2I","name":"국제선 도착 출구","floor":"2층"}],"survey":{}},
+  {"id":"T1","name":"제1터미널(국내선)","handlesArrivals":true,"exits":[],"survey":{"shower":"absent","taxrefund":"absent","prayer":"absent","laundry":"absent","wrapping":"absent","insurance":"absent"}}
+]

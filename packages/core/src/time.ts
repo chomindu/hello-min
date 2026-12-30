@@ -21,9 +21,10 @@ export function covers(open: string, close: string, at: string): boolean {
   return open < close ? at >= open && at < close : at >= open || at < close
 }
 
-/** null은 영업 여부를 모른다는 뜻이다. */
-export function isOpen(hours: Hours, now: Date, timeZone: string): boolean | null {
+/** HH:mm 시각에 여는지. null은 영업 여부를 모른다는 뜻이다. */
+export function openAt(hours: Hours, at: string): boolean | null {
   if (hours.type === 'always') return true
   if (hours.type !== 'daily') return null
-  return covers(hours.open, hours.close, localTime(now, timeZone))
+  return covers(hours.open, hours.close, at)
 }
+export const isOpen = (hours: Hours, now: Date, timeZone: string): boolean | null => openAt(hours, localTime(now, timeZone))

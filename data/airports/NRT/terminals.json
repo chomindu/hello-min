@@ -1,0 +1,5 @@
+[
+  {"id":"T1","name":"제1터미널","handlesArrivals":true,"exits":[{"id":"T1N","name":"북쪽윙 국제선 도착 출구","floor":"1층"},{"id":"T1S","name":"남쪽윙 국제선 도착 출구","floor":"1층"}],"survey":{}},
+  {"id":"T2","name":"제2터미널","handlesArrivals":true,"exits":[{"id":"T2A","name":"국제선 도착 출구","floor":"1층"}],"survey":{}},
+  {"id":"T3","name":"제3터미널","handlesArrivals":true,"exits":[{"id":"T3A","name":"국제선 도착 출구","floor":"1층"}],"survey":{}}
+]

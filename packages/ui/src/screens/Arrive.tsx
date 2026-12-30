@@ -1,0 +1,124 @@
+import { useState } from 'react'
+import { View } from 'react-native'
+import { isNight, minutesToLast, nightPlaces, parseTime, ridesAt, servicesAt, timesFrom } from '@guide/core/arrive'
+import type { Service } from '@guide/core/arrive'
+import { CATEGORIES } from '@guide/core/schema'
+import type { Facility, Route } from '@guide/core/schema'
+import { categoryPath } from '@guide/core/search'
+import { localTime } from '@guide/core/time'
+import { routesTo } from '@guide/core/transit'
+import { Card, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Page } from '../components/Page.tsx'
+import { useNow, useSelection } from '../state/selection.tsx'
+import { color } from '../theme.tsx'
+import { examplesFor } from './Home.tsx'
+
+/** 한 번에 보여주는 곳과 노선 수 */
+const MAX_PLACES = 2
+const MAX_ROUTES = 5
+/** 막차가 이만큼(분) 남으면 알린다. */
+const HURRY = 60
+
+const placeText = (f: Facility) => [f.name, f.floor].filter(Boolean).join(' ')
+
+export function Arrive() {
+  const { airport, terminal, detail } = useSelection()
+  const now = useNow()
+  const [time, setTime] = useState('')
+  const [to, setTo] = useState('')
+  const at = time.trim() ? parseTime(time) : localTime(now, airport.timeZone)
+  return (
+    <Page title="도착 계획">
+      <Txt>{`${airport.nameKo} ${terminal.name}에 도착해서 할 일을 순서대로 보여 줍니다.`}</Txt>
+      <Field label="로비로 나오는 시각" value={time} onChange={setTime} hint="예: 23:30 (비워 두면 지금)" numeric />
+      <Txt size={15}>입국심사와 짐 찾기에 걸리는 시간을 비행기 도착 시각에 더해 적으세요.</Txt>
+      <Field label="가려는 곳" value={to} onChange={setTo} hint={`예: ${examplesFor(airport).join(', ')}`} />
+      {at ? <>
+        <Txt bold>{`${at} 기준`}</Txt>
+        <Heading level={2}>1. 입국하고 짐 찾기</Heading>
+        <Card><LinkTo to="/use?topic=arrival">입국 순서</LinkTo><LinkTo to="/use?topic=declareIn">입국 신고</LinkTo></Card>
+        <Heading level={2}>2. 로비에서 들를 곳</Heading>
+        <Card>{servicesAt(detail.facilities, terminal.id, at).map(x => <ServiceLine key={x.category} service={x} />)}</Card>
+        <Heading level={2}>{to.trim() ? `3. ${to.trim()}까지 가기` : '3. 시내로 가기'}</Heading>
+        <Rides routes={to.trim() ? routesTo(detail.routes, to).map(w => w.route) : detail.routes} at={at} />
+        <LinkTo to={to.trim() ? `/transit?q=${encodeURIComponent(to.trim())}` : '/transit'}>요금과 정류장까지 자세히 보기</LinkTo>
+        {isNight(at) ? <Night /> : null}
+      </> : <Notice role="status">시각을 읽지 못했습니다. 23:30처럼 적어 주세요.</Notice>}
+    </Page>
+  )
+}
+
+function ServiceLine({ service }: { service: Service }) {
+  const { category, open, closed, unknown } = service
+  const { terminal } = useSelection()
+  const label = CATEGORIES.find(c => c.id === category)!.label
+  const none = !open.length && !closed.length && !unknown.length
+  const more = open.length - MAX_PLACES
+  const names = `${open.slice(0, MAX_PLACES).map(placeText).join(', ')}${more > 0 ? ` 외 ${more}곳` : ''}`
+  return (
+    <View testID={`service-${category}`}>
+      <LinkTo to={categoryPath(category, terminal.id)}>{label}</LinkTo>
+      {open.length ? <Txt>{names}</Txt> : none ? <Txt>위치 확인 중</Txt> : closed.length ? <Txt tone={color.stop}>{unknown.length ? '이 시각에 연 곳을 확인하지 못했습니다' : '이 시각에 연 곳이 없습니다'}</Txt> : null}
+      {unknown.length ? <Txt size={15} tone={color.muted}>{`영업 시간을 모르는 곳 ${unknown.length}곳`}</Txt> : null}
+    </View>
+  )
+}
+
+function Rides({ routes, at }: { routes: Route[]; at: string }) {
+  const { terminal } = useSelection()
+  const { running, waiting, unknown } = ridesAt(routes, terminal.id, at)
+  if (!routes.length) return <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 안내소에 물어보세요.</Notice>
+  return <>
+    <Group id="running" title="이 시각에 다닙니다" routes={running} at={at} />
+    <Group id="unknown" title="운행 시각을 확인하지 못했습니다" routes={unknown} at={at} />
+    <Group id="waiting" title="이 시각에는 다니지 않습니다" routes={waiting} at={at} />
+  </>
+}
+
+function Group({ id, title, routes, at }: { id: string; title: string; routes: Route[]; at: string }) {
+  if (!routes.length) return null
+  const lines = (list: Route[]) => list.map(r => <RideLine key={r.id} route={r} at={at} />)
+  const rest = routes.slice(MAX_ROUTES)
+  return (
+    <View testID={`rides-${id}`}><Card>
+      <Heading level={3}>{title}</Heading>
+      {lines(routes.slice(0, MAX_ROUTES))}
+      {rest.length ? <Fold title={`다른 노선 ${rest.length}개`}>{lines(rest)}</Fold> : null}
+    </Card></View>
+  )
+}
+
+function RideLine({ route, at }: { route: Route; at: string }) {
+  const { detail, terminal } = useSelection()
+  const { first, last } = timesFrom(route, terminal.id)
+  const left = minutesToLast(route, terminal.id, at)
+  const here = route.boardings.filter(b => b.terminalId === terminal.id)
+  const names = [...new Set(route.boardings.map(b => detail.terminals.find(t => t.id === b.terminalId)?.name))].join(', ')
+  const spot = here.map(b => [b.floor, b.platform].filter(Boolean).join(' ')).filter(Boolean).join(', ')
+  return (
+    <View style={s.gapS}>
+      <Txt bold>{route.name}</Txt>
+      <Txt>{[`${route.toward} 방향`, spot].filter(Boolean).join(', ')}</Txt>
+      {!here.length && names ? <Notice>{`${names}에서 탑니다`}</Notice> : null}
+      {left !== null && left <= HURRY ? <Tag tone={color.warn} bg={color.warnBg}>{`막차 ${last}까지 ${left}분`}</Tag> : first && last ? <Txt size={15}>{`첫차 ${first}, 막차 ${last}`}</Txt> : null}
+    </View>
+  )
+}
+
+function Night() {
+  const { detail, terminal } = useSelection()
+  const places = nightPlaces(detail.facilities, terminal.id)
+  return <>
+    <Heading level={2}>4. 밤에 도착할 때</Heading>
+    <View testID="night"><Card>
+      <Txt>막차를 놓칠 것 같으면 택시 타는 곳과 근처 숙소를 먼저 확인하세요.</Txt>
+      {places.length ? <>
+        <Txt bold>로비에서 24시간 여는 곳</Txt>
+        {places.map(f => <Txt key={f.id}>{placeText(f)}</Txt>)}
+      </> : <Txt>로비에서 24시간 여는 곳을 아직 확인하지 못했습니다. 밤에 건물이 닫히는지 안내소에 물어보세요.</Txt>}
+      <LinkTo to="/facility?category=taxi">택시 타는 곳</LinkTo>
+      <LinkTo to="/trouble?topic=lasttrain">막차가 끊겼을 때 할 일</LinkTo>
+      <LinkTo to="/dialogue?id=latenight">늦은 밤에 쓰는 문장</LinkTo>
+    </Card></View>
+  </>
+}

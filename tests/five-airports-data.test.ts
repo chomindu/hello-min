@@ -1,0 +1,71 @@
+import { findGates } from '../packages/core/src/gates.ts'
+import { CATEGORIES } from '../packages/core/src/schema.ts'
+import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
+import { examplesFor } from '../packages/ui/src/screens/Home.tsx'
+import { nightPlaces } from '../packages/core/src/arrive.ts'
+import { routesTo } from '../packages/core/src/transit.ts'
+import { buildData, readAll, readContent } from '../scripts/build-data.ts'
+
+const details = buildData(readAll(), 'preview').details
+const get = (id: string) => details.find(d => d.airportId === id)!
+const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.directions, ...d.airlines.map(a => a.purchase), ...d.counters, ...d.gates, ...d.routes, ...d.routes.flatMap(r => r.fare ? [r.fare] : []), ...d.routes.flatMap(r => r.boardings)]
+const cards = readContent().cards.map((c: { id: string }) => c.id)
+const KANA_HANJA = /[぀-ヿ㐀-鿿]/
+
+describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
+  const d = get(code)
+  test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 없다', () => {
+    for (const t of d.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
+    for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(x.checkedAt).toBe('2026-12-30') } }
+  })
+  test('왼쪽·오른쪽, 이름 속 층, 번역하지 않은 글을 싣지 않는다', () => {
+    expect(d.directions).toEqual([])
+    for (const f of d.facilities) {
+      expect(`${f.name} ${f.description ?? ''}`, f.id).not.toMatch(/왼쪽|오른쪽|^※/)
+      expect(f.name, f.id).not.toMatch(/\d층|\b\dF\b/); expect(`${f.name} ${f.description ?? ''}`, f.id).not.toMatch(KANA_HANJA)
+    }
+    for (const s of d.routes.flatMap(r => r.stops)) expect(s.nameKo).not.toMatch(KANA_HANJA)
+  })
+  test('탑승구 옆 시설은 로비 시설로 적지 않는다', () => { for (const f of d.facilities) if (/\d번 (탑승구|게이트)/.test(f.description ?? '')) expect(f.area, f.id).not.toBe('public') })
+  test('도착 로비에 여행객이 처음 찾는 시설이 있다', () => {
+    const at = d.terminals.find(t => t.exits.length)!.id
+    for (const c of ['exchange', 'sim', 'info', 'food', 'storage']) expect(d.facilities.some(f => f.terminalId === at && f.area === 'public' && f.category === c), c).toBe(true)
+  })
+  test('노선은 공항에서 시작하고, 카드가 실제로 있고, 첫차와 막차는 시각이다', () => {
+    for (const r of d.routes) {
+      if (r.stops.length) expect(r.stops[0].terminalId, r.id).toBeTruthy()
+      for (const c of r.cards) expect(cards, r.id).toContain(c)
+      for (const x of [r, ...r.boardings]) for (const t of [x.first, x.last]) if (t) expect(t, r.id).toMatch(/^\d{2}:\d{2}$/)
+    }
+  })
+  test('다른 공항에도 있는 항공사는 이름과 주소가 같다', () => {
+    const pick = ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly }: AirportDetail['airlines'][number]) => ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly })
+    for (const o of details) for (const a of d.airlines) { const k = o.airlines.find(x => x.code === a.code); if (k) expect(pick(a), `${o.airportId} ${a.code}`).toEqual(pick(k)) }
+  })
+  test('상세 자료 파일은 400KB를 넘지 않는다', () => expect(Buffer.byteLength(JSON.stringify(d))).toBeLessThan(400_000))
+})
+
+test('찾기 칸의 예시는 그 공항에서 실제로 갈 수 있는 곳이다', () => {
+  for (const a of readContent().airports as { id: string; countryId: 'KR' | 'JP' | 'HK'; hasDetail: boolean }[]) { const d = get(a.id); if (d) for (const to of examplesFor(a)) expect(routesTo(d.routes, to).length, `${a.id} ${to}`).toBeGreaterThan(0) }
+})
+test('층을 두 번 적지 않는다', () => { for (const c of ['HND', 'NRT', 'FUK', 'PUS', 'GMP']) for (const f of get(c).facilities) if (f.floor) expect(f.description?.startsWith(f.floor + ' ') ?? false, f.id).toBe(false) })
+
+test('도착 터미널과 층', () => {
+  expect(Object.fromEntries(['HND', 'NRT', 'FUK', 'PUS', 'GMP'].map(c => [c, get(c).terminals.flatMap(t => t.exits.map(e => `${t.id} ${e.floor}`))]))).toEqual({
+    HND: ['T3 2층', 'T2 2층'], NRT: ['T1 1층', 'T1 1층', 'T2 1층', 'T3 1층'], FUK: ['INT 1층'], PUS: ['INT 1층'], GMP: ['INT 1층'] })
+})
+test.each([['HND', '시나가와', 'keikyu-tokyo'], ['HND', '하마마쓰초', 'monorail'], ['HND', '나리타공항', 'nrt-rail'], ['NRT', '우에노', 'skyliner'], ['NRT', '신주쿠', 'nex'], ['NRT', '하네다공항', 'access-express'],
+  ['FUK', '하카타역', 'subway-kuko'], ['FUK', '덴진', 'subway-kuko'], ['FUK', '유후인', 'bus-yufuin'], ['FUK', '다자이후', 'bus-dazaifu'], ['PUS', '해운대', 'limo-1'], ['PUS', '서면', 'limo-2'], ['PUS', '사상', 'bglrt-sasang'],
+  ['GMP', '홍대', 'arex-seoul'], ['GMP', '여의도', 'line9'], ['GMP', '광화문', 'line5'], ['GMP', '인천공항', 'arex-icn']])('%s에서 %s 가는 노선에 %s가 있다', (code, to, id) => expect(routesTo(get(code).routes, to).map(w => w.route.id)).toContain(id))
+
+test('후쿠오카 지하철은 국내선에서만 탄다고 알린다', () => {
+  const subway = get('FUK').routes.find(r => r.id === 'subway-kuko')!
+  expect(subway.boardings.map(b => b.terminalId)).toEqual(['DOM']); expect(subway.caution).toMatch(/국내선 터미널에만/)
+  expect(get('FUK').facilities.filter(f => f.category === 'shuttle').map(f => f.terminalId).sort()).toEqual(['DOM', 'INT'])
+})
+test.each([['51', 50], ['52B', 50], ['55', 53], ['503', 501], ['8', 1], ['82', 81]])('후쿠오카 탑승구 %s을 찾는다', (q, from) => expect(findGates(get('FUK').gates, q).map(g => g.from)).toEqual([from]))
+test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['HND', 'NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
+test('하네다와 나리타에는 밤새 여는 곳이 로비에 있다', () => { for (const [c, t] of [['HND', 'T3'], ['NRT', 'T2'], ['NRT', 'T3']]) expect(nightPlaces(get(c).facilities, t).length, `${c} ${t}`).toBeGreaterThan(0) })
+test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
+  for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)
+})

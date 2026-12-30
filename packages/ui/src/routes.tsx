@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { Airlines } from './screens/Airlines.tsx'
+import { Arrive } from './screens/Arrive.tsx'
 import { CardDetail } from './screens/CardDetail.tsx'
 import { Cards } from './screens/Cards.tsx'
 import { Dialogue } from './screens/Dialogue.tsx'
@@ -10,6 +11,7 @@ import { HowToPage, Use } from './screens/Guide.tsx'
 import { Home } from './screens/Home.tsx'
 import { Main } from './screens/Main.tsx'
 import { InfoDesks } from './screens/InfoDesks.tsx'
+import { Move } from './screens/Move.tsx'
 import { OnlineApply } from './screens/OnlineApply.tsx'
 import { Phrases } from './screens/Phrases.tsx'
 import { Picker } from './screens/Picker.tsx'
@@ -21,7 +23,7 @@ import { Trouble } from './screens/Trouble.tsx'
 
 export const ROUTES: Record<string, ComponentType> = {
   '/': Main, '/airport': Home, '/pick': Picker, '/facilities': Facilities, '/facility': Facility, '/info': InfoDesks, '/food': Food, '/airlines': Airlines, '/gates': Gates,
-  '/transit': Transit, '/transit/route': RouteStops, '/cards': Cards, '/cards/detail': CardDetail,
+  '/arrive': Arrive, '/move': Move, '/transit': Transit, '/transit/route': RouteStops, '/cards': Cards, '/cards/detail': CardDetail,
   '/use': Use, '/use/security': Security, '/prep': Prep, '/prep/checklist': Checklist, '/prep/online': OnlineApply, '/howto': HowToPage, '/trouble': Trouble,
   '/phrases': Phrases, '/dialogue': Dialogue,
 }

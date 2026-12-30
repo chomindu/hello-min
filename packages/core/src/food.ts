@@ -1,5 +1,5 @@
 import type { Area, Facility, FoodKind } from './schema.ts'
-import { covers, isOpen, localTime } from './time.ts'
+import { covers, isOpen, localTime, openAt } from './time.ts'
 
 export type FoodFilter = {
   area: Area; kinds: FoodKind[]; openNow: boolean; time?: 'allday' | 'late' | 'early'; takeout: boolean; diet: ('vegetarian' | 'halal')[]
@@ -17,8 +17,6 @@ export function takesOrders(f: Facility, now: Date, timeZone: string): boolean {
   return covers(f.hours.open, last, localTime(now, timeZone))
 }
 
-const openAt = (f: Facility, at: string) => f.hours.type === 'always' || (f.hours.type === 'daily' && covers(f.hours.open, f.hours.close, at))
-
 export function filterFood(items: Facility[], f: FoodFilter, now: Date, timeZone: string): Facility[] {
   return items.filter(x => isFood(x) && x.area === f.area
     && (!f.kinds.length || f.kinds.some(k => kindsOf(x).includes(k)))
@@ -26,6 +24,6 @@ export function filterFood(items: Facility[], f: FoodFilter, now: Date, timeZone
     && (!f.takeout || x.food?.takeout === true)
     && f.diet.every(d => x.food?.diet?.includes(d))
     && (f.time !== 'allday' || x.hours.type === 'always')
-    && (f.time !== 'late' || openAt(x, '23:00'))
-    && (f.time !== 'early' || openAt(x, '06:00')))
+    && (f.time !== 'late' || openAt(x.hours, '23:00'))
+    && (f.time !== 'early' || openAt(x.hours, '06:00')))
 }

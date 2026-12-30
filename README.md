@@ -1,6 +1,6 @@
 # 공항 도착 안내
 
-한국·일본·홍콩 공항에 도착한 한국어 여행자를 위한 안내입니다. 세 나라 공항 113곳의 기본 정보와 간사이·인천·홍콩국제공항의 상세 자료가 들어 있습니다.
+한국·일본·홍콩 공항에 도착한 한국어 여행자를 위한 안내입니다. 세 나라 공항 113곳의 기본 정보와 인천·김포·김해·하네다·나리타·간사이·후쿠오카·홍콩국제공항의 상세 자료가 들어 있습니다.
 화면은 휴대폰 앱을 기준으로 만들었고(React Native), 웹이 먼저입니다(Next.js). 한 번 열면 인터넷 없이도 볼 수 있습니다.
 
 ## 실행
@@ -20,7 +20,7 @@ npm run build            # 공개용. 확인 전 자료는 "확인 중"으로 �
 | 폴더 | 내용 |
 |---|---|
 | `data/airports.json` | 모든 공항의 기본 정보 |
-| `data/airports/KIX/`, `ICN/`, `HKG/` | 시설, 출구별 방향, 항공사, 탑승구, 교통 |
+| `data/airports/공항코드/` (`ICN`, `GMP`, `PUS`, `HND`, `NRT`, `KIX`, `FUK`, `HKG`) | 시설, 출구별 방향, 항공사, 탑승구, 교통 |
 | `data/guides`, `data/prep`, `data/carry`, `data/cards` | 나라별 안내, 준비 목록, 반입 물건, 교통카드 |
 | `data/phrases` | 일본어·영어·광둥어 문장과 대화 |
 
@@ -39,6 +39,7 @@ npm run build            # 공개용. 확인 전 자료는 "확인 중"으로 �
 
 `draft`를 `verified`로 바꾸는 것은 **사람만** 합니다. `sourceUrl`을 직접 열어 내용이 같은지 보고, `checkedAt`을 확인한 날로 고친 뒤 바꾸세요.
 홍콩 버스 정류장과 항공사 카운터 구역은 홍콩 정부 공개 자료(DATA.GOV.HK)의 시티버스, 카우룽버스·롱윈버스, 홍콩공항관리국 자료로 만들었습니다. 버스 요금은 운수국(Transport Department)의 [노선·요금 자료](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml)에 적힌 전 구간 어른 요금입니다. 정류장의 한글 이름은 영어 이름을 소리 나는 대로 옮긴 것입니다.
+김해·김포의 입점 업체는 공공데이터포털의 한국공항공사 자료([김해](https://www.data.go.kr/data/15118981/fileData.do), [김포](https://www.data.go.kr/data/15118613/fileData.do))로 만들었습니다. 보안검색 앞뒤와 영업시간은 이 자료에 없습니다.
 외국어 문장은 그 언어를 잘 아는 사람이 보고 `reviewed`를 `true`로 바꿉니다.
 
 ## 확인
@@ -68,4 +69,5 @@ npm run supabase:push    # 자료를 검사한 뒤 올리고 다시 읽어 견�
 ## 문서
 
 - 설계: `docs/superpowers/specs/2026-12-29-airport-guide-design.md`
+- 공항 5곳 추가와 도착 편의 기능: `docs/superpowers/specs/2026-12-30-five-airports-and-easy-arrival-design.md`
 - 확인할 자료: `docs/review/`
