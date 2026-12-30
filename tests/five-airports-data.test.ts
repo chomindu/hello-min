@@ -122,6 +122,10 @@ test('하네다 가게는 모두 영업 시간을 알리고 자기 공식 페이
   const pages = (f: { id: string }) => ['', 'ko/'].map(lang => `https://tokyo-haneda.com/${lang}shop_and_dine/${f.id === 'HND.food.100099' ? 'sorachika' : `detail/tenant_${f.id.split('.')[2]}`}.html`)
   expect(shops.filter(f => !pages(f).includes(f.sourceUrl!)).map(f => f.id)).toEqual([])
 })
+// 공식 한국어 페이지가 "셋째 월요일"을 "제 3월"로 잘못 옮겨, 일본어 페이지를 출처로 적는다.
+test('하네다 제2터미널 유초 은행 ATM은 셋째 월요일에 늦게 여는 것을 알린다', () => {
+  expect([shop('atm.t2-3').hours, shop('atm.t2-3').sourceUrl]).toEqual([{ type: 'text', text: '05:00–23:55, 매월 셋째 월요일은 07:00–23:55' }, 'https://tokyo-haneda.com/service/facilities/bank.html'])
+})
 test('출국 심사 후라고 설명한 시설은 그 구역에, 하네다 도착 면세점은 로비로 나오기 전 구역에 둔다', () => {
   expect(details.flatMap(d => d.facilities).filter(f => f.description?.includes('출국 심사 후') && f.area !== 'airside').map(f => f.id)).toEqual([])
   expect(['dutyfree.00145', 'dutyfree.00464'].map(id => shop(id).area)).toEqual(['arrival', 'arrival'])
