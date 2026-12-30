@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { phraseSet } from '@guide/core/phrases'
+import { mergeUnknown } from '@guide/core/status'
 import { Bullets, Card, ExternalLink, Fold, Heading, LinkTo, LocalText, localLang, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PhraseCard } from '../components/PhraseCard.tsx'
@@ -42,7 +43,7 @@ export function CardDetail() {
         <Line name="바로 쓸 수 있는 돈" value={c.buy.usable} />
         <Line name="보증금" value={c.buy.deposit} />
       </Part>
-      {places.map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
+      {mergeUnknown(places, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
       <Part title="3. 충전하기">
         <List title="충전하는 곳" items={c.charge.where} />
         <Line name="결제" value={c.charge.payment.join(', ') || undefined} />

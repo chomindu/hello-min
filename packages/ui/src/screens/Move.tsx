@@ -1,3 +1,4 @@
+import { mergeUnknown } from '@guide/core/status'
 import { routesTo } from '@guide/core/transit'
 import { Card, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
@@ -23,7 +24,7 @@ export function Move() {
       <LinkTo to="/airlines">내 항공사 터미널 찾기</LinkTo>
       {detail.terminals.length > 1 ? <>
         <Heading level={2}>다른 터미널로</Heading>
-        {shuttles.map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
+        {mergeUnknown(shuttles, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
         {shuttles.length ? null : <Card><Txt>터미널 사이 셔틀을 아직 확인하지 못했습니다.</Txt><LinkTo to="/info">안내소에 물어보기</LinkTo></Card>}
       </> : null}
       {others.map(o => o.airport ? <Card key={o.airport.id} style={{ backgroundColor: 'transparent', padding: 0 }}>

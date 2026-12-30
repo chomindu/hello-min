@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import type { Airline, Counter, Walk } from '@guide/core/schema'
 import { searchDetail } from '@guide/core/search'
+import { mergeUnknown } from '@guide/core/status'
 import { walkGroups, walkTo } from '@guide/core/walk'
 import { AirlineLabel } from '../components/AirlineLabel.tsx'
 import { HowTo } from '../components/HowTo.tsx'
@@ -29,7 +30,7 @@ export function Airlines() {
       <ExitPicker />
       {q.trim() && !found.length ? <Txt>찾는 항공사가 없습니다. 항공권에 적힌 두 글자 코드로 찾아보세요.</Txt> : null}
       {found.map(a => <AirlineResult key={a.id} airline={a} />)}
-      {places.map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
+      {mergeUnknown(places, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
       <View testID="buyable" style={s.gapM}>
         <Heading level={2}>{`${terminal.name}에서 항공권을 살 수 있는 항공사`}</Heading>
         {buyable.map(a => <Card key={a.id}><AirlineLabel airline={a} terminals={detail.terminals} /><LinkTo to={`/airlines?q=${a.code}`} label={`${a.nameKo} 구매 위치 보기`}>구매 위치 보기</LinkTo></Card>)}
@@ -83,10 +84,10 @@ function AirlineResult({ airline }: { airline: Airline }) {
         {airline.phone ? <PhoneLink phone={airline.phone} name="전화" /> : null}
         {method === 'unknown' && airline.purchase.status === 'unverified' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
       </Card>
-      {method === 'airport' || method === 'agent' ? buy.map(c => <CounterCard key={c.id} counter={c} />) : null}
+      {method === 'airport' || method === 'agent' ? mergeUnknown(buy, c => c.use).map(c => <CounterCard key={c.id} counter={c} />) : null}
       <Heading level={2}>체크인·수하물</Heading>
       {shared ? <Card><Txt>항공권 구매 카운터와 같은 곳입니다.</Txt></Card> : null}
-      {(shared && method !== 'airport' && method !== 'agent' ? [...buy, ...checkin] : checkin).map(c => <CounterCard key={c.id} counter={c} />)}
+      {mergeUnknown(shared && method !== 'airport' && method !== 'agent' ? [...buy, ...checkin] : checkin, c => c.use).map(c => <CounterCard key={c.id} counter={c} />)}
       {counters.length ? null : <Card><Txt>카운터 위치 확인 중</Txt></Card>}
     </View>
   )

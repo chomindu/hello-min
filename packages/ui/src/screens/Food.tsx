@@ -4,6 +4,7 @@ import { sortNearest } from '@guide/core/directions'
 import { filterFood, isFood, kindsOf } from '@guide/core/food'
 import type { FoodFilter } from '@guide/core/food'
 import { AREA_LABELS, AREAS, FOOD_KINDS } from '@guide/core/schema'
+import { mergeUnknown } from '@guide/core/status'
 import type { Facility, FoodKind } from '@guide/core/schema'
 import { isOpen } from '@guide/core/time'
 import { HowTo } from '../components/HowTo.tsx'
@@ -36,6 +37,8 @@ export function Food() {
   // 영업 시간을 모르는 곳은 닫힌 것으로 치지 않고 따로 보여준다
   const unsure = f.openNow ? filterFood(all, { ...f, openNow: false }, now, airport.timeZone).filter(x => isOpen(x.hours, now, airport.timeZone) === null) : []
   const unsurePlaces = all.filter(x => !x.food?.foodCourtId && !shown.includes(x) && (unsure.includes(x) || unsure.some(y => y.food?.foodCourtId === x.id)))
+  // 푸드코트는 안에 든 매장이 서로 다르므로 묶지 않는다
+  const mergeSame = (list: Facility[]) => mergeUnknown(list, x => courtIds.has(x.id) ? x.id : x.name)
   const stores = useNearest('convenience', view).filter(x => isOpen(x.hours, now, airport.timeZone))
   return (
     <Page title="음식점">
@@ -53,12 +56,12 @@ export function Food() {
         </View>
       </Fold></Card>
       <View testID="places" style={s.gapM}>
-        {shown.map(x => <FoodCard key={x.id} item={x} stalls={stallsOf(x)} />)}
+        {mergeSame(shown).map(x => <FoodCard key={x.id} item={x} stalls={stallsOf(x)} />)}
         {!all.some(x => x.area === f.area) ? <NoPlace category="food" view={view} /> : shown.length ? null : f.openNow ? <>
           <Notice>확인된 곳 중에는 지금 문 연 음식점이 없습니다. 다른 곳이 있을 수 있으니 안내소에 물어보세요.</Notice>
           {stores.map(x => <PlaceCard key={x.id} item={x} name={x.name} maxDays={180} targetId={x.id} />)}
         </> : <Notice>확인된 곳 중에는 조건에 맞는 음식점이 없습니다. 조건을 줄여 보세요.</Notice>}
-        {unsurePlaces.length ? <><Heading level={2}>영업 시간을 모르는 곳</Heading>{unsurePlaces.map(x => <FoodCard key={x.id} item={x} stalls={unsure.filter(y => y.food?.foodCourtId === x.id)} />)}</> : null}
+        {unsurePlaces.length ? <><Heading level={2}>영업 시간을 모르는 곳</Heading>{mergeSame(unsurePlaces).map(x => <FoodCard key={x.id} item={x} stalls={unsure.filter(y => y.food?.foodCourtId === x.id)} />)}</> : null}
       </View>
       <Txt>빠진 음식점이 있을 수 있습니다.</Txt>
       <Txt>알레르기는 매장에 직접 확인하세요. 재료가 바뀌거나 같은 주방을 쓸 수 있습니다.</Txt>

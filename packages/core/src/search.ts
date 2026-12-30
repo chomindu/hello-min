@@ -24,10 +24,12 @@ export function categoryPath(id: string, terminalId?: string, area: Area = 'publ
   return more ? `${path}${path.includes('?') ? '&' : '?'}${more}` : path
 }
 
-/** 코드와 편명은 정확히, 이름은 두 글자부터 일부만 맞아도 찾는다. */
-function isAirline(a: AirportDetail['airlines'][number], n: string, flight: string | undefined): boolean {
-  const names = [a.code, ...(a.formerly ?? [])].map(normalize)
-  return names.includes(n) || (flight !== undefined && names.includes(flight)) || (n.length > 1 && matches(n, a.nameKo, a.nameEn, ...(a.formerly ?? []).filter(x => x.length > 2)))
+/** 코드와 편명은 정확히, 이름은 두 글자부터 일부만 맞아도 찾는다. 지금 코드, 옛 이름과 코드, 이름 일부 순이며 맞지 않으면 null이다. */
+function airlineRank(a: AirportDetail['airlines'][number], n: string, flight: string | undefined): number | null {
+  const asked = [n, flight]
+  if (asked.includes(normalize(a.code))) return 0
+  if ((a.formerly ?? []).some(x => asked.includes(normalize(x)))) return 1
+  return n.length > 1 && matches(n, a.nameKo, a.nameEn, ...(a.formerly ?? []).filter(x => x.length > 2)) ? 2 : null
 }
 
 /** 이름, 분류, 터미널이 같은 시설은 한 줄로 묶는다. 음식점은 구역마다 다른 목록이라 구역도 나눈다. 고른 터미널이 먼저다. */
@@ -57,8 +59,8 @@ export function searchDetail(detail: AirportDetail, q: string, { terminalId, lim
   const hits: Hit[] = [
     ...CATEGORIES.filter(c => matches(n, c.label)).map(c => ({ type: 'category' as const, id: c.id, label: c.label, to: categoryPath(c.id) })),
     ...facilityHits(detail, n, terminalId),
-    ...detail.airlines.filter(a => isAirline(a, n, flight))
-      .map(a => ({ type: 'airline' as const, id: a.id, label: `${a.nameKo} (${a.code})`, to: `/airlines?q=${a.code}` })),
+    ...detail.airlines.map(a => ({ a, rank: airlineRank(a, n, flight) })).filter(x => x.rank !== null).sort((x, y) => x.rank! - y.rank!)
+      .map(({ a }) => ({ type: 'airline' as const, id: a.id, label: `${a.nameKo} (${a.code})`, to: `/airlines?q=${a.code}` })),
     ...findGates(detail.gates, q).map(g => ({ type: 'gate' as const, id: g.id, label: `탑승구 ${q.trim()}`, to: `/gates?q=${encodeURIComponent(q.trim())}` })),
     ...detail.routes.filter(r => matches(n, r.name, r.nameLocal, r.number))
       .map(r => ({ type: 'route' as const, id: r.id, label: r.name, to: `/transit/route?id=${r.id}` })),

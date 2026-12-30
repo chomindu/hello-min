@@ -4,6 +4,7 @@ import { sortNearest } from '@guide/core/directions'
 import { CATEGORIES } from '@guide/core/schema'
 import type { CategoryId, Terminal } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
+import { mergeUnknown } from '@guide/core/status'
 import { isOpen } from '@guide/core/time'
 import { routesAt } from '@guide/core/transit'
 import { ByArea } from '../components/ByArea.tsx'
@@ -98,7 +99,7 @@ function PharmacyHelp({ view }: { view: Terminal }) {
     <View style={s.gapM}>
       {open.includes(true) ? null : <>
         <Notice>{allClosed ? `${reachable.length < pharmacies.length ? '로비에는 ' : ''}지금 문 연 약국이 없습니다` : '문 연 약국을 확인하지 못했습니다. 아래 병원이나 안내소에 먼저 물어보세요.'}</Notice>
-        {[...clinics, ...shops].map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} helpLink={false} />)}
+        {mergeUnknown([...clinics, ...shops], f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} helpLink={false} />)}
         <LinkTo to="/info">안내소에 물어보기</LinkTo>
       </>}
       <Card>

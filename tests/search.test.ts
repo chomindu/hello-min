@@ -55,3 +55,9 @@ test('보안구역 음식점은 그 구역이 열린 화면으로 연결하고, 
   expect(searchDetail(both, '두곳식당', { terminalId: 'T1' }).map(h => [h.label, h.to])).toEqual([
     ['두곳식당', '/food'], ['두곳식당 (출국 심사 후)', '/food?area=airside'], ['두곳식당 (제2터미널, 출국 심사 후)', '/food?terminal=T2&area=airside']])
 })
+test.each([['KE', ['KE', 'XX', 'UO']], ['ke 723', ['KE', 'XX']]])('코드가 맞는 항공사가 이름에 같은 글자가 든 항공사보다 먼저다: %s', (q, expected) => {
+  const ke = detail.airlines.find(a => a.id === 'KE')!
+  const express = { ...ke, id: 'UO', code: 'UO', nameKo: '홍콩익스프레스', nameEn: 'HK Express' }
+  const old = { ...ke, id: 'XX', code: 'XX', nameKo: '바뀐항공', nameEn: 'Renamed', formerly: ['KE'] }
+  expect(searchDetail({ ...detail, airlines: [express, old, ke] }, q).filter(h => h.type === 'airline').map(h => h.id)).toEqual(expected)
+})

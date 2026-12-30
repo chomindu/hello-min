@@ -200,3 +200,20 @@ test('노선도 없는 교통편은 확인 중으로 둔다', async () => {
   renderApp('/facility?category=taxi')
   expect(await screen.findByText('이 시설의 위치는 아직 확인하지 못했습니다.')).toBeTruthy()
 })
+
+const same = (n: number, patch: Partial<Facility>): Facility[] =>
+  Array.from({ length: n }, (_, i) => ({ ...detail.facilities.find(f => f.category === 'exchange')!, id: `same${i}`, name: '같은이름', ...patch }))
+const bare: Partial<Facility> = { status: 'unverified', floor: undefined, description: undefined, hours: { type: 'unknown' } }
+test('확인 중이고 이름이 같은 곳은 카드 하나로 묶는다', async () => {
+  renderApp('/facility?category=exchange', { detail: { ...detail, facilities: same(3, bare) } })
+  expect(await screen.findByRole('heading', { name: '같은이름 3곳' })).toBeTruthy()
+  expect(screen.getAllByRole('heading', { name: /같은이름/ })).toHaveLength(1)
+})
+test('위치를 아는 곳은 이름이 같아도 따로 보여준다', async () => {
+  renderApp('/facility?category=exchange', { detail: { ...detail, facilities: same(2, {}) } })
+  expect(await screen.findAllByRole('heading', { name: '같은이름' })).toHaveLength(2)
+})
+test('터미널 이동 화면도 확인 중인 같은 셔틀을 묶는다', async () => {
+  renderApp('/move', { detail: { ...detail, facilities: same(3, { ...bare, category: 'shuttle' }) } })
+  expect(await screen.findByRole('heading', { name: '같은이름 3곳' })).toBeTruthy()
+})
