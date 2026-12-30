@@ -155,196 +155,196 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| ARISO SUSHI | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: ありそ鮨し; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Rokurinsha | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 04:00–01:30 | 방향 확인 중 | 음식: 현지 이름: 六厘舎; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda Gate 53 Food Shop (soba & udon noodles) | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:10–20:00 | 방향 확인 중 | 음식: 현지 이름: ANA FESTA 羽田53番ゲートフード店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MARUGAMESEIMEN | 제2터미널(국제선 일부·국내선), 지하 1층, 남쪽 로비 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 丸亀製麺; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ROYAL HOST haneda airport | 제1터미널(국내선), 4층, 마켓플레이스 | 09:00–20:30 | 방향 확인 중 | 음식: 현지 이름: ロイヤルホスト; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| ARISO SUSHI | 제3터미널(국제선), 4층, 에도코지(식당가). 02:00–03:00에는 음료만 | 24시간 | 방향 확인 중 | 음식: 현지 이름: ありそ鮨し; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00053.html) 쇼핑·식사 | ☐ |
+| Rokurinsha | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 04:00–01:30 | 방향 확인 중 | 음식: 현지 이름: 六厘舎; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00088.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda Gate 53 Food Shop (soba & udon noodles) | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 소바는 06:20부터, 국내선 보안검색 후 | 06:10–20:00 | 방향 확인 중 | 음식: 현지 이름: ANA FESTA 羽田53番ゲートフード店; 음식 종류: 일식; 마지막 주문: 19:50 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00183.html) 쇼핑·식사 | ☐ |
+| MARUGAMESEIMEN | 제2터미널(국제선 일부·국내선), 지하 1층, 남쪽 로비 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 丸亀製麺; 음식 종류: 일식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00197.html) 쇼핑·식사 | ☐ |
+| ROYAL HOST haneda airport | 제1터미널(국내선), 4층, 마켓플레이스 | 09:00–20:30 | 방향 확인 중 | 음식: 현지 이름: ロイヤルホスト; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00168.html) 쇼핑·식사 | ☐ |
 | MEAT STARS 29 | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:00–02:30 | 방향 확인 중 | 음식: 현지 이름: MEAT STARS 29; 음식 종류: 양식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00049.html) 쇼핑·식사 | ☐ |
-| TSURUTONTAN (Udon Noodles) | 제3터미널(국제선), 4층, 에도코지(식당가) | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 麺匠の心つくし　つるとんたん（うどん）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Hitoshinaya | 제1터미널(국내선), 2층, 출발 로비 | 05:30–20:00 | 방향 확인 중 | 음식: 현지 이름: Hitoshinaya; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JINROKU Anti | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 24시간 | 방향 확인 중 | 음식: 현지 이름: 甚六 Anti; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| TSURUTONTAN (Udon Noodles) | 제3터미널(국제선), 4층, 에도코지(식당가) | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 麺匠の心つくし　つるとんたん（うどん）; 음식 종류: 일식; 마지막 주문: 22:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00087.html) 쇼핑·식사 | ☐ |
+| Hitoshinaya | 제1터미널(국내선), 2층, 출발 로비. 덮밥과 메밀국수는 11:00부터 | 05:30–19:00 | 방향 확인 중 | 음식: 현지 이름: Hitoshinaya; 음식 종류: 일식; 마지막 주문: 18:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00003.html) 쇼핑·식사 | ☐ |
+| JINROKU Anti | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 24시간 | 방향 확인 중 | 음식: 현지 이름: 甚六 Anti; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00074.html) 쇼핑·식사 | ☐ |
 | CHAYA VEGAN FRIENDLY TOKYO | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:00–01:00 | 방향 확인 중 | 음식: 현지 이름: CHAYA VEGAN FRIENDLY TOKYO; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_85218.html) 쇼핑·식사 | ☐ |
-| Curacion Cafe | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:30–02:00 | 방향 확인 중 | 음식: 현지 이름: Curacion Cafe; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Curacion Cafe | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:30–02:00 | 방향 확인 중 | 음식: 현지 이름: Curacion Cafe; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 01:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00006.html) 쇼핑·식사 | ☐ |
 | Airport Grill & Bar | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 월–금 11:00–20:30(입장 마감 19:30, 마지막 주문 19:45), 토·일·일본 공휴일 10:30–21:00(입장 마감 20:00, 마지막 주문 20:15) | 방향 확인 중 | 음식: 현지 이름: エアポートグリル＆バール; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00034.html) 쇼핑·식사 | ☐ |
 | Tempura Sakitei | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 04:00–02:00 | 방향 확인 중 | 음식: 현지 이름: 天ぷら　さき亭; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00077.html) 쇼핑·식사 | ☐ |
 | UOGASHI NIHON-ICHI | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 04:00–02:00 | 방향 확인 중 | 음식: 현지 이름: 魚がし日本一; 음식 종류: 일식; 마지막 주문: 01:50 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00067.html) 쇼핑·식사 | ☐ |
-| SETAGAYA (Ramen) | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: せたが屋（ラーメン）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Ginza Kiya | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 銀座木屋; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| NUMAZU UOGASHIZUSHI | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 10:30–21:30 | 방향 확인 중 | 음식: 현지 이름: 沼津魚がし鮨; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Caffé 146 | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:30–02:00 | 방향 확인 중 | 음식: 현지 이름: Caffé 146; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda Gate 60 Food Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ANA FESTA 羽田60番ゲートフード店; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HOKKAIDO KITCHEN | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: HOKKAIDO KITCHEN; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TULLY'S COFFEE | 제3터미널(국제선), 2층, 도착 로비 | 24시간 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tempura Soba Monzaemon | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: てんぷら・そば 門左衛門; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| SETAGAYA (Ramen) | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: せたが屋（ラーメン）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00056.html) 쇼핑·식사 | ☐ |
+| Ginza Kiya | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 銀座木屋; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00190.html) 쇼핑·식사 | ☐ |
+| NUMAZU UOGASHIZUSHI | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 10:30–21:30 | 방향 확인 중 | 음식: 현지 이름: 沼津魚がし鮨; 음식 종류: 일식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00188.html) 쇼핑·식사 | ☐ |
+| Caffé 146 | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 05:30–02:00 | 방향 확인 중 | 음식: 현지 이름: Caffé 146; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 01:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00044.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda Gate 60 Food Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 소바는 06:20부터, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ANA FESTA 羽田60番ゲートフード店; 음식 종류: 일식; 마지막 주문: 19:45; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00182.html) 쇼핑·식사 | ☐ |
+| HOKKAIDO KITCHEN | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: HOKKAIDO KITCHEN; 음식 종류: 일식; 마지막 주문: 22:40; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00047.html) 쇼핑·식사 | ☐ |
+| TULLY'S COFFEE | 제3터미널(국제선), 2층, 도착 로비 | 24시간 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00059.html) 쇼핑·식사 | ☐ |
+| Tempura Soba Monzaemon | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: てんぷら・そば 門左衛門; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00189.html) 쇼핑·식사 | ☐ |
 | GINZA LION HANEDA MARKET PLACE | 제1터미널(국내선), 5층, 마켓플레이스 | 11:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 銀座ライオン　羽田マーケットプレイス店; 음식 종류: 양식; 마지막 주문: 20:30; 공식 안내: https://www.ginzalion.jp/shop/brand/lion/shop20.html | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00363.html) 쇼핑·식사 | ☐ |
-| Hyakuzen | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 日本の旬の味　百膳; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Seaside Cafe #1 | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:30–21:00 | 방향 확인 중 | 음식: 현지 이름: 第1シーサイドカフェ; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Matakoiya | 제1터미널(국내선), 2층, 테라스 레스토랑 북쪽, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| COMEL Haneda Gate 63 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: COMEL 羽田63番ゲート店; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| NANGOKUSYUKA | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 南国酒家(ナンゴクシュカ）; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Hyakuzen | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 日本の旬の味　百膳; 음식 종류: 일식; 마지막 주문: 22:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00081.html) 쇼핑·식사 | ☐ |
+| Seaside Cafe #1 | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:30–21:00 | 방향 확인 중 | 음식: 현지 이름: 第1シーサイドカフェ; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00416.html) 쇼핑·식사 | ☐ |
+| Matakoiya | 제1터미널(국내선), 2층, 테라스 레스토랑 북쪽, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00030.html) 쇼핑·식사 | ☐ |
+| COMEL Haneda Gate 63 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: COMEL 羽田63番ゲート店; 음식 종류: 분식·간편식; 마지막 주문: 19:50; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00470.html) 쇼핑·식사 | ☐ |
+| NANGOKUSYUKA | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 南国酒家(ナンゴクシュカ）; 음식 종류: 중식·홍콩식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00187.html) 쇼핑·식사 | ☐ |
 | Haneda Sushiko | 제1터미널(국내선), 3층, 마켓플레이스 | 평일 11:00–15:00(마지막 주문 14:30), 17:00–20:00(마지막 주문 19:30). 토·일·일본 공휴일 11:00–20:00(마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: 羽田寿司幸; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00423.html) 쇼핑·식사 | ☐ |
 | Kyozen | 제1터미널(국내선), 3층, 마켓플레이스 | 평일 11:00–15:00(마지막 주문 14:30), 17:00–21:00(마지막 주문 20:15). 토·일·일본 공휴일 11:00–21:00(마지막 주문 20:15) | 방향 확인 중 | 음식: 현지 이름: 京ぜん; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00027.html) 쇼핑·식사 | ☐ |
 | MOS BURGER & CAFE | 제3터미널(국제선), 4층, 에도코지(식당가) | 월–목 08:00–21:00, 금 08:00–24:00, 토 24시간, 일 00:00–21:00 | 방향 확인 중 | 음식: 현지 이름: モスバーガー＆カフェ; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00064.html) 쇼핑·식사 | ☐ |
-| Komeraku | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–21:00 | 방향 확인 중 | 음식: 현지 이름: こめらく　贅沢な、お茶漬け日和。; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Suginoko | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 日本の味　Suginoko　すぎのこ; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KATSUSEN Tonkatsu (Fried Pork Cutlet) | 제3터미널(국제선), 4층, 에도코지(식당가) | 09:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 和豚　かつ仙（とんかつ）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GINZA LION | 제1터미널(국내선), 1층, 도착 로비 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 銀座ライオン　羽田空港店; 음식 종류: 양식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Komeraku | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–21:00 | 방향 확인 중 | 음식: 현지 이름: こめらく　贅沢な、お茶漬け日和。; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00584.html) 쇼핑·식사 | ☐ |
+| Suginoko | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 日本の味　Suginoko　すぎのこ; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00082.html) 쇼핑·식사 | ☐ |
+| KATSUSEN Tonkatsu (Fried Pork Cutlet) | 제3터미널(국제선), 4층, 에도코지(식당가). 붐비면 마지막 주문이 빨라질 수 있음 | 09:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 和豚　かつ仙（とんかつ）; 음식 종류: 일식; 마지막 주문: 22:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00090.html) 쇼핑·식사 | ☐ |
+| GINZA LION | 제1터미널(국내선), 1층, 도착 로비 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 銀座ライオン　羽田空港店; 음식 종류: 양식, 주점; 마지막 주문: 21:15 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00364.html) 쇼핑·식사 | ☐ |
 | Honolu Premier Air HANEDA | 제3터미널(국제선), 4층, 에도코지(식당가) | 일–목 07:00–24:00(마지막 주문 23:00), 금·토 07:00–다음 날 02:00(마지막 주문 01:00) | 방향 확인 중 | 음식: 현지 이름: 帆のる ぷれみあ Air HANEDA; 음식 종류: 일식, 양식, 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100112.html) 쇼핑·식사 | ☐ |
-| RAMEN　TORIDASHIYA | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 10:00–20:30 | 방향 확인 중 | 음식: 현지 이름: らぁ麺　鶏だし屋; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Soba Sakedokoro TSUKIJIAN | 제2터미널(국제선 일부·국내선), 1층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 蕎麦酒処 つきじ庵; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| RAMEN　TORIDASHIYA | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 10:00–20:30 | 방향 확인 중 | 음식: 현지 이름: らぁ麺　鶏だし屋; 음식 종류: 중식·홍콩식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00036.html) 쇼핑·식사 | ☐ |
+| Soba Sakedokoro TSUKIJIAN | 제2터미널(국제선 일부·국내선), 1층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 蕎麦酒処 つきじ庵; 음식 종류: 일식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00380.html) 쇼핑·식사 | ☐ |
 | KOGANEIRO NO BUTA | 제1터미널(국내선), 4층, 마켓플레이스 | 평일 11:00–20:30, 토·일·일본 공휴일 10:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 黄金色の豚; 음식 종류: 일식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00170.html) 쇼핑·식사 | ☐ |
 | Saiho Chinese Restaurant | 제1터미널(국내선), 3층, 마켓플레이스 | 2027년 1월 6일까지 11:00–15:30(마지막 주문 15:00), 17:00–21:00(마지막 주문 20:15). 1월 7일부터 일–수 11:00–21:00(마지막 주문 20:15), 목–토 11:00–22:00(마지막 주문 21:15)이며 평일 15:00–17:00에는 쉽니다 | 방향 확인 중 | 음식: 현지 이름: 中華料理　彩鳳; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00028.html) 쇼핑·식사 | ☐ |
-| Gansozushi HANEDA AIRPORT Store | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 10:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 元祖寿司　羽田空港 店; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Gansozushi HANEDA AIRPORT Store | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 10:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 元祖寿司　羽田空港 店; 음식 종류: 일식; 마지막 주문: 19:45; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00204.html) 쇼핑·식사 | ☐ |
 | NINGYOCHO IMAHAN | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:00–15:00(마지막 주문 14:30), 17:00–22:00(마지막 주문 20:30). 둘째·넷째 수요일에는 쉽니다 | 방향 확인 중 | 음식: 현지 이름: 人形町　今半; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00568.html) 쇼핑·식사 | ☐ |
-| Grilled meat rice bowl shop TOKYO KARUBI | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–19:30 | 방향 확인 중 | 음식: 현지 이름: 東京カルビ; 음식 종류: 일식, 양식, 분식·간편식, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Bar Rage | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 24시간 | 방향 확인 중 | 음식: 현지 이름: バーレイジ; 음식 종류: 분식·간편식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| YUKIAKARI | 제1터미널(국내선), 1층, 도착 로비 | 09:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 雪あかり　羽田空港店; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CAFE CARDINAL | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: カフェ　カーディナル; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Japan Gourmet Port | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ジャパングルメポート; 음식 종류: 일식, 양식, 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Ichinoi | 제1터미널(국내선), 3층, 테라스 레스토랑 북쪽 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 乱切り蕎麦と天丼　一の井; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Ramen Honda Noodles Haneda Airport Branch | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: らぁめん 本田麺業 羽田空港 店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Ishiusuhiki soba AZUMINO | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: 石臼挽き蕎麦　あずみ野; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Shinshu soba AZUMINO | 제1터미널(국내선), 5층, 마켓플레이스 | 11:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 信州そば あずみ野; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ringerhut Premium　haneda terminal Shop | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: リンガーハット　プレミアム　羽田空港 店; 음식 종류: 일식, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TONKATSU WAKO | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: とんかつ和幸; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HUB Haneda Airport | 제2터미널(국제선 일부·국내선), 5층, 어퍼 덱 도쿄 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: HUB羽田空港 店; 음식 종류: 양식, 분식·간편식, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Soba restaurant SORA South wing | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: そば処そら　南ウイング店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CHAMPION Yakiniku (Grilled Meat) | 제3터미널(국제선), 4층, 에도코지(식당가) | 07:30–23:00 | 방향 확인 중 | 음식: 현지 이름: 焼肉チャンピオン（焼肉）; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| DONSABATINI | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: ドンサバティーニ; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Grilled meat rice bowl shop TOKYO KARUBI | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–19:30 | 방향 확인 중 | 음식: 현지 이름: 東京カルビ; 음식 종류: 일식, 양식, 분식·간편식, 주점; 마지막 주문: 19:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00381.html) 쇼핑·식사 | ☐ |
+| Bar Rage | 제3터미널(국제선), 3층, 출국 심사 후. 일부 메뉴는 01:30–07:00에 팔지 않음, 출국 심사 후 | 24시간 | 방향 확인 중 | 음식: 현지 이름: バーレイジ; 음식 종류: 분식·간편식, 주점 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00062.html) 쇼핑·식사 | ☐ |
+| YUKIAKARI | 제1터미널(국내선), 1층, 도착 로비 | 09:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 雪あかり　羽田空港店; 음식 종류: 중식·홍콩식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00270.html) 쇼핑·식사 | ☐ |
+| CAFE CARDINAL | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: カフェ　カーディナル; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00054.html) 쇼핑·식사 | ☐ |
+| Japan Gourmet Port | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ジャパングルメポート; 음식 종류: 일식, 양식, 중식·홍콩식; 마지막 주문: 19:45 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00021.html) 쇼핑·식사 | ☐ |
+| Ichinoi | 제1터미널(국내선), 3층, 테라스 레스토랑 북쪽 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 乱切り蕎麦と天丼　一の井; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00393.html) 쇼핑·식사 | ☐ |
+| Ramen Honda Noodles Haneda Airport Branch | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: らぁめん 本田麺業 羽田空港 店; 음식 종류: 일식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100103.html) 쇼핑·식사 | ☐ |
+| Ishiusuhiki soba AZUMINO | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: 石臼挽き蕎麦　あずみ野; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00405.html) 쇼핑·식사 | ☐ |
+| Shinshu soba AZUMINO | 제1터미널(국내선), 5층, 마켓플레이스 | 11:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 信州そば あずみ野; 음식 종류: 일식; 마지막 주문: 19:45 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00424.html) 쇼핑·식사 | ☐ |
+| ringerhut Premium　haneda terminal Shop | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: リンガーハット　プレミアム　羽田空港 店; 음식 종류: 일식, 분식·간편식; 마지막 주문: 20:30; 포장: 가능; 공식 안내: https://shop.ringerhut.jp/detail/r1000/ | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00374.html) 쇼핑·식사 | ☐ |
+| TONKATSU WAKO | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: とんかつ和幸; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00193.html) 쇼핑·식사 | ☐ |
+| HUB Haneda Airport | 제2터미널(국제선 일부·국내선), 5층, 어퍼 덱 도쿄 | 평일 11:00–22:00, 토·일·일본 공휴일 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: HUB羽田空港 店; 음식 종류: 양식, 분식·간편식, 주점; 마지막 주문: 21:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00594.html) 쇼핑·식사 | ☐ |
+| Soba restaurant SORA South wing | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: そば処そら　南ウイング店; 음식 종류: 일식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00403.html) 쇼핑·식사 | ☐ |
+| CHAMPION Yakiniku (Grilled Meat) | 제3터미널(국제선), 4층, 에도코지(식당가) | 07:30–23:00 | 방향 확인 중 | 음식: 현지 이름: 焼肉チャンピオン（焼肉）; 음식 종류: 일식; 마지막 주문: 22:20; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00071.html) 쇼핑·식사 | ☐ |
+| DONSABATINI | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: ドンサバティーニ; 음식 종류: 양식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00194.html) 쇼핑·식사 | ☐ |
 | LDH kitchen THE TOKYO HANEDA | 제1터미널(국내선), 5층, 하네다 하우스 | 평일 11:00–20:00(마지막 주문 19:30), 토·일·일본 공휴일 11:00–21:00(마지막 주문 20:30). 공연이나 대관이 있으면 바뀔 수 있습니다 | 방향 확인 중 | 음식: 현지 이름: LDH kitchen THE TOKYO HANEDA; 음식 종류: 일식, 양식, 카페·디저트, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00356.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 7 Snack | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:10–19:00 | 방향 확인 중 | 음식: 현지 이름: JAL PLAZA 羽田空港 7番ゲートスナック; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 7 Snack | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 술은 11:00부터, 국내선 보안검색 후 | 06:10–19:00 | 방향 확인 중 | 음식: 현지 이름: JAL PLAZA 羽田空港 7番ゲートスナック; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00235.html) 쇼핑·식사 | ☐ |
 | yakiniku shinjyuku kouei | 제1터미널(국내선), 5층, 마켓플레이스 | 평일 11:00–22:00, 토·일·일본 공휴일 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 焼肉新宿幸永; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00179.html) 쇼핑·식사 | ☐ |
 | Matakoiya | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 월–목 10:00–20:00, 금–일 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家; 음식 종류: 일식; 마지막 주문: 19:45; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00633.html) 쇼핑·식사 | ☐ |
-| World Wine Bar by Pieroth | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–21:30 | 방향 확인 중 | 음식: 현지 이름: ワールドワインバー ｂｙ ピーロート; 음식 종류: 양식, 카페·디저트, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| World Wine Bar by Pieroth | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–21:30 | 방향 확인 중 | 음식: 현지 이름: ワールドワインバー ｂｙ ピーロート; 음식 종류: 양식, 카페·디저트, 주점; 마지막 주문: 21:15; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00200.html) 쇼핑·식사 | ☐ |
 | UDON STAND TOKYO | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 04:00–02:00 | 방향 확인 중 | 음식: 현지 이름: UDON STAND TOKYO; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100132.html) 쇼핑·식사 | ☐ |
-| GINZA OGURA (Oden,Dashi-chazuke) | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 銀座 おぐ羅（おでん･だし茶漬け）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Soba restaurant SORA North wing | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: そば処そら　北ウイング店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tachigui Soba Sakedokoro TSUKIJITEI | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비 | 07:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 立喰そば・酒処　つきじ亭; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| GINZA OGURA (Oden,Dashi-chazuke) | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 銀座 おぐ羅（おでん･だし茶漬け）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00068.html) 쇼핑·식사 | ☐ |
+| Soba restaurant SORA North wing | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:45–20:00 | 방향 확인 중 | 음식: 현지 이름: そば処そら　北ウイング店; 음식 종류: 일식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00408.html) 쇼핑·식사 | ☐ |
+| Tachigui Soba Sakedokoro TSUKIJITEI | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비 | 07:00–20:30 | 방향 확인 중 | 음식: 현지 이름: 立喰そば・酒処　つきじ亭; 음식 종류: 일식; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00191.html) 쇼핑·식사 | ☐ |
 | Sushi Den | 제1터미널(국내선), 5층, 마켓플레이스. 카운터 자리는 11:30부터 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 寿司田; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00174.html) 쇼핑·식사 | ☐ |
-| MACHIDASHOTEN　GANSOABURADOU　NAGAOKA SHOKUDOU | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 町田商店　元祖油堂　長岡食堂; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| MACHIDASHOTEN　GANSOABURADOU　NAGAOKA SHOKUDOU | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 町田商店　元祖油堂　長岡食堂; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100089.html) 쇼핑·식사 | ☐ |
 | Azusa | 제1터미널(국내선), 1층, 도착 로비 | 11:00–15:30(마지막 주문 15:00), 17:00–22:00(마지막 주문 21:15). 서서 먹는 자리는 평일 10:00–17:00, 토·일·일본 공휴일 11:00–15:00 | 방향 확인 중 | 음식: 현지 이름: あずさ; 음식 종류: 일식, 중식·홍콩식, 주점 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00018.html) 쇼핑·식사 | ☐ |
-| Gokoku Hojo Kuraichi | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:15–18:30 | 방향 확인 중 | 음식: 현지 이름: 五穀豊穣　蔵一; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Yakitori Soba Nishakugosun | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 焼鳥 蕎麦 二尺五寸; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Krung Siam | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: クルン・サイアム; 음식 종류: 중식·홍콩식, 카페·디저트, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Sanuki Udon Hannyarin | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 讃岐うどん般若林; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Shin-yamato | 제1터미널(국내선), 2층, 마켓플레이스 | 10:00–19:00 | 방향 확인 중 | 음식: 현지 이름: 新大和; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Machiya | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 広島焼き お好み焼き 町や。; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MANJIDOU | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 10:30–21:30 | 방향 확인 중 | 음식: 현지 이름: 万治堂; 음식 종류: 일식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| saryo ITOEN | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 茶寮　伊藤園; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TENDON TENYA Haneda Airport Shop | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 天丼てんや羽田空港店; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Gokoku Hojo Kuraichi | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:15–18:30 | 방향 확인 중 | 음식: 현지 이름: 五穀豊穣　蔵一; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00404.html) 쇼핑·식사 | ☐ |
+| Yakitori Soba Nishakugosun | 제3터미널(국제선), 4층, 에도코지(식당가) | 24시간 | 방향 확인 중 | 음식: 현지 이름: 焼鳥 蕎麦 二尺五寸; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00069.html) 쇼핑·식사 | ☐ |
+| Krung Siam | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: クルン・サイアム; 음식 종류: 중식·홍콩식, 카페·디저트, 주점; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100111.html) 쇼핑·식사 | ☐ |
+| Sanuki Udon Hannyarin | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 讃岐うどん般若林; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00203.html) 쇼핑·식사 | ☐ |
+| Shin-yamato | 제1터미널(국내선), 2층, 마켓플레이스 | 2027년 1월 4일까지 10:00–19:00, 1월 5일부터 10:00–20:00(마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: 新大和; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00400.html) 쇼핑·식사 | ☐ |
+| Machiya | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 広島焼き お好み焼き 町や。; 음식 종류: 일식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00585.html) 쇼핑·식사 | ☐ |
+| MANJIDOU | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 10:30–21:30 | 방향 확인 중 | 음식: 현지 이름: 万治堂; 음식 종류: 일식, 주점; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00489.html) 쇼핑·식사 | ☐ |
+| saryo ITOEN | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 茶寮　伊藤園; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00075.html) 쇼핑·식사 | ☐ |
+| TENDON TENYA Haneda Airport Shop | 제1터미널(국내선), 지하 1층, 소라치카 식당가 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 天丼てんや羽田空港店; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00171.html) 쇼핑·식사 | ☐ |
 | GINZA KIYA | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 월–금 06:45–12:00, 18:30–다음 날 01:00. 토·일 06:45–12:00, 18:30–22:00 | 방향 확인 중 | 음식: 현지 이름: 銀座 木屋; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00454.html) 쇼핑·식사 | ☐ |
-| Gyoza and Tanmen TEN | 제2터미널(국제선 일부·국내선), 1층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 餃子とタンメン　天; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Caffe & Beer Restaurant MIYA | 제1터미널(국내선), 2층, 출발 로비 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: カフェ＆ビヤレストラン 宮; 음식 종류: 양식, 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tully’s Coffee | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 15番ゲート店; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| YOSHINOYA　Haneda Airport Domestic Terminal Gate 1 Shop | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 07:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 吉野家　羽田空港 店; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KANGEI Haneda Airport shop | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–01:05 | 방향 확인 중 | 음식: 현지 이름: 蒲田羽根つき餃子 歓迎 羽田空港第二ターミナル店; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ARISO SUSHI | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 天然本まぐろ ありそ鮨し; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SCHMATZ Beer Stand | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 07:00–01:00 | 방향 확인 중 | 음식: 현지 이름: シュマッツ・ビア・スタンド; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| NANRINKA | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 南琳華（中華料理）; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Gyoza and Tanmen TEN | 제2터미널(국제선 일부·국내선), 1층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 餃子とタンメン　天; 음식 종류: 중식·홍콩식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00039.html) 쇼핑·식사 | ☐ |
+| Caffe & Beer Restaurant MIYA | 제1터미널(국내선), 2층, 출발 로비 | 09:00–21:00 | 방향 확인 중 | 음식: 현지 이름: カフェ＆ビヤレストラン 宮; 음식 종류: 양식, 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00010.html) 쇼핑·식사 | ☐ |
+| Tully’s Coffee | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 비행편에 따라 시간이 바뀔 수 있음, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 15番ゲート店; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00166.html) 쇼핑·식사 | ☐ |
+| YOSHINOYA　Haneda Airport Domestic Terminal Gate 1 Shop | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 07:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 吉野家　羽田空港 店; 음식 종류: 분식·간편식; 마지막 주문: 20:45; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00167.html) 쇼핑·식사 | ☐ |
+| KANGEI Haneda Airport shop | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–01:05 | 방향 확인 중 | 음식: 현지 이름: 蒲田羽根つき餃子 歓迎 羽田空港第二ターミナル店; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00456.html) 쇼핑·식사 | ☐ |
+| ARISO SUSHI | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 天然本まぐろ ありそ鮨し; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00079.html) 쇼핑·식사 | ☐ |
+| SCHMATZ Beer Stand | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 07:00–01:00 | 방향 확인 중 | 음식: 현지 이름: シュマッツ・ビア・スタンド; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00457.html) 쇼핑·식사 | ☐ |
+| NANRINKA | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 南琳華（中華料理）; 음식 종류: 중식·홍콩식; 마지막 주문: 21:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00080.html) 쇼핑·식사 | ☐ |
 | NANADASHIYA | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 월–금 10:30–20:00, 토·일 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 七だし屋; 음식 종류: 중식·홍콩식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00407.html) 쇼핑·식사 | ☐ |
-| Ikyutyaya | 제1터미널(국내선), 3층, 테라스 레스토랑 북쪽 | 11:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 一休茶屋; 음식 종류: 일식, 양식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CAFÉ&BOOKS | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: CAFÉ&BOOKS; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CuRRy Smile | 제1터미널(국내선), 1층, 도착 로비 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: カレースマイル; 음식 종류: 양식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Ikyutyaya | 제1터미널(국내선), 3층, 테라스 레스토랑 북쪽 | 11:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 一休茶屋; 음식 종류: 일식, 양식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00176.html) 쇼핑·식사 | ☐ |
+| CAFÉ&BOOKS | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: CAFÉ&BOOKS; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00041.html) 쇼핑·식사 | ☐ |
+| CuRRy Smile | 제1터미널(국내선), 1층, 도착 로비 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: カレースマイル; 음식 종류: 양식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00019.html) 쇼핑·식사 | ☐ |
 | PORT-SIDE KITCHEN by Gril Mantenboshi | 제3터미널(국제선), 4층, 에도코지(식당가) | 평일 10:00–15:00, 17:00–22:30(마지막 주문 21:30). 토·일·일본 공휴일 10:00–22:30(마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: PORT-SIDE KITCHEN by グリル満天星麻布十番; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00051.html) 쇼핑·식사 | ☐ |
-| KURO CHO BEI | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 黒長兵衛; 음식 종류: 일식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| KURO CHO BEI | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 11:00–21:30 | 방향 확인 중 | 음식: 현지 이름: 黒長兵衛; 음식 종류: 일식, 주점; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00196.html) 쇼핑·식사 | ☐ |
 | Mugi to Olive | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–14:15, 16:30–23:30 | 방향 확인 중 | 음식: 현지 이름: むぎとオリーブ 羽田T2国際線フードコート; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00455.html) 쇼핑·식사 | ☐ |
-| Onigiri Konga | 제1터미널(국내선), 3층, 남쪽 로비 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: おにぎりこんが; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SOBA AZUMINO | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: SOBA AZUMINO; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| cuud | 제1터미널(국내선), 2층, 출발 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: cuud; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Soup Curry SAMA Haneda Airport Store | 제2터미널(국제선 일부·국내선), 지하 1층, 남쪽 로비 | 09:30–21:30 | 방향 확인 중 | 음식: 현지 이름: スープカレーSAMA羽田空港店; 음식 종류: 양식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GGG CAFÉ | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 09:00–20:00 | 방향 확인 중 | 음식: 현지 이름: GGG CAFÉ; 음식 종류: 양식, 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Onigiri Konga | 제1터미널(국내선), 3층, 남쪽 로비 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: おにぎりこんが; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100125.html) 쇼핑·식사 | ☐ |
+| SOBA AZUMINO | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: SOBA AZUMINO; 음식 종류: 일식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100104.html) 쇼핑·식사 | ☐ |
+| cuud | 제1터미널(국내선), 2층, 출발 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: cuud; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00397.html) 쇼핑·식사 | ☐ |
+| Soup Curry SAMA Haneda Airport Store | 제2터미널(국제선 일부·국내선), 지하 1층, 남쪽 로비 | 09:30–21:30 | 방향 확인 중 | 음식: 현지 이름: スープカレーSAMA羽田空港店; 음식 종류: 양식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100133.html) 쇼핑·식사 | ☐ |
+| GGG CAFÉ | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 09:00–20:00 | 방향 확인 중 | 음식: 현지 이름: GGG CAFÉ; 음식 종류: 양식, 카페·디저트, 분식·간편식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00419.html) 쇼핑·식사 | ☐ |
 | PRONTO | 제1터미널(국내선), 1층, 도착 로비 | 평일 07:00–23:00(마지막 주문 22:00), 토·일·일본 공휴일 08:00–23:00(마지막 주문 22:30) | 방향 확인 중 | 음식: 현지 이름: PRONTO; 음식 종류: 카페·디저트, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00173.html) 쇼핑·식사 | ☐ |
-| Onigiri Konga | 제3터미널(국제선), 4층, 에도코지(식당가) | 07:30–20:30 | 방향 확인 중 | 음식: 현지 이름: おにぎり　こんが; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SHINJUKU ACACIA | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 09:00–20:20 | 방향 확인 중 | 음식: 현지 이름: 新宿アカシア; 음식 종류: 양식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GINZA TEN-ICHI (Tempura) | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 銀座天一（天ぷら）; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Haneda Taishoken | 제1터미널(국내선), 2층, 출발 로비 | 10:00–19:00 | 방향 확인 중 | 음식: 현지 이름: 羽田 大勝軒; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Onigiri Konga | 제3터미널(국제선), 4층, 에도코지(식당가) | 07:30–20:30 | 방향 확인 중 | 음식: 현지 이름: おにぎり　こんが; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00577.html) 쇼핑·식사 | ☐ |
+| SHINJUKU ACACIA | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–20:20 | 방향 확인 중 | 음식: 현지 이름: 新宿アカシア; 음식 종류: 양식; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00192.html) 쇼핑·식사 | ☐ |
+| GINZA TEN-ICHI (Tempura) | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 銀座天一（天ぷら）; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_51104.html) 쇼핑·식사 | ☐ |
+| Haneda Taishoken | 제1터미널(국내선), 2층, 출발 로비 | 10:00–19:00 | 방향 확인 중 | 음식: 현지 이름: 羽田 大勝軒; 음식 종류: 중식·홍콩식; 마지막 주문: 18:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00025.html) 쇼핑·식사 | ☐ |
 | Soba Kappo AZUMINO | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 11:00–15:30(마지막 주문 15:00), 17:00–20:00(마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: 蕎麦かっぽう あずみ野; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00038.html) 쇼핑·식사 | ☐ |
-| Ristorante Mitsumoto coffee ten | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: Ristorante　三本珈琲店; 음식 종류: 양식, 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Hitoshinaya | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–22:30 | 방향 확인 중 | 음식: 현지 이름: ひとしなや; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TENHO | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 天鳳; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Ristorante Mitsumoto coffee ten | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: Ristorante　三本珈琲店; 음식 종류: 양식, 카페·디저트; 마지막 주문: 19:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00528.html) 쇼핑·식사 | ☐ |
+| Hitoshinaya | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–22:30 | 방향 확인 중 | 음식: 현지 이름: ひとしなや; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00453.html) 쇼핑·식사 | ☐ |
+| TENHO | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 天鳳; 음식 종류: 중식·홍콩식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00379.html) 쇼핑·식사 | ☐ |
 | Ozashiki Tempura Tenmasa | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 평일 11:30–22:00, 토·일·일본 공휴일 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: お座敷天麩羅 天政; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00195.html) 쇼핑·식사 | ☐ |
-| EXPASA Cafe HANEDA | 제3터미널(국제선), 5층, 도쿄 팝타운 | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: EXPASA Cafe 羽田; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Western-style Restaurant Ginza Grill Cardinal Express | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 洋食屋 銀座グリルカーディナル エクスプレス; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| China Town Deli | 제2터미널(국제선 일부·국내선), 3층, 남쪽 로비 | 09:00–20:00 | 방향 확인 중 | 음식: 현지 이름: チャイナタウンデリ; 음식 종류: 중식·홍콩식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| caffe LAT.25°　HANEDA | 제1터미널(국내선), 2층, 출발 로비 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°羽田空港第一ターミナル店; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PRONTO | 제3터미널(국제선), 5층, 도쿄 팝타운 | 09:00–22:30 | 방향 확인 중 | 음식: 현지 이름: プロント　羽田空港 店; 음식 종류: 카페·디저트, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kuriya Kurogi　Junchan | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 廚 くろぎ　じゅんちゃん; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| EXPASA Cafe HANEDA | 제3터미널(국제선), 5층, 도쿄 팝타운 | 08:00–22:00 | 방향 확인 중 | 음식: 현지 이름: EXPASA Cafe 羽田; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00046.html) 쇼핑·식사 | ☐ |
+| Western-style Restaurant Ginza Grill Cardinal Express | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 洋食屋 銀座グリルカーディナル エクスプレス; 음식 종류: 양식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100101.html) 쇼핑·식사 | ☐ |
+| China Town Deli | 제2터미널(국제선 일부·국내선), 3층, 남쪽 로비 | 09:00–20:00 | 방향 확인 중 | 음식: 현지 이름: チャイナタウンデリ; 음식 종류: 중식·홍콩식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00394.html) 쇼핑·식사 | ☐ |
+| caffe LAT.25°　HANEDA | 제1터미널(국내선), 2층, 출발 로비. 일부 메뉴는 마지막 주문 시각이 다름 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°羽田空港第一ターミナル店; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00178.html) 쇼핑·식사 | ☐ |
+| PRONTO | 제3터미널(국제선), 5층, 도쿄 팝타운 | 09:00–22:30 | 방향 확인 중 | 음식: 현지 이름: プロント　羽田空港 店; 음식 종류: 카페·디저트, 주점; 마지막 주문: 22:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00608.html) 쇼핑·식사 | ☐ |
+| Kuriya Kurogi　Junchan | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 廚 くろぎ　じゅんちゃん; 음식 종류: 일식; 마지막 주문: 21:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100102.html) 쇼핑·식사 | ☐ |
 | CASTELMOLA | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 11:00–15:00(마지막 주문 14:30), 17:00–21:00(마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: カステルモーラ; 음식 종류: 양식, 카페·디저트 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00206.html) 쇼핑·식사 | ☐ |
-| MITSUMOTO COFFEE TEN HANEDA Terminal North Wing | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 三本珈琲店　羽田空港第一ターミナル北ウイング店; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| cuud | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–20:00 | 방향 확인 중 | 음식: 현지 이름: cuud; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| MITSUMOTO COFFEE TEN HANEDA Terminal North Wing | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 三本珈琲店　羽田空港第一ターミナル北ウイング店; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00522.html) 쇼핑·식사 | ☐ |
+| cuud | 제2터미널(국제선 일부·국내선), 4층, 마켓플레이스 | 11:00–20:00 | 방향 확인 중 | 음식: 현지 이름: cuud; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00031.html) 쇼핑·식사 | ☐ |
 | SPAGHETTERIA VAVnova | 제3터미널(국제선), 4층, 에도코지(식당가) | 11:30–15:30, 17:30–22:00 | 방향 확인 중 | 음식: 현지 이름: SPAGHETTERIA VAVnova; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00575.html) 쇼핑·식사 | ☐ |
-| Gangnam Gimbap | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: カンナムキンパ; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Gangnam Gimbap | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: カンナムキンパ; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100110.html) 쇼핑·식사 | ☐ |
 | Mrs Istanbul | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 평일 07:30–20:30, 토·일·일본 공휴일 08:00–20:30 | 방향 확인 중 | 음식: 현지 이름: Mrs Istanbul; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00202.html) 쇼핑·식사 | ☐ |
-| Foot Bath Cafe＆Body Care LUCK | 제1터미널(국내선), 3층, 남쪽 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 足湯カフェ＆ボディケア LUCK; 음식 종류: 카페·디저트 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SUBWAY | 제1터미널(국내선), 지하 1층, 남쪽 로비 | 08:15–19:00 | 방향 확인 중 | 음식: 현지 이름: サブウェイ羽田空港 店; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Miss Korea | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:30–22:00 | 방향 확인 중 | 음식: 현지 이름: 韓国料理　ミスコリア; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JIYUGAOKA BURGER | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 自由が丘バーガー; 음식 종류: 카페·디저트 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Aloha Taco Company | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: Aloha Taco Company; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MITSUMOTO COFFEE TEN HANEDA Terminal South Wing | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 三本珈琲店　羽田空港第一ターミナル南ウイング店; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kaisendon　Ginza　Onodera　Haneda Airport Store | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 海鮮丼　銀座おのでら　羽田空港第一ターミナル店; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| WithGreen Haneda Airport Store | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: WithGreen羽田空港 店; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA Hangar bay Kitchen | 제2터미널(국제선 일부·국내선), 1층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ANA Hangar bay Kitchen 羽田 バスラウンジ店; 음식 종류: 양식, 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kebab Stand (Take-away Only) | 제3터미널(국제선), 4층, 에도코지(식당가) | 09:00–20:00 | 방향 확인 중 | 음식: 현지 이름: けばぶ工房（テイクアウトのみ）; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Foot Bath Cafe＆Body Care LUCK | 제1터미널(국내선), 3층, 남쪽 로비 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 足湯カフェ＆ボディケア LUCK; 음식 종류: 카페·디저트; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00513.html) 쇼핑·식사 | ☐ |
+| SUBWAY | 제1터미널(국내선), 지하 1층, 남쪽 로비 | 08:15–19:00 | 방향 확인 중 | 음식: 현지 이름: サブウェイ羽田空港 店; 음식 종류: 분식·간편식; 마지막 주문: 19:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00362.html) 쇼핑·식사 | ☐ |
+| Miss Korea | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:30–22:00 | 방향 확인 중 | 음식: 현지 이름: 韓国料理　ミスコリア; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00395.html) 쇼핑·식사 | ☐ |
+| JIYUGAOKA BURGER | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 自由が丘バーガー; 음식 종류: 카페·디저트; 마지막 주문: 20:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00005.html) 쇼핑·식사 | ☐ |
+| Aloha Taco Company | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: Aloha Taco Company; 음식 종류: 분식·간편식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00201.html) 쇼핑·식사 | ☐ |
+| MITSUMOTO COFFEE TEN HANEDA Terminal South Wing | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 三本珈琲店　羽田空港第一ターミナル南ウイング店; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00402.html) 쇼핑·식사 | ☐ |
+| Kaisendon　Ginza　Onodera　Haneda Airport Store | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 11:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 海鮮丼　銀座おのでら　羽田空港第一ターミナル店; 음식 종류: 일식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100105.html) 쇼핑·식사 | ☐ |
+| WithGreen Haneda Airport Store | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트. 매장 자리는 19:30까지 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: WithGreen羽田空港 店; 음식 종류: 분식·간편식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100108.html) 쇼핑·식사 | ☐ |
+| ANA Hangar bay Kitchen | 제2터미널(국제선 일부·국내선), 1층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 14:00–19:30(마지막 주문 19:20). 2027년 1월 1–11일은 06:15–12:30(마지막 주문 12:20) | 방향 확인 중 | 음식: 현지 이름: ANA Hangar bay Kitchen 羽田 バスラウンジ店; 음식 종류: 양식, 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00501.html) 쇼핑·식사 | ☐ |
+| Kebab Stand (Take-away Only) | 제3터미널(국제선), 4층, 에도코지(식당가) | 평일 09:00–20:00, 토·일 10:00–21:00 | 방향 확인 중 | 음식: 현지 이름: けばぶ工房（テイクアウトのみ）; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00002.html) 쇼핑·식사 | ☐ |
 | AGRO＠fruit parlor | 제3터미널(국제선), 4층, 에도코지(식당가) | 월–목 07:00–22:00(마지막 주문 21:45), 금–일·일본 공휴일 07:00–22:30(마지막 주문 22:15) | 방향 확인 중 | 음식: 현지 이름: AGRO＠フルーツパーラー; 음식 종류: 카페·디저트, 분식·간편식, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_98699.html) 쇼핑·식사 | ☐ |
-| Bon Vivant + e | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ボンヴィボン+e; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Badiani | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: Badiani 羽田空港 ビル店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Café & Bar　BAR RAGE | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: Café & Bar　BAR RAGE; 음식 종류: 양식, 카페·디저트, 분식·간편식, 주점; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MATAKOIYA_Terminal 2 International Wing | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 07:00–14:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家 羽田空港 国際出国エリア店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Ningyochoimahan HANEDA Shop | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 人形町今半　羽田空港 店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Yuupaimu | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ゆーパイむ 羽田空港 ビル店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Bon Vivant + e | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ボンヴィボン+e; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00587.html) 쇼핑·식사 | ☐ |
+| Badiani | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: Badiani 羽田空港 ビル店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100106.html) 쇼핑·식사 | ☐ |
+| Café & Bar　BAR RAGE | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: Café & Bar　BAR RAGE; 음식 종류: 양식, 카페·디저트, 분식·간편식, 주점; 마지막 주문: 21:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100100.html) 쇼핑·식사 | ☐ |
+| MATAKOIYA_Terminal 2 International Wing | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 07:00–14:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家 羽田空港 国際出国エリア店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00460.html) 쇼핑·식사 | ☐ |
+| Ningyochoimahan HANEDA Shop | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 人形町今半　羽田空港 店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100109.html) 쇼핑·식사 | ☐ |
+| Yuupaimu | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ゆーパイむ 羽田空港 ビル店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100107.html) 쇼핑·식사 | ☐ |
 | Yoshinoya(공사로 휴업 중) | 제3터미널(국제선), 4층, 에도코지(식당가). 2026년 11월 5일부터 공사로 쉽니다 | 휴업 중. 2027년 4월 하순에 다시 열 예정 | 방향 확인 중 | 음식: 현지 이름: 吉野家; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00065.html) 쇼핑·식사 | ☐ |
-| Sora chika (food court / Restaurants) | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: Sora chika (フードコート/レストラン); 음식 종류: 일식, 양식, 중식·홍콩식, 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| RonHerman ISETAN HANEDA STORE | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | 음식: 현지 이름: ロンハーマン イセタン羽田ストア; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tailwind | 제3터미널(국제선), 3층, 출발 로비 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: テイルウィンド; 음식 종류: 일식, 양식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Cafe Lounge Gate 53 | 제2터미널(국제선 일부·국내선), 3층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: Cafe Lounge Gate 53; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Sora chika (food court / Restaurants) | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트. 가게마다 시간이 다름 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: Sora chika (フードコート/レストラン); 음식 종류: 일식, 양식, 중식·홍콩식, 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/sorachika.html) 쇼핑·식사 | ☐ |
+| RonHerman ISETAN HANEDA STORE | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | 음식: 현지 이름: ロンハーマン イセタン羽田ストア; 음식 종류: 분식·간편식; 마지막 주문: 18:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00574.html) 쇼핑·식사 | ☐ |
+| Tailwind | 제3터미널(국제선), 3층, 출발 로비. 10:00–11:00, 15:00–17:00에는 음료만 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: テイルウィンド; 음식 종류: 일식, 양식, 주점; 마지막 주문: 22:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00061.html) 쇼핑·식사 | ☐ |
+| Cafe Lounge Gate 53 | 제2터미널(국제선 일부·국내선), 3층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: Cafe Lounge Gate 53; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 19:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00207.html) 쇼핑·식사 | ☐ |
 | HANEDA EXCEL HOTEL TOKYU　cafe ＆ dining 「FLYER'S TABLE」 | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비 | 05:00–10:00(마지막 주문 09:30), 11:30–15:00(마지막 주문 14:30), 17:30–23:00(마지막 주문 22:30) | 방향 확인 중 | 음식: 현지 이름: 羽田エクセルホテル東急 カフェ＆ダイニング「フライヤーズテーブル」; 음식 종류: 일식, 양식, 중식·홍콩식, 카페·디저트, 주점 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00181.html) 쇼핑·식사 | ☐ |
 
 ## 카페
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| CAFÉ nenrinya | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: CAFÉねんりん家; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TOKYOBANANA Cafe Stand | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: TOKYOBANANA Cafe Stand; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| CAFÉ nenrinya | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: CAFÉねんりん家; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00007.html) 쇼핑·식사 | ☐ |
+| TOKYOBANANA Cafe Stand | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 과자 판매는 06:00–20:00, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: TOKYOBANANA Cafe Stand; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00411.html) 쇼핑·식사 | ☐ |
 | Musashi No Mori Coffee　HANEDA Terminal Shop | 제1터미널(국내선), 4층, 마켓플레이스 | 평일 09:00–21:00, 토·일·일본 공휴일 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: むさしの森珈琲　羽田空港店; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_100084.html) 쇼핑·식사 | ☐ |
-| STARBUCKS COFFEE Haneda Airport Station MarketPlace | 제1터미널(국내선), 3층, 마켓플레이스 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー羽田空港 マーケットプレイス3階店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tully’s Coffee | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 出発ゲート店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TULLY'S COFFEE | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| STARBUCKS COFFEE Haneda Airport Station THE HANEDA HOUSE | 제1터미널(국내선), 5층, 하네다 하우스 | 06:30–21:00 | 방향 확인 중 | 음식: 현지 이름: スターバックスコーヒー羽田空港 THE HANEDA HOUSE5階店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tully’s Coffee | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 9番ゲート店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Gong cha | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 09:00–20:30 | 방향 확인 중 | 음식: 현지 이름: ゴンチャ; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Krispy Kreme Doughnuts | 제2터미널(국제선 일부·국내선), 지하 1층, 마켓플레이스 | 08:00–20:30 | 방향 확인 중 | 음식: 현지 이름: クリスピー・クリーム・ドーナツ; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CAFE 108 | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 06:30–22:00 | 방향 확인 중 | 음식: 현지 이름: CAFE 108; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| DEAN & DELUCA HANEDA AIRPORT | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: DEAN & DELUCA 羽田空港; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Amici del te | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 09:00–19:30 | 방향 확인 중 | 음식: 현지 이름: アミーチデルテ; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| BEER CAFÉ+ | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: BEER CAFÉ+; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| STARBUKS COFFEE Haneda Airport internatinal | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–01:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー 羽田空港 国際線ゲートエリア店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MARUFUKU COFFEE | 제1터미널(국내선), 1층, 도착 로비 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 丸福珈琲店; 음식 종류: 카페·디저트 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PLANETARIUM Starry Cafe | 제3터미널(국제선), 5층, 도쿄 팝타운 | 09:00–22:30 | 방향 확인 중 | 음식: 현지 이름: PLANETARIUM Starry Cafe; 음식 종류: 카페·디저트 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| STARBUCKS COFFEE | 제2터미널(국제선 일부·국내선), 4층, 국제선 출발 로비 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックスコーヒー 羽田空港蔦屋書店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| STARBUCKS COFFEE Haneda Airport Station MarketPlace | 제1터미널(국내선), 3층, 마켓플레이스 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー羽田空港 マーケットプレイス3階店; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00373.html) 쇼핑·식사 | ☐ |
+| Tully’s Coffee | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 出発ゲート店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00493.html) 쇼핑·식사 | ☐ |
+| TULLY'S COFFEE | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00483.html) 쇼핑·식사 | ☐ |
+| STARBUCKS COFFEE Haneda Airport Station THE HANEDA HOUSE | 제1터미널(국내선), 5층, 하네다 하우스 | 06:30–21:00 | 방향 확인 중 | 음식: 현지 이름: スターバックスコーヒー羽田空港 THE HANEDA HOUSE5階店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00175.html) 쇼핑·식사 | ☐ |
+| Tully’s Coffee | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー羽田空港 9番ゲート店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00398.html) 쇼핑·식사 | ☐ |
+| Gong cha | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 09:00–20:30 | 방향 확인 중 | 음식: 현지 이름: ゴンチャ; 음식 종류: 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100124.html) 쇼핑·식사 | ☐ |
+| Krispy Kreme Doughnuts | 제2터미널(국제선 일부·국내선), 지하 1층, 마켓플레이스 | 08:00–20:30 | 방향 확인 중 | 음식: 현지 이름: クリスピー・クリーム・ドーナツ; 음식 종류: 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00515.html) 쇼핑·식사 | ☐ |
+| CAFE 108 | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 06:30–22:00 | 방향 확인 중 | 음식: 현지 이름: CAFE 108; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00043.html) 쇼핑·식사 | ☐ |
+| DEAN & DELUCA HANEDA AIRPORT | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 07:00–19:00 | 방향 확인 중 | 음식: 현지 이름: DEAN & DELUCA 羽田空港; 음식 종류: 카페·디저트; 마지막 주문: 19:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00370.html) 쇼핑·식사 | ☐ |
+| Amici del te | 제2터미널(국제선 일부·국내선), 5층, 마켓플레이스 | 09:00–19:30(마지막 주문 19:00). 수요일에는 쉽니다 | 방향 확인 중 | 음식: 현지 이름: アミーチデルテ; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00208.html) 쇼핑·식사 | ☐ |
+| BEER CAFÉ+ | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: BEER CAFÉ+; 음식 종류: 카페·디저트; 마지막 주문: 19:45; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00444.html) 쇼핑·식사 | ☐ |
+| STARBUKS COFFEE Haneda Airport internatinal | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–01:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー 羽田空港 国際線ゲートエリア店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00458.html) 쇼핑·식사 | ☐ |
+| MARUFUKU COFFEE | 제1터미널(국내선), 1층, 도착 로비 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 丸福珈琲店; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00026.html) 쇼핑·식사 | ☐ |
+| PLANETARIUM Starry Cafe | 제3터미널(국제선), 5층, 도쿄 팝타운. 플라네타륨은 11:00부터, 입장 마감 21:00 | 09:00–22:30 | 방향 확인 중 | 음식: 현지 이름: PLANETARIUM Starry Cafe; 음식 종류: 카페·디저트; 마지막 주문: 22:00 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00050.html) 쇼핑·식사 | ☐ |
+| STARBUCKS COFFEE | 제2터미널(국제선 일부·국내선), 4층, 국제선 출발 로비 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックスコーヒー 羽田空港蔦屋書店; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00469.html) 쇼핑·식사 | ☐ |
 | MITSUMOTO COFFEE SHOP | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 05:00–12:00, 17:00–다음 날 01:00 | 방향 확인 중 | 음식: 현지 이름: 三本珈琲店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00459.html) 쇼핑·식사 | ☐ |
-| Starbucks Coffee | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー 羽田空港 国内線ゲートエリア店; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Starbucks Coffee | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | 음식: 현지 이름: スターバックス コーヒー 羽田空港 国内線ゲートエリア店; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00185.html) 쇼핑·식사 | ☐ |
 | ISHIYA CAFÉ AIRPORT | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 06:30–12:10, 13:30–다음 날 01:30 | 방향 확인 중 | 음식: 현지 이름: PIER内 ISHIYA CAFÉ AIRPORT; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00496.html) 쇼핑·식사 | ☐ |
-| Isetan Haneda Store（Men's）　TRAVELER‘S　COFFEE | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | 음식: 현지 이름: イセタン羽田ストア（メンズ）ターミナル1　トラベラーズコーヒー; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Isetan Haneda Store（Men's）　TRAVELER‘S　COFFEE | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | 음식: 현지 이름: イセタン羽田ストア（メンズ）ターミナル1　トラベラーズコーヒー; 음식 종류: 카페·디저트; 마지막 주문: 18:30; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00058.html) 쇼핑·식사 | ☐ |
 
 ## 편의점
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| SEVEN-ELEVEN HANEDA Shop | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Air LAWSON | 제3터미널(국제선), 1층, 엔트런스 플라자 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Seven-Eleven Haneda Airport Departure Gate Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 06:45–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Air LAWSON [South] | 제1터미널(국내선), 지하 1층, 남쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| FamilyMart Haneda Airport | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Air LAWSON [North] | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SEVEN-ELEVEN HANED Airport Gate Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| FamilyMart Haneda Airport Arrival lobby store | 제1터미널(국내선), 1층, 북쪽 로비 | 07:00–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| FamilyMart Haneda Airport International | 제2터미널(국제선 일부·국내선), 3층, 국제선 출발 로비 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SEVEN-ELEVEN HANEDA Shop | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 06:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KINOKUNIYA entrée | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TRAVEL CONVENIENCE | 제3터미널(국제선), 1층, 출국 심사 후, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| DELEETS | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비 | 11:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| FamilyMart Haneda Airport　Departure Gate Store | 제1터미널(국내선), 1층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| SEVEN-ELEVEN HANEDA Shop | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00572.html) 쇼핑·식사 | ☐ |
+| Air LAWSON | 제3터미널(국제선), 1층, 엔트런스 플라자 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00216.html) 쇼핑·식사 | ☐ |
+| Seven-Eleven Haneda Airport Departure Gate Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. ATM·복합기·택배 접수 없음, 국내선 보안검색 후 | 06:45–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_23462.html) 쇼핑·식사 | ☐ |
+| Air LAWSON [South] | 제1터미널(국내선), 지하 1층, 남쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00247.html) 쇼핑·식사 | ☐ |
+| FamilyMart Haneda Airport | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00256.html) 쇼핑·식사 | ☐ |
+| Air LAWSON [North] | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 05:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00246.html) 쇼핑·식사 | ☐ |
+| SEVEN-ELEVEN HANED Airport Gate Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00552.html) 쇼핑·식사 | ☐ |
+| FamilyMart Haneda Airport Arrival lobby store | 제1터미널(국내선), 1층, 북쪽 로비 | 07:00–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100119.html) 쇼핑·식사 | ☐ |
+| FamilyMart Haneda Airport International | 제2터미널(국제선 일부·국내선), 3층, 국제선 출발 로비 | 05:00부터 국내선 마지막 비행기가 도착할 때까지 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00475.html) 쇼핑·식사 | ☐ |
+| SEVEN-ELEVEN HANEDA Shop | 제1터미널(국내선), 3층, 테라스 레스토랑 남쪽 | 06:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00368.html) 쇼핑·식사 | ☐ |
+| KINOKUNIYA entrée | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00278.html) 쇼핑·식사 | ☐ |
+| TRAVEL CONVENIENCE | 제3터미널(국제선), 1층, 출국 심사 후, 출국 심사 후 | 비행기 운항에 맞춰 엽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00100.html) 쇼핑·식사 | ☐ |
+| DELEETS | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비 | 11:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00277.html) 쇼핑·식사 | ☐ |
+| FamilyMart Haneda Airport　Departure Gate Store | 제1터미널(국내선), 1층, 북쪽 탑승구 구역, 국내선 보안검색 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100118.html) 쇼핑·식사 | ☐ |
 
 
 ## 약국
@@ -361,155 +361,155 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| Tokyo Food Products Clock Tower 3 Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Selected Western Confectioneries | 제1터미널(국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SMILE TOKYO | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tokyo Food Products Clock Tower 1 Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tokyo Food Products Gate E | 제1터미널(국내선), 2층, 출발 로비. 기념품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HANEDA STAR ＆ LUXE | 제1터미널(국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Haneda Star Sweets | 제1터미널(국내선), 2층, 마켓플레이스. 기념품 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PIER 1 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·문구·잡화·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda Gate 61 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PIER 4 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Edo-Shokuhinkan(Jidai-kan) | 제3터미널(국제선), 4층, 에도코지(식당가). 과자·식품·소비세 면세 대상 | 06:30–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ISETAN HANEDA STORE (female) | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 문구·잡화·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Air BicCamera  HANEDA Airport Departure area Shop | 제3터미널(국제선), 3층, 출국 심사 후. 문구·잡화·장난감, 출국 심사 후 | 07:00–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| QUOLOFUNE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Toraya | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KEISHINDO | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MINAMOTO KICHOAN | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kanou Shoujuan | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KIN NO TSUBASA (WA) | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ISETAN HANEDA STORE (male) | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 문구·잡화·패션, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 9 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CAPTAINS`MARKET | 제1터미널(국내선), 2층, 테라스 레스토랑 남쪽. 기념품·과자·식품·소비세 면세 대상, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Disney store POP UP | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·문구·잡화 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Arrival Lobby Gift Shop | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 기념품·과자·식품·문구·잡화·장난감·여행용품 | 08:30–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Sembikiya | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CLUB HARIE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| LE CHOCOLAT ALAIN DUCASSE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| cote cour | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| LADURÉE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KIN NO TSUBASA (YO) | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Soraben Kobo | 제2터미널(국제선 일부·국내선), 2층, 북쪽 로비. 과자·식품 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PIER 7 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Isetan Haneda Store（Men's） | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 문구·잡화·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA　FLIGHT SHOP | 제1터미널(국내선), 1층, 마켓플레이스. 기념품·문구·잡화·장난감·여행용품 | 09:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Hokkaido Dosanko Plaza | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Tokyo Food Products Clock Tower 3 Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00293.html) 쇼핑·식사 | ☐ |
+| Selected Western Confectioneries | 제1터미널(국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00294.html) 쇼핑·식사 | ☐ |
+| SMILE TOKYO | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00285.html) 쇼핑·식사 | ☐ |
+| Tokyo Food Products Clock Tower 1 Store | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00292.html) 쇼핑·식사 | ☐ |
+| Tokyo Food Products Gate E | 제1터미널(국내선), 2층, 출발 로비. 기념품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00291.html) 쇼핑·식사 | ☐ |
+| HANEDA STAR ＆ LUXE | 제1터미널(국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_81013.html) 쇼핑·식사 | ☐ |
+| Haneda Star Sweets | 제1터미널(국내선), 2층, 마켓플레이스. 기념품 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00288.html) 쇼핑·식사 | ☐ |
+| PIER 1 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·문구·잡화·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00283.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda Gate 61 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00347.html) 쇼핑·식사 | ☐ |
+| PIER 4 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·소비세 면세 대상 | 06:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00284.html) 쇼핑·식사 | ☐ |
+| Edo-Shokuhinkan(Jidai-kan) | 제3터미널(국제선), 4층, 에도코지(식당가). 과자·식품·소비세 면세 대상 | 06:30–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00096.html) 쇼핑·식사 | ☐ |
+| ISETAN HANEDA STORE (female) | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 문구·잡화·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00147.html) 쇼핑·식사 | ☐ |
+| Air BicCamera  HANEDA Airport Departure area Shop | 제3터미널(국제선), 3층, 출국 심사 후. 문구·잡화·장난감, 출국 심사 후 | 07:00–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_56034.html) 쇼핑·식사 | ☐ |
+| QUOLOFUNE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00001.html) 쇼핑·식사 | ☐ |
+| Toraya | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00415.html) 쇼핑·식사 | ☐ |
+| KEISHINDO | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00232.html) 쇼핑·식사 | ☐ |
+| MINAMOTO KICHOAN | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00239.html) 쇼핑·식사 | ☐ |
+| Kanou Shoujuan | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00533.html) 쇼핑·식사 | ☐ |
+| KIN NO TSUBASA (WA) | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00545.html) 쇼핑·식사 | ☐ |
+| ISETAN HANEDA STORE (male) | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 문구·잡화·패션, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00142.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 9 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00233.html) 쇼핑·식사 | ☐ |
+| CAPTAINS`MARKET | 제1터미널(국내선), 2층, 테라스 레스토랑 남쪽. 기념품·과자·식품·소비세 면세 대상. 기무라야(빵) 매장은 08:00–18:00, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00276.html) 쇼핑·식사 | ☐ |
+| Disney store POP UP | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품·문구·잡화 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00531.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Arrival Lobby Gift Shop | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 기념품·과자·식품·문구·잡화·장난감·여행용품 | 08:30–22:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00352.html) 쇼핑·식사 | ☐ |
+| Sembikiya | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00413.html) 쇼핑·식사 | ☐ |
+| CLUB HARIE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00532.html) 쇼핑·식사 | ☐ |
+| LE CHOCOLAT ALAIN DUCASSE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00396.html) 쇼핑·식사 | ☐ |
+| cote cour | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00524.html) 쇼핑·식사 | ☐ |
+| LADURÉE | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·과자·식품 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00525.html) 쇼핑·식사 | ☐ |
+| KIN NO TSUBASA (YO) | 제2터미널(국제선 일부·국내선), 2층, 마켓플레이스. 기념품·소비세 면세 대상 | 06:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00289.html) 쇼핑·식사 | ☐ |
+| Soraben Kobo | 제2터미널(국제선 일부·국내선), 2층, 북쪽 로비. 과자·식품 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00412.html) 쇼핑·식사 | ☐ |
+| PIER 7 | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00280.html) 쇼핑·식사 | ☐ |
+| Isetan Haneda Store（Men's） | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 문구·잡화·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00485.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA　FLIGHT SHOP | 제1터미널(국내선), 1층, 마켓플레이스. 기념품·문구·잡화·장난감·여행용품 | 09:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00227.html) 쇼핑·식사 | ☐ |
+| Hokkaido Dosanko Plaza | 제1터미널(국내선), 2층, 출발 로비. 기념품·과자·식품. 소프트아이스크림은 08:00–18:30 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00521.html) 쇼핑·식사 | ☐ |
 | UNIQLO | 제1터미널(국내선), 1층, 마켓플레이스. 패션·소비세 면세 대상 | 월–목 09:00–19:00, 금–일·일본 공휴일 09:00–20:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00226.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 15 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda Gate 53 Gift Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:10–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Food Plaza | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 09:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 7 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA GO / ANA FESTA B1 Gift Shop | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비. 기념품 | 08:00–21:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Art Deli | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 과자·식품 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| K.MINAMOTO | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda North Bus Lounge Gift Shop | 제2터미널(국제선 일부·국내선), 1층, 국내선 북쪽 탑승구 구역. 기념품, 국내선 보안검색 후 | 06:15–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 22 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SWEETS GATE By TOKYO BANANA | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PLAZA | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 문구·잡화·패션·장난감·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PIER GATE58 | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품·소비세 면세 대상, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Haneda Sanchokukan | 제1터미널(국내선), 2층, 마켓플레이스. 기념품 | 10:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SEIJO ISHI SELECT JAL PLAZA HANEDA Airport Shop | 제1터미널(국내선), 1층, 도착 로비. 기념품·과자·식품 | 08:15–22:15 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA (the International Building, Haneda) | 제3터미널(국제선), 3층, 출발 로비. 기념품·문구·잡화·여행용품·소비세 면세 대상 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Travel Pro-Shop TOKO | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·여행용품·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PLAZA | 제1터미널(국내선), 3층, 마켓플레이스. 문구·잡화·패션·장난감·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 3 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SORABEN KOUBOU | 제1터미널(국내선), 2층, 출발 로비. 과자·식품 | 06:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PIER GATE63 | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Hakuhinkan TOY PARK | 제3터미널(국제선), 5층, 도쿄 팝타운. 문구·잡화·장난감·소비세 면세 대상 | 10:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tokyo's Tokyo | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·책·문구·잡화·장난감·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Gate 47 Gift Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| NOREN | 제3터미널(국제선), 4층, 에도코지(식당가). 패션 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TV-Tokyo Shop | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Lunch Box | 제1터미널(국내선), 2층, 출발 로비. 과자·식품 | 06:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 1 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kaizosha-Shoten | 제3터미널(국제선), 4층, 에도코지(식당가). 책 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 15 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00244.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda Gate 53 Gift Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:10–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00345.html) 쇼핑·식사 | ☐ |
+| Food Plaza | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·과자·식품·소비세 면세 대상 | 09:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00287.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 7 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품. 술은 11:00부터, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00165.html) 쇼핑·식사 | ☐ |
+| ANA FESTA GO / ANA FESTA B1 Gift Shop | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비. 기념품 | 08:00–21:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00350.html) 쇼핑·식사 | ☐ |
+| Art Deli | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 과자·식품 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00033.html) 쇼핑·식사 | ☐ |
+| K.MINAMOTO | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00382.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda North Bus Lounge Gift Shop | 제2터미널(국제선 일부·국내선), 1층, 국내선 북쪽 탑승구 구역. 기념품. 19시대 마지막 비행편까지, 국내선 보안검색 후 | 06:15–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00353.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 22 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00245.html) 쇼핑·식사 | ☐ |
+| SWEETS GATE By TOKYO BANANA | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00008.html) 쇼핑·식사 | ☐ |
+| PLAZA | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 문구·잡화·패션·장난감·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00133.html) 쇼핑·식사 | ☐ |
+| PIER GATE58 | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품·과자·식품·소비세 면세 대상, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00486.html) 쇼핑·식사 | ☐ |
+| Haneda Sanchokukan | 제1터미널(국내선), 2층, 마켓플레이스. 기념품 | 평일 10:00–19:00, 토·일·일본 공휴일 09:00–20:00. 오픈 키친은 매일 10:00–19:00. 먹는 자리의 마지막 주문은 평일 18:30, 토·일·일본 공휴일 19:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00605.html) 쇼핑·식사 | ☐ |
+| SEIJO ISHI SELECT JAL PLAZA HANEDA Airport Shop | 제1터미널(국내선), 1층, 도착 로비. 기념품·과자·식품 | 08:15–22:15 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00228.html) 쇼핑·식사 | ☐ |
+| ANA FESTA (the International Building, Haneda) | 제3터미널(국제선), 3층, 출발 로비. 기념품·문구·잡화·여행용품·소비세 면세 대상 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00217.html) 쇼핑·식사 | ☐ |
+| Travel Pro-Shop TOKO | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·여행용품·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00101.html) 쇼핑·식사 | ☐ |
+| PLAZA | 제1터미널(국내선), 3층, 마켓플레이스. 문구·잡화·패션·장난감·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_87815.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 3 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품. 비행편에 따라 시간이 바뀔 수 있음, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00240.html) 쇼핑·식사 | ☐ |
+| SORABEN KOUBOU | 제1터미널(국내선), 2층, 출발 로비. 과자·식품 | 06:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00401.html) 쇼핑·식사 | ☐ |
+| PIER GATE63 | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역. 기념품·과자·식품, 국내선 보안검색 후 | 07:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00491.html) 쇼핑·식사 | ☐ |
+| Hakuhinkan TOY PARK | 제3터미널(국제선), 5층, 도쿄 팝타운. 문구·잡화·장난감·소비세 면세 대상 | 10:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00113.html) 쇼핑·식사 | ☐ |
+| Tokyo's Tokyo | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·책·문구·잡화·장난감·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00266.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Gate 47 Gift Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역. 기념품, 국내선 보안검색 후 | 비행기 운항에 맞춰 엽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00417.html) 쇼핑·식사 | ☐ |
+| NOREN | 제3터미널(국제선), 4층, 에도코지(식당가). 패션 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00114.html) 쇼핑·식사 | ☐ |
+| TV-Tokyo Shop | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00578.html) 쇼핑·식사 | ☐ |
+| Lunch Box | 제1터미널(국내선), 2층, 출발 로비. 과자·식품 | 06:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00040.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 1 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00238.html) 쇼핑·식사 | ☐ |
+| Kaizosha-Shoten | 제3터미널(국제선), 4층, 에도코지(식당가). 책 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00111.html) 쇼핑·식사 | ☐ |
 | toko plus SKY MARKET haneda airport | 제3터미널(국제선), 2층, 도착 로비. 기념품·문구·잡화·여행용품 | 04:00–09:10, 09:20–22:00, 23:00–다음 날 03:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00099.html) 쇼핑·식사 | ☐ |
-| HANEDA Terminal TSUTAYA BOOKS | 제2터미널(국제선 일부·국내선), 4층, 국제선 출발 로비. 기념품·책·문구·잡화·소비세 면세 대상 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Samantha Thavasa Global Island Haneda | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Tanabe Book Store | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비. 책 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| LUXURY FLIGHT | 제1터미널(국내선), 5층, 하네다 하우스 | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CHARACTER SHOP HAIKARA | 제3터미널(국제선), 5층, 도쿄 팝타운. 장난감 | 09:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Doshin Juveniland TOKYO | 제1터미널(국내선), 3층, 마켓플레이스. 기념품·문구·잡화·장난감·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Kaneko Optical shop | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·패션·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| itoya | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Edo Event-Kan | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품·소비세 면세 대상 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| BOOKS　YAMASHITA | 제1터미널(국내선), 지하 1층, 마켓플레이스. 책 | 06:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GACHA WORLD | 제3터미널(국제선), 5층, 도쿄 팝타운. 기념품·문구·잡화·장난감 | 10:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| LACOSTE | 제1터미널(국내선), 3층, 마켓플레이스. 문구·잡화·패션·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| gelato pique | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·패션·소비세 면세 대상 | 10:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SEMBIKIYA | 제2터미널(국제선 일부·국내선), 지하 1층, 마켓플레이스. 과자·식품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GOOD NEWS TOKYO Haneda Airport | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| YOJIYA Haneda Airport | 제1터미널(국내선), 지하 1층, 마켓플레이스. 기념품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KIRI japan design store | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| KAIZO BOOKSTORE | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 책, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HAIR DRESSER by atelier haruka | 제1터미널(국내선), 지하 1층, 북쪽 로비. 패션 | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| DRASTIC THE BAGGAGE | 제2터미널(국제선 일부·국내선), 1층, 남쪽 로비. 패션·여행용품·소비세 면세 대상 | 09:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GOBI | 제1터미널(국내선), 4층, 마켓플레이스. 기념품·패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ACE Bags&Luggage | 제1터미널(국내선), 4층, 마켓플레이스. 여행용품·소비세 면세 대상 | 10:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| BLUE SEAL | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 과자·식품 | 11:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Minami Aoyama, Shosaikan | 제1터미널(국내선), 3층, 마켓플레이스. 기념품·문구·잡화·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate Bus Lounge Shop | 제1터미널(국내선), 1층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:30–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GINZA WAKO | 제1터미널(국내선), 4층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PORTVENIR | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·문구·잡화·패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Doctor Belee | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 패션 | 09:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| YA-MAN | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·소비세 면세 대상 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| LUXURY FLIGHT×HighRate | 제3터미널(국제선), 5층, 도쿄 팝타운. 책·문구·잡화·패션·장난감 | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MIKI HOUSE | 제1터미널(국내선), 3층, 마켓플레이스. 패션 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HANAZAKARI | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| THE MAGGY | 제1터미널(국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| IZONE NEW YORK | 제1터미널(국내선), 5층, 하네다 하우스. 패션·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Minami Aoyama, Shosaikan | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·문구·잡화·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SWAROVSKI | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| # Tokyo Tokyo BASE | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GINZA WAKO | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| COKE STATION | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 06:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| ANA FESTA Haneda Gate 65 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역. 기념품·과자·식품·책, 국내선 보안검색 후 | 06:15–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| COKE STATION | 제1터미널(국내선), 지하 1층, 남쪽 로비. 과자·식품 | 05:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 14 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| HANEDA Terminal TSUTAYA BOOKS | 제2터미널(국제선 일부·국내선), 4층, 국제선 출발 로비. 기념품·책·문구·잡화·소비세 면세 대상 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00478.html) 쇼핑·식사 | ☐ |
+| Samantha Thavasa Global Island Haneda | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·패션·소비세 면세 대상, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00152.html) 쇼핑·식사 | ☐ |
+| Tanabe Book Store | 제2터미널(국제선 일부·국내선), 지하 1층, 북쪽 로비. 책 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00255.html) 쇼핑·식사 | ☐ |
+| LUXURY FLIGHT | 제1터미널(국내선), 5층, 하네다 하우스 | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00471.html) 쇼핑·식사 | ☐ |
+| CHARACTER SHOP HAIKARA | 제3터미널(국제선), 5층, 도쿄 팝타운. 장난감 | 09:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00121.html) 쇼핑·식사 | ☐ |
+| Doshin Juveniland TOKYO | 제1터미널(국내선), 3층, 마켓플레이스. 기념품·문구·잡화·장난감·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00271.html) 쇼핑·식사 | ☐ |
+| Kaneko Optical shop | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·패션·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00112.html) 쇼핑·식사 | ☐ |
+| itoya | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00110.html) 쇼핑·식사 | ☐ |
+| Edo Event-Kan | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품·소비세 면세 대상 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00095.html) 쇼핑·식사 | ☐ |
+| BOOKS　YAMASHITA | 제1터미널(국내선), 지하 1층, 마켓플레이스. 책 | 06:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00225.html) 쇼핑·식사 | ☐ |
+| GACHA WORLD | 제3터미널(국제선), 5층, 도쿄 팝타운. 기념품·문구·잡화·장난감 | 10:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100082.html) 쇼핑·식사 | ☐ |
+| LACOSTE | 제1터미널(국내선), 3층, 마켓플레이스. 문구·잡화·패션·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00017.html) 쇼핑·식사 | ☐ |
+| gelato pique | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·패션·소비세 면세 대상 | 10:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100129.html) 쇼핑·식사 | ☐ |
+| SEMBIKIYA | 제2터미널(국제선 일부·국내선), 지하 1층, 마켓플레이스. 과자·식품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00450.html) 쇼핑·식사 | ☐ |
+| GOOD NEWS TOKYO Haneda Airport | 제2터미널(국제선 일부·국내선), 2층, 국내선 출발 로비. 기념품·과자·식품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00562.html) 쇼핑·식사 | ☐ |
+| YOJIYA Haneda Airport | 제1터미널(국내선), 지하 1층, 마켓플레이스. 기념품 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00248.html) 쇼핑·식사 | ☐ |
+| KIRI japan design store | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품·소비세 면세 대상 | 08:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00097.html) 쇼핑·식사 | ☐ |
+| KAIZO BOOKSTORE | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 책, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00523.html) 쇼핑·식사 | ☐ |
+| HAIR DRESSER by atelier haruka | 제1터미널(국내선), 지하 1층, 북쪽 로비. 패션. 08:00–10:00은 전화로 예약(추가 요금) | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00213.html) 쇼핑·식사 | ☐ |
+| DRASTIC THE BAGGAGE | 제2터미널(국제선 일부·국내선), 1층, 남쪽 로비. 패션·여행용품·소비세 면세 대상 | 09:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00426.html) 쇼핑·식사 | ☐ |
+| GOBI | 제1터미널(국내선), 4층, 마켓플레이스. 기념품·패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00251.html) 쇼핑·식사 | ☐ |
+| ACE Bags&Luggage | 제1터미널(국내선), 4층, 마켓플레이스. 여행용품·소비세 면세 대상 | 10:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00015.html) 쇼핑·식사 | ☐ |
+| BLUE SEAL | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 과자·식품 | 평일 11:00–20:00, 토·일·일본 공휴일 10:00–20:00. 크레페는 19:00까지 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_00199.html) 쇼핑·식사 | ☐ |
+| Minami Aoyama, Shosaikan | 제1터미널(국내선), 3층, 마켓플레이스. 기념품·문구·잡화·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00272.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate Bus Lounge Shop | 제1터미널(국내선), 1층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:30–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00236.html) 쇼핑·식사 | ☐ |
+| GINZA WAKO | 제1터미널(국내선), 4층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00241.html) 쇼핑·식사 | ☐ |
+| PORTVENIR | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·문구·잡화·패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00264.html) 쇼핑·식사 | ☐ |
+| Doctor Belee | 제2터미널(국제선 일부·국내선), 1층, 국내선 도착 로비. 패션 | 09:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00259.html) 쇼핑·식사 | ☐ |
+| YA-MAN | 제3터미널(국제선), 4층, 에도코지(식당가). 문구·잡화·소비세 면세 대상 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00106.html) 쇼핑·식사 | ☐ |
+| LUXURY FLIGHT×HighRate | 제3터미널(국제선), 5층, 도쿄 팝타운. 책·문구·잡화·패션·장난감 | 10:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00498.html) 쇼핑·식사 | ☐ |
+| MIKI HOUSE | 제1터미널(국내선), 3층, 마켓플레이스. 패션 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_37377.html) 쇼핑·식사 | ☐ |
+| HANAZAKARI | 제1터미널(국내선), 지하 1층, 마켓플레이스 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00354.html) 쇼핑·식사 | ☐ |
+| THE MAGGY | 제1터미널(국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–18:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00139.html) 쇼핑·식사 | ☐ |
+| IZONE NEW YORK | 제1터미널(국내선), 5층, 하네다 하우스. 패션·여행용품 | 09:00–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00253.html) 쇼핑·식사 | ☐ |
+| Minami Aoyama, Shosaikan | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 기념품·문구·잡화·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00273.html) 쇼핑·식사 | ☐ |
+| SWAROVSKI | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00163.html) 쇼핑·식사 | ☐ |
+| # Tokyo Tokyo BASE | 제3터미널(국제선), 4층, 에도코지(식당가). 기념품 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00588.html) 쇼핑·식사 | ☐ |
+| GINZA WAKO | 제2터미널(국제선 일부·국내선), 3층, 마켓플레이스. 패션·소비세 면세 대상 | 10:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00242.html) 쇼핑·식사 | ☐ |
+| COKE STATION | 제1터미널(국내선), 지하 1층, 북쪽 로비 | 06:30–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00222.html) 쇼핑·식사 | ☐ |
+| ANA FESTA Haneda Gate 65 Shop | 제2터미널(국제선 일부·국내선), 2층, 국내선 남쪽 탑승구 구역. 기념품·과자·식품·책, 국내선 보안검색 후 | 06:15–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00348.html) 쇼핑·식사 | ☐ |
+| COKE STATION | 제1터미널(국내선), 지하 1층, 남쪽 로비. 과자·식품 | 05:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00428.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 14 Shop | 제1터미널(국내선), 2층, 북쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00243.html) 쇼핑·식사 | ☐ |
 | ainphamacy | 제1터미널(국내선), 1층, 도착 로비 | 월–금 09:00–17:00. 토·일·일본 공휴일 09:00–12:00, 13:00–17:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/shop_and_dine/detail/tenant_80641.html) 쇼핑·식사 | ☐ |
-| JAL PLAZA Haneda Airport Domestic Terminal Gate 11 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| JAL PLAZA Haneda Airport Domestic Terminal Gate 11 Shop | 제1터미널(국내선), 2층, 남쪽 탑승구 구역. 기념품·과자·식품·문구·잡화·여행용품, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00231.html) 쇼핑·식사 | ☐ |
 
 ## 면세점·면세품 인도장
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| LOUIS VUITTON | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT DUTY FREE SHOP CENTRAL | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·화장품·향수·식품·잡화, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CHANEL | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Cartier | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| LOUIS VUITTON | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00561.html) 쇼핑·식사 | ☐ |
+| TIAT DUTY FREE SHOP CENTRAL | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·화장품·향수·식품·잡화, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00148.html) 쇼핑·식사 | ☐ |
+| CHANEL | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00120.html) 쇼핑·식사 | ☐ |
+| Cartier | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00119.html) 쇼핑·식사 | ☐ |
 | TIAT DUTY FREE SOUVENIR | 제2터미널(국제선 일부·국내선), 3층, 국제선 출국 심사 후. 술·담배·화장품·향수·식품, 출국 심사 후 | 06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00463.html) 쇼핑·식사 | ☐ |
-| TOKYO SOUVENIR SHOP NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 잡화, 출국 심사 후 | 06:00–00:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT DUTY FREE SHOP NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·화장품·향수, 출국 심사 후 | 06:00–23:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| HERMÈS | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| TOKYO SOUVENIR SHOP NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 잡화, 출국 심사 후 | 06:00–00:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00156.html) 쇼핑·식사 | ☐ |
+| TIAT DUTY FREE SHOP NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·화장품·향수, 출국 심사 후 | 06:00–23:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00149.html) 쇼핑·식사 | ☐ |
+| HERMÈS | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00130.html) 쇼핑·식사 | ☐ |
 | TIAT DUTY FREE BEAUTY | 제2터미널(국제선 일부·국내선), 3층, 국제선 출국 심사 후. 화장품·향수·브랜드, 출국 심사 후 | 06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00462.html) 쇼핑·식사 | ☐ |
-| TIFFANY&Co. | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| BVLGARI | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT DUTY FREE SHOP SOUTH LIQUOR&TOBACCO | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·식품·잡화, 출국 심사 후 | 06:00–00:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT DUTY FREE SHOP SOUTH COSMETIC | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수, 출국 심사 후 | 06:00–00:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Dior | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| COSMETIC BOUTIQUE NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수, 출국 심사 후 | 06:00–23:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| PRADA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| CHANEL FRAGRANCE & BEAUTY | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:30–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| UNIQLO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Grand Seiko Salon Hanada Airport TIAT DUTY FREE | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| OMEGA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT ARRIVAL DUTY FREE SHOP | 제3터미널(국제선), 2층, 도착 구역. 술·담배·식품, 로비로 나오기 전 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| TIFFANY&Co. | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00154.html) 쇼핑·식사 | ☐ |
+| BVLGARI | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00117.html) 쇼핑·식사 | ☐ |
+| TIAT DUTY FREE SHOP SOUTH LIQUOR&TOBACCO | 제3터미널(국제선), 3층, 출국 심사 후. 술·담배·식품·잡화, 출국 심사 후 | 06:00–00:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00500.html) 쇼핑·식사 | ☐ |
+| TIAT DUTY FREE SHOP SOUTH COSMETIC | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수, 출국 심사 후 | 06:00–00:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00151.html) 쇼핑·식사 | ☐ |
+| Dior | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00560.html) 쇼핑·식사 | ☐ |
+| COSMETIC BOUTIQUE NORTH | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수, 출국 심사 후 | 06:00–23:30 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00124.html) 쇼핑·식사 | ☐ |
+| PRADA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100008.html) 쇼핑·식사 | ☐ |
+| CHANEL FRAGRANCE & BEAUTY | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:30–19:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00571.html) 쇼핑·식사 | ☐ |
+| UNIQLO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00159.html) 쇼핑·식사 | ☐ |
+| Grand Seiko Salon Hanada Airport TIAT DUTY FREE | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00476.html) 쇼핑·식사 | ☐ |
+| OMEGA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00137.html) 쇼핑·식사 | ☐ |
+| TIAT ARRIVAL DUTY FREE SHOP | 제3터미널(국제선), 2층, 도착 구역. 술·담배·식품, 로비로 나오기 전 | 24시간 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00145.html) 쇼핑·식사 | ☐ |
 | TIAT DUTY FREE ONLINE PICKUP COUNTER／DUTY FREE PICKUP COUNTER | 제2터미널(국제선 일부·국내선), 3층, 국제선 출국 심사 후. 담배·화장품·향수·잡화, 출국 심사 후 | 예약한 시간에 맞춰 엽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00468.html) 쇼핑·식사 | ☐ |
-| SHISEIDO HANEDA BOUTIQUE | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수·브랜드, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| BOTTEGA VENETA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Japan Mastery Collection | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| Dior Perfume and Beauty Boutique | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수·브랜드, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| SAINT LAURENT T3 | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| FERRAGAMO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| TIAT ARRIVAL DUTY FREE SHOP | 제2터미널(국제선 일부·국내선), 2층, 국제선 도착 로비. 술·담배·식품, 출국 심사 후 | 04:30–23:20 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| MIKIMOTO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| SHISEIDO HANEDA BOUTIQUE | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수·브랜드, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00527.html) 쇼핑·식사 | ☐ |
+| BOTTEGA VENETA | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00115.html) 쇼핑·식사 | ☐ |
+| Japan Mastery Collection | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00606.html) 쇼핑·식사 | ☐ |
+| Dior Perfume and Beauty Boutique | 제3터미널(국제선), 3층, 출국 심사 후. 화장품·향수·브랜드, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00559.html) 쇼핑·식사 | ☐ |
+| SAINT LAURENT T3 | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00526.html) 쇼핑·식사 | ☐ |
+| FERRAGAMO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–23:00. 2027년 1월 13일은 19:00까지 열고, 1월 14–25일은 쉽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00593.html) 쇼핑·식사 | ☐ |
+| TIAT ARRIVAL DUTY FREE SHOP | 제2터미널(국제선 일부·국내선), 2층, 국제선 도착 구역. 술·담배·식품, 로비로 나오기 전 | 04:30–23:20 사이에 비행기 운항에 맞춰 엽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00464.html) 쇼핑·식사 | ☐ |
+| MIKIMOTO | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–20:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100136.html) 쇼핑·식사 | ☐ |
 | SAINT LAURENT | 제2터미널(국제선 일부·국내선), 3층, 국제선 출국 심사 후. 브랜드, 출국 심사 후 | 06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00465.html) 쇼핑·식사 | ☐ |
 | HANEDA VIRTUAL BOUTIQUE | 제2터미널(국제선 일부·국내선), 3층, 국제선 출국 심사 후. 브랜드, 출국 심사 후 | 06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00466.html) 쇼핑·식사 | ☐ |
-| CHOW TAI FOOK Jewellery | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| DUTY FREE PICK UP | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 10:00–17:59 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| GUCCI | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| CHOW TAI FOOK Jewellery | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_100130.html) 쇼핑·식사 | ☐ |
+| DUTY FREE PICK UP | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 예약한 시간에 맞춰 엽니다 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00164.html) 쇼핑·식사 | ☐ |
+| GUCCI | 제3터미널(국제선), 3층, 출국 심사 후. 브랜드, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00126.html) 쇼핑·식사 | ☐ |
 
 
 ## 보관소·보관함

@@ -91,6 +91,10 @@ test.each([
   ['격주로 쉬는 식당', 'food.00568', 'ko/', '11:00–15:00(마지막 주문 14:30), 17:00–22:00(마지막 주문 20:30). 둘째·넷째 수요일에는 쉽니다'],
   ['낮에 두 번 닫는 면세점', 'dutyfree.00463', 'ko/', '06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다'],
   ['예약에 맞춰 여는 면세품 인도장', 'dutyfree.00468', 'ko/', '예약한 시간에 맞춰 엽니다'],
+  ['주말에 일찍 여는 주점', 'food.00594', 'ko/', '평일 11:00–22:00, 토·일·일본 공휴일 10:00–22:00'],
+  ['수요일에 쉬는 카페', 'cafe.00208', 'ko/', '09:00–19:30(마지막 주문 19:00). 수요일에는 쉽니다'],
+  ['비행기에 맞춰 여는 도착 면세점', 'dutyfree.00464', 'ko/', '04:30–23:20 사이에 비행기 운항에 맞춰 엽니다'],
+  ['닫는 시각이 날마다 다른 편의점', 'convenience.00475', 'ko/', '05:00부터 국내선 마지막 비행기가 도착할 때까지'],
 ])('하네다 가게의 영업 시간과 출처는 그 가게의 공식 페이지를 따른다: %s', (_, id, lang, text) => {
   expect([shop(id).hours, shop(id).sourceUrl]).toEqual([{ type: 'text', text }, `https://tokyo-haneda.com/${lang}shop_and_dine/detail/tenant_${id.split('.')[1]}.html`])
 })
@@ -105,14 +109,22 @@ test('마지막 주문은 칸과 글 가운데 한 곳에만 적는다', () => {
 })
 test.each([
   ['HND.food.00067', { type: 'daily', open: '04:00', close: '02:00' }, '01:50'], ['HND.food.00174', { type: 'daily', open: '11:00', close: '21:30' }, '21:00'],
+  // 연말에만 바뀐 시간이 아니라 평소 시간을 적는다
+  ['HND.food.00192', { type: 'daily', open: '11:00', close: '20:20' }, '20:00'], ['HND.food.00003', { type: 'daily', open: '05:30', close: '19:00' }, '18:30'], ['HND.food.00374', { type: 'daily', open: '09:00', close: '21:00' }, '20:30'],
   ['FUK.food.int', { type: 'text', text: '07:00부터' }, '20:45'], ['FUK.cafe.int', { type: 'text', text: '07:00부터' }, '21:00'], ['NRT.food.botejyuexpress', { type: 'text', text: '05:00부터' }, '22:00'],
 ])('%s 음식점은 영업 시간과 마지막 주문을 따로 알린다', (id, hours, lastOrder) => {
   const f = get(id.slice(0, 3)).facilities.find(x => x.id === id)!
   expect([f.hours, f.food!.lastOrder]).toEqual([hours, lastOrder])
 })
-test('하네다의 음식점은 모두 영업 시간을 알린다', () => {
-  const unknown = get('HND').facilities.filter(f => ['food', 'cafe'].includes(f.category) && f.hours.type === 'unknown')
-  expect(unknown.map(f => f.id)).toEqual([])
+test('하네다 가게는 모두 영업 시간을 알리고 자기 공식 페이지를 출처로 적는다', () => {
+  const shops = get('HND').facilities.filter(f => f.sourcePage === '쇼핑·식사')
+  expect(shops.filter(f => f.hours.type === 'unknown').map(f => f.id)).toEqual([])
+  const pages = (f: { id: string }) => ['', 'ko/'].map(lang => `https://tokyo-haneda.com/${lang}shop_and_dine/${f.id === 'HND.food.100099' ? 'sorachika' : `detail/tenant_${f.id.split('.')[2]}`}.html`)
+  expect(shops.filter(f => !pages(f).includes(f.sourceUrl!)).map(f => f.id)).toEqual([])
+})
+test('출국 심사 후라고 설명한 시설은 그 구역에, 하네다 도착 면세점은 로비로 나오기 전 구역에 둔다', () => {
+  expect(details.flatMap(d => d.facilities).filter(f => f.description?.includes('출국 심사 후') && f.area !== 'airside').map(f => f.id)).toEqual([])
+  expect(['dutyfree.00145', 'dutyfree.00464'].map(id => shop(id).area)).toEqual(['arrival', 'arrival'])
 })
 test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
   for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)
