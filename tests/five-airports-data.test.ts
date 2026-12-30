@@ -3,6 +3,7 @@ import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
 import { examplesFor } from '../packages/ui/src/screens/Home.tsx'
 import { nightPlaces } from '../packages/core/src/arrive.ts'
+import { isOpen } from '../packages/core/src/time.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 
@@ -77,6 +78,34 @@ test('공사로 쉬는 하네다 요시노야는 이름만 보아도 휴업 중�
 test('다시 문을 연 하네다 긴자 라이온은 휴업 표시 없이 평소 시간과 마지막 주문을 알린다', () => {
   const f = get('HND').facilities.find(x => x.id === 'HND.food.00363')!
   expect([f.name, f.hours, f.food!.lastOrder]).toEqual(['GINZA LION HANEDA MARKET PLACE', { type: 'daily', open: '11:00', close: '21:00' }, '20:30'])
+})
+test('여는 시각과 닫는 시각이 같은 영업 시간은 적지 않는다', () => {
+  const same = details.flatMap(d => d.facilities).filter(f => f.hours.type === 'daily' && f.hours.open === f.hours.close)
+  expect(same.map(f => f.id)).toEqual([])
+})
+const shop = (id: string) => get('HND').facilities.find(f => f.id === `HND.${id}`)!
+// 한국어 페이지가 토요일을 빠뜨리고 옮긴 가게는 일본어 페이지를 출처로 적는다.
+test.each([
+  ['낮에 쉬는 식당', 'food.00027', '', '평일 11:00–15:00(마지막 주문 14:30), 17:00–21:00(마지막 주문 20:15). 토·일·일본 공휴일 11:00–21:00(마지막 주문 20:15)'],
+  ['입장 마감이 따로 있는 식당', 'food.00034', '', '월–금 11:00–20:30(입장 마감 19:30, 마지막 주문 19:45), 토·일·일본 공휴일 10:30–21:00(입장 마감 20:00, 마지막 주문 20:15)'],
+  ['격주로 쉬는 식당', 'food.00568', 'ko/', '11:00–15:00(마지막 주문 14:30), 17:00–22:00(마지막 주문 20:30). 둘째·넷째 수요일에는 쉽니다'],
+  ['낮에 두 번 닫는 면세점', 'dutyfree.00463', 'ko/', '06:35–다음 날 01:15. 12:15–13:55, 15:25–16:40에는 잠시 닫습니다'],
+  ['예약에 맞춰 여는 면세품 인도장', 'dutyfree.00468', 'ko/', '예약한 시간에 맞춰 엽니다'],
+])('하네다 가게의 영업 시간과 출처는 그 가게의 공식 페이지를 따른다: %s', (_, id, lang, text) => {
+  expect([shop(id).hours, shop(id).sourceUrl]).toEqual([{ type: 'text', text }, `https://tokyo-haneda.com/${lang}shop_and_dine/detail/tenant_${id.split('.')[1]}.html`])
+})
+test.each([['food.00049', '02:29', '02:30'], ['food.85218', '00:59', '01:00'], ['food.00067', '01:59', '02:00'], ['food.100132', '01:59', '02:00']])('하네다의 새벽에 닫는 식당 %s: %s에는 열려 있고 %s에는 닫혀 있다', (id, open, closed) => {
+  const at = (time: string) => isOpen(shop(id).hours, new Date(`2026-12-31T${time}:00+09:00`), 'Asia/Tokyo')
+  expect([at(open), at(closed), at('05:00')]).toEqual([true, false, true])
+})
+test('하네다 음식점의 마지막 주문은 한 번만 적는다', () => {
+  const foods = get('HND').facilities.filter(f => f.food)
+  expect(foods.filter(f => f.food!.lastOrder && f.hours.type === 'text' && f.hours.text.includes('마지막 주문')).map(f => f.id)).toEqual([])
+  expect(['food.00067', 'cafe.100084', 'food.00174'].map(id => shop(id).food!.lastOrder)).toEqual(['01:50', '20:00', '21:00'])
+})
+test('하네다의 음식점은 모두 영업 시간을 알린다', () => {
+  const unknown = get('HND').facilities.filter(f => ['food', 'cafe'].includes(f.category) && f.hours.type === 'unknown')
+  expect(unknown.map(f => f.id)).toEqual([])
 })
 test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
   for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)
