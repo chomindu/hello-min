@@ -13,16 +13,16 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 글로벌 익스체인지(도착홀) | 제1터미널, 5층, 도착홀. 세관을 지난 곳에도 한 곳 더 있습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 트립닷컴 환전(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 글로벌 익스체인지(도착홀) | 제1터미널, 5층, 도착홀. 세관을 지난 곳에도 한 곳 더 있습니다 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 트립닷컴 환전(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
 | 트립닷컴 환전(공항철도 앞) | 제1터미널, 5층, 시내로 가는 공항철도 승강장 옆 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
 | 글로벌 익스체인지(출발층) | 제1터미널, 7층, 체크인 F 구역 끝 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
 | 트립닷컴 환전(출발층) | 제1터미널, 7층, 체크인 D 구역 끝 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 글로벌 익스체인지(입국심사 전) | 제1터미널, 5층, 입국심사장 앞과 15번 짐 찾는 벨트 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 트립닷컴 환전(입국심사 전) | 제1터미널, 5층, 입국심사장 앞과 4번 짐 찾는 벨트 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 글로벌 익스체인지(탑승 구역) | 제1터미널, 6층, 11번, 40번, 201–230번 탑승구 옆과 출국 심사 바로 뒤, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 트립닷컴 환전(탑승 구역) | 제1터미널, 6층, 60번, 13–21번 탑승구 옆과 출국 심사 바로 뒤, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
-| 글로벌 익스체인지·트립닷컴 환전 | 제2터미널(출발 전용), 7층, 체크인 V 구역 끝. 3층 코치홀에도 있습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 글로벌 익스체인지(입국심사 전) | 제1터미널, 5층, 입국심사장 앞과 15번 짐 찾는 벨트 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 트립닷컴 환전(입국심사 전) | 제1터미널, 5층, 입국심사장 앞과 4번 짐 찾는 벨트 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 글로벌 익스체인지(탑승 구역) | 제1터미널, 6층, 11번, 40번, 201–230번 탑승구 옆과 출국 심사 바로 뒤(6층, 7층), 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 5 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 트립닷컴 환전(탑승 구역) | 제1터미널, 6층, 60번, 13–21번 탑승구 옆과 출국 심사 바로 뒤(6층, 7층), 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 4 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
+| 글로벌 익스체인지·트립닷컴 환전 | 제2터미널(출발 전용), 7층, 두 회사 모두 체크인 V 구역 끝과 3층 코치홀에 있습니다 | 시간 확인 중 | 방향 확인 중 | 곳 수: 4 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/money-exchange-and-banking-services) | ☐ |
 
 ## ATM·은행
 
@@ -50,13 +50,13 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 고객서비스센터(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
+| 고객서비스센터(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
 | 고객서비스센터(버스 정류장) | 제1터미널, 3층, 버스 종점 옆 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 버스, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
 | 고객서비스센터(택시 승차장) | 제1터미널, 3층, 택시 승차장 옆 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 택시, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
-| 홍콩관광청 여행자 안내소 | 제1터미널, 5층, 세관을 지나 A와 B 도착홀로 나오는 길에 한 곳씩. 전화 상담은 09:00–18:00 | 08:00–21:00 | 방향 확인 중 | 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내, 지도, 교통; 전화: +852 2508 1234; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/hong-kong-tourism-board) | ☐ |
+| 홍콩관광청 여행자 안내소 | 제1터미널, 5층, 세관을 지나 A와 B 도착홀로 나오는 길에 한 곳씩. 전화 상담은 09:00–18:00 | 08:00–21:00 | 방향 확인 중 | 곳 수: 2 / 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내, 지도, 교통; 전화: +852 2508 1234; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/hong-kong-tourism-board) | ☐ |
 | 고객서비스센터(출발층) | 제1터미널, 7층, 체크인 E 구역 앞 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
-| 고객서비스센터(입국심사 전) | 제1터미널, 5층, 입국심사장 앞, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
-| 고객서비스센터(탑승 구역) | 제1터미널, 6층, 출국 심사 바로 뒤와 201–230번 탑승구 옆, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
+| 고객서비스센터(입국심사 전) | 제1터미널, 5층, 입국심사장 앞과 환승 창구 W1, M1 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
+| 고객서비스센터(탑승 구역) | 제1터미널, 6층, 출국 심사 바로 뒤에 두 곳, 201–230번 탑승구 옆에 한 곳, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
 | 안내 전화(Help Phone) | 제1터미널, 터미널 곳곳에 약 250대. 수화기를 들면 안내원과 연결됩니다 | 24시간 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/help-phones) | ☐ |
 | 고객서비스센터 | 제2터미널(출발 전용), 7층, 체크인 T 구역 앞 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 시설 위치, 항공편, 길 안내; 전화: +852 2181 8888; 한국어: 확인 중 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/customer-services-centres) | ☐ |
 
@@ -157,8 +157,8 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 식수대(Water Zone) | 제1터미널, 5층, 4번과 10번 짐 찾는 벨트 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/water-zone) | ☐ |
-| 식수대(Water Zone) | 제2터미널(출발 전용), 7층, 체크인 R, V 구역. 3층 코치홀에도 있습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/water-zone) | ☐ |
+| 식수대(Water Zone) | 제1터미널, 5층, 4번과 10번 짐 찾는 벨트 옆, 환승 창구 E1, E2, W1 옆, 도착 211번 탑승구 옆, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 곳 수: 6 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/water-zone) | ☐ |
+| 식수대(Water Zone) | 제2터미널(출발 전용), 7층, 체크인 R, V 구역. 3층 코치홀에도 있습니다 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/water-zone) | ☐ |
 
 ## 약국
 
@@ -238,16 +238,16 @@
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
 | 짐 배송(SF 익스프레스) | 제1터미널, 5층, A 도착홀 짐 보관소. 전화 +852 2261 0110 | 05:30–01:30 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-pick-up-and-delivery) | ☐ |
-| 짐 배송(ALLWAYS) | 제1터미널, 5층, 8번과 13번 짐 찾는 벨트 옆. 전화 +852 2275 0000, 로비로 나오기 전 | 09:00–21:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-pick-up-and-delivery) | ☐ |
+| 짐 배송(ALLWAYS) | 제1터미널, 5층, 8번과 13번 짐 찾는 벨트 옆. 전화 +852 2275 0000, 로비로 나오기 전 | 09:00–21:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-pick-up-and-delivery) | ☐ |
 | 택배(SF 익스프레스) | 제1터미널, 7층, 체크인 J 구역 앞. 홍콩 안과 해외로 부칩니다 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/airport-courier-service) | ☐ |
 | 택배(SF 익스프레스) | 제2터미널(출발 전용), 7층, 체크인 Q 구역 앞 | 08:00–18:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/airport-courier-service) | ☐ |
-| 물건 부치는 상자(Drop Box) | 제1터미널, 7층, 출국장 북쪽(05:30–23:59)과 남쪽(24시간) 안. 보안검색에서 걸린 물건을 버리지 않고 돈을 내고 집으로 부칩니다 | 남쪽 24시간, 북쪽 05:30–23:59 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/airport-courier-service) | ☐ |
+| 물건 부치는 상자(Drop Box) | 제1터미널, 7층, 출국장 북쪽(05:30–23:59)과 남쪽(24시간) 안. 보안검색에서 걸린 물건을 버리지 않고 돈을 내고 집으로 부칩니다 | 남쪽 24시간, 북쪽 05:30–23:59 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/airport-courier-service) | ☐ |
 
 ## 포장
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 짐 포장(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역 | 05:00–00:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-packing-and-wrapping-service) | ☐ |
+| 짐 포장(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역 | 05:00–00:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-packing-and-wrapping-service) | ☐ |
 | 짐 포장(ALLWAYS) | 제2터미널(출발 전용), 7층, 체크인 V 구역 | 05:00–00:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-packing-and-wrapping-service) | ☐ |
 
 
@@ -270,7 +270,7 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 무료 샤워실 | 제1터미널, 5층, 도착 12번과 43번 탑승구 옆. 입국심사 전에만 갈 수 있습니다. 수건은 자판기에서 삽니다, 로비로 나오기 전 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/shower-facilities) | ☐ |
+| 무료 샤워실 | 제1터미널, 5층, 도착 12번과 43번 탑승구 옆. 입국심사 전에만 갈 수 있습니다. 수건은 자판기에서 삽니다, 로비로 나오기 전 | 24시간 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/shower-facilities) | ☐ |
 | 리프레시(Refreshhh by Aerotel) | 제1터미널, 7층, 60번 탑승구 옆. 돈을 냅니다, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/pay-in-corporate-lounges) | ☐ |
 
 ## 호텔·캡슐호텔
@@ -286,20 +286,20 @@
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
 | 무료 충전 자리 | 제1터미널, 터미널 곳곳. 콘센트는 영국식 세 발(13A)이라 어댑터가 필요합니다 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/charging-facilities) | ☐ |
-| 보조배터리·충전 서비스(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역. 제2터미널은 V 구역 | 05:00–00:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/battery-recharge-service) | ☐ |
+| 보조배터리·충전 서비스(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역. 제2터미널은 V 구역 | 05:00–00:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/battery-recharge-service) | ☐ |
 
 ## 흡연실
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 흡연실 | 제1터미널, 7층, 동쪽 홀. 13–21번, 202번, 218번 탑승구 옆에도 있습니다. 정해진 곳 밖에서 피우면 법에 걸립니다, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/smoking-areas) | ☐ |
+| 흡연실 | 제1터미널, 7층, 동쪽 홀, 13–21번, 202번, 218번 탑승구 옆, 201–230번 탑승구 쪽 두 곳. 정해진 곳 밖에서 피우면 법에 걸립니다, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 6 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/smoking-areas) | ☐ |
 
 ## 기도실
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
 | 기도실 | 제1터미널, 7층, 체크인 A 구역 끝 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/prayer-rooms) | ☐ |
-| 기도실(탑승 구역) | 제1터미널, 6층, 42번, 211번, 13–21번 탑승구 옆, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/prayer-rooms) | ☐ |
+| 기도실(탑승 구역) | 제1터미널, 6층, 42번, 211번, 13–21번 탑승구 옆, 출국 심사 후 | 24시간 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/prayer-rooms) | ☐ |
 | 기도실 | 제2터미널(출발 전용), 7층, 체크인 V 구역 끝 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/prayer-rooms) | ☐ |
 
 
@@ -307,10 +307,10 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 수유실(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
-| 수유실(출발층) | 제1터미널, 7층, 체크인 A, G 구역 끝 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
-| 수유실(탑승 구역) | 제1터미널, 6층, 1번, 5번, 26번, 34번, 40번, 61번, 67번 탑승구 옆, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
-| 수유실 | 제2터미널(출발 전용), 7층, 체크인 R, V 구역 끝. 3층 코치홀에도 있습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
+| 수유실(도착홀) | 제1터미널, 5층, 도착홀에 두 곳 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
+| 수유실(출발층) | 제1터미널, 7층, 체크인 A, G 구역 끝 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
+| 수유실(탑승 구역) | 제1터미널, 6층, 1번, 5번, 26번, 34번, 40번, 61번, 67번 탑승구 옆. 7층 푸드코트, 13–21번, 201–230번, 511번 탑승구 쪽까지 모두 18곳, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 18 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
+| 수유실 | 제2터미널(출발 전용), 7층, 체크인 R, V 구역 끝. 3층 코치홀에도 있습니다 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms) | ☐ |
 
 ## 어린이 놀이터
 
@@ -332,7 +332,7 @@
 |---|---|---|---|---|---|---|
 | 휠체어 빌리기 | 제1터미널, 항공사에 미리 말하면 무료입니다. 따로 빌리려면 ALLWAYS(유료) +852 2275 0000 | 24시간 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/mobility-assistance) | ☐ |
 | 쉼터(Caring Corner) | 제2터미널(출발 전용), 7층, 체크인 P 구역 끝. 몸이 불편한 사람, 노인, 임신부가 쉬는 곳 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/caring-corner) | ☐ |
-| 쉼터(Caring Corner) | 제1터미널, 6층, 1번과 36번 탑승구 옆, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/caring-corner) | ☐ |
+| 쉼터(Caring Corner) | 제1터미널, 6층, 36번 탑승구 옆과 항공사 서비스 창구 B(Airline Services Desk B) 옆, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/caring-corner) | ☐ |
 
 ## 엘리베이터
 
@@ -371,7 +371,7 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 인쇄·복사(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역 앞 | 05:00–00:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/printing-photocopying-and-scanning-service) | ☐ |
+| 인쇄·복사(ALLWAYS) | 제1터미널, 7층, 체크인 D, H 구역 앞 | 05:00–00:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/printing-photocopying-and-scanning-service) | ☐ |
 | 인쇄·복사(ALLWAYS) | 제2터미널(출발 전용), 7층, 체크인 V 구역 | 05:00–00:00 | 방향 확인 중 | — | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/printing-photocopying-and-scanning-service) | ☐ |
 
 

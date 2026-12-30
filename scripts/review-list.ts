@@ -27,7 +27,7 @@ const VALUES: Record<string, Record<string, string>> = {
 }
 const LABELS: Record<string, string> = {
   nameLocal: '현지 이름', nameEn: '영문 이름', kinds: '음식 종류', dishes: '메뉴 예', lastOrder: '마지막 주문', takeout: '포장', diet: '채식·할랄', officialUrl: '공식 안내', siteUrl: '공식 사이트', phone: '전화', topics: '안내 내용', korean: '한국어', kind: '종류',
-  desk: '안내소', food: '음식', caution: '주의', ticketPlace: '표 사는 곳', cards: '쓸 수 있는 카드', reservation: '예약', interval: '간격', number: '번호', operator: '운영', reverse: '돌아올 때', services: '열차·버스 종류', buildingExit: '건물 출구',
+  places: '곳 수', desk: '안내소', food: '음식', caution: '주의', ticketPlace: '표 사는 곳', cards: '쓸 수 있는 카드', reservation: '예약', interval: '간격', number: '번호', operator: '운영', reverse: '돌아올 때', services: '열차·버스 종류', buildingExit: '건물 출구',
   formerly: '옛 이름', alliance: '동맹', carrier: '구분', agentName: '대행사', zone: '구역', deadline: '마감', fee: '수수료', payment: '결제', floor: '층', suffixes: '붙는 글자', flights: '항공편', officialMinutes: '걸리는 시간(분)',
   situation: '상황', need: '필요한 것', links: '링크', link: '링크', compare: '비교', columns: '항목', rows: '내용', flow: '언제 쓰는지', when: '시기', level: '필요한 정도', online: '온라인 신청', sector: '기관', available: '신청', opens: '신청 시작', needs: '필요한 것', cost: '비용', duration: '걸리는 시간', result: '받는 것', fallback: '안 될 때',
   works: '쓸 수 있는 곳', notWorks: '쓸 수 없는 곳', goodFor: '맞는 사람', buy: '사기', who: '대상', where: '곳', upfront: '처음 내는 돈', usable: '쓸 수 있는 금액', deposit: '보증금', charge: '충전', limits: '한도', iphone: '아이폰', android: '안드로이드', note: '알림',

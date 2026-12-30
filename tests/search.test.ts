@@ -38,6 +38,11 @@ test('같은 이름의 시설은 한 줄로 묶여 다른 결과를 밀어내지
   expect(hits.filter(h => h.type === 'facility' && h.label.startsWith('시험환전소'))).toEqual([expect.objectContaining({ label: '시험환전소 30곳', count: 30 })])
   expect(hits.some(h => h.id === 'ex1')).toBe(true)
 })
+test('검색 결과도 항목 수가 아니라 실제 곳 수를 적는다', () => {
+  const label = (list: Facility[]) => searchDetail(withFacilities(list), '여러곳환전').filter(h => h.type === 'facility').map(h => [h.label, h.count])
+  expect(label(repeat('여러곳환전', 'exchange', 1, { places: 4 }))).toEqual([['여러곳환전 4곳', 4]])
+  expect(label([...repeat('여러곳환전', 'exchange', 1, { places: 4 }), { ...detail.facilities[0], id: 'one', name: '여러곳환전' }])).toEqual([['여러곳환전 5곳', 5]])
+})
 test('다른 터미널의 시설은 터미널 이름을 붙이고 그 터미널로 연결한다', () => {
   const two = withFacilities([...repeat('둘째환전', 'exchange', 2, { terminalId: 'T2' }), ...repeat('둘째환전 본점', 'exchange', 1)])
   const [mine, other] = searchDetail(two, '둘째환전', { terminalId: 'T1' })

@@ -34,6 +34,11 @@ test('공개용은 초안의 위치를 내보내지 않는다', () => {
   const f = buildData({ content, details: [withFacility({ status: 'draft', floor: '1층', description: '비밀' })] }, 'public').details[0].facilities[0]
   expect(f.status).toBe('unverified'); expect(f.floor).toBeUndefined(); expect(f.description).toBeUndefined()
 })
+test('공개용에도 실제 곳 수는 남아 카드의 수가 맞는다', () => {
+  const f = (patch: object) => buildData({ content, details: [withFacility({ status: 'draft', ...patch })] }, 'public').details[0].facilities[0]
+  expect(f({ places: 6 }).places).toBe(6); expect('places' in f({})).toBe(false)
+})
+test('곳 수는 두 곳 이상일 때만 적는다', () => { for (const places of [0, 1, 1.5]) expect(() => buildData({ content, details: [withFacility({ places })] }, 'preview')).toThrow(/places/) })
 test('미리보기는 초안을 그대로 둔다', () => {
   expect(buildData({ content, details: [withFacility({ status: 'draft', floor: '1층' })] }, 'preview').details[0].facilities[0].floor).toBe('1층')
 })

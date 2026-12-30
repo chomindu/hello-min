@@ -105,6 +105,8 @@ export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중�
 export type FoodKind = keyof typeof FOOD_KINDS
 export const FacilitySchema = checked({
   ...place, id, category: z.enum(categoryIds), name: z.string().min(1), hours: HoursSchema,
+  /** 이 항목이 나타내는 실제 곳 수(예: 한 층의 흡연실 6곳). 한 곳이면 적지 않는다. */
+  places: z.number().int().min(2).optional(),
   food: z.strictObject({
     nameLocal: z.string(), kinds: z.array(z.enum(Object.keys(FOOD_KINDS) as [FoodKind, ...FoodKind[]])), dishes: strings.max(3), foodCourtId: id.optional(),
     lastOrder: time.optional(), takeout: z.boolean().optional(), diet: z.array(z.enum(['vegetarian', 'halal'])).optional(), officialUrl: https.optional(),

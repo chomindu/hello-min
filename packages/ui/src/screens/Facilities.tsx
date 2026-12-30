@@ -4,7 +4,7 @@ import { sortNearest } from '@guide/core/directions'
 import { CATEGORIES } from '@guide/core/schema'
 import type { CategoryId, Terminal } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
-import { mergeUnknown } from '@guide/core/status'
+import { countPlaces, mergeUnknown } from '@guide/core/status'
 import { isOpen } from '@guide/core/time'
 import { routesAt } from '@guide/core/transit'
 import { ByArea } from '../components/ByArea.tsx'
@@ -66,7 +66,7 @@ function CategoryPage({ id, label }: { id: CategoryId; label: string }) {
   const canFilter = all.length >= MANY && all.some(f => isOpen(f.hours, now, timeZone) !== null)
   const filtering = canFilter && openOnly
   const places = filtering ? all.filter(f => isOpen(f.hours, now, timeZone)) : all
-  const unsure = filtering ? all.filter(f => isOpen(f.hours, now, timeZone) === null).length : 0
+  const unsure = filtering ? countPlaces(all.filter(f => isOpen(f.hours, now, timeZone) === null)) : 0
   const rides = routesAt(useSelection().detail.routes, view.id, id)
   return (
     <Page title={label}>

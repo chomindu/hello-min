@@ -55,9 +55,16 @@ test('셔틀 자료가 없으면 안내소로 보낸다', async () => {
 })
 
 test('시설 목록에서 지금 연 곳만 볼 수 있다', async () => {
-  const shops = ['가', '나', '다', '라'].map((n, i) => ({ ...detail.facilities[0], id: `s${i}`, category: 'shop' as const, name: `${n}상점`, hours: i === 0 ? { type: 'unknown' as const } : { type: 'daily' as const, open: i === 1 ? '20:00' : '08:00', close: '22:00' } }))
+  const shops = ['가', '나', '다', '라'].map((n, i) => ({ ...detail.facilities[0], id: `s${i}`, category: 'shop' as const, name: `${n}상점`, ...(i === 0 ? { places: 3 } : {}), hours: i === 0 ? { type: 'unknown' as const } : { type: 'daily' as const, open: i === 1 ? '20:00' : '08:00', close: '22:00' } }))
   const { user } = renderApp('/facility?category=shop', { detail: { ...detail, facilities: shops } })
   await user.click(await screen.findByRole('checkbox', { name: '지금 연 곳만' }))
   expect(screen.queryByRole('heading', { name: '나상점' })).toBeNull(); expect(screen.getByRole('heading', { name: '다상점' })).toBeTruthy()
-  expect(screen.getByText('영업 시간을 모르는 1곳은 빠졌습니다.')).toBeTruthy()
+  expect(screen.getByText('영업 시간을 모르는 3곳은 빠졌습니다.')).toBeTruthy()
+})
+test('도착 계획은 항목 수가 아니라 실제 곳 수를 적는다', async () => {
+  const desk = (id: string, places: number | undefined, always: boolean) => ({ ...detail.facilities.find(f => f.category === 'info')!, id, name: `${id}안내`, floor: '1층', area: 'public' as const, places, hours: always ? { type: 'always' as const } : { type: 'unknown' as const } })
+  const facilities = [desk('가', 4, true), desk('나', undefined, true), desk('다', 2, true), desk('라', undefined, true), desk('마', 5, false)]
+  renderApp('/arrive', { detail: { ...detail, facilities } })
+  const line = within(await screen.findByTestId('service-info'))
+  expect(line.getByText('가안내 1층 4곳, 나안내 1층 외 3곳')).toBeTruthy(); expect(line.getByText('영업 시간을 모르는 곳 5곳')).toBeTruthy()
 })

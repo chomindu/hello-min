@@ -1,6 +1,7 @@
 import { findGates } from './gates.ts'
 import { AREA_LABELS, CATEGORIES, SERVICE_LABELS } from './schema.ts'
 import type { Airport, AirportDetail, Area } from './schema.ts'
+import { countPlaces } from './status.ts'
 import { normalize } from './text.ts'
 import { stopMatch } from './transit.ts'
 
@@ -41,12 +42,12 @@ function facilityHits(detail: AirportDetail, n: string, terminalId: string | und
   }
   const other = (f: AirportDetail['facilities'][number]) => terminalId !== undefined && f.terminalId !== terminalId
   return [...groups.values()].sort((a, b) => Number(other(a[0])) - Number(other(b[0]))).map(list => {
-    const [f] = list
+    const [f] = list, count = countPlaces(list)
     const terminal = other(f) ? detail.terminals.find(t => t.id === f.terminalId)?.name : undefined
     const notes = [terminal, f.category === 'food' && f.area !== 'public' && AREA_LABELS[f.area]].filter(Boolean).join(', ')
     return {
-      type: 'facility', id: f.id, label: [f.name, list.length > 1 && `${list.length}곳`, notes && `(${notes})`].filter(Boolean).join(' '),
-      to: categoryPath(f.category, terminal && f.terminalId, f.area), ...(list.length > 1 ? { count: list.length } : {}),
+      type: 'facility', id: f.id, label: [f.name, count > 1 && `${count}곳`, notes && `(${notes})`].filter(Boolean).join(' '),
+      to: categoryPath(f.category, terminal && f.terminalId, f.area), ...(count > 1 ? { count } : {}),
     }
   })
 }

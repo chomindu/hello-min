@@ -213,6 +213,13 @@ test('위치를 아는 곳은 이름이 같아도 따로 보여준다', async ()
   renderApp('/facility?category=exchange', { detail: { ...detail, facilities: same(2, {}) } })
   expect(await screen.findAllByRole('heading', { name: '같은이름' })).toHaveLength(2)
 })
+test('한 항목이 여러 곳이면 카드와 접힌 목록 제목이 실제 곳 수를 보여준다', async () => {
+  const inside = same(2, { ...bare, area: 'airside', places: 6 }).map(f => ({ ...f, id: `in.${f.id}` }))
+  const { user } = renderApp('/facility?category=exchange', { detail: { ...detail, facilities: [...same(1, { ...bare, places: 4 }), ...inside, { ...same(1, { area: 'airside', name: '위치를 아는 곳', places: 3 })[0], id: 'known' }] } })
+  expect(await screen.findByRole('heading', { name: '같은이름 4곳' })).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: /^출국 심사 후 이용 15곳/, expanded: false }))
+  expect(screen.getByRole('heading', { name: '같은이름 12곳' })).toBeTruthy(); expect(screen.getByRole('heading', { name: '위치를 아는 곳 3곳' })).toBeTruthy()
+})
 test('터미널 이동 화면도 확인 중인 같은 셔틀을 묶는다', async () => {
   renderApp('/move', { detail: { ...detail, facilities: same(3, { ...bare, category: 'shuttle' }) } })
   expect(await screen.findByRole('heading', { name: '같은이름 3곳' })).toBeTruthy()

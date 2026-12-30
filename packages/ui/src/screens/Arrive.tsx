@@ -5,6 +5,7 @@ import type { Service } from '@guide/core/arrive'
 import { CATEGORIES } from '@guide/core/schema'
 import type { Facility, Route } from '@guide/core/schema'
 import { categoryPath } from '@guide/core/search'
+import { countPlaces } from '@guide/core/status'
 import { localTime } from '@guide/core/time'
 import { routesTo } from '@guide/core/transit'
 import { Card, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
@@ -19,7 +20,7 @@ const MAX_ROUTES = 5
 /** 막차가 이만큼(분) 남으면 알린다. */
 const HURRY = 60
 
-const placeText = (f: Facility) => [f.name, f.floor].filter(Boolean).join(' ')
+const placeText = (f: Facility) => [f.name, f.floor, f.places && `${f.places}곳`].filter(Boolean).join(' ')
 
 export function Arrive() {
   const { airport, terminal, detail } = useSelection()
@@ -53,13 +54,13 @@ function ServiceLine({ service }: { service: Service }) {
   const { terminal } = useSelection()
   const label = CATEGORIES.find(c => c.id === category)!.label
   const none = !open.length && !closed.length && !unknown.length
-  const more = open.length - MAX_PLACES
-  const names = `${open.slice(0, MAX_PLACES).map(placeText).join(', ')}${more > 0 ? ` 외 ${more}곳` : ''}`
+  const more = countPlaces(open.slice(MAX_PLACES))
+  const names = `${open.slice(0, MAX_PLACES).map(placeText).join(', ')}${more ? ` 외 ${more}곳` : ''}`
   return (
     <View testID={`service-${category}`}>
       <LinkTo to={categoryPath(category, terminal.id)}>{label}</LinkTo>
       {open.length ? <Txt>{names}</Txt> : none ? <Txt>위치 확인 중</Txt> : closed.length ? <Txt tone={color.stop}>{unknown.length ? '이 시각에 연 곳을 확인하지 못했습니다' : '이 시각에 연 곳이 없습니다'}</Txt> : null}
-      {unknown.length ? <Txt size={15} tone={color.muted}>{`영업 시간을 모르는 곳 ${unknown.length}곳`}</Txt> : null}
+      {unknown.length ? <Txt size={15} tone={color.muted}>{`영업 시간을 모르는 곳 ${countPlaces(unknown)}곳`}</Txt> : null}
     </View>
   )
 }

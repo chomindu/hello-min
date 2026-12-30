@@ -18,6 +18,9 @@ test('초안만 확인란과 출처가 있는 표에 넣고 개수를 맨 위에
   expect(md).not.toContain('시험편의점')
   expect(md.indexOf('초안 1개')).toBeLessThan(md.indexOf('시험은행 환전소'))
 })
+test('여러 곳을 나타내는 항목은 곳 수도 확인하게 한다', () => {
+  expect(reviewAirport({ ...airport, facilities: [{ ...first, ...draft, places: 4 }] }, '테스트공항')).toContain('곳 수: 4')
+})
 test('위치를 모르는 분류를 터미널마다 적는다', () => {
   const md = reviewAirport({ ...airport, terminals: airport.terminals.map(t => ({ ...t, survey: { pharmacy: 'unknown' as const, exchange: 'present' as const } })) }, '테스트공항')
   expect(md).toMatch(/제1터미널: .*약국/)
