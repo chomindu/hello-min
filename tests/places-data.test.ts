@@ -1,3 +1,4 @@
+import { isFood } from '../packages/core/src/food.ts'
 import { countPlaces } from '../packages/core/src/status.ts'
 import type { Area, CategoryId } from '../packages/core/src/schema.ts'
 import { buildData, readAll } from '../scripts/build-data.ts'
@@ -39,3 +40,5 @@ const OFFICIAL: [string, string, CategoryId, Area, string, number][] = [
 ]
 test.each(OFFICIAL)('공개용 %s %s %s %s %s는 %i곳이다', (airport, terminalId, category, area, name, count) =>
   expect(countPlaces(details.find(d => d.airportId === airport)!.facilities.filter(f => f.terminalId === terminalId && f.category === category && f.area === area && f.name === name))).toBe(count))
+test.each(details.map(d => [d.airportId, d] as const))('%s: 공개용의 식당과 카페는 모두 음식점 화면에 나온다', (_, d) =>
+  expect(d.facilities.filter(f => ['food', 'cafe'].includes(f.category) && !isFood(f)).map(f => f.id)).toEqual([]))

@@ -2,7 +2,8 @@
 import { screen } from '@testing-library/react'
 import { filterFood } from '../packages/core/src/food.ts'
 import type { FoodFilter } from '../packages/core/src/food.ts'
-import { detail } from './fixtures/content.ts'
+import { buildData } from '../scripts/build-data.ts'
+import { content, detail } from './fixtures/content.ts'
 import { NOON, renderApp } from './render.tsx'
 
 const all: FoodFilter = { area: 'public', kinds: [], openNow: false, takeout: false, diet: [] }
@@ -92,4 +93,53 @@ test('음식 정보가 없는 카페도 카페·디저트로 거르면 나온다
   await user.click(await screen.findByRole('button', { name: /음식 종류와 조건/ }))
   await user.click(screen.getByRole('checkbox', { name: '카페·디저트' }))
   expect(screen.getByRole('heading', { name: '로비 카페' })).toBeTruthy(); expect(screen.queryByText(/조건에 맞는 음식점이 없습니다/)).toBeNull()
+})
+
+/** 공개용에서는 확인 전인 곳의 음식 정보가 빠지고 이름만 남는다. */
+const unchecked = (...ids: string[]) => {
+  const facilities = detail.facilities.map(f => ids.includes(f.id) ? { ...f, status: 'draft' as const } : f)
+  return buildData({ content, details: [{ ...detail, facilities }] }, 'public').details[0]
+}
+test('확인 중인 음식점은 카드 하나에 이름만 모으고 링크를 되풀이하지 않는다', async () => {
+  renderApp('/food', { detail: unchecked('food1', 'food2', 'food3', 'court1', 'stall1') })
+  expect(await screen.findByRole('heading', { name: '확인 중인 음식점 5곳' })).toBeTruthy()
+  for (const name of ['낮 우동', '밤 주점', '채식 식당', '시험 푸드코트', '푸드코트 라멘', '확인 중']) expect(screen.getAllByText(name), name).toHaveLength(1)
+  for (const name of [/공항 공식 사이트에서 확인/, '가까운 안내소 보기']) expect(screen.getAllByRole('link', { name }), String(name)).toHaveLength(1)
+  expect(screen.queryByText('昼うどん')).toBeNull()
+})
+test('이름이 같은 확인 중인 음식점은 한 줄로 묶고 몇 곳인지 적는다', async () => {
+  const d = unchecked('food1', 'food2', 'food3')
+  renderApp('/food', { detail: { ...d, facilities: d.facilities.map(f => f.id === 'food2' ? { ...f, name: '낮 우동', places: 2 } : f) } })
+  expect(await screen.findByRole('heading', { name: '확인 중인 음식점 4곳' })).toBeTruthy()
+  expect(screen.getByText('낮 우동 3곳')).toBeTruthy(); expect(screen.getByText('채식 식당')).toBeTruthy()
+})
+test('확인된 음식점이 확인 중인 음식점보다 먼저 나온다', async () => {
+  renderApp('/food', { detail: unchecked('food1') })
+  await screen.findByRole('heading', { name: '확인 중인 음식점 1곳' })
+  const names = screen.getAllByRole('heading').map(h => h.textContent)
+  expect(names).toContain('채식 식당'); expect(names.indexOf('확인 중인 음식점 1곳')).toBeGreaterThan(names.indexOf('채식 식당'))
+})
+test('찾기에서 확인 중인 음식점을 누르면 음식점 화면에 그 음식점이 있다', async () => {
+  const { user } = renderApp('/airport', { detail: unchecked('food1') })
+  await user.type(await screen.findByLabelText(/검색/), '낮 우동')
+  await user.click(await screen.findByRole('link', { name: /낮 우동/ }))
+  expect(await screen.findByRole('heading', { name: '음식점' })).toBeTruthy(); expect(screen.getByText('낮 우동')).toBeTruthy()
+})
+test('확인 중인 음식점은 종류를 모르므로 종류로 거르면 빠진다', async () => {
+  const { user } = renderApp('/food', { detail: unchecked('food1') })
+  expect(await screen.findByText('낮 우동')).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: /음식 종류와 조건/ }))
+  await user.click(screen.getByRole('checkbox', { name: '일식' }))
+  expect(screen.queryByText('낮 우동')).toBeNull()
+})
+test('지금 영업 중만 보면 확인 중인 음식점은 영업 시간을 모르는 곳에 나온다', async () => {
+  const { user } = renderApp('/food', { detail: unchecked('food1') })
+  await user.click(await screen.findByRole('checkbox', { name: '지금 영업 중' }))
+  const names = screen.getAllByRole('heading').map(h => h.textContent)
+  expect(names.filter(x => x === '확인 중인 음식점 1곳')).toHaveLength(1); expect(names.indexOf('확인 중인 음식점 1곳')).toBeGreaterThan(names.indexOf('영업 시간을 모르는 곳'))
+})
+test('푸드코트가 확인 중이면 그 안의 확인된 매장은 따로 나온다', async () => {
+  renderApp('/food', { detail: unchecked('court1') })
+  expect(await screen.findByRole('heading', { name: '푸드코트 라멘' })).toBeTruthy(); expect(screen.getByText('ラーメン')).toBeTruthy()
+  expect(screen.getByText('시험 푸드코트')).toBeTruthy()
 })
