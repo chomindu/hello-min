@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import type { BrowserContext, Page } from '@playwright/test'
 
 test.beforeEach(({ context }) => context.addInitScript(() => {
   if (!localStorage.getItem('airport-guide:selection')) localStorage.setItem('airport-guide:selection', '{"airportId":"TST","terminalId":"T1","exitId":"N"}')
@@ -48,4 +49,50 @@ test('기본 정보만 있는 공항도 고를 수 있고 인터넷 없이 다�
   await expect(page.getByText('버스로 시내까지 간다')).toBeVisible()
   await context.setOffline(true); await page.reload()
   await expect(page.getByText('버스로 시내까지 간다')).toBeVisible()
+})
+
+/** sw.js 끝에 붙는 글자를 바꿔 새 버전이 배포된 것처럼 만든다. */
+async function deployable(context: BrowserContext) {
+  let version = 1
+  await context.route('**/sw.js', async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: `${await res.text()}\n// v${version}` }) })
+  return () => { version++ }
+}
+const mark = (page: Page) => page.evaluate(() => { (window as { mark?: boolean }).mark = true })
+const marked = (page: Page) => page.evaluate(() => Boolean((window as { mark?: boolean }).mark)).catch(() => true)
+const update = (page: Page) => page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update() })
+
+test('첫 저장 때는 화면을 새로 열지 않는다', async ({ page }) => {
+  await page.goto('/')
+  await mark(page)
+  await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(1000)
+  expect(await marked(page)).toBe(true)
+})
+
+test('방금 연 화면은 새 버전으로 저절로 바뀐다', async ({ page, context }) => {
+  const deploy = await deployable(context)
+  await page.goto('/')
+  await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
+  await page.reload()
+  await mark(page)
+  deploy(); await update(page)
+  await expect.poll(() => marked(page), { timeout: 20_000 }).toBe(false)
+  await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+})
+
+test('적던 것은 지우지 않고 다음 화면으로 옮길 때 새 버전으로 바뀐다', async ({ page, context }) => {
+  const deploy = await deployable(context)
+  await page.goto('/arrive')
+  await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
+  await page.getByLabel('로비로 나오는 시각').click()
+  await page.keyboard.type('2330')
+  await mark(page)
+  deploy(); await update(page)
+  await expect(page.getByRole('button', { name: '새 정보가 있습니다. 새로고침' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByLabel('로비로 나오는 시각')).toHaveValue('2330')
+  expect(await marked(page)).toBe(true)
+  await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '회화' }).click()
+  await expect.poll(() => marked(page), { timeout: 20_000 }).toBe(false)
+  await expect(page.getByRole('heading', { level: 1, name: '회화' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '새 정보가 있습니다. 새로고침' })).toHaveCount(0)
 })
