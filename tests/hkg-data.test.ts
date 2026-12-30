@@ -1,6 +1,7 @@
 import { findGates } from '../packages/core/src/gates.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
+import { countPlaces } from '../packages/core/src/status.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 
@@ -17,7 +18,7 @@ test('제1터미널로 도착하고 제2터미널은 출발만 한다', () => {
 })
 test('모든 분류에 조사 상태가 있고, 모든 자료에 출처와 확인 날짜가 있다', () => {
   for (const t of hkg.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
-  for (const x of everyChecked(hkg)) if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(x.checkedAt).toBe('2026-12-29') }
+  for (const x of everyChecked(hkg)) if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-29', '2026-12-31']).toContain(x.checkedAt) }
 })
 test('사람이 확인하기 전에는 확인됨이 없다', () => expect(everyChecked(hkg).filter(x => x.status === 'verified')).toEqual([]))
 test('홍콩에는 세금 환급이 없다고 알린다', () => { for (const t of hkg.terminals) expect(t.survey.taxrefund, t.id).toBe('absent') })
@@ -30,17 +31,108 @@ test('도착홀에 여행객이 처음 찾는 시설이 있다', () => {
     expect(hkg.facilities.some(f => f.terminalId === 'T1' && f.category === c && f.area === 'public') || hkg.terminals[0].survey[c as 'rail'] === 'present', c).toBe(true)
 })
 test('제2터미널에 환전, 안내소, 푸드코트, 편의점, 버스가 있다', () => { for (const c of ['exchange', 'info', 'food', 'convenience', 'bus', 'prayer', 'nursing']) expect(has('T2', c), c).toBe(true) })
-test('자리를 확인하지 못한 약국은 있다고만 알리고 층을 적지 않는다', () => {
-  const [pharmacy, ...rest] = hkg.facilities.filter(f => f.category === 'pharmacy')
-  expect(rest).toEqual([]); expect(pharmacy.floor).toBeUndefined(); expect(pharmacy.description).toMatch(/안내소/)
+test('공식 안내의 수유실 39곳 가운데 배 터미널 3곳을 뺀 36곳이 모두 있다', () => expect(countPlaces(hkg.facilities.filter(f => f.category === 'nursing'))).toBe(36))
+test('입국심사를 받기 전에 쓰는 시설을 따로 알린다', () => {
+  for (const c of ['nursing', 'smoking', 'water', 'prayer', 'access', 'charging', 'shower', 'info', 'exchange', 'priority', 'transfer', 'ticket'])
+    expect(hkg.facilities.some(f => f.terminalId === 'T1' && f.category === c && f.area === 'arrival'), c).toBe(true)
+})
+test('탑승구가 없는 제2터미널에서는 제1터미널로 가는 열차를 알린다', () => expect(hkg.facilities.find(f => f.terminalId === 'T2' && f.category === 'shuttle')?.description).toMatch(/탑승구는 모두 제1터미널/))
+test('자동심사 등록 사무소는 로비로 나오기 전에 있고, 한국 여권 조건을 알린다', () => {
+  const office = hkg.facilities.find(f => f.id === 'HKG.autogate.evisitor')!
+  expect([office.area, office.places, office.hours]).toEqual(['arrival', 2, { type: 'daily', open: '07:30', close: '23:00' }]); expect(office.description).toMatch(/한국 여권/)
+})
+test('배와 환승 버스 매표소는 홍콩에 입국하면 갈 수 없다고 알린다', () => expect(hkg.facilities.find(f => f.id === 'HKG.ticket.ferry')?.description).toMatch(/입국심사를 받거나 짐을 찾으면/))
+test('전화 접수만 24시간인 도움 서비스는 24시간 운영이라고 적지 않는다', () => {
+  for (const id of ['access.wheel', 'access.wheel.t2', 'access.meet', 'access.minor', 'delivery.porter']) expect(hkg.facilities.find(f => f.id === `HKG.${id}`)?.hours, id).toEqual({ type: 'text', text: '전화 접수 24시간' })
+})
+test('공식 페이지에 시간이 없는 시설은 24시간이라고 적지 않는다', () => {
+  for (const id of ['wifi.t1', 'wifi.t2', 'info.phone', 'info.phone.t2', 'meeting.hall', 'charging.t1', 'customs.arr']) expect(hkg.facilities.find(f => f.id === `HKG.${id}`)?.hours, id).toEqual({ type: 'unknown' })
+})
+test('다른 층에 있는 탑승구 옆 시설은 그 층을 알린다', () => {
+  for (const f of hkg.facilities.filter(x => x.area === 'airside')) {
+    if (/13–21번/.test(f.description ?? '')) expect(`${f.floor ?? ''} ${f.description}`, f.id).toMatch(/5층 13–21번|13–21번 탑승구 쪽은 5층/)
+    if (/511번/.test(f.description ?? '')) expect(f.description, f.id).toMatch(/4층 511번/)
+  }
+  const smoking = hkg.facilities.find(f => f.id === 'HKG.smoking.air')!
+  expect(smoking.floor).toBeUndefined(); expect(smoking.description).toMatch(/7층 동쪽 홀.*5층 13–21번.*6층 202번과 218번/)
+  expect(hkg.facilities.find(f => f.id === 'HKG.exchange.global.air')?.description).toMatch(/5층 11번/)
+})
+test('무료 환승 투어는 신청하는 곳과 모이는 곳, 조건을 알린다', () => {
+  const [apply, meet] = ['HKG.transfer.tour', 'HKG.transfer.tour.meet'].map(id => hkg.facilities.find(f => f.id === id)!)
+  expect([apply.area, meet.area, meet.places]).toEqual(['arrival', 'public', 2]); expect(apply.description).toMatch(/7시간/); expect(apply.description).toMatch(/여권이나 비자/)
+})
+test('얼굴 인식 탑승은 두 터미널에 있고, 한국 여권으로는 출국심사를 따로 받는다고 알린다', () => {
+  const token = hkg.facilities.filter(f => /Flight Token/.test(f.name))
+  expect(token.map(f => f.terminalId).sort()).toEqual(['T1', 'T2']); for (const f of token) expect(f.description, f.id).toMatch(/출국심사는 따로/)
+})
+test('아이와 기다리는 곳과 체험 공간은 출국 심사 후에 있다', () => {
+  const play = hkg.facilities.filter(f => f.category === 'kids')
+  expect(play.length).toBeGreaterThanOrEqual(5); for (const f of play) expect([f.terminalId, f.area], f.id).toEqual(['T1', 'airside'])
+})
+const at = (category: string, terminalId: string, area: string) => hkg.facilities.filter(f => f.category === category && f.terminalId === terminalId && f.area === area)
+test('약국과 편의점이 두 터미널의 출발층에 있고, 편의점은 모두 24시간 연다', () => {
+  for (const c of ['pharmacy', 'convenience']) for (const t of ['T1', 'T2']) expect(at(c, t, 'public').some(f => f.floor === '7층'), `${c} ${t}`).toBe(true)
+  expect(countPlaces(at('pharmacy', 'T1', 'airside'))).toBe(4)
+  expect(countPlaces(hkg.facilities.filter(f => f.category === 'convenience'))).toBe(5); for (const f of hkg.facilities.filter(x => x.category === 'convenience')) expect(f.hours, f.id).toEqual({ type: 'always' })
+})
+test('자리를 확인하지 못한 면세점은 있다고만 알리고 층을 적지 않는다', () => {
+  const shops = hkg.facilities.filter(f => f.category === 'dutyfree')
+  expect(shops.length).toBe(2); for (const f of shops) { expect(f.floor, f.id).toBeUndefined(); expect(f.description, f.id).toMatch(/안내소/) }
+})
+test('현금인출기는 입국심사 전, 짐 찾는 곳, 도착홀, 체크인홀, 출국 심사 후에 모두 있고 24시간 쓴다', () => {
+  for (const bank of ['HSBC 현금인출기', '중국은행(홍콩) 현금인출기']) {
+    const of = (area: string) => at('atm', 'T1', area).filter(f => f.name === bank)
+    expect([countPlaces(of('arrival')), countPlaces(of('public')), countPlaces(of('airside'))], bank).toEqual([2, 3, 2])
+    for (const f of hkg.facilities.filter(x => x.name === bank)) expect(f.hours, f.id).toEqual({ type: 'always' })
+  }
+})
+test('은행 창구는 도착홀이 아니라 출국 심사 후에 있다', () => {
+  const [branch, ...rest] = hkg.facilities.filter(f => f.category === 'atm' && /지점/.test(f.name))
+  expect(rest).toEqual([]); expect([branch.floor, branch.area, branch.hours]).toEqual(['6층', 'airside', { type: 'text', text: '월–금 09:00–19:00, 토·일·공휴일 09:00–15:00' }])
+})
+test('중국 교통카드를 겸한 관광객용 옥토퍼스는 공항역에서는 HK$170, 가게에서는 충전 없이 HK$42다', () => {
+  const text = (id: string) => hkg.facilities.find(f => f.id === `HKG.card.${id}`)!.description!
+  expect(text('ael')).toMatch(/HK\$170/); expect(text('ael')).toMatch(/HK\$260/)
+  for (const id of ['seven', 'hungfooktong']) { expect(text(id), id).toMatch(/HK\$42/); expect(text(id), id).not.toMatch(/HK\$170/); expect(text(id), id).toMatch(/충전된 돈이 없/) }
+})
+test('공항철도 고객센터는 A 도착홀과 그리로 나오는 길에 있다', () => {
+  for (const id of ['HKG.ticket.ael', 'HKG.card.ael']) { const f = hkg.facilities.find(x => x.id === id)!; expect([f.floor, f.nearExit, f.places], id).toEqual(['5층', 'T1A', 2]); expect(f.description, id).toMatch(/A 도착홀/) }
 })
 test('이름에 층과 호수를 적지 않는다', () => { for (const f of hkg.facilities) expect(f.name, f.id).not.toMatch(/\d층|\bL\d|\d[A-Z]\d{3}|게이트|탑승구 \d/) })
 test('탑승구 옆 시설은 출국 심사 후이거나 로비로 나오기 전이다', () => { for (const f of hkg.facilities) if (/\d번 탑승구/.test(f.description ?? '')) expect(['airside', 'arrival'], f.id).toContain(f.area) })
-test('음식점은 종류와 현지 이름이 있고 시간을 지어내지 않는다', () => {
-  const menus = hkg.facilities.filter(f => f.food)
-  expect(menus.length).toBeGreaterThanOrEqual(15)
-  for (const f of menus) { expect(f.food!.kinds.length, f.id).toBeGreaterThan(0); expect(f.food!.nameLocal, f.id).toBeTruthy() }
+const DINING = 'https://www.hongkongairport.com/en/shop-dine/dining/'
+const branches = hkg.facilities.filter(f => f.sourceUrl?.startsWith(DINING)), brand = (page: string) => branches.filter(f => f.sourceUrl === DINING + page)
+test('식당과 카페는 모두 공항 공식 안내에서 가져오고, 현지 이름과 층과 자리가 있다', () => {
+  const menus = hkg.facilities.filter(f => f.food || f.category === 'food' || f.category === 'cafe')
+  expect(menus.filter(f => !f.sourceUrl?.startsWith('https://www.hongkongairport.com/')).map(f => f.id)).toEqual([])
+  // 태국·베트남 음식처럼 맞는 종류가 없으면 종류를 비우고 음식 이름을 적는다
+  for (const f of menus) { expect(f.food?.nameLocal, f.id).toBeTruthy(); expect(f.food!.kinds.length + f.food!.dishes.length, f.id).toBeGreaterThan(0); expect(f.floor, f.id).toMatch(/^\d층$/); expect(f.description, f.id).toBeTruthy() }
 })
+test('공식 식당 안내의 가게 71개, 지점 83곳이 구역마다 모두 있다', () => {
+  const count = (t: string, area: string) => branches.filter(f => f.terminalId === t && f.area === area).length
+  expect([count('T1', 'public'), count('T1', 'arrival'), count('T1', 'airside'), count('T2', 'public'), branches.length]).toEqual([19, 1, 49, 14, 83])
+  expect(new Set(branches.map(f => f.sourceUrl)).size).toBe(71)
+})
+test('공식 안내에 없는 식당은 싣지 않는다', () => { for (const name of [/텐런/, /바리우마/, /플레인 푸드/, /리버티/]) expect(hkg.facilities.filter(f => name.test(f.name)).map(f => f.id), String(name)).toEqual([]) })
+test('지점이 여러 곳인 가게는 이름이 같고 자리는 저마다 다르다', () => {
+  expect(['starbucks', 'mcdonalds', 'pret-a-manger', 'one-minute-gourmet', 'a1-bakery-express', 'hana-musubi'].map(p => brand(p).length)).toEqual([6, 3, 3, 2, 2, 2])
+  for (const url of new Set(branches.map(f => f.sourceUrl))) {
+    const same = branches.filter(f => f.sourceUrl === url)
+    expect(new Set(same.map(f => f.name)).size, url).toBe(1); expect(new Set(same.map(f => `${f.terminalId} ${f.floor} ${f.description}`)).size, url).toBe(same.length)
+  }
+})
+test('24시간 여는 식당, 요일마다 다른 시간, 마지막 주문을 공식 안내대로 알린다', () => {
+  expect(branches.filter(f => f.hours.type === 'always')).toHaveLength(18); expect(branches.filter(f => f.hours.type === 'unknown')).toEqual([])
+  expect([brand('duddells')[0].hours, brand('ryu')[0].hours]).toEqual([{ type: 'text', text: '화–토 24시간, 월 06:00–24:00, 일 00:00–23:15' }, { type: 'text', text: '월–목 07:00–24:00, 금–일 07:00–다음 날 01:00' }])
+  expect([brand('emmer-pizza-bar-cafe')[0].hours, brand('yung-kee')[0].food!.lastOrder]).toEqual([{ type: 'daily', open: '07:00', close: '01:30' }, '21:15'])
+})
+test('할랄이라고 공식 안내에 적힌 식당은 4곳이다', () => expect(branches.filter(f => f.food!.diet?.includes('halal')).map(f => f.sourceUrl!.slice(DINING.length)).sort()).toEqual(['emmer-pizza-bar-cafe', 'gelato-combo', 'oldtown-white-coffee', 'saffron']))
+test('제2터미널 푸드코트에 가게 9곳이 있고, 그중 5곳은 24시간 연다', () => {
+  const stalls = hkg.facilities.filter(f => f.food?.foodCourtId === 'HKG.food.t2court')
+  expect(stalls).toHaveLength(9); expect(stalls.filter(f => f.hours.type === 'always')).toHaveLength(5)
+  for (const f of stalls) expect([f.terminalId, f.floor, f.area], f.id).toEqual(['T2', '7층', 'public'])
+})
+test('통키바오딤은 도착홀이 아니라 제2터미널 코치홀에 있다', () => expect(brand('tong-kee-bao-dim').map(f => [f.id, f.terminalId, f.floor, f.description])).toEqual([['HKG.food.tongkee', 'T2', '3층', '코치홀']]))
 
 test.each([['5', 1], ['15', 13], ['24', 22], ['60', 40], ['215', 201], ['520', 511]])('탑승구 %s을 찾는다', (q, from) => expect(findGates(hkg.gates, q).map(g => [g.terminalId, g.from])).toEqual([['T1', from]]))
 test.each(['38', '90', '300', '510', '530'])('공식 안내에 없는 탑승구 %s은 추측하지 않는다', q => expect(findGates(hkg.gates, q)).toEqual([]))
@@ -50,9 +142,9 @@ test('어느 터미널에서 수속했든 탑승구로 가는 길을 알린다',
 })
 
 test('공식 운항 자료대로 항공사가 두 터미널에 나뉜다', () => {
-  const at = (t: string) => hkg.airlines.filter(a => a.terminalIds.includes(t)).map(a => a.code).sort()
-  expect(at('T2')).toEqual('5J 6E 7C AK HB HU HX KR OD PG SL UO VJ'.split(' '))
-  expect(at('T1')).toEqual(expect.arrayContaining(['CX', 'KE', 'LJ', 'TW', 'ZE', 'BX', 'YP'])); expect(at('T1').length).toBe(61)
+  const codes = (t: string) => hkg.airlines.filter(a => a.terminalIds.includes(t)).map(a => a.code).sort()
+  expect(codes('T2')).toEqual('5J 6E 7C AK HB HU HX KR OD PG SL UO VJ'.split(' '))
+  expect(codes('T1')).toEqual(expect.arrayContaining(['CX', 'KE', 'LJ', 'TW', 'ZE', 'BX', 'YP'])); expect(codes('T1').length).toBe(61)
 })
 test('다른 공항에도 있는 항공사는 이름과 주소가 같다', () => {
   const pick = ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly }: (typeof hkg.airlines)[number]) => ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly })

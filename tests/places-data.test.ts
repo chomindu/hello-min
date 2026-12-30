@@ -5,7 +5,7 @@ import { buildData, readAll } from '../scripts/build-data.ts'
 const { details } = buildData(readAll(), 'public'), drafts = buildData(readAll(), 'preview').details
 
 /** 설명의 "N곳"이 그 시설의 곳 수가 아닌 항목: 안내 전화기, 승차장, 딸린 가게, 이용하는 항공사 */
-const OTHER_COUNT = ['HND.info.t3-2', 'HKG.bus.coachhall', 'HKG.food.t2court', 'HKG.shop.t2', 'HKG.airline.t2']
+const OTHER_COUNT = ['HND.info.t3-2', 'HKG.bus.coachhall', 'HKG.shop.t2', 'HKG.airline.t2']
 /** 나리타는 "북쪽윙 2곳, 중앙빌딩"처럼 건물마다 적고, 수가 없으면 한 곳이다. */
 const WING = /(?:제\d 새터라이트|새터라이트|북쪽윙|남쪽윙|중앙빌딩|본관)(?: (\d+)곳)?/g
 test.each(drafts.map(d => [d.airportId, d] as const))('%s: 설명에 적은 곳 수와 places가 같다', (id, d) => {
@@ -27,7 +27,15 @@ const OFFICIAL: [string, string, CategoryId, Area, string, number][] = [
   ['NRT', 'T1', 'info', 'public', '안내 카운터', 7], ['NRT', 'T1', 'info', 'airside', '안내 카운터', 4], ['NRT', 'T2', 'info', 'public', '안내 카운터', 5], ['NRT', 'T2', 'info', 'airside', '안내 카운터', 3],
   ['NRT', 'T1', 'exchange', 'public', 'GPA 환전소', 4], ['NRT', 'T1', 'storage', 'public', '코인 로커', 9], ['NRT', 'T2', 'storage', 'public', '코인 로커', 11],
   ['FUK', 'DOM', 'toilet', 'public', '배리어프리 화장실', 14], ['FUK', 'DOM', 'atm', 'public', '세븐은행 ATM', 4], ['FUK', 'INT', 'dutyfree', 'airside', '면세점', 4],
-  ['HKG', 'T1', 'nursing', 'airside', '수유실(탑승 구역)', 18], ['HKG', 'T1', 'smoking', 'airside', '흡연실', 6],
+  ['HKG', 'T1', 'nursing', 'airside', '수유실(탑승 구역)', 18], ['HKG', 'T1', 'nursing', 'arrival', '수유실(입국심사 전)', 9], ['HKG', 'T2', 'nursing', 'public', '수유실', 3], ['HKG', 'T2', 'nursing', 'airside', '수유실(출국장 안)', 2],
+  ['HKG', 'T1', 'smoking', 'airside', '흡연실', 5], ['HKG', 'T1', 'smoking', 'arrival', '흡연실(입국심사 전)', 2],
+  ['HKG', 'T1', 'water', 'arrival', '식수대(Water Zone)', 6], ['HKG', 'T1', 'water', 'airside', '식수대(Water Zone)', 22], ['HKG', 'T2', 'water', 'public', '식수대(Water Zone)', 3], ['HKG', 'T2', 'water', 'airside', '식수대(Water Zone)', 2],
+  ['HKG', 'T1', 'water', 'arrival', '음수대(Drinking Fountain)', 10], ['HKG', 'T1', 'water', 'airside', '음수대(Drinking Fountain)', 5],
+  ['HKG', 'T1', 'wifi', 'airside', '빠른 와이파이 구역(Hi-Speed WiFi)', 30], ['HKG', 'T1', 'lounge', 'airside', '무료 휴식 공간(Resting Lounge)', 19],
+  ['HKG', 'T1', 'lounge', 'airside', '젖혀지는 의자가 있는 휴식 구역(Recharge Zone)', 5], ['HKG', 'T1', 'kids', 'airside', '아이 놀이 구역(Buzz Zone)', 3], ['HKG', 'T1', 'kids', 'airside', '영화·가상현실·게임 구역(Wonder Zone)', 4],
+  ['HKG', 'T1', 'transfer', 'arrival', '환승 창구(E1, W1, M1)', 3], ['HKG', 'T1', 'info', 'public', '여행사 카운터', 6], ['HKG', 'T1', 'hotel', 'public', '호텔 카운터', 5],
+  ['HKG', 'T1', 'atm', 'public', 'HSBC 현금인출기', 3], ['HKG', 'T1', 'atm', 'airside', '중국은행(홍콩) 현금인출기', 2], ['HKG', 'T1', 'convenience', 'public', '세븐일레븐', 2], ['HKG', 'T2', 'convenience', 'public', '세븐일레븐', 2], ['HKG', 'T1', 'pharmacy', 'airside', '매닝스(Mannings) 드러그스토어', 4],
+  ['HKG', 'T1', 'cafe', 'airside', '스타벅스', 5], ['HKG', 'T1', 'cafe', 'airside', '프레타망제', 2], ['HKG', 'T1', 'food', 'airside', '원 미닛 고메', 2],
 ]
 test.each(OFFICIAL)('공개용 %s %s %s %s %s는 %i곳이다', (airport, terminalId, category, area, name, count) =>
   expect(countPlaces(details.find(d => d.airportId === airport)!.facilities.filter(f => f.terminalId === terminalId && f.category === category && f.area === area && f.name === name))).toBe(count))
