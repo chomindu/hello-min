@@ -20,12 +20,12 @@ test('저장이 끝나면 인터넷 없이 모든 메뉴가 열린다', async ({
   await expect(page.getByRole('heading', { name: '시험은행 환전소' })).toBeVisible()
 })
 
-test('저장 도중 끊기면 완료 표시가 없다', async ({ page, context }) => {
+test('저장 도중 끊기면 완료 대신 실패를 알린다', async ({ page, context }) => {
   let blocked = 0
   await context.route('**/data/airports/*.json*', r => { if (r.request().serviceWorker()) { blocked++; return r.abort() } return r.continue() })
   await page.goto('/')
   await expect(page.getByText('테스트공항, 제1터미널')).toBeVisible()
-  await page.waitForTimeout(5000)
+  await expect(page.getByText('오프라인 저장을 끝내지 못함')).toBeVisible({ timeout: 20_000 })
   expect(blocked).toBeGreaterThan(0)
   await expect(page.getByText('오프라인에서도 볼 수 있음')).toHaveCount(0)
 })
