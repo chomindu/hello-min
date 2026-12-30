@@ -82,8 +82,6 @@ function Dish({ item }: { item: Facility }) {
   </>
 }
 
-const lastOrder = (f: Facility) => f.food?.lastOrder ? `마지막 주문 ${f.food.lastOrder}` : undefined
-
 /** 확인 중인 곳은 이름밖에 없으므로 카드 하나에 이름을 모아 맨 뒤에 둔다. */
 function FoodCards({ items, stallsOf }: { items: Facility[]; stallsOf(court: Facility): Facility[] }) {
   const unknown = items.filter(x => x.status === 'unverified')
@@ -96,10 +94,10 @@ function FoodCards({ items, stallsOf }: { items: Facility[]; stallsOf(court: Fac
 
 function FoodCard({ item, stalls }: { item: Facility; stalls: Facility[] }) {
   return (
-    <PlaceCard item={item} name={item.name} maxDays={90} targetId={item.id} hoursExtra={lastOrder(item)}>
+    <PlaceCard item={item} name={item.name} maxDays={90} targetId={item.id}>
       <Dish item={item} />
       {stalls.length ? <Fold title={`매장 ${stalls.length}곳`}>{stalls.map(x => (
-        <View key={x.id} style={s.gapS}><Txt bold>{x.name}</Txt><Dish item={x} />{x.status === 'unverified' ? null : <HoursLine hours={x.hours} extra={lastOrder(x)} />}</View>
+        <View key={x.id} style={s.gapS}><Txt bold>{x.name}</Txt><Dish item={x} />{x.status === 'unverified' ? null : <HoursLine hours={x.hours} lastOrder={x.food?.lastOrder} />}</View>
       ))}</Fold> : null}
     </PlaceCard>
   )

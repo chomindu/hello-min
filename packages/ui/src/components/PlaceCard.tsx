@@ -15,23 +15,23 @@ export function hoursText(h: Hours): string {
   return h.type === 'text' ? h.text : '운영 시간 확인 중'
 }
 
-export function HoursLine({ hours, extra }: { hours: Hours; extra?: string }) {
+export function HoursLine({ hours, lastOrder }: { hours: Hours; lastOrder?: string }) {
   const { airport } = useSelection()
   const open = isOpen(hours, useNow(), airport.timeZone)
   return (
     <View style={[s.wrap, { alignItems: 'center' }]}>
       {open === null ? null : <Tag tone={open ? color.open : color.stop} bg={open ? '#E3F2E8' : color.stopBg}>{open ? '영업 중' : '영업 종료'}</Tag>}
-      <Txt>{[hoursText(hours), extra].filter(Boolean).join(', ')}</Txt>
+      <Txt>{[hoursText(hours), lastOrder ? `마지막 주문 ${lastOrder}` : null].filter(Boolean).join(', ')}</Txt>
     </View>
   )
 }
 
 export const AREA_NOTE = { airside: '출국 심사 후 이용', arrival: '로비로 나오기 전에만 이용', domestic: '국내선 보안검색 후 이용' } as const
 
-type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours; /** 이 카드가 나타내는 실제 곳 수. 한 곳이면 없다. */ places?: number }
-type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; hoursExtra?: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }
+type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours; food?: { lastOrder?: string }; /** 이 카드가 나타내는 실제 곳 수. 한 곳이면 없다. */ places?: number }
+type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }
 
-export function PlaceCard({ item, name, maxDays, targetId, hoursExtra, note, children, helpLink = true }: Props) {
+export function PlaceCard({ item, name, maxDays, targetId, note, children, helpLink = true }: Props) {
   const { detail, exit, terminal } = useSelection()
   const known = item.status !== 'unverified' && item.status !== 'absent'
   const here = item.terminalId === terminal.id
@@ -45,7 +45,7 @@ export function PlaceCard({ item, name, maxDays, targetId, hoursExtra, note, chi
       {known ? <>
         {here && item.area === 'public' ? <DirectionLine targetId={targetId} /> : null}
         {where ? <Txt>{where}</Txt> : null}
-        {item.hours ? <HoursLine hours={item.hours} extra={hoursExtra} /> : null}
+        {item.hours ? <HoursLine hours={item.hours} lastOrder={item.food?.lastOrder} /> : null}
         {children}
       </> : null}
       <StatusLine item={item} maxDays={maxDays} />

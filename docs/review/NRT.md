@@ -161,104 +161,104 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| BOTEJYU EXPRESS | 제3터미널, 2층 | 05:00부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: BOTEJYU EXPRESS; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| FRESHNESS BURGER | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: FRESHNESS BURGER; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Miyatake Sanuki Udon | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: Miyatake Sanuki Udon; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Nagasaki Champon Ringer Hut | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: Nagasaki Champon Ringer Hut; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE Narita Airport Station | 제1터미널, 지하 1층 | 07:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE Narita Airport Station; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| IPPUDO | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| KOMERAKU | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 (마지막 주문 16:30) | 방향 확인 중 | 음식: 현지 이름: KOMERAKU; 음식 종류: 일식; 마지막 주문: 16:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sushi Kyotatsu | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 09:00부터 (마지막 주문 17:00) | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu North Wing; 음식 종류: 일식; 마지막 주문: 17:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| MITSUMOTO TEI | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: MITSUMOTO TEI; 음식 종류: 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제1터미널, 3층, 제2 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| HANBIJAE | 제1터미널, 4층, 중앙빌딩 | 08:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: HANBIJAE; 음식 종류: 한식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| WithGreen | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: WithGreen; 음식 종류: 카페·디저트, 분식·간편식, 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| JAPANESE GRILL ＆ CRAFT BEER TATSU | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: JAPANESE GRILL ＆ CRAFT BEER TATSU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 맥도날드 | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| KEISEI YUZEN | 제1터미널, 4층, 중앙빌딩 | 07:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: KEISEI YUZEN; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Dashichazuke EN | 제1터미널, 4층, 중앙빌딩 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Dashichazuke EN; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 당조도삭면 | 제1터미널, 4층, 중앙빌딩 | 08:15부터 (마지막 주문 20:15) | 방향 확인 중 | 음식: 현지 이름: 당조도삭면; 음식 종류: 중식·홍콩식; 마지막 주문: 20:15; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제1터미널, 4층, 중앙빌딩 | 07:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 맥도날드 | 제1터미널, 4층, 중앙빌딩 | 06:30부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 나가사카사라시나 누노야타헤 | 제1터미널, 4층, 중앙빌딩 | 10:00부터 (마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: 나가사카사라시나 누노야타헤; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| YAKISUKI MEAT DISHES YANMA | 제1터미널, 4층, 중앙빌딩 | 10:00부터 (마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: YAKISUKI MEAT DISHES YANMA; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| BOTEJYU EXPRESS | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: BOTEJYU EXPRESS; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| FRESHNESS BURGER | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: FRESHNESS BURGER; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Miyatake Sanuki Udon | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: Miyatake Sanuki Udon; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Nagasaki Champon Ringer Hut | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: Nagasaki Champon Ringer Hut; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE Narita Airport Station | 제1터미널, 지하 1층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE Narita Airport Station; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| IPPUDO | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| KOMERAKU | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: KOMERAKU; 음식 종류: 일식; 마지막 주문: 16:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sushi Kyotatsu | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu North Wing; 음식 종류: 일식; 마지막 주문: 17:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| MITSUMOTO TEI | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: MITSUMOTO TEI; 음식 종류: 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제1터미널, 3층, 제2 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| HANBIJAE | 제1터미널, 4층, 중앙빌딩 | 08:30부터 | 방향 확인 중 | 음식: 현지 이름: HANBIJAE; 음식 종류: 한식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| WithGreen | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: WithGreen; 음식 종류: 카페·디저트, 분식·간편식, 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| JAPANESE GRILL ＆ CRAFT BEER TATSU | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: JAPANESE GRILL ＆ CRAFT BEER TATSU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 맥도날드 | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| KEISEI YUZEN | 제1터미널, 4층, 중앙빌딩 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: KEISEI YUZEN; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Dashichazuke EN | 제1터미널, 4층, 중앙빌딩 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Dashichazuke EN; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 당조도삭면 | 제1터미널, 4층, 중앙빌딩 | 08:15부터 | 방향 확인 중 | 음식: 현지 이름: 당조도삭면; 음식 종류: 중식·홍콩식; 마지막 주문: 20:15; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제1터미널, 4층, 중앙빌딩 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 맥도날드 | 제1터미널, 4층, 중앙빌딩 | 06:30부터 | 방향 확인 중 | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 나가사카사라시나 누노야타헤 | 제1터미널, 4층, 중앙빌딩 | 10:00부터 | 방향 확인 중 | 음식: 현지 이름: 나가사카사라시나 누노야타헤; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| YAKISUKI MEAT DISHES YANMA | 제1터미널, 4층, 중앙빌딩 | 10:00부터 | 방향 확인 중 | 음식: 현지 이름: YAKISUKI MEAT DISHES YANMA; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | 돈까스 신주쿠 사보텐 | 제1터미널, 4층, 중앙빌딩 | 시간 확인 중 | 방향 확인 중 | 음식: 현지 이름: 돈까스 신주쿠 사보텐; 음식 종류: 일식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 쓰키지 스시이와 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: 쓰키지 스시이와; 음식 종류: 일식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN | 제1터미널, 5층, 중앙빌딩 | 08:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Williams | 제1터미널, 5층, 중앙빌딩 | 09:00부터 (마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: Williams; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Homemade Udon Noodles KINEYAMUGIMARU | 제1터미널, 5층, 중앙빌딩 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Homemade Udon Noodles KINEYAMUGIMARU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| KAITENSUSHI MISAKI | 제1터미널, 5층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: KAITENSUSHI MISAKI; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| FUJIYA RESTAURANT | 제1터미널, 5층, 중앙빌딩 | 08:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: FUJIYA RESTAURANT; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Thai Restaurant Jai Thai | 제1터미널, 5층, 중앙빌딩 | 10:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Thai Restaurant Jai Thai; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Japanese Spaghetti YOMENYA GOEMON | 제1터미널, 5층, 중앙빌딩 | 09:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: Japanese Spaghetti YOMENYA GOEMON; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 세이요켄 SEIYOKEN | 제1터미널, 5층, 중앙빌딩 | 11:00부터 (마지막 주문 19:00) | 방향 확인 중 | 음식: 현지 이름: 세이요켄 SEIYOKEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 가와토요 나리타 공항 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: 가와토요 나리타 공항; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| SHAKE SHACK | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: SHAKE SHACK; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Matsudo Tomitamendan | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Matsudo Tomitamendan; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 긴샤리 홋카이도 | 제1터미널, 5층, 중앙빌딩 | 08:00부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: 긴샤리 홋카이도; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| DOUTOR COFFEE SHOP | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 (마지막 주문 18:00) | 방향 확인 중 | 음식: 현지 이름: DOUTOR COFFEE SHOP; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 18:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sushi Kyotatsu | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 09:00부터 (마지막 주문 19:30) | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| CAFE＆BAR AVION | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: CAFE＆BAR AVION; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| FaSoLa Cafe coffee ＆ beer | 제1터미널, 3층, 제4 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: FaSoLa Cafe coffee ＆ beer; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Tokyo Food Bar | 제1터미널, 3층, 남쪽윙, 출국 심사 후 | 07:45부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: Tokyo Food Bar; 음식 종류: 일식, 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| SUBWAY | 제1터미널, 4층, 남쪽윙 | 07:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: SUBWAY; 음식 종류: 분식·간편식; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| TULLY'S COFFEE | 제1터미널, 4층, 남쪽윙 | 07:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sushi Uogashi Nihon-ichi | 제2터미널, 4층 | 08:00부터 (마지막 주문 20:45) | 방향 확인 중 | 음식: 현지 이름: Sushi Uogashi Nihon-ichi; 음식 종류: 일식; 마지막 주문: 20:45; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Japanese cuisine restaurant KAMI-HIKOKI | 제2터미널, 4층 | 07:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Japanese cuisine restaurant KAMI-HIKOKI; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| T's TANTAN | 제2터미널, 4층 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: T's TANTAN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 츠키지 스시 호 | 제2터미널, 4층 | 09:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: 츠키지 스시 호; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 쓰키지 긴다코 하이볼 주점 | 제2터미널, 4층 | 07:30부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: 쓰키지 긴다코 하이볼 주점; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Ginza Kagari | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: Ginza Kagari; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 규카츠 교토가츠규 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: 규카츠 교토가츠규; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 미츠모토테이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: 미츠모토테이; 음식 종류: 양식; 마지막 주문: 22:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Soba OTAKI ／ Udon TAYUTO | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: Soba OTAKI ／ Udon TAYUTO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sushi Kyotatsu | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 쓰키지 스시이와 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 쓰키지 스시이와; 음식 종류: 일식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Williams | 제1터미널, 5층, 중앙빌딩 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Williams; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Homemade Udon Noodles KINEYAMUGIMARU | 제1터미널, 5층, 중앙빌딩 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Homemade Udon Noodles KINEYAMUGIMARU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| KAITENSUSHI MISAKI | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: KAITENSUSHI MISAKI; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| FUJIYA RESTAURANT | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: FUJIYA RESTAURANT; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Thai Restaurant Jai Thai | 제1터미널, 5층, 중앙빌딩 | 10:00부터 | 방향 확인 중 | 음식: 현지 이름: Thai Restaurant Jai Thai; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Japanese Spaghetti YOMENYA GOEMON | 제1터미널, 5층, 중앙빌딩 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Japanese Spaghetti YOMENYA GOEMON; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 세이요켄 SEIYOKEN | 제1터미널, 5층, 중앙빌딩 | 11:00부터 | 방향 확인 중 | 음식: 현지 이름: 세이요켄 SEIYOKEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 가와토요 나리타 공항 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 가와토요 나리타 공항; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| SHAKE SHACK | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: SHAKE SHACK; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Matsudo Tomitamendan | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Matsudo Tomitamendan; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 긴샤리 홋카이도 | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 긴샤리 홋카이도; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| DOUTOR COFFEE SHOP | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: DOUTOR COFFEE SHOP; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 18:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sushi Kyotatsu | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| CAFE＆BAR AVION | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: CAFE＆BAR AVION; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| FaSoLa Cafe coffee ＆ beer | 제1터미널, 3층, 제4 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: FaSoLa Cafe coffee ＆ beer; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Tokyo Food Bar | 제1터미널, 3층, 남쪽윙, 출국 심사 후 | 07:45부터 | 방향 확인 중 | 음식: 현지 이름: Tokyo Food Bar; 음식 종류: 일식, 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| SUBWAY | 제1터미널, 4층, 남쪽윙 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: SUBWAY; 음식 종류: 분식·간편식; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| TULLY'S COFFEE | 제1터미널, 4층, 남쪽윙 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sushi Uogashi Nihon-ichi | 제2터미널, 4층 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Uogashi Nihon-ichi; 음식 종류: 일식; 마지막 주문: 20:45; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Japanese cuisine restaurant KAMI-HIKOKI | 제2터미널, 4층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: Japanese cuisine restaurant KAMI-HIKOKI; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| T's TANTAN | 제2터미널, 4층 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: T's TANTAN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 츠키지 스시 호 | 제2터미널, 4층 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: 츠키지 스시 호; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 쓰키지 긴다코 하이볼 주점 | 제2터미널, 4층 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 쓰키지 긴다코 하이볼 주점; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Ginza Kagari | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Ginza Kagari; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 규카츠 교토가츠규 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 규카츠 교토가츠규; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 미츠모토테이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 미츠모토테이; 음식 종류: 양식; 마지막 주문: 22:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Soba OTAKI ／ Udon TAYUTO | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Soba OTAKI ／ Udon TAYUTO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sushi Kyotatsu | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | Yoshinoya | 제2터미널, 2층 | 24시간 | 방향 확인 중 | 음식: 현지 이름: Yoshinoya; 음식 종류: 일식, 분식·간편식; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 덴푸라 재팬 하시 타마이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: 덴푸라 재팬 하시 타마이; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 텟판야키 도톤보리 쿠리타 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: 텟판야키 도톤보리 쿠리타; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Unagi Yondaime Kikukawa | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: Unagi Yondaime Kikukawa; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 덴푸라 재팬 하시 타마이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 덴푸라 재팬 하시 타마이; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 텟판야키 도톤보리 쿠리타 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 텟판야키 도톤보리 쿠리타; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Unagi Yondaime Kikukawa | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Unagi Yondaime Kikukawa; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | JAL PLAZA 74GATESHOP | 제2터미널, 3층, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: JAL PLAZA 74GATESHOP; 음식 종류: 분식·간편식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| TULLY'S COFFEE | 제2터미널, 3층, 출국 심사 후 | 07:30부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| KUA`AINA’s Smashed Burger | 제2터미널, 4층 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: KUA`AINA’s Smashed Burger; 음식 종류: 양식, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sushi-go-round GANSOZUSHI | 제2터미널, 4층 | 09:00부터 (마지막 주문 20:45) | 방향 확인 중 | 음식: 현지 이름: Sushi-go-round GANSOZUSHI; 음식 종류: 일식; 마지막 주문: 20:45 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| LA TOQUE | 제2터미널, 4층 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: LA TOQUE; 음식 종류: 양식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 할랄, 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| SHAHODEN | 제2터미널, 4층 | 08:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: SHAHODEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| McDonald's | 제2터미널, 4층 | 06:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: McDonald's; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| TONKATSU INABA WAKO | 제2터미널, 4층 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: TONKATSU INABA WAKO; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| SOJIBOU | 제2터미널, 4층 | 07:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: SOJIBOU; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| TSURUHAN | 제2터미널, 4층 | 07:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: TSURUHAN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| TULLY'S COFFEE | 제2터미널, 3층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| KUA`AINA’s Smashed Burger | 제2터미널, 4층 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: KUA`AINA’s Smashed Burger; 음식 종류: 양식, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sushi-go-round GANSOZUSHI | 제2터미널, 4층 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi-go-round GANSOZUSHI; 음식 종류: 일식; 마지막 주문: 20:45 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| LA TOQUE | 제2터미널, 4층 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: LA TOQUE; 음식 종류: 양식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 할랄, 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| SHAHODEN | 제2터미널, 4층 | 08:30부터 | 방향 확인 중 | 음식: 현지 이름: SHAHODEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| McDonald's | 제2터미널, 4층 | 06:00부터 | 방향 확인 중 | 음식: 현지 이름: McDonald's; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| TONKATSU INABA WAKO | 제2터미널, 4층 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: TONKATSU INABA WAKO; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| SOJIBOU | 제2터미널, 4층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: SOJIBOU; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| TSURUHAN | 제2터미널, 4층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: TSURUHAN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | ROYAL AIRPORT STAND | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: ROYAL AIRPORT STAND; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| MISO KITCHEN | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: MISO KITCHEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Yoshinoya | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Yoshinoya; 음식 종류: 일식, 분식·간편식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| MISO KITCHEN | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: MISO KITCHEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Yoshinoya | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Yoshinoya; 음식 종류: 일식, 분식·간편식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | BENITORA Xiao Chi | 제3터미널, 2층 | 시간 확인 중 | 방향 확인 중 | 음식: 현지 이름: BENITORA Xiao Chi; 음식 종류: 중식·홍콩식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| HAKATA ITTENMON | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: HAKATA ITTENMON; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| HAKATA ITTENMON | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: HAKATA ITTENMON; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | MATSUYA | 제3터미널, 2층 | 24시간 | 방향 확인 중 | 음식: 현지 이름: MATSUYA; 음식 종류: 일식, 분식·간편식; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Sendai Tanya Rikyu | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: Sendai Tanya Rikyu; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| TATSU SUSHI | 제3터미널, 2층 | 07:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: TATSU SUSHI; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 도쿄돼지 뼈 MADE by IPPUDO | 제2터미널, 4층 | 07:30부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: 도쿄돼지 뼈 MADE by IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Sendai Tanya Rikyu | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: Sendai Tanya Rikyu; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| TATSU SUSHI | 제3터미널, 2층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: TATSU SUSHI; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 도쿄돼지 뼈 MADE by IPPUDO | 제2터미널, 4층 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 도쿄돼지 뼈 MADE by IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 
 ## 카페
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| caffe LAT.25° | 제3터미널, 2층 | 05:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| caffe LAT.25° | 제3터미널, 3층, 출국 심사 후 | 09:00부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 넨린야 CAFÉ＆DINER | 제1터미널, 3층, 제5 새터라이트, 출국 심사 후 | 08:00부터 (마지막 주문 19:45) | 방향 확인 중 | 음식: 현지 이름: 넨린야 CAFÉ＆DINER; 음식 종류: 카페·디저트; 마지막 주문: 19:45 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| DEAN ＆ DELUCA CAFÉ | 제1터미널, 4층, 중앙빌딩 | 07:30부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| GODIVA café | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: GODIVA café; 음식 종류: 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| 공차 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: 공차; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| caffe LAT.25° | 제1터미널, 1층, 북쪽윙 | 07:00부터 (마지막 주문 19:00) | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Snack & Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:30부터 (마지막 주문 16:30) | 방향 확인 중 | 음식: 현지 이름: Snack & Cafe AVION; 음식 종류: 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 16:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| Snack ＆ Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 (마지막 주문 20:30) | 방향 확인 중 | 음식: 현지 이름: Snack ＆ Cafe AVION; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| DEAN ＆ DELUCA CAFÉ | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 (마지막 주문 20:00) | 방향 확인 중 | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 4층 | 07:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE South; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE North; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 (마지막 주문 21:00) | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| FRUITPARLOR Mi’ｚ | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: FRUITPARLOR Mi’ｚ; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| KANNO COFFEE | 제2터미널, 2층, 출국 심사 후 | 07:30부터 (마지막 주문 22:00) | 방향 확인 중 | 음식: 현지 이름: KANNO COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| NRT BEER FLIGHT CAFE | 제2터미널, 2층, 출국 심사 후 | 07:00부터 (마지막 주문 21:30) | 방향 확인 중 | 음식: 현지 이름: NRT BEER FLIGHT CAFE; 음식 종류: 카페·디저트; 마지막 주문: 21:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
-| PRONTO | 제2터미널, 지하 1층 | 06:45부터 (마지막 주문 22:30) | 방향 확인 중 | 음식: 현지 이름: PRONTO; 음식 종류: 카페·디저트; 마지막 주문: 22:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| caffe LAT.25° | 제3터미널, 2층 | 05:00부터 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| caffe LAT.25° | 제3터미널, 3층, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 넨린야 CAFÉ＆DINER | 제1터미널, 3층, 제5 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 넨린야 CAFÉ＆DINER; 음식 종류: 카페·디저트; 마지막 주문: 19:45 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| DEAN ＆ DELUCA CAFÉ | 제1터미널, 4층, 중앙빌딩 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| GODIVA café | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: GODIVA café; 음식 종류: 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| 공차 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 공차; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| caffe LAT.25° | 제1터미널, 1층, 북쪽윙 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Snack & Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:30부터 | 방향 확인 중 | 음식: 현지 이름: Snack & Cafe AVION; 음식 종류: 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 16:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| Snack ＆ Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Snack ＆ Cafe AVION; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| DEAN ＆ DELUCA CAFÉ | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 4층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE South; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE North; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| FRUITPARLOR Mi’ｚ | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: FRUITPARLOR Mi’ｚ; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| KANNO COFFEE | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: KANNO COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| NRT BEER FLIGHT CAFE | 제2터미널, 2층, 출국 심사 후 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: NRT BEER FLIGHT CAFE; 음식 종류: 카페·디저트; 마지막 주문: 21:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
+| PRONTO | 제2터미널, 지하 1층 | 06:45부터 | 방향 확인 중 | 음식: 현지 이름: PRONTO; 음식 종류: 카페·디저트; 마지막 주문: 22:30 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 | 철판구이 미츠모토테이 / 미츠모토 커피점 | 제3터미널, 3층, 출국 심사 후 | 철판구이 미츠모토테이：09:00-22:00 미츠모토 커피점：08:00-22:00 | 방향 확인 중 | 음식: 현지 이름: 철판구이 미츠모토테이 / 미츠모토 커피점; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shops/) | ☐ |
 
 ## 편의점

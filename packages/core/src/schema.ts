@@ -109,6 +109,7 @@ export const FacilitySchema = checked({
   places: z.number().int().min(2).optional(),
   food: z.strictObject({
     nameLocal: z.string(), kinds: z.array(z.enum(Object.keys(FOOD_KINDS) as [FoodKind, ...FoodKind[]])), dishes: strings.max(3), foodCourtId: id.optional(),
+    /** 하루에 하나일 때만 적는다. 화면이 영업 시간 뒤에 붙인다. 시간대나 요일마다 다르면 hours의 글에 적는다. */
     lastOrder: time.optional(), takeout: z.boolean().optional(), diet: z.array(z.enum(['vegetarian', 'halal'])).optional(), officialUrl: https.optional(),
   }).optional(),
   desk: z.strictObject({

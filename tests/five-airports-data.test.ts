@@ -98,10 +98,17 @@ test.each([['food.00049', '02:29', '02:30'], ['food.85218', '00:59', '01:00'], [
   const at = (time: string) => isOpen(shop(id).hours, new Date(`2026-12-31T${time}:00+09:00`), 'Asia/Tokyo')
   expect([at(open), at(closed), at('05:00')]).toEqual([true, false, true])
 })
-test('하네다 음식점의 마지막 주문은 한 번만 적는다', () => {
-  const foods = get('HND').facilities.filter(f => f.food)
-  expect(foods.filter(f => f.food!.lastOrder && f.hours.type === 'text' && f.hours.text.includes('마지막 주문')).map(f => f.id)).toEqual([])
-  expect(['food.00067', 'cafe.100084', 'food.00174'].map(id => shop(id).food!.lastOrder)).toEqual(['01:50', '20:00', '21:00'])
+// 마지막 주문 칸은 화면이 영업 시간 뒤에 붙인다. 글에도 적으면 두 번 나온다.
+test('마지막 주문은 칸과 글 가운데 한 곳에만 적는다', () => {
+  const twice = details.flatMap(d => d.facilities).filter(f => f.food?.lastOrder && f.hours.type === 'text' && f.hours.text.includes('마지막 주문'))
+  expect(twice.map(f => f.id)).toEqual([])
+})
+test.each([
+  ['HND.food.00067', { type: 'daily', open: '04:00', close: '02:00' }, '01:50'], ['HND.food.00174', { type: 'daily', open: '11:00', close: '21:30' }, '21:00'],
+  ['FUK.food.int', { type: 'text', text: '07:00부터' }, '20:45'], ['FUK.cafe.int', { type: 'text', text: '07:00부터' }, '21:00'], ['NRT.food.botejyuexpress', { type: 'text', text: '05:00부터' }, '22:00'],
+])('%s 음식점은 영업 시간과 마지막 주문을 따로 알린다', (id, hours, lastOrder) => {
+  const f = get(id.slice(0, 3)).facilities.find(x => x.id === id)!
+  expect([f.hours, f.food!.lastOrder]).toEqual([hours, lastOrder])
 })
 test('하네다의 음식점은 모두 영업 시간을 알린다', () => {
   const unknown = get('HND').facilities.filter(f => ['food', 'cafe'].includes(f.category) && f.hours.type === 'unknown')

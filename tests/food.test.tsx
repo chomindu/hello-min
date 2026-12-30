@@ -61,9 +61,14 @@ test('현지 이름, 대표 음식, 마지막 주문, 알레르기 문구, 식�
   renderApp('/food')
   expect(await screen.findByText('昼うどん')).toBeTruthy()
   expect(screen.getAllByText(/메뉴 예: .*시험 요리/).length).toBeGreaterThan(0)
-  expect(screen.getByText(/마지막 주문 20:30/)).toBeTruthy()
+  expect(screen.getByText('10:00–21:00, 마지막 주문 20:30')).toBeTruthy()
   expect(screen.getByText(/알레르기는 매장에 직접 확인하세요/)).toBeTruthy()
   expect(screen.getByRole('link', { name: /주문할 때 쓰는 문장/ }).getAttribute('href')).toBe('/dialogue?id=meal')
+})
+test('카페 화면에서도 마지막 주문을 영업 시간 뒤에 알린다', async () => {
+  const cafe = { ...detail.facilities.find(f => f.id === 'food1')!, id: 'cafe1', category: 'cafe' as const, name: '시험 카페', hours: { type: 'text' as const, text: '07:00부터' } }
+  renderApp('/facility?category=cafe', { detail: { ...detail, facilities: [...detail.facilities, cafe] } })
+  expect(await screen.findByText('07:00부터, 마지막 주문 20:30')).toBeTruthy()
 })
 test('현지 이름이 한글 이름과 같으면 두 번 쓰지 않는다', async () => {
   const facilities = detail.facilities.map(f => f.food ? { ...f, food: { ...f.food, nameLocal: f.name } } : f)
