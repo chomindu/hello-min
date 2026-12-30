@@ -15,20 +15,20 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| GPA 환전소 | 제1터미널, 1층, 북쪽윙 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 게이요은행 환전소 | 제1터미널, 1층, 남쪽윙 | 요일에 따라 다름 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제1터미널, 4층, 남쪽윙 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 자동 외화 환전기 | 제1터미널, 1층, 중앙빌딩 | 17:00–06:50 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 트래블렉스 환전소 | 제1터미널, 3층, 제2 새터라이트, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 자동 외화 환전기 | 제2터미널, 1층 | 24시간 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제2터미널, 1층 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제2터미널, 1층 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 지점 | 제2터미널, 2층 | 09:00-15:00 (토,일,공휴일: 휴일) | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제2터미널, 3층, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제2터미널, 3층 | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 게이요은행 환전소 | 제2터미널, 3층 | 요일에 따라 다름 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| GPA 환전소 | 제1터미널, 1층, 북쪽윙(전화 0476-33-2263), 남쪽윙(전화 0476-33-2262) | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ja/service/exchange/currency/) | ☐ |
+| GPA 환전소 | 제1터미널, 4층, 북쪽윙(전화 0476-32-0361), 남쪽윙(전화 0476-33-2260) | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 게이요은행 환전소 | 제1터미널, 1층, 남쪽윙. 날마다 둘 중 한 시간으로 엽니다. 전화 0476-34-6368 | 06:30–19:00 또는 12:00–23:00 (날마다 다름) | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 지바은행 환전소 | 제1터미널, 4층, 남쪽윙. 전화 0476-33-2930 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 자동 외화 매입기 | 제1터미널, 1층, 중앙빌딩. 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 17:00–06:50 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 트래블렉스 환전소 | 제1터미널, 3층, 제2 새터라이트. 전화 0476-85-8384, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| GPA 환전소 | 제1터미널, 3층, 제3 새터라이트. 전화 0476-33-2261, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 자동 외화 매입기 | 제2터미널, 1층, 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 24시간 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 지바은행 환전소 | 제2터미널, 1층, 전화 0476-34-6065 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| GPA 환전소 | 제2터미널, 1층, 전화 0476-34-8151 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 지바은행 지점 | 제2터미널, 2층, 일반 은행 업무. 전화 0476-33-1421 | 09:00-15:00 (토,일,공휴일: 휴일) | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 지바은행 환전소 | 제2터미널, 3층, 전화 0476-34-6060, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| GPA 환전소 | 제2터미널, 3층, 전화 0476-34-8901 | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
+| 게이요은행 환전소 | 제2터미널, 3층, 날마다 둘 중 한 시간으로 엽니다. 전화 0476-33-2910 | 07:00–18:00 또는 08:00–22:00 (날마다 다름) | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
 | GPA 환전소 | 제3터미널, 2층 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
 | 자동 외화 환전기 | 제3터미널, 3층, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
 
@@ -69,47 +69,47 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 4층, 북쪽윙 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| GPA 유심 자동판매기 | 제1터미널, 1층, 남쪽윙, 중앙빌딩. 유심을 파는 자동판매기 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제1터미널, 4층, 남쪽윙 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 애니폰 재팬 | 제1터미널, 1층, 중앙빌딩 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 1층, 중앙빌딩 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 1층, 중앙빌딩 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 소프트뱅크 글로벌 렌털 | 제1터미널, 1층, 중앙빌딩 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제1터미널, 1층, 중앙빌딩 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 라쿠텐 모바일 | 제1터미널, 4층, 중앙빌딩 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제2터미널, 지하 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제2터미널, 지하 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 애니폰 재팬 | 제2터미널, 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 4층, 북쪽윙. 전화 0120-800-540 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-5396-3174 (24시간) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| GPA 유심 자동판매기 | 제1터미널, 1층, 북쪽윙, 남쪽윙, 중앙빌딩. 유심을 파는 자동판매기 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ja/service/internet/rental/) | ☐ |
+| 텔레콤스퀘어 | 제1터미널, 4층, 남쪽윙. 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 애니폰 재팬 | 제1터미널, 1층, 중앙빌딩. 전화 070-1536-8201 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 0120-800-540 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 03-5396-3174 (24시간) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 소프트뱅크 글로벌 렌털 | 제1터미널, 1층, 중앙빌딩. 전화 0476-33-8531 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 텔레콤스퀘어 | 제1터미널, 1층, 중앙빌딩. 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 라쿠텐 모바일 | 제1터미널, 4층, 중앙빌딩. 전화 0476-85-6781 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제2터미널, 지하 1층, 전화 0120-800-540 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 텔레콤스퀘어 | 제2터미널, 지하 1층, 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 애니폰 재팬 | 제2터미널, 1층, 전화 080-4586-4680 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
 | GPA 유심 자동판매기 | 제2터미널, 1층, 본관 2곳. 유심을 파는 자동판매기 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 소프트뱅크 글로벌 렌털 | 제2터미널, 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제2터미널, 1층 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 1층, 전화 03-5396-3174 (24시간) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 소프트뱅크 글로벌 렌털 | 제2터미널, 1층, 전화 080-4586-4680 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| JAL ABC | 제2터미널, 1층, 전화 03-3545-1143 (09:00–17:00) | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
 | GPA 유심 자동판매기 | 제2터미널, 2층, 본관 4곳. 유심을 파는 자동판매기, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 3층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제2터미널, 3층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제2터미널, 3층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 3층, 전화 03-5396-3174 (24시간) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| 텔레콤스퀘어 | 제2터미널, 3층, 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| JAL ABC | 제2터미널, 3층, 전화 03-3545-1143 (09:00–17:00) | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
 | GPA 유심 자동판매기 | 제3터미널, 1층, 유심을 파는 자동판매기 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제3터미널, 1층 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제3터미널, 1층, 전화 03-5396-3174 (24시간). "스마트 픽업"은 06:00–20:30 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
 
 
 ## 안내소
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 안내 카운터 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 3층, 북쪽윙, 남쪽윙, 중앙빌딩, 제4 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 지하 1층 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 1층, 본관 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 3층, 본관 2곳, 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 3층, 본관 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제3터미널, 1층 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제3터미널, 2층 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제1터미널, 3층, 북쪽윙, 남쪽윙, 중앙빌딩, 제4 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제2터미널, 지하 1층 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제2터미널, 1층, 본관 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제2터미널, 3층, 본관 2곳, 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제2터미널, 3층, 본관 2곳 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제3터미널, 1층, 제3터미널에는 관광안내소가 없어 제2터미널로 가야 합니다 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
+| 안내 카운터 | 제3터미널, 2층, 무료 인터넷 단말기가 있습니다 | 시간 확인 중 | 방향 확인 중 | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
 | 관광안내소 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 방향 확인 중 | 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/tourist/) | ☐ |
 | 관광안내소 | 제2터미널, 1층 | 08:00–20:00 | 방향 확인 중 | 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/tourist/) | ☐ |
 
