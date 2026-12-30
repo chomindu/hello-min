@@ -177,7 +177,7 @@
 | HOKKAIDO KITCHEN | 제3터미널(국제선), 3층, 출국 심사 후, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: HOKKAIDO KITCHEN; 음식 종류: 일식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | TULLY'S COFFEE | 제3터미널(국제선), 2층, 도착 로비 | 24시간 | 방향 확인 중 | 음식: 현지 이름: タリーズコーヒー; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Tempura Soba Monzaemon | 제2터미널(국제선 일부·국내선), 3층, 테라스 레스토랑 | 06:00–21:00 | 방향 확인 중 | 음식: 현지 이름: てんぷら・そば 門左衛門; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| (temporarily closed) GINZA LION  HANEDA MARKET PLACE | 제1터미널(국내선), 5층, 마켓플레이스 | 11:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 銀座ライオン　羽田マーケットプレイス店; 음식 종류: 양식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| GINZA LION HANEDA MARKET PLACE | 제1터미널(국내선), 5층, 마켓플레이스 | 11:00–21:00 | 방향 확인 중 | 음식: 현지 이름: 銀座ライオン　羽田マーケットプレイス店; 음식 종류: 양식; 마지막 주문: 20:30; 공식 안내: https://www.ginzalion.jp/shop/brand/lion/shop20.html | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00363.html) 쇼핑·식사 | ☐ |
 | Hyakuzen | 제3터미널(국제선), 4층, 에도코지(식당가) | 08:00–23:00 | 방향 확인 중 | 음식: 현지 이름: 日本の旬の味　百膳; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Seaside Cafe #1 | 제2터미널(국제선 일부·국내선), 2층, 국내선 북쪽 탑승구 구역, 국내선 보안검색 후 | 05:30–21:00 | 방향 확인 중 | 음식: 현지 이름: 第1シーサイドカフェ; 음식 종류: 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Matakoiya | 제1터미널(국내선), 2층, 테라스 레스토랑 북쪽, 국내선 보안검색 후 | 06:30–20:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
@@ -293,7 +293,7 @@
 | MATAKOIYA_Terminal 2 International Wing | 제2터미널(국제선 일부·국내선), 2층, 국제선 출국 심사 후, 출국 심사 후 | 07:00–14:00 | 방향 확인 중 | 음식: 현지 이름: 又こい家 羽田空港 国際出国エリア店; 음식 종류: 일식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Ningyochoimahan HANEDA Shop | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: 人形町今半　羽田空港 店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Yuupaimu | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 10:00–20:00 | 방향 확인 중 | 음식: 현지 이름: ゆーパイむ 羽田空港 ビル店; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
-| 【Temporarily Closed】Yoshinoya | 제3터미널(국제선), 4층, 에도코지(식당가) | 00:00–00:00 | 방향 확인 중 | 음식: 현지 이름: 【休業中】吉野家; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
+| Yoshinoya(공사로 휴업 중) | 제3터미널(국제선), 4층, 에도코지(식당가). 2026년 11월 5일부터 공사로 쉽니다 | 휴업 중. 2027년 4월 하순에 다시 열 예정 | 방향 확인 중 | 음식: 현지 이름: 吉野家; 음식 종류: 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/ko/shop_and_dine/detail/tenant_00065.html) 쇼핑·식사 | ☐ |
 | Sora chika (food court / Restaurants) | 제1터미널(국내선), 지하 1층, 소라치카 푸드코트 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: Sora chika (フードコート/レストラン); 음식 종류: 일식, 양식, 중식·홍콩식, 카페·디저트, 분식·간편식; 포장: 가능 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | RonHerman ISETAN HANEDA STORE | 제1터미널(국내선), 2층, 남쪽 탑승구 구역, 국내선 보안검색 후 | 08:00–19:00 | 방향 확인 중 | 음식: 현지 이름: ロンハーマン イセタン羽田ストア; 음식 종류: 분식·간편식 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |
 | Tailwind | 제3터미널(국제선), 3층, 출발 로비 | 06:00–23:00 | 방향 확인 중 | 음식: 현지 이름: テイルウィンド; 음식 종류: 일식, 양식, 주점 | [출처](https://tokyo-haneda.com/index.html) 쇼핑·식사 | ☐ |

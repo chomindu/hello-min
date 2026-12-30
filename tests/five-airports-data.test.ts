@@ -16,7 +16,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
   const d = get(code)
   test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 없다', () => {
     for (const t of d.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
-    for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(x.checkedAt).toBe('2026-12-30') } }
+    for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31']).toContain(x.checkedAt) } }
   })
   test('왼쪽·오른쪽, 이름 속 층, 번역하지 않은 글을 싣지 않는다', () => {
     expect(d.directions).toEqual([])
@@ -66,6 +66,18 @@ test('후쿠오카 지하철은 국내선에서만 탄다고 알린다', () => {
 test.each([['51', 50], ['52B', 50], ['55', 53], ['503', 501], ['8', 1], ['82', 81]])('후쿠오카 탑승구 %s을 찾는다', (q, from) => expect(findGates(get('FUK').gates, q).map(g => g.from)).toEqual([from]))
 test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['HND', 'NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
 test('하네다와 나리타에는 밤새 여는 곳이 로비에 있다', () => { for (const [c, t] of [['HND', 'T3'], ['NRT', 'T2'], ['NRT', 'T3']]) expect(nightPlaces(get(c).facilities, t).length, `${c} ${t}`).toBeGreaterThan(0) })
+test('이름에 외국어로 된 휴업 표시를 남기지 않는다', () => {
+  const marked = details.flatMap(d => d.facilities).filter(f => /closed|休業|閉店/i.test(`${f.name} ${f.food?.nameLocal ?? ''}`))
+  expect(marked.map(f => f.id)).toEqual([])
+})
+test('공사로 쉬는 하네다 요시노야는 이름만 보아도 휴업 중인 것을 안다', () => {
+  const f = get('HND').facilities.find(x => x.id === 'HND.food.00065')!
+  expect([f.name, f.food!.nameLocal, f.hours]).toEqual(['Yoshinoya(공사로 휴업 중)', '吉野家', { type: 'text', text: '휴업 중. 2027년 4월 하순에 다시 열 예정' }])
+})
+test('다시 문을 연 하네다 긴자 라이온은 휴업 표시 없이 평소 시간과 마지막 주문을 알린다', () => {
+  const f = get('HND').facilities.find(x => x.id === 'HND.food.00363')!
+  expect([f.name, f.hours, f.food!.lastOrder]).toEqual(['GINZA LION HANEDA MARKET PLACE', { type: 'daily', open: '11:00', close: '21:00' }, '20:30'])
+})
 test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
   for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)
 })
