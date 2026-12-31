@@ -56,6 +56,9 @@ test('도착 터미널과 층', () => {
   expect(Object.fromEntries(['HND', 'NRT', 'FUK', 'PUS', 'GMP'].map(c => [c, get(c).terminals.flatMap(t => t.exits.map(e => `${t.id} ${e.floor}`))]))).toEqual({
     HND: ['T3 2층', 'T2 2층'], NRT: ['T1 1층', 'T1 1층', 'T2 1층', 'T2 1층', 'T3 1층'], FUK: ['INT 1층'], PUS: ['INT 1층', 'INT 1층'], GMP: ['INT 1층'] })
 })
+// 공항 버스 표에 "운휴 중"이라고 적힌 노선은 탈 수 없으므로 싣지 않는다. (2027-01-01)
+test.each(['후지사와', '도라노몬', '시오도메'])('하네다에서 쉬고 있는 %s행 버스는 싣지 않는다', to =>
+  expect(get('HND').routes.filter(r => r.kind === 'bus' && r.toward.includes(to)).map(r => r.id)).toEqual([]))
 // 공항 버스 페이지에서 터미널 단추를 누르면 나오는 정류장 번호. [노선, 제1, 제2, 제3터미널] (2027-01-01)
 test.each([['lcb-tokyo', '7번', '6번', '4번, 5번'], ['lcb-ikebukuro', '3번', '7번', '6번'], ['lcb-shibuya', '3번', '7번', '6번'], ['lcb-toyosu', '3번', '7번', '6번'], ['lcb-shinkiba', '3번', '7번', '6번'],
   ...['01', '02', '03', '04', '05', '11', '18', '19', '20'].map(n => [`bus-${n}`, '10번', '17번', '9번']), ['bus-06', '11번', '16번', '8번'], ['bus-07', '12번', '15번', '7번'], ['bus-08', '4번', '12번', '10번'], ['bus-09', '8번', '10번', '11번'],
