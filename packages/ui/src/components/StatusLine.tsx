@@ -23,7 +23,7 @@ export function StatusLine({ item, maxDays, absent = '이 터미널에는 없음
   return (
     <View style={s.gapS}>
       {shown === 'absent' ? <Txt bold>{absent}</Txt> : null}
-      {shown === 'draft' ? <Tag tone={color.warn} bg={color.warnBg}>사람 확인 전 자료</Tag> : null}
+      {shown === 'draft' ? <Tag tone={color.warn} bg={color.warnBg}>확인 전 자료</Tag> : null}
       {shown === 'stale' ? <Tag tone={color.warn} bg={color.warnBg}>오래된 정보일 수 있음</Tag> : null}
       <View style={[s.wrap, { alignItems: 'center' }]}>
         {item.checkedAt ? <Txt size={14} tone={color.muted}>{`${shown === 'draft' ? '조사' : '확인'} ${item.checkedAt}`}</Txt> : null}

@@ -44,7 +44,7 @@ export function mergeAirlines(old: { airlines: Airline[]; counters: Counter[] },
     const terminalIds = seen.get(a.code)?.terminalIds
     if (!terminalIds || terminalIds.join() === a.terminalIds.toSorted().join()) return a
     moved.push(`${a.nameKo}: ${a.terminalIds.join('·') || '모름'} → ${terminalIds.join('·')}`)
-    // 사람이 확인한 것은 전의 터미널이다
+    // 확인한 것은 전의 터미널이다
     return { ...a, terminalIds, purchase: a.purchase.status === 'verified' ? { ...a.purchase, status: 'draft' } : a.purchase }
   })
   // 두 터미널을 쓰는 항공사는 터미널마다 구역이 다르다

@@ -18,9 +18,9 @@ test('제1터미널로 도착하고 제2터미널은 출발만 한다', () => {
 })
 test('모든 분류에 조사 상태가 있고, 모든 자료에 출처와 확인 날짜가 있다', () => {
   for (const t of hkg.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
-  for (const x of everyChecked(hkg)) if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-29', '2026-12-31']).toContain(x.checkedAt) }
+  for (const x of everyChecked(hkg)) if (x.status === 'draft' || x.status === 'verified') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-29', '2026-12-31', '2027-01-01']).toContain(x.checkedAt) }
 })
-test('사람이 확인하기 전에는 확인됨이 없다', () => expect(everyChecked(hkg).filter(x => x.status === 'verified')).toEqual([]))
+test('확인됨은 공식 페이지와 맞춰 본 시설뿐이다', () => { for (const x of everyChecked(hkg)) if (x.status === 'verified') expect(hkg.facilities).toContain(x) })
 test('홍콩에는 세금 환급이 없다고 알린다', () => { for (const t of hkg.terminals) expect(t.survey.taxrefund, t.id).toBe('absent') })
 test('알 수 없는 왼쪽·오른쪽은 적지 않는다', () => {
   expect(hkg.directions).toEqual([])

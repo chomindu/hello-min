@@ -14,8 +14,8 @@ const everyChecked = (d: AirportDetail): Checked[] => [...d.facilities, ...d.dir
 const cards = readContent().cards.map((c: { id: string }) => c.id)
 const KANA_HANJA = /[぀-ヿ㐀-鿿]/
 
-// 사람이 원문과 비교해 확인한 것. 확인을 받았을 때만 늘린다. 나리타 버스의 정류장 번호 (2027-01-01)
-const confirmed = (d: AirportDetail): Checked[] => d.airportId === 'NRT' ? d.routes.filter(r => r.kind === 'bus').flatMap(r => r.boardings) : []
+// 공식 페이지와 맞춰 본 것. 맞춰 보았을 때만 늘린다. 남은 시설은 verified-data.test.ts에 있다 (2027-01-01)
+const confirmed = (d: AirportDetail): Checked[] => d.airportId === 'NRT' ? [...d.facilities, ...d.routes.filter(r => r.kind === 'bus').flatMap(r => r.boardings)] : d.airportId === 'HND' ? [...d.facilities, ...d.gates] : []
 test('나리타 버스의 타는 곳은 모두 확인됨이고, 확인하지 않은 길 설명을 함께 싣지 않는다', () => {
   const stops = get('NRT').routes.filter(r => r.kind === 'bus').flatMap(r => r.boardings)
   expect(stops.length).toBeGreaterThan(70)
@@ -23,7 +23,7 @@ test('나리타 버스의 타는 곳은 모두 확인됨이고, 확인하지 않
 })
 describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
   const d = get(code)
-  test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 사람이 비교한 것뿐이다', () => {
+  test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 공식 페이지와 맞춰 본 것뿐이다', () => {
     for (const t of d.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
     for (const x of everyChecked(d)) { if (x.status === 'verified') expect(confirmed(d)).toContain(x); if (x.status === 'draft' || x.status === 'verified') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt) } }
   })

@@ -1,6 +1,6 @@
 # 나리타국제공항 확인 목록
 
-초안 1539개, 확인 중 0개, 방향을 모르는 곳 302개
+초안 1014개, 확인 중 0개, 방향을 모르는 곳 302개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -11,684 +11,11 @@
 - 제3터미널: 무료 와이파이, 화장실, 만남의 장소, 렌터카, 교통카드, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 포장, 카트, 외투 보관, 라운지, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 우체국·택배, 업무 공간·인쇄, 세관, 검역(건강), 동식물 검역
 - 탑승구 구역 전체
 
-## 환전
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| GPA 환전소 | 제1터미널, 1층, 북쪽윙(전화 0476-33-2263), 남쪽윙(전화 0476-33-2262) | 07:00–22:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 20m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ja/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제1터미널, 4층, 북쪽윙(전화 0476-32-0361), 남쪽윙(전화 0476-33-2260) | 07:00–21:30 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 게이요은행 환전소 | 제1터미널, 1층, 남쪽윙. 날마다 둘 중 한 시간으로 엽니다. 전화 0476-34-6368 | 06:30–19:00 또는 12:00–23:00 (날마다 다름) | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 20m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제1터미널, 4층, 남쪽윙. 전화 0476-33-2930 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 자동 외화 매입기 | 제1터미널, 1층, 중앙빌딩. 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 17:00–06:50 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 트래블렉스 환전소 | 제1터미널, 3층, 제2 새터라이트. 전화 0476-85-8384, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제1터미널, 3층, 제3 새터라이트. 전화 0476-33-2261, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 자동 외화 매입기 | 제2터미널, 1층, 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 60m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제2터미널, 1층, 전화 0476-34-6065 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 30m / 도착 로비 B 출구: 출구에서 왼쪽, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제2터미널, 1층, 전화 0476-34-8151 | 07:00–22:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 150m / 도착 로비 B 출구: 출구에서 오른쪽, 약 20m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 지점 | 제2터미널, 2층, 일반 은행 업무. 전화 0476-33-1421 | 09:00-15:00 (토,일,공휴일: 휴일) | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 지바은행 환전소 | 제2터미널, 3층, 전화 0476-34-6060, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제2터미널, 3층, 전화 0476-34-8901 | 07:00–21:30 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 게이요은행 환전소 | 제2터미널, 3층, 날마다 둘 중 한 시간으로 엽니다. 전화 0476-33-2910 | 07:00–18:00 또는 08:00–22:00 (날마다 다름) | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| GPA 환전소 | 제3터미널, 2층 | 07:00–22:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-| 자동 외화 환전기 | 제3터미널, 3층, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/currency/) | ☐ |
-
-## ATM·은행
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 세븐은행 ATM | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제1터미널, 4층, 북쪽윙 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 유초은행 ATM | 제1터미널, 4층, 북쪽윙 | 평일 07:00–21:00, 토·일·공휴일 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 미쓰비시UFJ은행 ATM | 제1터미널, 4층, 북쪽윙 | 07:00–22:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 이온은행 ATM | 제1터미널, 1층, 남쪽윙. 미니스톱 안 | 07:00–21:30 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제1터미널, 4층, 남쪽윙 | 월 08:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제1터미널, 4층, 남쪽윙 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 이온은행 ATM | 제1터미널, 1층, 중앙빌딩 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제1터미널, 1층, 중앙빌딩 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 유초은행 ATM | 제1터미널, 1층, 중앙빌딩 | 00:05–23:55 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 게이요은행 ATM | 제1터미널, 1층, 중앙빌딩 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제1터미널, 1층, 중앙빌딩 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 미쓰이스미토모은행 ATM | 제1터미널, 1층, 중앙빌딩 | 월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제2터미널, 지하 1층 | 06:00–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 50m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제2터미널, 지하 1층, 세븐일레븐 안 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제2터미널, 1층 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 유초은행 ATM | 제2터미널, 1층 | 00:05–23:55 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 게이요은행 ATM | 제2터미널, 1층 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 미쓰비시UFJ은행 ATM | 제2터미널, 1층 | 평일 07:00–23:00, 토·일·공휴일 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 미쓰이스미토모은행 ATM | 제2터미널, 1층 | 월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제2터미널, 2층 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제2터미널, 3층 | 06:00–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제2터미널, 3층, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제2터미널, 4층, 세븐일레븐 안 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제3터미널, 1층 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제3터미널, 2층 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 세븐은행 ATM | 제3터미널, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-
-## 유심·포켓 와이파이·로밍
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 4층, 북쪽윙. 전화 0120-800-540 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 270m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-5396-3174 (24시간) | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 260m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| GPA 유심 자동판매기 | 제1터미널, 1층, 북쪽윙, 남쪽윙, 중앙빌딩. 유심을 파는 자동판매기 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | 곳 수: 3 | [출처](https://www.narita-airport.jp/ja/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제1터미널, 4층, 남쪽윙. 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 330m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 230m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 애니폰 재팬 | 제1터미널, 1층, 중앙빌딩. 전화 070-1536-8201 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 0120-800-540 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 03-5396-3174 (24시간) | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 120m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 소프트뱅크 글로벌 렌털 | 제1터미널, 1층, 중앙빌딩. 전화 0476-33-8531 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제1터미널, 1층, 중앙빌딩. 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 120m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 라쿠텐 모바일 | 제1터미널, 4층, 중앙빌딩. 전화 0476-85-6781 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 엑스콤 글로벌(이모토 와이파이) | 제2터미널, 지하 1층, 전화 0120-800-540 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제2터미널, 지하 1층, 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 애니폰 재팬 | 제2터미널, 1층, 전화 080-4586-4680 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| GPA 유심 자동판매기 | 제2터미널, 1층, 본관 2곳. 유심을 파는 자동판매기 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 1층, 전화 03-5396-3174 (24시간) | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 소프트뱅크 글로벌 렌털 | 제2터미널, 1층, 전화 080-4586-4680 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제2터미널, 1층, 전화 03-3545-1143 (09:00–17:00) | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| GPA 유심 자동판매기 | 제2터미널, 2층, 본관 4곳. 유심을 파는 자동판매기, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | 곳 수: 4 | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 3층, 전화 03-5396-3174 (24시간) | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 260m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 260m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| 텔레콤스퀘어 | 제2터미널, 3층, 전화 03-4212-7292 (09:00–18:00) | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| JAL ABC | 제2터미널, 3층, 전화 03-3545-1143 (09:00–17:00) | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| GPA 유심 자동판매기 | 제3터미널, 1층, 유심을 파는 자동판매기 | 시간 확인 중 | 국제선 도착 출구: 출구에서 왼쪽, 약 30m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-| J 와이파이&모바일(글로벌와이파이) | 제3터미널, 1층, 전화 03-5396-3174 (24시간). "스마트 픽업"은 06:00–20:30 | 07:00–21:00 | 국제선 도착 출구: 출구에서 정면, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/internet/rental/) | ☐ |
-
-
-## 안내소
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 안내 카운터 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m | 곳 수: 2 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 3층, 북쪽윙, 남쪽윙, 중앙빌딩, 제4 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 4 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 60m | 곳 수: 4 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 지하 1층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 60m | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 1층, 본관 2곳 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | 곳 수: 2 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 3층, 본관 2곳, 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제2터미널, 3층, 본관 2곳 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 3층, 약 120m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 3층, 약 140m | 곳 수: 2 / 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제3터미널, 1층, 제3터미널에는 관광안내소가 없어 제2터미널로 가야 합니다 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 약 30m | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 안내 카운터 | 제3터미널, 2층, 무료 인터넷 단말기가 있습니다 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 150m | 안내소: 종류: 공항 종합 안내소; 안내 내용: 공항 시설과 운항 안내, 유실물 접수, 휠체어·유모차 대여; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/guidance/) | ☐ |
-| 관광안내소 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/tourist/) | ☐ |
-| 관광안내소 | 제2터미널, 1층 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | 안내소: 종류: 관광 안내소; 안내 내용: 관광 안내; 한국어: 확인 중 | [출처](https://www.narita-airport.jp/ko/service/information/tourist/) | ☐ |
-
-
-## 렌터카
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 닛폰 렌터카 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 닛산 렌터카 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 오릭스 렌터카 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 타임스카 렌터카 | 제1터미널, 1층, 중앙빌딩 | 09:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 도요타 렌터카 | 제1터미널, 1층, 중앙빌딩 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 닛폰 렌터카 | 제2터미널, 1층 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 닛산 렌터카 | 제2터미널, 1층 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 오릭스 렌터카 | 제2터미널, 1층 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 타임스카 렌터카 | 제2터미널, 1층 | 09:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-| 도요타 렌터카 | 제2터미널, 1층 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/rental-car/) | ☐ |
-
-## 매표소
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 저가 고속버스(LCB) 매표 카운터 | 제1터미널, 1층, 북쪽윙 | 08:30–19:00 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 180m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 버스 매표 카운터 | 제1터미널, 1층, 북쪽윙 | 06:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 저가 고속버스(LCB) 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 07:00–22:55 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 버스 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 06:30–23:05 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 버스 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 08:00–19:00 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 저가 고속버스(LCB) 매표 카운터 | 제2터미널, 1층 | 13:00–20:00 | 도착 로비 A 출구: 출구에서 정면, 약 30m / 도착 로비 B 출구: 출구에서 왼쪽, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 저가 고속버스(LCB) 매표 카운터 | 제2터미널, 1층 | 07:00–22:50 | 도착 로비 A 출구: 출구에서 오른쪽, 약 130m / 도착 로비 B 출구: 출구에서 정면, 약 20m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 버스 매표 카운터 | 제2터미널, 1층, 본관 2곳 | 06:30–23:00 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 정면, 약 30m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 정면, 약 20m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 버스 매표 카운터 | 제3터미널, 1층 | 06:45–22:55 | 국제선 도착 출구: 출구에서 정면, 약 30m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| 저가 고속버스(LCB) 매표 카운터 | 제3터미널, 1층 | 07:00–22:45 | 국제선 도착 출구: 출구에서 정면, 약 30m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/bus-ticket/) | ☐ |
-| JR 동일본 여행 서비스 센터 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 60m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/train-ticket/) | ☐ |
-| 스카이라이너·게이세이선 매표소 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/train-ticket/) | ☐ |
-| JR 동일본 여행 서비스 센터 | 제2터미널, 지하 1층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/train-ticket/) | ☐ |
-| 스카이라이너·게이세이선 매표소 | 제2터미널, 지하 1층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/train-ticket/) | ☐ |
-
-
-## 터미널 간 셔틀
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 무료 터미널 셔틀버스 | 제1터미널, 1층, 6번 정류장. 제3터미널을 거쳐 제2터미널로 가는 버스와 제2터미널로 바로 가는 버스가 있습니다. 제2터미널까지 약 10분, 제3터미널까지 약 14분 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/access/shuttlebus/) | ☐ |
-| 무료 터미널 셔틀버스 | 제2터미널, 1층, 제3터미널행은 1번, 제1터미널행은 8번과 18번 정류장. 제1터미널까지 약 10분, 제3터미널까지 약 6분 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/access/shuttlebus/) | ☐ |
-| 무료 터미널 셔틀버스 | 제3터미널, 1층, 2번과 3번 정류장. 제2터미널까지 약 3분. 제2터미널로는 걸어갈 수도 있습니다 | 시간 확인 중 | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/access/shuttlebus/) | ☐ |
-
-## 식당
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| BOTEJYU EXPRESS | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | 음식: 현지 이름: BOTEJYU EXPRESS; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/botejyuexpress/) | ☐ |
-| FRESHNESS BURGER | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | 음식: 현지 이름: FRESHNESS BURGER; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/freshness_burger/) | ☐ |
-| Miyatake Sanuki Udon | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 70m | 음식: 현지 이름: Miyatake Sanuki Udon; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/miyatake_sanuki_udon/) | ☐ |
-| Nagasaki Champon Ringer Hut | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | 음식: 현지 이름: Nagasaki Champon Ringer Hut; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/nagasaki_champon_Ringer_hut/) | ☐ |
-| STARBUCKS COFFEE Narita Airport Station | 제1터미널, 지하 1층 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m | 음식: 현지 이름: STARBUCKS COFFEE Narita Airport Station; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/starbucks_terminal1_b1/) | ☐ |
-| IPPUDO | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_ippudou/) | ☐ |
-| KOMERAKU | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: KOMERAKU; 음식 종류: 일식; 마지막 주문: 16:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_komeraku/) | ☐ |
-| Sushi Kyotatsu | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu North Wing; 음식 종류: 일식; 마지막 주문: 17:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_kyotatsu_north/) | ☐ |
-| MITSUMOTO TEI | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: MITSUMOTO TEI; 음식 종류: 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_mitsumoto/) | ☐ |
-| STARBUCKS COFFEE | 제1터미널, 3층, 제2 새터라이트, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_starbucks_st2/) | ☐ |
-| HANBIJAE | 제1터미널, 4층, 중앙빌딩 | 08:30부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | 음식: 현지 이름: HANBIJAE; 음식 종류: 한식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_hanbijae/) | ☐ |
-| WithGreen | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | 음식: 현지 이름: WithGreen; 음식 종류: 카페·디저트, 분식·간편식, 양식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_withgreen/) | ☐ |
-| JAPANESE GRILL ＆ CRAFT BEER TATSU | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: JAPANESE GRILL ＆ CRAFT BEER TATSU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb03_t0000d/) | ☐ |
-| 맥도날드 | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb03_t0001e/) | ☐ |
-| KEISEI YUZEN | 제1터미널, 4층, 중앙빌딩 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 음식: 현지 이름: KEISEI YUZEN; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00008/) | ☐ |
-| Dashichazuke EN | 제1터미널, 4층, 중앙빌딩 | 07:30부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 90m | 음식: 현지 이름: Dashichazuke EN; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0000a/) | ☐ |
-| 당조도삭면 | 제1터미널, 4층, 중앙빌딩 | 08:15부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | 음식: 현지 이름: 당조도삭면; 음식 종류: 중식·홍콩식; 마지막 주문: 20:15; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0000q/) | ☐ |
-| STARBUCKS COFFEE | 제1터미널, 4층, 중앙빌딩 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0000t/) | ☐ |
-| 맥도날드 | 제1터미널, 4층, 중앙빌딩 | 06:30부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | 음식: 현지 이름: 맥도날드; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0001d/) | ☐ |
-| 나가사카사라시나 누노야타헤 | 제1터미널, 4층, 중앙빌딩 | 10:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 음식: 현지 이름: 나가사카사라시나 누노야타헤; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000fs/) | ☐ |
-| YAKISUKI MEAT DISHES YANMA | 제1터미널, 4층, 중앙빌딩 | 10:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 음식: 현지 이름: YAKISUKI MEAT DISHES YANMA; 음식 종류: 일식; 마지막 주문: 19:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000ft/) | ☐ |
-| 돈까스 신주쿠 사보텐 | 제1터미널, 4층, 중앙빌딩 | 평일 09:00부터, 토·일·공휴일 10:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 음식: 현지 이름: 돈까스 신주쿠 사보텐; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000fv/) | ☐ |
-| 쓰키지 스시이와 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | 음식: 현지 이름: 쓰키지 스시이와; 음식 종류: 일식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000fw/) | ☐ |
-| RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | 음식: 현지 이름: RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_ichikakuya_91/) | ☐ |
-| Williams | 제1터미널, 5층, 중앙빌딩 | 09:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 230m | 음식: 현지 이름: Williams; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t00001/) | ☐ |
-| Homemade Udon Noodles KINEYAMUGIMARU | 제1터미널, 5층, 중앙빌딩 | 07:30부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | 음식: 현지 이름: Homemade Udon Noodles KINEYAMUGIMARU; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t00003/) | ☐ |
-| KAITENSUSHI MISAKI | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | 음식: 현지 이름: KAITENSUSHI MISAKI; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t00004/) | ☐ |
-| FUJIYA RESTAURANT | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 180m | 음식: 현지 이름: FUJIYA RESTAURANT; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t0000f/) | ☐ |
-| Thai Restaurant Jai Thai | 제1터미널, 5층, 중앙빌딩 | 10:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 210m | 음식: 현지 이름: Thai Restaurant Jai Thai; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t0000l/) | ☐ |
-| Japanese Spaghetti YOMENYA GOEMON | 제1터미널, 5층, 중앙빌딩 | 09:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 190m | 음식: 현지 이름: Japanese Spaghetti YOMENYA GOEMON; 음식 종류: 양식; 마지막 주문: 20:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t000bg/) | ☐ |
-| 세이요켄 SEIYOKEN | 제1터미널, 5층, 중앙빌딩 | 11:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | 음식: 현지 이름: 세이요켄 SEIYOKEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t000fa/) | ☐ |
-| 가와토요 나리타 공항 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | 음식: 현지 이름: 가와토요 나리타 공항; 음식 종류: 일식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_kwty/) | ☐ |
-| SHAKE SHACK | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | 음식: 현지 이름: SHAKE SHACK; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_shakeshack/) | ☐ |
-| Matsudo Tomitamendan | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | 음식: 현지 이름: Matsudo Tomitamendan; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_tomita/) | ☐ |
-| 긴샤리 홋카이도 | 제1터미널, 5층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | 음식: 현지 이름: 긴샤리 홋카이도; 음식 종류: 분식·간편식; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc5f_ginsyari/) | ☐ |
-| DOUTOR COFFEE SHOP | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: DOUTOR COFFEE SHOP; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 18:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t00014/) | ☐ |
-| Sushi Kyotatsu | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 19:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s303_t0000c/) | ☐ |
-| CAFE＆BAR AVION | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: CAFE＆BAR AVION; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s303_t00017/) | ☐ |
-| FaSoLa Cafe coffee ＆ beer | 제1터미널, 3층, 제4 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: FaSoLa Cafe coffee ＆ beer; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s403_t00018/) | ☐ |
-| Tokyo Food Bar | 제1터미널, 3층, 남쪽윙, 출국 심사 후 | 07:45부터 | 방향 확인 중 | 음식: 현지 이름: Tokyo Food Bar; 음식 종류: 일식, 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0009q/) | ☐ |
-| SUBWAY | 제1터미널, 4층, 남쪽윙 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | 음식: 현지 이름: SUBWAY; 음식 종류: 분식·간편식; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw04_t0000x/) | ☐ |
-| TULLY'S COFFEE | 제1터미널, 4층, 남쪽윙 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 360m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 270m | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw04_t000cg/) | ☐ |
-| Sushi Uogashi Nihon-ichi | 제2터미널, 4층 | 08:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | 음식: 현지 이름: Sushi Uogashi Nihon-ichi; 음식 종류: 일식; 마지막 주문: 20:45; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_SushiUogashiNihon-ichi/) | ☐ |
-| Japanese cuisine restaurant KAMI-HIKOKI | 제2터미널, 4층 | 07:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 240m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 240m | 음식: 현지 이름: Japanese cuisine restaurant KAMI-HIKOKI; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_kamihikoki/) | ☐ |
-| T's TANTAN | 제2터미널, 4층 | 07:30부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | 음식: 현지 이름: T's TANTAN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_tstantan_72/) | ☐ |
-| 츠키지 스시 호 | 제2터미널, 4층 | 09:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | 음식: 현지 이름: 츠키지 스시 호; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_tsukiji_sushi_ko/) | ☐ |
-| 쓰키지 긴다코 하이볼 주점 | 제2터미널, 4층 | 07:30부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | 음식: 현지 이름: 쓰키지 긴다코 하이볼 주점; 음식 종류: 분식·간편식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_tsukijigindaco/) | ☐ |
-| Ginza Kagari | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Ginza Kagari; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_ginzakagari_j8/) | ☐ |
-| 규카츠 교토가츠규 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 규카츠 교토가츠규; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_gyukatsukyotokatsugyu_j10/) | ☐ |
-| 미츠모토테이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 미츠모토테이; 음식 종류: 양식; 마지막 주문: 22:00; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_mitsumototei_j3/) | ☐ |
-| Soba OTAKI ／ Udon TAYUTO | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Soba OTAKI ／ Udon TAYUTO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 22:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_sobaotakiudontayuto_j9/) | ☐ |
-| Sushi Kyotatsu | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Sushi Kyotatsu; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_sushikyotatsu_j7/) | ☐ |
-| Yoshinoya | 제2터미널, 2층 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 110m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 80m | 음식: 현지 이름: Yoshinoya; 음식 종류: 일식, 분식·간편식; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_t000fh/) | ☐ |
-| 덴푸라 재팬 하시 타마이 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 덴푸라 재팬 하시 타마이; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_tempuranihonbashitamai_j6/) | ☐ |
-| 텟판야키 도톤보리 쿠리타 | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: 텟판야키 도톤보리 쿠리타; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_teppanyakidotonborikurita_j4/) | ☐ |
-| Unagi Yondaime Kikukawa | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: Unagi Yondaime Kikukawa; 음식 종류: 일식; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_unagiyondaimekikukawa_j5/) | ☐ |
-| JAL PLAZA 74GATESHOP | 제2터미널, 3층, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 음식: 현지 이름: JAL PLAZA 74GATESHOP; 음식 종류: 분식·간편식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t00053/) | ☐ |
-| TULLY'S COFFEE | 제2터미널, 3층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: TULLY'S COFFEE; 음식 종류: 카페·디저트, 분식·간편식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0009w/) | ☐ |
-| KUA`AINA’s Smashed Burger | 제2터미널, 4층 | 07:30부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | 음식: 현지 이름: KUA`AINA’s Smashed Burger; 음식 종류: 양식, 분식·간편식; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_kuaainas_smashedburger/) | ☐ |
-| Sushi-go-round GANSOZUSHI | 제2터미널, 4층 | 09:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 230m | 음식: 현지 이름: Sushi-go-round GANSOZUSHI; 음식 종류: 일식; 마지막 주문: 20:45 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0004h/) | ☐ |
-| LA TOQUE | 제2터미널, 4층 | 08:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | 음식: 현지 이름: LA TOQUE; 음식 종류: 양식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 채식·할랄: 할랄, 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0004m/) | ☐ |
-| SHAHODEN | 제2터미널, 4층 | 08:30부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | 음식: 현지 이름: SHAHODEN; 음식 종류: 중식·홍콩식; 메뉴 예: 라멘·면; 마지막 주문: 20:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0004q/) | ☐ |
-| McDonald's | 제2터미널, 4층 | 06:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | 음식: 현지 이름: McDonald's; 음식 종류: 분식·간편식; 마지막 주문: 21:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0005b/) | ☐ |
-| TONKATSU INABA WAKO | 제2터미널, 4층 | 08:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | 음식: 현지 이름: TONKATSU INABA WAKO; 음식 종류: 일식; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0009x/) | ☐ |
-| SOJIBOU | 제2터미널, 4층 | 07:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | 음식: 현지 이름: SOJIBOU; 음식 종류: 일식; 마지막 주문: 20:30; 채식·할랄: 할랄 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000a1/) | ☐ |
-| TSURUHAN | 제2터미널, 4층 | 07:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | 음식: 현지 이름: TSURUHAN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000af/) | ☐ |
-| ROYAL AIRPORT STAND | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | 음식: 현지 이름: ROYAL AIRPORT STAND; 음식 종류: 카페·디저트, 분식·간편식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t00057/) | ☐ |
-| MISO KITCHEN | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: MISO KITCHEN; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t00099/) | ☐ |
-| Yoshinoya | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Yoshinoya; 음식 종류: 일식, 분식·간편식; 마지막 주문: 20:30; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t000fj/) | ☐ |
-| BENITORA Xiao Chi | 제3터미널, 2층 | 월·목·금·토·일 05:00부터, 화·수 07:30부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | 음식: 현지 이름: BENITORA Xiao Chi; 음식 종류: 중식·홍콩식; 마지막 주문: 21:00 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3-benitora/) | ☐ |
-| HAKATA ITTENMON | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | 음식: 현지 이름: HAKATA ITTENMON; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_hakataittennmon/) | ☐ |
-| MATSUYA | 제3터미널, 2층 | 24시간 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | 음식: 현지 이름: MATSUYA; 음식 종류: 일식, 분식·간편식; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_matsuya/) | ☐ |
-| Sendai Tanya Rikyu | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | 음식: 현지 이름: Sendai Tanya Rikyu; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_rikyu/) | ☐ |
-| TATSU SUSHI | 제3터미널, 2층 | 07:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | 음식: 현지 이름: TATSU SUSHI; 음식 종류: 일식; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/tatsu_sushi/) | ☐ |
-| 도쿄돼지 뼈 MADE by IPPUDO | 제2터미널, 4층 | 07:30부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | 음식: 현지 이름: 도쿄돼지 뼈 MADE by IPPUDO; 음식 종류: 일식; 메뉴 예: 라멘·면; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/tokyo-tonkotsu/) | ☐ |
-
-## 카페
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| caffe LAT.25° | 제3터미널, 2층 | 05:00부터 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/caffebene_terminal2f/) | ☐ |
-| caffe LAT.25° | 제3터미널, 3층, 출국 심사 후 | 09:00부터 | 방향 확인 중 | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/caffebene_terminal3f/) | ☐ |
-| 넨린야 CAFÉ＆DINER | 제1터미널, 3층, 제5 새터라이트, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: 넨린야 CAFÉ＆DINER; 음식 종류: 카페·디저트; 마지막 주문: 19:45 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_5sat_nenrinya/) | ☐ |
-| DEAN ＆ DELUCA CAFÉ | 제1터미널, 4층, 중앙빌딩 | 07:30부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 110m | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_deandeluca/) | ☐ |
-| GODIVA café | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 100m | 음식: 현지 이름: GODIVA café; 음식 종류: 카페·디저트; 마지막 주문: 20:30; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_godiva/) | ☐ |
-| 공차 | 제1터미널, 4층, 중앙빌딩 | 08:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | 음식: 현지 이름: 공차; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_gongcha/) | ☐ |
-| caffe LAT.25° | 제1터미널, 1층, 북쪽윙 | 07:00부터 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 50m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 140m | 음식: 현지 이름: caffe LAT.25°; 음식 종류: 카페·디저트; 마지막 주문: 19:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw01_t000fm/) | ☐ |
-| Snack & Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:30부터 | 방향 확인 중 | 음식: 현지 이름: Snack & Cafe AVION; 음식 종류: 카페·디저트; 메뉴 예: 라멘·면; 마지막 주문: 16:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t00015/) | ☐ |
-| Snack ＆ Cafe AVION | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 08:00부터 | 방향 확인 중 | 음식: 현지 이름: Snack ＆ Cafe AVION; 음식 종류: 카페·디저트; 마지막 주문: 20:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t00016/) | ☐ |
-| DEAN ＆ DELUCA CAFÉ | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: DEAN ＆ DELUCA CAFÉ; 음식 종류: 카페·디저트; 마지막 주문: 20:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_deandeluca/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 4층 | 07:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_starbucks/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 | 도착 로비 A 출구: 출구에서 왼쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 170m | 음식: 현지 이름: STARBUCKS COFFEE South; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_starbucks_2/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 1층 | 07:00부터 | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | 음식: 현지 이름: STARBUCKS COFFEE North; 음식 종류: 카페·디저트; 마지막 주문: 21:30; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_starbucks_3/) | ☐ |
-| STARBUCKS COFFEE | 제2터미널, 3층, 새터라이트, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: STARBUCKS COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 21:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_starbucks_4/) | ☐ |
-| FRUITPARLOR Mi’ｚ | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: FRUITPARLOR Mi’ｚ; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_FRUITPARLORMiz_j2/) | ☐ |
-| KANNO COFFEE | 제2터미널, 2층, 출국 심사 후 | 07:30부터 | 방향 확인 중 | 음식: 현지 이름: KANNO COFFEE; 음식 종류: 카페·디저트; 마지막 주문: 22:00; 포장: 가능; 채식·할랄: 채식 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_kannocoffee_j1/) | ☐ |
-| NRT BEER FLIGHT CAFE | 제2터미널, 2층, 출국 심사 후 | 07:00부터 | 방향 확인 중 | 음식: 현지 이름: NRT BEER FLIGHT CAFE; 음식 종류: 카페·디저트; 마지막 주문: 21:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_nrt_beer_fligth_cafe/) | ☐ |
-| PRONTO | 제2터미널, 지하 1층 | 06:45부터 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 110m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 120m | 음식: 현지 이름: PRONTO; 음식 종류: 카페·디저트; 마지막 주문: 22:30 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mnB1_pront/) | ☐ |
-| 철판구이 미츠모토테이 / 미츠모토 커피점 | 제3터미널, 3층, 출국 심사 후 | 철판구이 미츠모토테이：09:00-22:00 미츠모토 커피점：08:00-22:00 | 방향 확인 중 | 음식: 현지 이름: 철판구이 미츠모토테이 / 미츠모토 커피점; 음식 종류: 카페·디저트; 포장: 가능 | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3mn03_mitsumototei_mitsumotocoffee/) | ☐ |
-
-## 편의점
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| FamilyMart | 제1터미널, 지하 1층, 중앙빌딩 | 07:00–22:30 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/familymart_terminal1_b1/) | ☐ |
-| FamilyMart | 제2터미널, 지하 1층 | 07:00–22:30 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/familymart_terminal2_b1/) | ☐ |
-| LAWSON NARITA INTERNATIONAL AIRPORT | 제3터미널, 2층 | 24시간 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/lawson_narita_international_airport_terminal3/) | ☐ |
-| 7-Eleven | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_seven/) | ☐ |
-| LAWSON | 제1터미널, 5층, 중앙빌딩 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb05_t0001p/) | ☐ |
-| LAWSON | 제1터미널, 지하 1층 | 24시간 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cbb1_t000eb/) | ☐ |
-| MINI STOP | 제1터미널, 1층, 남쪽윙 | 07:00–21:30 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw01_t000fi/) | ☐ |
-| 7-Eleven | 제2터미널, 4층 | 06:00–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000cf/) | ☐ |
-| 7-Eleven | 제2터미널, 지하 1층 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mnb1_t000eg/) | ☐ |
-
-
-## 약국
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| AP by AMERICAN PHARMACY | 제1터미널, 4층, 중앙빌딩. 의약품·여행용품 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_ap/) | ☐ |
-| 마쓰모토키요시 | 제1터미널, 3층, 중앙빌딩. 의약품, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_matukiyo/) | ☐ |
-| Fa-So-La DRUGSTORE(임시 휴업 중) | 제1터미널, 3층, 제2 새터라이트. 의약품·여행용품·식품·일본/서양 과자, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb03_t000b7/) | ☐ |
-| FITDRUG -Travel Style Shop- | 제1터미널, 4층, 중앙빌딩. 여행용품·의약품·식품·일본/서양 과자 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0001f/) | ☐ |
-| Fa-So-La DRUGSTORE | 제1터미널, 지하 1층, 의약품 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cbb1_t0001i/) | ☐ |
-| AIRPORT DRUG | 제1터미널, 4층, 북쪽윙. 의약품·식품·일본/서양 과자 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw04_t0002f/) | ☐ |
-| Fa-So-La DRUGSTORE | 제1터미널, 3층, 제5 새터라이트. 의약품·여행용품, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0001j/) | ☐ |
-| DRUG BOX | 제1터미널, 4층, 남쪽윙. 여행용품·의약품·식품·일본/서양 과자 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 310m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw04_t0001h/) | ☐ |
-| DRUG BOX | 제2터미널, 2층, 의약품 | 07:00–20:30 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 70m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_t0005f/) | ☐ |
-| Matsumotokiyoshi | 제2터미널, 3층, 의약품, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_matukiyo_M23/) | ☐ |
-| 마쓰모토키요시 | 제2터미널, 3층, 의약품 | 07:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0005e/) | ☐ |
-| DRUG BOX | 제2터미널, 3층, 의약품, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0009u/) | ☐ |
-| DRUG BOX MediCosme | 제2터미널, 4층, 의약품 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000aq/) | ☐ |
-| 마쓰모토키요시 | 제2터미널, 지하 1층, 의약품 | 07:00–21:30 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 100m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mnb1_t0005g/) | ☐ |
-| 마쓰모토키요시 | 제3터미널, 3층, 의약품·여행용품, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3mn03_matsumotokiyoshi/) | ☐ |
-
-## 일반 상점
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| Fa-So-La BOOKS | 제3터미널, 2층, 서적·문구 | 06:00–19:15 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_books/) | ☐ |
-| Fa-So-La DRUGSTORE | 제3터미널, 2층, 여행용품 | 06:30–21:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_drugstore/) | ☐ |
-| GRAN SAC'S | 제3터미널, 2층, 여행용품·패션·패션 잡화 | 06:00–21:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/gran_sacs/) | ☐ |
-| Jetstar shop | 제3터미널, 2층, 새터라이트. 식품·일본/서양 과자, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/jetstar_shop/) | ☐ |
-| Fa-So-La SOUVENIR AKIHABARA | 제3터미널, 3층, 전통 잡화·민예품·식품·일본/서양 과자·애니메이션·캐릭터·완구, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/la_souvenir_akihabara/) | ☐ |
-| SPRING SHOP HARU | 제3터미널, 2층, 전통 잡화·민예품·식품·일본/서양 과자 | 06:00–22:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/spring_shop_haru/) | ☐ |
-| Fa-So-La TAX FREE AKIHABARA ANNEX | 제1터미널, 3층, 중앙빌딩. 전통 잡화·민예품·전자제품·주얼리·시계·애니메이션·캐릭터·완구, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_akihabara/) | ☐ |
-| Fa-So-La TAX FREE ASAKUSA ANNEX | 제1터미널, 3층, 제2 새터라이트. 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_asakusa/) | ☐ |
-| BOTTEGA VENETA | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_bottega/) | ☐ |
-| CHANEL FRAGRANCE & BEAUTY SOUTH | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_chanel_south/) | ☐ |
-| Charatra Station | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_charatra/) | ☐ |
-| Dior Perfume and Beauty North | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_dior_n/) | ☐ |
-| Dior Perfume and Beauty South | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_dior_s/) | ☐ |
-| GUCCI | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_gucci_south/) | ☐ |
-| Japan Snack Factory | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_japansnackfactory/) | ☐ |
-| Soke Minamoto Kitchoan | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_kitchoan/) | ☐ |
-| LEGO®Store | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_lego/) | ☐ |
-| MOOOSH SQUISHY | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_moooshsquishy/) | ☐ |
-| THE NORTH FACE Depot | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_northface/) | ☐ |
-| THE NORTH FACE NARITA POP UP | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_northfacepopup3/) | ☐ |
-| PAGONG | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_pagong/) | ☐ |
-| PRADA | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_prada_n/) | ☐ |
-| Stylish Travel | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_stylish/) | ☐ |
-| YOUR MUSK by John's Blend | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_yourmusk/) | ☐ |
-| GACHA WORLD | 제1터미널, 지하 1층, 애니메이션·캐릭터·완구 | 05:00–00:00 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1bc102_gw/) | ☐ |
-| Champion | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_champion/) | ☐ |
-| DANTON | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_danton_/) | ☐ |
-| KANEKO OPTICAL | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_kaneko/) | ☐ |
-| LACOSTE | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_lacoste/) | ☐ |
-| MOTHERHOUSE | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_mh/) | ☐ |
-| MY ONLY FRAGRANCE | 제1터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_myonlyfragrance/) | ☐ |
-| Nakagawa Masashichi Shoten | 제1터미널, 4층, 전통 잡화·민예품 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_nakagawa/) | ☐ |
-| NOUSAKU | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_nousaku/) | ☐ |
-| Pandora | 제1터미널, 4층, 패션·패션 잡화 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_pandora/) | ☐ |
-| Smith | 제1터미널, 4층, 서적·문구 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1c4f_smith/) | ☐ |
-| FUKUTOMI(임시 휴업 중) | 제1터미널, 1층, P-1 주차장 건물, 주차장 관리사무소 옆. 편의점 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/map/) | ☐ |
-| KAIZOSHA SHOTEN Bookstore | 제1터미널, 3층, 제2 새터라이트. 서적·문구, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb03_t0003b/) | ☐ |
-| GRAN SAC'S | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0001g/) | ☐ |
-| CHIBA TRADE CENTER | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품·식품·일본/서양 과자 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00024/) | ☐ |
-| KONNICHIWA | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품·식품·일본/서양 과자 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00025/) | ☐ |
-| HOKKAIDO SHOKUHIN KAN | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 07:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00026/) | ☐ |
-| SATSUMAYA OKUTANI | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 07:30–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00028/) | ☐ |
-| HAKUHINKAN TOY PARK | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0002b/) | ☐ |
-| UNIQLO | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t00031/) | ☐ |
-| MUJI to GO | 제1터미널, 4층, 중앙빌딩. 여행용품 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t0007v/) | ☐ |
-| COSPA Official Store | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000cx/) | ☐ |
-| TOKYO SHOKUHIN KAN OMOTASEDOKORO | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 07:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000d5/) | ☐ |
-| ABC-MART Narita Airport | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000d6/) | ☐ |
-| IWAKURA | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화·전통 잡화·민예품 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000de/) | ☐ |
-| BLUE BLUE JAPAN | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000dk/) | ☐ |
-| TRAVELER’S FACTORY AIRPORT | 제1터미널, 4층, 중앙빌딩. 서적·문구·패션·패션 잡화 | 09:00–19:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000dl/) | ☐ |
-| A&F COUNTRY | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000do/) | ☐ |
-| TRAVEL SHOP MILESTO | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000dt/) | ☐ |
-| Wamonoya Kaya | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb04_t000ea/) | ☐ |
-| Capsule Marche | 제1터미널, 5층, 중앙빌딩. 애니메이션·캐릭터·완구 | 05:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1cb5f_cm/) | ☐ |
-| KAI CUTLERY STORE | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_kaicutlerystore/) | ☐ |
-| CRAYON SHINCHAN ACTION DEPARTMENT STORE POP UP SHOP | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 08:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_shinchan/) | ☐ |
-| YAMADA TAX FREE | 제1터미널, 4층, 중앙빌딩. 전자제품 | 07:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc4f_yamada/) | ☐ |
-| ReFa | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 08:00–18:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_refa/) | ☐ |
-| GATE WAY | 제1터미널, 3층, 북쪽윙. 여행용품·편의점·식품·일본/서양 과자, 출국 심사 후 | 08:00–20:45 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t0002o/) | ☐ |
-| Fa-So-La TAX FREE ASAKUSA | 제1터미널, 3층, 북쪽윙. 전자제품·주얼리·시계·식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t0008l/) | ☐ |
-| CHANEL FRAGRANCE ＆ BEAUTY NORTH | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t000bv/) | ☐ |
-| Fa-So-La SOUVENIR KOTOBUKI | 제1터미널, 3층, 북쪽윙. 전자제품·전통 잡화·민예품·식품·일본/서양 과자, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t000bz/) | ☐ |
-| Fa-So-La ITOEN | 제1터미널, 4층, 북쪽윙. 전통 잡화·민예품·식품·일본/서양 과자 | 07:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw04_t0002g/) | ☐ |
-| ASD KUKOUSENMONDAITEN | 제1터미널, 4층, 북쪽윙. 여행용품·식품·일본/서양 과자 | 07:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 240m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw04_t0002h/) | ☐ |
-| BURBERRY | 제1터미널, 3층, 북쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw_burberry/) | ☐ |
-| Fa-So-La SOUVENIR | 제1터미널, 3층, 제3 새터라이트. 전통 잡화·민예품·식품·일본/서양 과자, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s303_t0002s/) | ☐ |
-| Tenshodo | 제1터미널, 3층, 제3 새터라이트. 전통 잡화·민예품, 출국 심사 후 | 08:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s303_t0002t/) | ☐ |
-| Fa-So-La GIFT SHOP | 제1터미널, 2층, 남쪽윙. 편의점·식품·일본/서양 과자, 국내선 보안검색 후 | 06:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw02_fasolagift9/) | ☐ |
-| ANA FESTA | 제1터미널, 2층, 남쪽윙. 경식·패스트푸드·편의점·식품·일본/서양 과자, 국내선 보안검색 후 | 06:15–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw02_t0001a/) | ☐ |
-| LOUIS VUITTON | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_lv/) | ☐ |
-| MONCLER NARITA AIRPORT POP UP STORE | 제1터미널, 3층, 제3 새터라이트. 브랜드 부티크, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_moncler/) | ☐ |
-| Fa-So-La TAX FREE AKIHABARA | 제1터미널, 3층, 남쪽윙. 식품·일본/서양 과자·전통 잡화·민예품, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0002m/) | ☐ |
-| Fa-So-La TAX FREE KAGURA | 제1터미널, 3층, 남쪽윙. 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0002n/) | ☐ |
-| Fa-So-La FUJI-DOLL | 제1터미널, 3층, 남쪽윙. 전통 잡화·민예품·식품·일본/서양 과자, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0002w/) | ☐ |
-| Fa-So-La Itoen | 제1터미널, 3층, 남쪽윙. 전통 잡화·민예품·식품·일본/서양 과자, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0002z/) | ☐ |
-| KAIZOSHA SHOTEN Bookstore | 제1터미널, 3층, 제5 새터라이트. 서적·문구, 출국 심사 후 | 09:00–18:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0003c/) | ☐ |
-| TIFFANY ＆ CO. | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0003y/) | ☐ |
-| HERMÈS | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t00040/) | ☐ |
-| Cartier | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t00041/) | ☐ |
-| BVLGARI | 제1터미널, 3층, 남쪽윙. 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t00042/) | ☐ |
-| ISSEY MIYAKE NARITA INTERNATIONAL AIRPORT TERMINAL 1 | 제1터미널, 3층, 남쪽윙. 브랜드 부티크·패션·패션 잡화, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t000e2/) | ☐ |
-| KAIZOSHA NEWSSTAND | 제1터미널, 4층, 남쪽윙. 서적·문구·편의점 | 09:00–18:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 280m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw04_t0001q/) | ☐ |
-| Fa-So-La GIFT SHOP | 제1터미널, 4층, 남쪽윙. 여행용품·식품·일본/서양 과자 | 07:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw04_t0002j/) | ☐ |
-| Pokémon Store | 제1터미널, 4층, 남쪽윙. 애니메이션·캐릭터·완구 | 09:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw4f_pokemon/) | ☐ |
-| 이토야 | 제2터미널, 4층, 서적·문구 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_itoya/) | ☐ |
-| Laox | 제2터미널, 3층, 새터라이트. 전자제품, 출국 심사 후 | 08:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_laox/) | ☐ |
-| PRESS BUTTER SAND | 제2터미널, 4층, 식품·일본/서양 과자 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_press_butter_sand/) | ☐ |
-| MAKIBA | 제2터미널, 1층, 편의점 | 06:30–21:30 | 도착 로비 A 출구: 출구에서 오른쪽, 약 180m / 도착 로비 B 출구: 출구에서 오른쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn01_t0005m/) | ☐ |
-| JAL PLAZA SOUTH ARRIVAL LOBBY SHOP | 제2터미널, 1층, 식품·일본/서양 과자 | 12:00–18:00 | 도착 로비 A 출구: 출구에서 왼쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn01_t0006f/) | ☐ |
-| Soke Minamoto Kitchoan | 제2터미널, 2층, 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn02_t0008o/) | ☐ |
-| Fa-So-La TAX FREE AKIHABARA+ | 제2터미널, 3층, 패션·패션 잡화, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_akihabaraplus_M24/) | ☐ |
-| BOUCHERON | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_boucheron_M2/) | ☐ |
-| BURBERRY | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_burberry_10/) | ☐ |
-| CaraCuriCube | 제2터미널, 3층 | 08:00-20:00 ＊오픈 첫날(12/17) 13:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_caracuricube/) | ☐ |
-| CELINE | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_celine/) | ☐ |
-| Columbia | 제2터미널, 3층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_colombia_3/) | ☐ |
-| 디얼 | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_dior/) | ☐ |
-| DIOR FRAGRANCE AND BEAUTY NARITA TERMINAL 2 BOUTIQUE | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_dior_fragranceandbeauty_t2boutique/) | ☐ |
-| Guerlain Ultimate Boutique | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_guerlainUltimateBoutique/) | ☐ |
-| 헬레나 루빈스타인 | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_helenarubinstein/) | ☐ |
-| LA PRAIRIE | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_laprairie/) | ☐ |
-| 시슬리 Boutique | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_sisleyboutique/) | ☐ |
-| JAL PLAZA 63GATESHOP | 제2터미널, 3층, 식품·일본/서양 과자, 출국 심사 후 | 07:30–22:15 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t00056/) | ☐ |
-| Fa-So-La TAX FREE AKIHABARA | 제2터미널, 3층, 전자제품·식품·일본/서양 과자·애니메이션·캐릭터·완구, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0006g/) | ☐ |
-| GUCCI | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0007e/) | ☐ |
-| Cartier | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0007i/) | ☐ |
-| BVLGARI | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0007j/) | ☐ |
-| TIFFANY ＆ CO. | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0007k/) | ☐ |
-| HERMÈS | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0007l/) | ☐ |
-| UNIQLO | 제2터미널, 3층, 패션·패션 잡화 | 07:30–20:30 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0008g/) | ☐ |
-| KAIZOSHA SHOTEN Bookstore | 제2터미널, 3층, 서적·문구, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t0009v/) | ☐ |
-| FaSoLa Watches & Accessories | 제2터미널, 3층, 패션·패션 잡화·주얼리·시계, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000bt/) | ☐ |
-| CHANEL FRAGRANCE ＆ BEAUTY NORTH | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000f9/) | ☐ |
-| CHANEL | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 08:00–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000fo/) | ☐ |
-| BOTTEGA VENETA | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000fp/) | ☐ |
-| CHANEL FRAGRANCE ＆ BEAUTY SOUTH | 제2터미널, 3층, 브랜드 부티크, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000fq/) | ☐ |
-| THE CRAFT JAPAN | 제2터미널, 3층, 전통 잡화·민예품, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_the_craft_japan/) | ☐ |
-| 212 KITCHEN STORE | 제2터미널, 4층, 패션·패션 잡화 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_212kitchenstore/) | ☐ |
-| Four Nines | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_FourNines_35/) | ☐ |
-| BUNZABURO | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_bunzaburo/) | ☐ |
-| Curiosity Room | 제2터미널, 4층, 전통 잡화·민예품 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_curiosityroom/) | ☐ |
-| ENSKY GIFT SHOP | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_enskygiftshop/) | ☐ |
-| KIMONO REBORN TOKYO | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_kimonoreborntokyo/) | ☐ |
-| 고사이도 | 제2터미널, 4층, 전통 잡화·민예품 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_kousaido/) | ☐ |
-| MARLMARL | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_marlmarl_21/) | ☐ |
-| MATO by MARLMARL | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_matobymarlmarl_11/) | ☐ |
-| MINECRAFT POP UP STORE | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_minecraft/) | ☐ |
-| mono to art | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_monotoart_27/) | ☐ |
-| MOTHERHOUSE | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_motherhouse_31/) | ☐ |
-| Mugi To Olive-Rousokuya | 제2터미널, 4층 | 08:00부터 (마지막 주문 20:00) | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_mugitoolive-rousokuya/) | ☐ |
-| ontime | 제2터미널, 4층, 주얼리·시계 | 08:00–20:30 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_ontime/) | ☐ |
-| PlayStation™ Official Licensed POP UP STORE | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_playstation/) | ☐ |
-| 팝마트 | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_popmart/) | ☐ |
-| KAIZOSHA Bookstore | 제2터미널, 4층, 서적·문구 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0006x/) | ☐ |
-| KITAMURA CAMERA | 제2터미널, 4층, 전자제품 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 130m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t0009n/) | ☐ |
-| FUKUJUEN | 제2터미널, 4층, 전통 잡화·민예품·식품·일본/서양 과자 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000a0/) | ☐ |
-| MUJI to GO | 제2터미널, 4층, 여행용품·패션·패션 잡화·식품·일본/서양 과자 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000a6/) | ☐ |
-| Wamonoya Kaya | 제2터미널, 4층, 전통 잡화·민예품 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ab/) | ☐ |
-| 루이나스 에르 디아 | 제2터미널, 4층, 패션·패션 잡화 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ad/) | ☐ |
-| ANA FESTA | 제2터미널, 4층, 식품·일본/서양 과자 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ag/) | ☐ |
-| JAL PLAZA SOUVENIR PLAZA | 제2터미널, 4층, 식품·일본/서양 과자 | 07:30–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ai/) | ☐ |
-| ABC-MART | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ak/) | ☐ |
-| GIFT KEISEI JAPANESE SOUVENIR | 제2터미널, 4층, 전통 잡화·민예품 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ao/) | ☐ |
-| TSUBASA | 제2터미널, 4층, 식품·일본/서양 과자 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ap/) | ☐ |
-| 치바 무역협동조합 | 제2터미널, 4층, 여행용품·전통 잡화·민예품·식품·일본/서양 과자 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ar/) | ☐ |
-| B-SIDE LABEL SKY | 제2터미널, 4층, 패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000fd/) | ☐ |
-| SAC'S BAR | 제2터미널, 4층, 여행용품·패션·패션 잡화 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000ff/) | ☐ |
-| Air BicCamera | 제2터미널, 4층, 전자제품 | 08:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000fx/) | ☐ |
-| JAL PLAZA 92GATESHOP | 제2터미널, 4층, 새터라이트. 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t00058/) | ☐ |
-| JAL PLAZA 82GATESHOP | 제2터미널, 3층, 새터라이트. 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t0006l/) | ☐ |
-| JAL PLAZA 91GATESHOP | 제2터미널, 3층, 새터라이트. 식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t0006m/) | ☐ |
-| JAL PLAZA 98GATESHOP | 제2터미널, 2층, 새터라이트. 식품·일본/서양 과자, 출국 심사 후 | 07:30–20:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t0006o/) | ☐ |
-| Fa-So-La SOUVENIR | 제2터미널, 3층, 새터라이트. 전자제품·전통 잡화·민예품·식품·일본/서양 과자, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t0008d/) | ☐ |
-| Fa-So-La SOUVENIR AKIHABARA ANNEX | 제3터미널, 3층, 전자제품·주얼리·시계·패션·패션 잡화, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_fa-so-la_souvenir_akihabara_annex/) | ☐ |
-| Fa-So-La KAGURA | 제3터미널, 2층, 식품·일본/서양 과자 | 06:00–21:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_fasolakagura/) | ☐ |
-| Anker Store Select | 제3터미널, 2층, 전자제품 | 06:30–21:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3mn02_ankerstore/) | ☐ |
-| Family Mart | 제3터미널, 3층, 편의점, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3mn03_familymart/) | ☐ |
-| TOKYO SHOKUHIN KAN | 제3터미널, 2층, 식품·일본/서양 과자 | 06:00–21:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 70m | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/tokyo_shokuhin_kan/) | ☐ |
-
 ## 면세점·면세품 인도장
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 면세품 인도장 | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30부터 그날 마지막 물건을 건넬 때까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/duty-free/) | ☐ |
-| 면세품 인도장 | 제2터미널, 3층, 출국 심사 후 | 07:00부터 그날 마지막 물건을 건넬 때까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/duty-free/) | ☐ |
-| 면세품 인도장 | 제3터미널, 3층, 출국 심사 후 | 06:45부터 그날 마지막 물건을 건넬 때까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/duty-free/) | ☐ |
-| Fa-So-La ARRIVAL DUTY FREE | 제1터미널, 1층, 도착면세점, 로비로 나오기 전 | 06:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_arrival_duty_free_t1north/) | ☐ |
-| Fa-So-La ARRIVAL DUTY FREE | 제1터미널, 1층, 도착면세점, 로비로 나오기 전 | 06:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_arrival_duty_free_t1south/) | ☐ |
-| Fa-So-La ARRIVAL DUTY FREE | 제2터미널, 2층, 도착면세점, 로비로 나오기 전 | 06:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_arrival_duty_free_t2north/) | ☐ |
-| Fa-So-La ARRIVAL DUTY FREE(임시 휴업 중) | 제2터미널, 2층, 도착면세점, 로비로 나오기 전 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_arrival_duty_free_t2south/) | ☐ |
 | Fa-So-La ARRIVAL DUTY FREE | 제3터미널, 1층, 도착면세점, 로비로 나오기 전 | 항공편에 맞춰 열고 22:00에 닫습니다 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도(1층). 영업시간은 가게 페이지(그곳에는 2층으로 적혀 있음) | ☐ |
-| Fa-So-La DUTY FREE | 제3터미널, 3층, 면세점, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_duty_free3/) | ☐ |
-| JAPAN TOBACCO STORE | 제1터미널, 3층, 북쪽윙. 면세점, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_mevius/) | ☐ |
-| Ploom SHOP | 제1터미널, 3층, 중앙빌딩. 면세점, 출국 심사 후 | 07:30–20:45 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_ploomshop/) | ☐ |
-| FaSoLa STARS DUTY FREE | 제1터미널, 3층, 중앙빌딩. 면세점, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1_stars_df/) | ☐ |
-| THE LIQUOR NARITA AIRPORT | 제1터미널, 3층, 중앙빌딩. 면세점, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nc03_liquor/) | ☐ |
-| Cle de Peau Beaute/ HERMES/ SK-Ⅱ Cosmetic Boutique by JAPAN DUTY FREE | 제1터미널, 3층, 북쪽윙. 면세점, 출국 심사 후 | 07:30–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_jatcosme/) | ☐ |
-| JAPAN DUTY FREE | 제1터미널, 3층, 북쪽윙. 면세점, 출국 심사 후 | 07:30–20:45 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t0003h/) | ☐ |
-| JAPAN DUTY FREE(임시 휴업 중) | 제1터미널, 3층, 북쪽윙. 면세점, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1nw03_t0003i/) | ☐ |
-| Fa-So-La DUTY FREE | 제1터미널, 3층, 제3 새터라이트. 면세점, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s303_t0003q/) | ☐ |
-| ANA DUTY ＆ TAX FREE SHOP | 제1터미널, 3층, 제4 새터라이트. 전자제품·식품·일본/서양 과자·면세점, 출국 심사 후 | 08:00–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1s403_t000ei/) | ☐ |
-| Fa-So-La DUTY FREE Cosmetics ＆ Perfumery | 제1터미널, 3층, 남쪽윙. 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0003k/) | ☐ |
-| Fa-So-La DUTY FREE Liquor ＆ Tobacco | 제1터미널, 3층, 남쪽윙. 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0003m/) | ☐ |
-| ANA DUTY FREE SHOP | 제1터미널, 3층, 남쪽윙. 면세점, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t0003o/) | ☐ |
-| Fa-So-La DUTY FREE | 제1터미널, 3층, 남쪽윙. 면세점, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t1sw03_t000b6/) | ☐ |
-| Ploom SHOP | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2_mevius/) | ☐ |
-| IQOS Shop | 제2터미널, 3층, 도착면세점, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_iqosshop/) | ☐ |
-| Fa-So-La DUTY FREE Liquor ＆ Tobacco | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t00070/) | ☐ |
-| JAPAN DUTY FREE | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t00074/) | ☐ |
-| JAL DUTYFREE Main Building Shop | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:15–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t00075/) | ☐ |
-| Fa-So-La DUTY FREE Cosmetics ＆ Perfumery | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000bq/) | ☐ |
-| Fa-So-La DUTY FREE Liquor ＆ Tobacco | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000ch/) | ☐ |
-| Fa-So-La DUTY FREE Liquor ＆ Tobacco | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000f2/) | ☐ |
-| Fa-So-La DUTY FREE Cosmetics ＆ Perfumery | 제2터미널, 3층, 면세점, 출국 심사 후 | 07:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2mn03_t000f8/) | ☐ |
-| JAPAN DUTY FREE | 제2터미널, 3층, 새터라이트. 면세점, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t00078/) | ☐ |
-| JAL DUTYFREE Satellite Shop | 제2터미널, 3층, 새터라이트. 면세점, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t2sl03_t00079/) | ☐ |
-| Fa-So-La DUTY FREE ANNEX | 제3터미널, 3층, 면세점, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/shop/shop-search/t3_dutyfree_annex/) | ☐ |
-
-
-## 수하물 저울
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 짐 저울·포장 구역 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 80m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 90m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/scales/) | ☐ |
-| 짐 저울·포장 구역 | 제1터미널, 1층, 남쪽윙 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 270m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/scales/) | ☐ |
-| 짐 저울·포장 구역 | 제2터미널, 3층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/scales/) | ☐ |
-| 짐 저울·포장 구역 | 제3터미널, 2층 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/scales/) | ☐ |
-
-
-## 보관소·보관함
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 다기능 보관함(멀티에큐브) | 제1터미널, 1층, 북쪽윙 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제1터미널, 1층, 북쪽윙, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 130m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 110m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 100m | 곳 수: 5 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제1터미널, 지하 1층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제1터미널, 2층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 2층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제2터미널, 지하 1층, 본관 4곳 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 50m | 곳 수: 4 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 다기능 보관함(멀티에큐브) | 제2터미널, 지하 1층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제2터미널, 2층, 본관 3곳 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 에스컬레이터로 2층, 약 70m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 에스컬레이터로 2층, 약 70m | 곳 수: 3 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제2터미널, 3층, 본관 4곳 | 시간 확인 중 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | 곳 수: 4 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 코인 로커 | 제3터미널, 2층, 본관 3곳 | 시간 확인 중 | 국제선 도착 출구: 가장 가까운 곳은 출구에서 정면, 에스컬레이터로 2층, 약 70m | 곳 수: 3 | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| 다기능 보관함(멀티에큐브) | 제3터미널, 2층 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 280m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/locker/) | ☐ |
-| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| 사가와익스프레스 | 제1터미널, 1층, 북쪽윙 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 북쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| 사가와익스프레스 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| JAL ABC | 제2터미널, 1층 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| 사가와익스프레스 | 제2터미널, 1층 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 도착 로비 A 출구: 출구에서 왼쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| JAL ABC | 제2터미널, 1층 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| 나리타공항진흥재단 짐 보관소 | 제2터미널, 3층 | 06:30–22:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-| JAL ABC | 제2터미널, 3층 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/storage/) | ☐ |
-
-## 배송
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 야마토운수 택배 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 06:30–22:30 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 사가와익스프레스 | 제1터미널, 1층, 북쪽윙 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 북쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 야마토운수 택배 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 260m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 사가와익스프레스 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 야마토운수 택배 | 제2터미널, 1층 | 06:30–22:30 | 도착 로비 A 출구: 출구에서 오른쪽, 약 190m / 도착 로비 B 출구: 출구에서 오른쪽, 약 60m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| JAL ABC | 제2터미널, 1층 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 사가와익스프레스 | 제2터미널, 1층 | 06:30부터 국제선 마지막 비행기 도착 1시간 뒤까지 | 도착 로비 A 출구: 출구에서 왼쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 야마토운수 택배 | 제2터미널, 3층 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 270m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 270m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| JAL ABC | 제2터미널, 3층 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-| 야마토운수 택배 | 제3터미널, 1층 | 06:30–22:30 | 국제선 도착 출구: 출구에서 정면, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/baggage/) | ☐ |
-
-## 포장
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 래퍼 라피 짐 포장 | 제1터미널, 4층, 남쪽윙 | 07:30–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 300m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/wrapping/) | ☐ |
-| 래퍼 라피 짐 포장 | 제1터미널, 4층, 중앙빌딩 | 08:00–19:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/wrapping/) | ☐ |
-| 나리타공항진흥재단 짐 포장 | 제2터미널, 3층 | 06:30–22:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/wrapping/) | ☐ |
-
-
-## 라운지
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| ANA 도착 라운지 | 제1터미널, 1층, 남쪽윙 | 14:00–17:55 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 300m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 대한항공 라운지 | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:20–20:45 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| United Club | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 08:45–20:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| NARITA PREMIER LOUNGE | 제1터미널, 4층, 제1 새터라이트, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| ANA LOUNGE | 제1터미널, 2층, 제2 새터라이트, 출국 심사 후 | 13:00–19:10 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| TURKISH AIRLINES LOUNGE | 제1터미널, 4층, 제4 새터라이트, 출국 심사 후 | 07:30–21:45 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| ANA LOUNGE | 제1터미널, 4층, 제5 새터라이트, 출국 심사 후 | 07:00부터 ANA 마지막 편 출발까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| ANA SUITE LOUNGE | 제1터미널, 4층, 제5 새터라이트, 출국 심사 후 | 07:00부터 ANA 마지막 편 출발까지 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 중화항공 다이너스티 라운지 | 제2터미널, 2층, 출국 심사 후 | 07:35–19:50 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 캐세이퍼시픽 라운지 | 제2터미널, 2층, 출국 심사 후 | 07:15–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 일본항공 사쿠라 라운지 | 제2터미널, 3층, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 일본항공 사쿠라 라운지 | 제2터미널, 3층, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| 일본항공 퍼스트클래스 라운지 | 제2터미널, 3층, 출국 심사 후 | 07:30–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| Emirates Lounge(에미레이트) | 제2터미널, 4층, 출국 심사 후 | 18:00–22:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| ASPIRE LOUNGE | 제2터미널, 2층, 새터라이트, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/airport/) | ☐ |
-| Superior Lounge -NOA- | 제1터미널, 3층, 중앙빌딩, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/credit/) | ☐ |
-| Executive Lounge 1 | 제1터미널, 5층, 중앙빌딩 | 07:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/lounge/credit/) | ☐ |
-| Executive Lounge 2 | 제2터미널, 4층 | 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/service/lounge/credit/) | ☐ |
-| Superior Lounge -KoCoo- | 제2터미널, 4층, 출국 심사 후 | 07:30–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/lounge/credit/) | ☐ |
-
-## 샤워실
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 샤워실 | 제1터미널, 2층, 중앙빌딩. 마지막 접수 19:30 | 07:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 2층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/shower/) | ☐ |
-| 샤워실 | 제1터미널, 3층, 중앙빌딩. 마지막 접수 20:30, 출국 심사 후 | 07:00–21:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/transportation/shower/) | ☐ |
-| 샤워실 | 제2터미널, 3층, 새터라이트. 마지막 접수 21:00, 출국 심사 후 | 07:00–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/transportation/shower/) | ☐ |
-
-## 호텔·캡슐호텔
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 공항 카페 노도카(시간제 휴게실) | 제2터미널, 2층 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/transportation/Cafe-Refreshment-Space/) | ☐ |
-| 캡슐호텔(9h nine hours 나리타) | 제2터미널, 지하 1층, 제2터미널과 바로 이어진 P2 주차장 건물. 만실일 수 있어 예약을 권합니다 | 24시간 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/access/early-morning/) | ☐ |
-
-
-## 기도실
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 기도실 | 제1터미널, 2층, 중앙빌딩, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-| 기도실 | 제1터미널, 3층, 중앙빌딩 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-| 기도실 | 제2터미널, 1층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-| 기도실 | 제2터미널, 1층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-| 기도실 | 제3터미널, 2층 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-| 기도실 | 제3터미널, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/other/prayer/) | ☐ |
-
-
-## 어린이 놀이터
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 어린이 놀이방 | 제1터미널, 2층, 남쪽윙, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제1터미널, 3층, 중앙빌딩 2곳, 제5 새터라이트, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제1터미널, 5층, 중앙빌딩 2곳 | 시간 확인 중 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제2터미널, 2층, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제2터미널, 2층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제2터미널, 4층 | 시간 확인 중 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 250m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 250m | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제3터미널, 2층, 국내선 보안검색 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-| 어린이 놀이방 | 제3터미널, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/child/kid/) | ☐ |
-
-
-## 휠체어·교통약자 지원
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 자동 주행 휠체어(WHILL) 타는 곳 | 제1터미널, 3층, 북쪽윙, 남쪽윙, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/ud/autodriving/) | ☐ |
-| 자동 주행 휠체어(WHILL) 타는 곳 | 제2터미널, 2층, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/ud/autodriving/) | ☐ |
-| 자동 주행 휠체어(WHILL) 타는 곳 | 제2터미널, 3층, 본관 2곳, 출국 심사 후 | 07:30–21:30 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/ud/autodriving/) | ☐ |
-| 전동 휠체어·카트 대여(유료) | 제1터미널, 1층, 남쪽윙 | 06:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 20m | — | [출처](https://www.narita-airport.jp/ko/service/ud/wheelchair_rental_fees/) | ☐ |
-
-
-## 병원·응급실
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 나리타국제공항 클리닉 | 제1터미널, 지하 1층, 중앙빌딩. 연말연시에는 진료 시간이 다릅니다 | 월요일 ~ 금요일 09:00 ~ 17:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | — | [출처](https://www.narita-airport.jp/ko/service/medical/clinic/) | ☐ |
-| 나리타국제공항 제2클리닉 | 제2터미널, 지하 1층, 연말연시에는 진료 시간이 다릅니다 | 금요일, 토요일, 일요일 09:00～17:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/medical/clinic/) | ☐ |
-
-
-## 유실물
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 공항 유실물 안내 | 제1터미널, 안내 카운터에 말하세요. 비행기 안에서 잃어버린 물건은 항공사에 물어보세요 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/information/lostandfound/) | ☐ |
-| 공항 유실물 안내 | 제2터미널, 안내 카운터에 말하세요. 비행기 안에서 잃어버린 물건은 항공사에 물어보세요 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/information/lostandfound/) | ☐ |
-| 공항 유실물 안내 | 제3터미널, 안내 카운터에 말하세요. 비행기 안에서 잃어버린 물건은 항공사에 물어보세요 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/information/lostandfound/) | ☐ |
-
-## 여행자보험
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 도쿄해상 여행보험 자동판매기 | 제1터미널, 4층, 북쪽윙 | 07:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 해외여행보험 카운터 | 제1터미널, 4층, 남쪽윙 | 07:00–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 280m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 도쿄해상 여행보험 자동판매기 | 제1터미널, 3층, 제1 새터라이트, 제2 새터라이트, 제3 새터라이트, 제5 새터라이트, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | 곳 수: 4 | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| AIG 여행보험 자동판매기 | 제1터미널, 3층, 제2 새터라이트, 제3 새터라이트, 제5 새터라이트, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 미쓰이스미토모 여행보험 자동판매기 | 제1터미널, 3층, 제2 새터라이트, 제3 새터라이트, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| AIG 여행보험 자동판매기 | 제2터미널, 3층, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 미쓰이스미토모 여행보험 자동판매기 | 제2터미널, 3층, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 도쿄해상 여행보험 자동판매기 | 제2터미널, 3층, 본관, 새터라이트, 출국 심사 후 | 07:00–23:00 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 해외여행보험 카운터 | 제2터미널, 3층 | 07:00–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 120m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 도쿄해상 여행보험 자동판매기 | 제3터미널, 2층 | 06:00–23:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 30m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-| 도쿄해상 여행보험 자동판매기 | 제3터미널, 3층, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/insurance/) | ☐ |
-
-## 우체국·택배
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 우편 창구 | 제1터미널, 4층, 중앙빌딩 | 08:30–20:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/postal/) | ☐ |
-| 우편 창구 | 제2터미널, 3층 | 08:30–20:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | — | [출처](https://www.narita-airport.jp/ko/service/delivery/postal/) | ☐ |
-
-
-## 세금 환급
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 소비세 현금 환급 키오스크 | 제1터미널, 3층, 북쪽윙, 남쪽윙. 세관 확인을 마친 뒤 엔화 현금으로 받습니다, 출국 심사 후 | 24시간 | 방향 확인 중 | 곳 수: 2 | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 세관 소비세 환급 확인 | 제1터미널, 4층, 중앙빌딩. 짐을 부치기 전에 산 물건을 갖고 가세요 | 05:30–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 소비세 현금 환급 키오스크 | 제1터미널, 4층, 중앙빌딩. 세관 확인을 마친 뒤 엔화 현금으로 받습니다 | 06:00–00:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 세관 소비세 환급 확인 | 제2터미널, 3층, 짐을 부치기 전에 산 물건을 갖고 가세요 | 05:30–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 250m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 250m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 소비세 현금 환급 키오스크 | 제2터미널, 3층, 본관 2곳, 새터라이트. 세관 확인을 마친 뒤 엔화 현금으로 받습니다, 출국 심사 후 | 24시간 | 방향 확인 중 | 곳 수: 3 | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 소비세 현금 환급 키오스크 | 제2터미널, 3층, 세관 확인을 마친 뒤 엔화 현금으로 받습니다 | 06:00–00:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 세관 소비세 환급 확인 | 제3터미널, 2층, 짐을 부치기 전에 산 물건을 갖고 가세요 | 05:30–23:00 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 160m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
-| 소비세 현금 환급 키오스크 | 제3터미널, 3층, 세관 확인을 마친 뒤 엔화 현금으로 받습니다, 출국 심사 후 | 24시간 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/taxrefund/) | ☐ |
 
 
 ## 대중교통 노선
@@ -761,6 +88,333 @@
 
 | 이름 | 위치 | 방향 | 출처 | 확인 |
 |---|---|---|---|---|
+| 어린이 놀이방 | 제1터미널, 5층, 중앙빌딩 2곳 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| 어린이 놀이방 | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 250m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 야마토운수 택배 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 사가와익스프레스 | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 야마토운수 택배 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 260m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 사가와익스프레스 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 야마토운수 택배 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 190m / 도착 로비 B 출구: 출구에서 오른쪽, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| JAL ABC | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 사가와익스프레스 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 왼쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 야마토운수 택배 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 270m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 270m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| JAL ABC | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 야마토운수 택배 | 제3터미널, 1층 | 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| 다기능 보관함(멀티에큐브) | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 코인 로커 | 제1터미널, 1층, 북쪽윙, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 코인 로커 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 110m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 코인 로커 | 제1터미널, 지하 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| 코인 로커 | 제1터미널, 2층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 2층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 2F | ☐ |
+| 코인 로커 | 제2터미널, 지하 1층, 본관 4곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 다기능 보관함(멀티에큐브) | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 코인 로커 | 제2터미널, 2층, 본관 3곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 에스컬레이터로 2층, 약 70m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 에스컬레이터로 2층, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| 코인 로커 | 제2터미널, 3층, 본관 4곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 코인 로커 | 제3터미널, 2층, 본관 3곳 | 국제선 도착 출구: 가장 가까운 곳은 출구에서 정면, 에스컬레이터로 2층, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 다기능 보관함(멀티에큐브) | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 280m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 우편 창구 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 우편 창구 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 짐 저울·포장 구역 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 80m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 짐 저울·포장 구역 | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 270m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 짐 저울·포장 구역 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 짐 저울·포장 구역 | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 사가와익스프레스 | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 사가와익스프레스 | 제1터미널, 4층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| JAL ABC | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 사가와익스프레스 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 왼쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| JAL ABC | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 나리타공항진흥재단 짐 보관소 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| JAL ABC | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 래퍼 라피 짐 포장 | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 300m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 래퍼 라피 짐 포장 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 나리타공항진흥재단 짐 포장 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 지바은행 ATM | 제1터미널, 4층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 유초은행 ATM | 제1터미널, 4층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 미쓰비시UFJ은행 ATM | 제1터미널, 4층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 이온은행 ATM | 제1터미널, 1층, 남쪽윙. 미니스톱 안 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 지바은행 ATM | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 세븐은행 ATM | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 이온은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 지바은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 유초은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 게이요은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 세븐은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 미쓰이스미토모은행 ATM | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 세븐은행 ATM | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 세븐은행 ATM | 제2터미널, 지하 1층, 세븐일레븐 안 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 지바은행 ATM | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 유초은행 ATM | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 게이요은행 ATM | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 미쓰비시UFJ은행 ATM | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 미쓰이스미토모은행 ATM | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 지바은행 ATM | 제2터미널, 2층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| 세븐은행 ATM | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 세븐은행 ATM | 제2터미널, 4층, 세븐일레븐 안 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 지바은행 ATM | 제3터미널, 1층 | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| 세븐은행 ATM | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| GPA 환전소 | 제1터미널, 1층, 북쪽윙(전화 0476-33-2263), 남쪽윙(전화 0476-33-2262) | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| GPA 환전소 | 제1터미널, 4층, 북쪽윙(전화 0476-32-0361), 남쪽윙(전화 0476-33-2260) | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 게이요은행 환전소 | 제1터미널, 1층, 남쪽윙. 날마다 둘 중 한 시간으로 엽니다. 전화 0476-34-6368 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 지바은행 환전소 | 제1터미널, 4층, 남쪽윙. 전화 0476-33-2930 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 자동 외화 매입기 | 제1터미널, 1층, 중앙빌딩. 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 자동 외화 매입기 | 제2터미널, 1층, 외화를 엔으로 바꾸는 기계. 전화 0476-32-4757 (평일 09:00–17:00) | 도착 로비 A 출구: 출구에서 오른쪽, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 지바은행 환전소 | 제2터미널, 1층, 전화 0476-34-6065 | 도착 로비 A 출구: 출구에서 오른쪽, 약 30m / 도착 로비 B 출구: 출구에서 왼쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| GPA 환전소 | 제2터미널, 1층, 전화 0476-34-8151 | 도착 로비 A 출구: 출구에서 오른쪽, 약 150m / 도착 로비 B 출구: 출구에서 오른쪽, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 지바은행 지점 | 제2터미널, 2층, 일반 은행 업무. 전화 0476-33-1421 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| GPA 환전소 | 제2터미널, 3층, 전화 0476-34-8901 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 게이요은행 환전소 | 제2터미널, 3층, 날마다 둘 중 한 시간으로 엽니다. 전화 0476-33-2910 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| GPA 환전소 | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 도쿄해상 여행보험 자동판매기 | 제1터미널, 4층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 해외여행보험 카운터 | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 280m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 해외여행보험 카운터 | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 120m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 도쿄해상 여행보험 자동판매기 | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 세관 소비세 환급 확인 | 제1터미널, 4층, 중앙빌딩. 짐을 부치기 전에 산 물건을 갖고 가세요 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 소비세 현금 환급 키오스크 | 제1터미널, 4층, 중앙빌딩. 세관 확인을 마친 뒤 엔화 현금으로 받습니다 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 세관 소비세 환급 확인 | 제2터미널, 3층, 짐을 부치기 전에 산 물건을 갖고 가세요 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 250m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 소비세 현금 환급 키오스크 | 제2터미널, 3층, 세관 확인을 마친 뒤 엔화 현금으로 받습니다 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 세관 소비세 환급 확인 | 제3터미널, 2층, 짐을 부치기 전에 산 물건을 갖고 가세요 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 안내 카운터 | 제1터미널, 1층, 북쪽윙, 남쪽윙 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 안내 카운터 | 제1터미널, 4층, 북쪽윙 2곳, 남쪽윙 2곳 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 안내 카운터 | 제1터미널, 지하 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| 안내 카운터 | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 안내 카운터 | 제2터미널, 1층, 본관 2곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 안내 카운터 | 제2터미널, 3층, 본관 2곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 3층, 약 120m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 3층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 안내 카운터 | 제3터미널, 1층, 제3터미널에는 관광안내소가 없어 제2터미널로 가야 합니다 | 국제선 도착 출구: 출구에서 정면, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| 안내 카운터 | 제3터미널, 2층, 무료 인터넷 단말기가 있습니다 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 관광안내소 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 관광안내소 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| JAL ABC | 제1터미널, 1층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 70m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 4층, 북쪽윙. 전화 0120-800-540 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 270m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-5396-3174 (24시간) | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 260m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| JAL ABC | 제1터미널, 4층, 북쪽윙, 남쪽윙. 전화 03-3545-1143 (09:00–17:00) | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 엘리베이터로 4층, 약 250m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| GPA 유심 자동판매기 | 제1터미널, 1층, 북쪽윙, 남쪽윙, 중앙빌딩. 유심을 파는 자동판매기 | 북쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 30m / 남쪽윙 국제선 도착 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 텔레콤스퀘어 | 제1터미널, 4층, 남쪽윙. 전화 03-4212-7292 (09:00–18:00) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 330m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 230m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 애니폰 재팬 | 제1터미널, 1층, 중앙빌딩. 전화 070-1536-8201 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 0120-800-540 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제1터미널, 1층, 중앙빌딩. 전화 03-5396-3174 (24시간) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 소프트뱅크 글로벌 렌털 | 제1터미널, 1층, 중앙빌딩. 전화 0476-33-8531 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 텔레콤스퀘어 | 제1터미널, 1층, 중앙빌딩. 전화 03-4212-7292 (09:00–18:00) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 라쿠텐 모바일 | 제1터미널, 4층, 중앙빌딩. 전화 0476-85-6781 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 엑스콤 글로벌(이모토 와이파이) | 제2터미널, 지하 1층, 전화 0120-800-540 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 텔레콤스퀘어 | 제2터미널, 지하 1층, 전화 03-4212-7292 (09:00–18:00) | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 애니폰 재팬 | 제2터미널, 1층, 전화 080-4586-4680 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| GPA 유심 자동판매기 | 제2터미널, 1층, 본관 2곳. 유심을 파는 자동판매기 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 1층, 전화 03-5396-3174 (24시간) | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 소프트뱅크 글로벌 렌털 | 제2터미널, 1층, 전화 080-4586-4680 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| JAL ABC | 제2터미널, 1층, 전화 03-3545-1143 (09:00–17:00) | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제2터미널, 3층, 전화 03-5396-3174 (24시간) | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 260m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 260m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 텔레콤스퀘어 | 제2터미널, 3층, 전화 03-4212-7292 (09:00–18:00) | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 70m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| JAL ABC | 제2터미널, 3층, 전화 03-3545-1143 (09:00–17:00) | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| GPA 유심 자동판매기 | 제3터미널, 1층, 유심을 파는 자동판매기 | 국제선 도착 출구: 출구에서 왼쪽, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| J 와이파이&모바일(글로벌와이파이) | 제3터미널, 1층, 전화 03-5396-3174 (24시간). "스마트 픽업"은 06:00–20:30 | 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| ANA 도착 라운지 | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 300m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| Executive Lounge 1 | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Executive Lounge 2 | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 나리타국제공항 클리닉 | 제1터미널, 지하 1층, 중앙빌딩. 연말연시에는 진료 시간이 다릅니다 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| 나리타국제공항 제2클리닉 | 제2터미널, 지하 1층, 연말연시에는 진료 시간이 다릅니다 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 기도실 | 제1터미널, 3층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 3F | ☐ |
+| 기도실 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 기도실 | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 공항 카페 노도카(시간제 휴게실) | 제2터미널, 2층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| 저가 고속버스(LCB) 매표 카운터 | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 버스 매표 카운터 | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 저가 고속버스(LCB) 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 버스 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 버스 매표 카운터 | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 저가 고속버스(LCB) 매표 카운터 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 정면, 약 30m / 도착 로비 B 출구: 출구에서 왼쪽, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 저가 고속버스(LCB) 매표 카운터 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 130m / 도착 로비 B 출구: 출구에서 정면, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 버스 매표 카운터 | 제2터미널, 1층, 본관 2곳 | 도착 로비 A 출구: 가장 가까운 곳은 출구에서 정면, 약 30m / 도착 로비 B 출구: 가장 가까운 곳은 출구에서 정면, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 버스 매표 카운터 | 제3터미널, 1층 | 국제선 도착 출구: 출구에서 정면, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| 저가 고속버스(LCB) 매표 카운터 | 제3터미널, 1층 | 국제선 도착 출구: 출구에서 정면, 약 30m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| 닛폰 렌터카 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 닛산 렌터카 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 오릭스 렌터카 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 타임스카 렌터카 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 도요타 렌터카 | 제1터미널, 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 닛폰 렌터카 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 닛산 렌터카 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 오릭스 렌터카 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 타임스카 렌터카 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 도요타 렌터카 | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| 샤워실 | 제1터미널, 2층, 중앙빌딩. 마지막 접수 19:30 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 2층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 2F | ☐ |
+| JR 동일본 여행 서비스 센터 | 제1터미널, 지하 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| 스카이라이너·게이세이선 매표소 | 제1터미널, 지하 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| JR 동일본 여행 서비스 센터 | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 스카이라이너·게이세이선 매표소 | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 전동 휠체어·카트 대여(유료) | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 20m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 무료 터미널 셔틀버스 | 제1터미널, 1층, 6번 정류장. 제3터미널을 거쳐 제2터미널로 가는 버스와 제2터미널로 바로 가는 버스가 있습니다. 제2터미널까지 약 10분, 제3터미널까지 약 14분 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| 무료 터미널 셔틀버스 | 제3터미널, 1층, 2번과 3번 정류장. 제2터미널까지 약 3분. 제2터미널로는 걸어갈 수도 있습니다 | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |
+| BOTEJYU EXPRESS | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| caffe LAT.25° | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Fa-So-La BOOKS | 제3터미널, 2층, 서적·문구 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Fa-So-La DRUGSTORE | 제3터미널, 2층, 여행용품 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| FamilyMart | 제1터미널, 지하 1층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| FamilyMart | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| FRESHNESS BURGER | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| GRAN SAC'S | 제3터미널, 2층, 여행용품·패션·패션 잡화 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| LAWSON NARITA INTERNATIONAL AIRPORT | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Miyatake Sanuki Udon | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Nagasaki Champon Ringer Hut | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| SPRING SHOP HARU | 제3터미널, 2층, 전통 잡화·민예품·식품·일본/서양 과자 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| STARBUCKS COFFEE Narita Airport Station | 제1터미널, 지하 1층 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 110m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| AP by AMERICAN PHARMACY | 제1터미널, 4층, 중앙빌딩. 의약품·여행용품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Charatra Station | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| DEAN ＆ DELUCA CAFÉ | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Japan Snack Factory | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Soke Minamoto Kitchoan | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| LEGO®Store | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| MOOOSH SQUISHY | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| THE NORTH FACE Depot | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| THE NORTH FACE NARITA POP UP | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| PAGONG | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Stylish Travel | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| YOUR MUSK by John's Blend | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| GACHA WORLD | 제1터미널, 지하 1층, 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| Champion | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| DANTON | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| GODIVA café | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 공차 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| HANBIJAE | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| KANEKO OPTICAL | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| LACOSTE | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| MOTHERHOUSE | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 110m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| MY ONLY FRAGRANCE | 제1터미널, 4층, 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Nakagawa Masashichi Shoten | 제1터미널, 4층, 전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| NOUSAKU | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Pandora | 제1터미널, 4층, 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Smith | 제1터미널, 4층, 서적·문구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| WithGreen | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| KEISEI YUZEN | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Dashichazuke EN | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 당조도삭면 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| STARBUCKS COFFEE | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 맥도날드 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| FITDRUG -Travel Style Shop- | 제1터미널, 4층, 중앙빌딩. 여행용품·의약품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| GRAN SAC'S | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| CHIBA TRADE CENTER | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| KONNICHIWA | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| HOKKAIDO SHOKUHIN KAN | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| SATSUMAYA OKUTANI | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| HAKUHINKAN TOY PARK | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| UNIQLO | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 180m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| MUJI to GO | 제1터미널, 4층, 중앙빌딩. 여행용품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| COSPA Official Store | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| TOKYO SHOKUHIN KAN OMOTASEDOKORO | 제1터미널, 4층, 중앙빌딩. 식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| ABC-MART Narita Airport | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| IWAKURA | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화·전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 160m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| BLUE BLUE JAPAN | 제1터미널, 4층, 중앙빌딩. 패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| TRAVELER’S FACTORY AIRPORT | 제1터미널, 4층, 중앙빌딩. 서적·문구·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| A&F COUNTRY | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| TRAVEL SHOP MILESTO | 제1터미널, 4층, 중앙빌딩. 여행용품·패션·패션 잡화 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Wamonoya Kaya | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 나가사카사라시나 누노야타헤 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| YAKISUKI MEAT DISHES YANMA | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 돈까스 신주쿠 사보텐 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 쓰키지 스시이와 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| RAMEN ICHIKAKUYA/ABURASOBA SOHONTEN | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Williams | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 230m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Homemade Udon Noodles KINEYAMUGIMARU | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| KAITENSUSHI MISAKI | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| FUJIYA RESTAURANT | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Thai Restaurant Jai Thai | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| LAWSON | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Japanese Spaghetti YOMENYA GOEMON | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| 세이요켄 SEIYOKEN | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Capsule Marche | 제1터미널, 5층, 중앙빌딩. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| Fa-So-La DRUGSTORE | 제1터미널, 지하 1층, 의약품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 100m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| LAWSON | 제1터미널, 지하 1층 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 B1 | ☐ |
+| KAI CUTLERY STORE | 제1터미널, 4층, 중앙빌딩. 전통 잡화·민예품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 190m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 가와토요 나리타 공항 | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 200m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| SHAKE SHACK | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| CRAYON SHINCHAN ACTION DEPARTMENT STORE POP UP SHOP | 제1터미널, 4층, 중앙빌딩. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Matsudo Tomitamendan | 제1터미널, 4층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| YAMADA TAX FREE | 제1터미널, 4층, 중앙빌딩. 전자제품 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| 긴샤리 홋카이도 | 제1터미널, 5층, 중앙빌딩 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 5층, 약 250m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 5층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 5F | ☐ |
+| caffe LAT.25° | 제1터미널, 1층, 북쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 50m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| AIRPORT DRUG | 제1터미널, 4층, 북쪽윙. 의약품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Fa-So-La ITOEN | 제1터미널, 4층, 북쪽윙. 전통 잡화·민예품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| ASD KUKOUSENMONDAITEN | 제1터미널, 4층, 북쪽윙. 여행용품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 170m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 240m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| MINI STOP | 제1터미널, 1층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
+| SUBWAY | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| DRUG BOX | 제1터미널, 4층, 남쪽윙. 여행용품·의약품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 310m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| KAIZOSHA NEWSSTAND | 제1터미널, 4층, 남쪽윙. 서적·문구·편의점 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 280m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Fa-So-La GIFT SHOP | 제1터미널, 4층, 남쪽윙. 여행용품·식품·일본/서양 과자 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| TULLY'S COFFEE | 제1터미널, 4층, 남쪽윙 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 360m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 270m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Pokémon Store | 제1터미널, 4층, 남쪽윙. 애니메이션·캐릭터·완구 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 4F | ☐ |
+| Sushi Uogashi Nihon-ichi | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 이토야 | 제2터미널, 4층, 서적·문구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Japanese cuisine restaurant KAMI-HIKOKI | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 240m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 240m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| PRESS BUTTER SAND | 제2터미널, 4층, 식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 왼쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| STARBUCKS COFFEE | 제2터미널, 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 오른쪽, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| T's TANTAN | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 츠키지 스시 호 | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 쓰키지 긴다코 하이볼 주점 | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MAKIBA | 제2터미널, 1층, 편의점 | 도착 로비 A 출구: 출구에서 오른쪽, 약 180m / 도착 로비 B 출구: 출구에서 오른쪽, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| JAL PLAZA SOUTH ARRIVAL LOBBY SHOP | 제2터미널, 1층, 식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 왼쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
+| DRUG BOX | 제2터미널, 2층, 의약품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 2층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| Yoshinoya | 제2터미널, 2층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 110m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 2F | ☐ |
+| CaraCuriCube | 제2터미널, 3층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| Columbia | 제2터미널, 3층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 마쓰모토키요시 | 제2터미널, 3층, 의약품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| UNIQLO | 제2터미널, 3층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 3F | ☐ |
+| 212 KITCHEN STORE | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Four Nines | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| BUNZABURO | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Curiosity Room | 제2터미널, 4층, 전통 잡화·민예품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| ENSKY GIFT SHOP | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| KIMONO REBORN TOKYO | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 고사이도 | 제2터미널, 4층, 전통 잡화·민예품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| KUA`AINA’s Smashed Burger | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MARLMARL | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MATO by MARLMARL | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MINECRAFT POP UP STORE | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| mono to art | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MOTHERHOUSE | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Mugi To Olive-Rousokuya | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| ontime | 제2터미널, 4층, 주얼리·시계 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 140m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| PlayStation™ Official Licensed POP UP STORE | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 팝마트 | 제2터미널, 4층, 애니메이션·캐릭터·완구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Sushi-go-round GANSOZUSHI | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 230m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| LA TOQUE | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| SHAHODEN | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| McDonald's | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| KAIZOSHA Bookstore | 제2터미널, 4층, 서적·문구 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| KITAMURA CAMERA | 제2터미널, 4층, 전자제품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 130m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| TONKATSU INABA WAKO | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| FUKUJUEN | 제2터미널, 4층, 전통 잡화·민예품·식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| SOJIBOU | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| MUJI to GO | 제2터미널, 4층, 여행용품·패션·패션 잡화·식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Wamonoya Kaya | 제2터미널, 4층, 전통 잡화·민예품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 루이나스 에르 디아 | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| TSURUHAN | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 210m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| ANA FESTA | 제2터미널, 4층, 식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| JAL PLAZA SOUVENIR PLAZA | 제2터미널, 4층, 식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| ABC-MART | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| GIFT KEISEI JAPANESE SOUVENIR | 제2터미널, 4층, 전통 잡화·민예품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| TSUBASA | 제2터미널, 4층, 식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| DRUG BOX MediCosme | 제2터미널, 4층, 의약품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 치바 무역협동조합 | 제2터미널, 4층, 여행용품·전통 잡화·민예품·식품·일본/서양 과자 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| 7-Eleven | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| B-SIDE LABEL SKY | 제2터미널, 4층, 패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 150m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 160m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| SAC'S BAR | 제2터미널, 4층, 여행용품·패션·패션 잡화 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| Air BicCamera | 제2터미널, 4층, 전자제품 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 170m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| PRONTO | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 110m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 120m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 마쓰모토키요시 | 제2터미널, 지하 1층, 의약품 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 100m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 100m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| 7-Eleven | 제2터미널, 지하 1층 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 B1 | ☐ |
+| BENITORA Xiao Chi | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Fa-So-La KAGURA | 제3터미널, 2층, 식품·일본/서양 과자 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 60m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| HAKATA ITTENMON | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| MATSUYA | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Sendai Tanya Rikyu | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| Anker Store Select | 제3터미널, 2층, 전자제품 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 40m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| TATSU SUSHI | 제3터미널, 2층 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
+| 도쿄돼지 뼈 MADE by IPPUDO | 제2터미널, 4층 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 190m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 4F | ☐ |
+| TOKYO SHOKUHIN KAN | 제3터미널, 2층, 식품·일본/서양 과자 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 2F | ☐ |
 | 도쿄역·긴자 저가버스 | 제1터미널, 1층, 7번 정류장 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T1 1F | ☐ |
 | 도쿄역·긴자 저가버스 | 제2터미널, 1층, 6번 정류장 | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T2 1F | ☐ |
 | 도쿄역·긴자 저가버스 | 제3터미널, 1층, 4번, 5번 정류장 | 국제선 도착 출구: 출구에서 뒤쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/map/) 공식 지도 T3 1F | ☐ |

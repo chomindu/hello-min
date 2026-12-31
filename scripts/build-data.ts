@@ -114,7 +114,7 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   return out
 }
 
-/** 공개용에는 사람이 확인한 것만 내용을 싣는다. 초안과 확인 중은 이름만 남긴다. */
+/** 공개용에는 공식 출처와 맞춰 본 것만 내용을 싣는다. 초안과 확인 중은 이름만 남긴다. */
 const shown = (x: Checked) => x.status === 'verified' || x.status === 'absent'
 const bare = { status: 'unverified' as const }
 

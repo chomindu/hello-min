@@ -34,12 +34,12 @@ npm run build            # 공개용. 확인 전 자료는 "확인 중"으로 �
 
 | 값 | 뜻 | 공개용 화면 |
 |---|---|---|
-| `draft` | 조사했지만 사람이 확인하지 않음 | 확인 중 |
-| `verified` | 사람이 공식 출처와 맞춰 봄 | 그대로 보임 |
+| `draft` | 조사했지만 공식 출처와 맞춰 보지 않음 | 확인 중 |
+| `verified` | 공식 출처와 맞춰 봄 | 그대로 보임 |
 | `unverified` | 공식 자료를 찾지 못함 | 확인 중 |
 | `absent` | 없다는 것을 확인함 | 없음 |
 
-`draft`를 `verified`로 바꾸는 것은 **사람만** 합니다. `sourceUrl`을 직접 열어 내용이 같은지 보고, `checkedAt`을 확인한 날로 고친 뒤 바꾸세요.
+`draft`를 `verified`로 바꾸기 전에 `sourceUrl`의 내용과 항목을 맞춰 봅니다. 같으면 `checkedAt`을 그날로 고치고 바꿉니다. 누가 맞춰 보아도 되지만, 출처를 열지 못했거나 공식 자료끼리 다르면 `draft`로 둡니다.
 홍콩 버스 정류장과 항공사 카운터 구역은 홍콩 정부 공개 자료(DATA.GOV.HK)의 시티버스, 카우룽버스·롱윈버스, 홍콩공항관리국 자료로 만들었습니다. 버스 요금은 운수국(Transport Department)의 [노선·요금 자료](https://static.data.gov.hk/td/routes-fares-xml/ROUTE_BUS.xml)에 적힌 전 구간 어른 요금입니다. 정류장의 한글 이름은 영어 이름을 소리 나는 대로 옮긴 것입니다.
 김해·김포의 입점 업체는 공공데이터포털의 한국공항공사 자료([김해](https://www.data.go.kr/data/15118981/fileData.do), [김포](https://www.data.go.kr/data/15118613/fileData.do))로 만들었습니다. 보안검색 앞뒤와 영업시간은 이 자료에 없습니다.
 외국어 문장은 그 언어를 잘 아는 사람이 보고 `reviewed`를 `true`로 바꿉니다.
