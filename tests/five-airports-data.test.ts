@@ -3,7 +3,7 @@ import { findGates } from '../packages/core/src/gates.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
 import { examplesFor } from '../packages/ui/src/screens/Home.tsx'
-import { nightPlaces } from '../packages/core/src/arrive.ts'
+import { nightPlaces, timesFrom } from '../packages/core/src/arrive.ts'
 import { isOpen } from '../packages/core/src/time.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
@@ -43,7 +43,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
     for (const r of d.routes) {
       if (r.stops.length) expect(r.stops[0].terminalId, r.id).toBeTruthy()
       for (const c of r.cards) expect(cards, r.id).toContain(c)
-      for (const x of [r, ...r.boardings]) for (const t of [x.first, x.last]) if (t) expect(t, r.id).toMatch(/^\d{2}:\d{2}$/)
+      for (const x of [r, ...r.boardings]) for (const t of [x.first, x.last]) if (t) expect(t, r.id).toMatch(/^\d{2}:\d{2}(\(주말·공휴일 \d{2}:\d{2}\))?$/)
     }
   })
   test('다른 공항에도 있는 항공사는 이름과 주소가 같다', () => {
@@ -120,7 +120,28 @@ test('후쿠오카 국제선 택시는 번호별로 어디서 타는지 알린�
 })
 test('이름이 같은 후쿠오카 국제선 4층 가챠 두 곳은 설명으로 구별한다', () => expect(get('FUK').facilities.filter(f => f.id === 'FUK.shop.int-15' || f.id === 'FUK.shop.int-16').map(f => f.description)).toEqual(['유료 대합실 B 앞', '북쪽 송영 데크 근처']))
 test.each([['51', 50], ['52B', 50], ['55', 53], ['503', 501], ['8', 1], ['82', 81]])('후쿠오카 탑승구 %s을 찾는다', (q, from) => expect(findGates(get('FUK').gates, q).map(g => g.from)).toEqual([from]))
-test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['HND', 'NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
+test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
+// 하네다 공식 지도의 탑승구 표시 (2027-01-01)
+test.each([['105', 'T3', '3층'], ['108A', 'T3', '3층'], ['114', 'T3', '3층'], ['131', 'T3', '1층'], ['139', 'T3', '1층'], ['140', 'T3', '2층'], ['149', 'T3', '2층'], ['66', 'T2', '2층'], ['73', 'T2', '2층'], ['700', 'T2', '1층'], ['47', 'T2', '2층'], ['51B', 'T2', '2층'], ['65', 'T2', '2층'], ['511', 'T2', '1층'],
+  ['5A', 'T1', '2층'], ['22', 'T1', '2층'], ['29', 'T1', '2층'], ['30', 'T1', '1층'], ['91', 'T1', '1층']])('하네다 탑승구 %s은 %s %s', (q, t, f) => expect(findGates(get('HND').gates, q).map(g => [g.terminalId, g.floor])).toEqual([[t, f]]))
+test.each(['23', '24', '46', '74', '104', '115', '130', '150', '512', '703'])('하네다 지도에 없는 탑승구 %s은 추측하지 않는다', q => expect(findGates(get('HND').gates, q)).toEqual([]))
+test('하네다 제2터미널은 66번부터 국제선이고 앞 번호는 국내선이다', () => {
+  const f = (q: string) => findGates(get('HND').gates, q)[0].flights
+  expect(['65', '500', '66', '702', '5A', '140'].map(f)).toEqual(['domestic', 'domestic', 'international', 'international', 'domestic', 'international'])
+  for (const g of get('HND').gates) expect(g.steps.some(s => s.noReturn), g.id).toBe(g.flights === 'international')
+})
+test('국제선 시설 설명에 나오는 하네다 탑승구는 그 터미널에 있다', () => {
+  for (const f of get('HND').facilities) for (const [, n] of (f.description ?? '').matchAll(/(\d+)번 (?:게이트|탑승구)/g)) expect(findGates(get('HND').gates, n).map(g => g.terminalId), `${f.name} ${n}`).toEqual([f.terminalId])
+})
+// 철도 회사의 시각표에 적힌 첫차와 막차. 요일마다 다르면 평일 첫차를 적고 다른 날은 주의에 적는다. (2027-01-01)
+test.each([['NRT', 'nex', ['07:37 21:44', '07:40 21:47', '07:40 21:47']], ['NRT', 'jr-rapid', ['06:52 22:57', '06:55 23:00', '06:55 23:00']], ['HND', 'monorail', ['05:09 00:10', '05:03 00:05', '05:05 00:06']]] as const)('%s %s의 터미널별 첫차와 막차', (a, id, times) => {
+  const r = get(a).routes.find(r => r.id === id)!
+  expect(r.boardings.map(b => `${b.first} ${b.last}`)).toEqual(times)
+})
+test('요일에 따라 다른 첫차와 더 늦은 열차를 함께 알린다', () => {
+  const c = (a: string, id: string) => get(a).routes.find(r => r.id === id)!.caution
+  expect(c('HND', 'monorail')).toMatch(/토·일·일본 공휴일.*04:30/); expect(c('NRT', 'jr-rapid')).toMatch(/지바.*23:42.*23:44/)
+})
 test('하네다와 나리타에는 밤새 여는 곳이 로비에 있다', () => { for (const [c, t] of [['HND', 'T3'], ['NRT', 'T2'], ['NRT', 'T3']]) expect(nightPlaces(get(c).facilities, t).length, `${c} ${t}`).toBeGreaterThan(0) })
 test('이름에 외국어로 된 휴업 표시를 남기지 않는다', () => {
   const marked = details.flatMap(d => d.facilities).filter(f => /closed|休業|閉店/i.test(`${f.name} ${f.food?.nameLocal ?? ''}`))
@@ -287,4 +308,31 @@ test.each(['GMP.pharmacy.int', 'PUS.pharmacy.int', 'PUS.cafe.int-7', 'PUS.sim.in
 })
 test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
   for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)
+})
+test('나리타 가게는 없어진 목록 주소 대신 저마다의 공식 페이지를 출처로 둔다', () => {
+  const shops = get('NRT').facilities.filter(f => f.sourceUrl?.includes('narita-airport.jp/ko/shop'))
+  expect(shops.length).toBe(306)
+  expect(shops.filter(f => f.sourceUrl !== `https://www.narita-airport.jp/ko/shop/shop-search/${f.id.split('.').slice(2).join('.')}/`).map(f => f.id)).toEqual([])
+})
+test.each([
+  ['food.t1_starbucks_st2', { type: 'text', text: '07:30부터' }, '21:00'], ['food.t1cb04_t000fv', { type: 'text', text: '평일 09:00부터, 토·일·공휴일 10:00부터' }, '20:30'],
+  ['shop.t1nw03_t000bv', { type: 'daily', open: '07:30', close: '20:30' }, undefined], ['shop.t2mn03_t000f9', { type: 'daily', open: '07:30', close: '21:30' }, undefined],
+  ['shop.t2mn03_t000fo', { type: 'daily', open: '08:00', close: '20:00' }, undefined], ['dutyfree.fa-so-la_arrival_duty_free_t3', { type: 'text', text: '항공편에 맞춰 열고 22:00에 닫습니다' }, undefined]
+] as const)('나리타 %s의 공식 영업시간', (id, hours, last) => {
+  const f = get('NRT').facilities.find(f => f.id === `NRT.${id}`)!
+  expect(f.hours).toEqual(hours); expect(f.food?.lastOrder).toBe(last)
+})
+test.each(['dutyfree.fa-so-la_arrival_duty_free_t2south', 'pharmacy.t1cb03_t000b7', 'dutyfree.t1nw03_t0003i'])('쉬고 있는 나리타 %s는 이름만 보아도 휴업 중인 것을 안다', id =>
+  expect(get('NRT').facilities.find(f => f.id === `NRT.${id}`)!.name).toMatch(/\(임시 휴업 중\)$/))
+test.each([['line5', '05:34', '23:41(주말·공휴일 22:56)'], ['goldline', '05:30', '00:29(주말·공휴일 23:30)']])('김포 %s의 첫차와 막차', (id, first, last) => {
+  const r = get('GMP').routes.find(r => r.id === id)!
+  for (const t of ['INT', 'DOM']) expect(timesFrom(r, t)).toEqual({ first, last })
+})
+test('김포 5호선은 중간까지만 가는 늦은 열차를 알리고, 골드라인은 지난 시각표 변경을 알리지 않는다', () => {
+  const c = (id: string) => get('GMP').routes.find(r => r.id === id)!.caution
+  expect(c('line5')).toMatch(/군자행 23:59.*애오개행 00:19.*화곡행 00:41/); expect(c('goldline')).not.toMatch(/12월 31일/)
+})
+test('요일마다 여는 시각이 다른 나리타 베니토라', () => {
+  const f = get('NRT').facilities.find(f => f.id === 'NRT.food.t3-benitora')!
+  expect(f.hours).toEqual({ type: 'text', text: '월·목·금·토·일 05:00부터, 화·수 07:30부터' }); expect(f.food!.lastOrder).toBe('21:00')
 })

@@ -1,5 +1,7 @@
 # 간사이공항 안내 페이지 Implementation Plan
 
+> **상태:** 모든 작업이 끝나 `main`에 들어갔다(2027-01-01 확인). 아래 네모 칸은 작업하면서 표시하지 않은 것일 뿐, 남은 일이 아니다. 남은 일은 `docs/superpowers/specs/2026-12-30-five-airports-and-easy-arrival-design.md`의 6절에 있다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 간사이공항에 도착한 한국어 여행객이 휴대폰 웹에서 시설, 교통, 항공사, 탑승구, 신고 방법, 회화를 오프라인으로도 찾게 하고, 같은 화면이 앱으로도 묶이게 한다.

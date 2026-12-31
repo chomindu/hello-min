@@ -1,5 +1,7 @@
 # 전체 공항 기본 정보와 인천공항 상세 Implementation Plan
 
+> **상태:** 모든 작업이 끝나 `main`에 들어갔다(2027-01-01 확인). 아래 네모 칸은 작업하면서 표시하지 않은 것일 뿐, 남은 일이 아니다. 남은 일은 `docs/superpowers/specs/2026-12-30-five-airports-and-easy-arrival-design.md`의 6절에 있다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 한국, 일본, 홍콩의 모든 공항을 고를 수 있게 하고, 인천공항을 간사이공항처럼 시설, 교통, 항공사, 탑승구까지 볼 수 있게 한다.
