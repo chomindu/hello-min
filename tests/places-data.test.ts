@@ -22,9 +22,9 @@ test.each(drafts.map(d => [d.airportId, d] as const))('%s: 설명에 적은 곳 
 const OFFICIAL: [string, string, CategoryId, Area, string, number][] = [
   ['HND', 'T1', 'smoking', 'public', '흡연실', 8], ['HND', 'T1', 'smoking', 'domestic', '흡연실', 3], ['HND', 'T2', 'smoking', 'public', '흡연실', 11],
   ['HND', 'T3', 'smoking', 'public', '흡연실', 13], ['HND', 'T3', 'smoking', 'airside', '흡연실', 7], ['HND', 'T3', 'smoking', 'domestic', '흡연실', 1],
-  ['HND', 'T1', 'nursing', 'public', '베이비룸', 10], ['HND', 'T1', 'nursing', 'domestic', '베이비룸', 7], ['HND', 'T2', 'nursing', 'public', '베이비룸', 9], ['HND', 'T2', 'nursing', 'domestic', '베이비룸', 11], ['HND', 'T2', 'nursing', 'airside', '베이비룸', 1],
+  ['HND', 'T1', 'nursing', 'public', '베이비룸', 10], ['HND', 'T1', 'nursing', 'domestic', '베이비룸', 7], ['HND', 'T2', 'nursing', 'public', '베이비룸', 9], ['HND', 'T2', 'nursing', 'domestic', '베이비룸', 9], ['HND', 'T2', 'nursing', 'airside', '베이비룸', 3],
   ['HND', 'T3', 'nursing', 'public', '베이비룸', 7], ['HND', 'T3', 'nursing', 'airside', '베이비룸', 11], ['HND', 'T3', 'nursing', 'arrival', '베이비룸', 2], ['HND', 'T3', 'nursing', 'domestic', '베이비룸', 1],
-  ['HND', 'T1', 'storage', 'public', '물품보관함', 7], ['HND', 'T2', 'storage', 'public', '물품보관함', 6], ['HND', 'T1', 'charging', 'public', 'CHARGESPOT', 7], ['HND', 'T2', 'charging', 'domestic', 'CHARGESPOT', 5], ['HND', 'T3', 'stroller', 'public', '유모차 대여', 3],
+  ['HND', 'T1', 'storage', 'public', '물품보관함', 7], ['HND', 'T2', 'storage', 'public', '물품보관함', 6], ['HND', 'T1', 'charging', 'public', 'CHARGESPOT', 7], ['HND', 'T2', 'charging', 'domestic', 'CHARGESPOT', 5], ['HND', 'T3', 'stroller', 'public', '유모차 대여', 3], ['HND', 'T1', 'deck', 'public', '전망 데크', 3],
   ['NRT', 'T1', 'info', 'public', '안내 카운터', 7], ['NRT', 'T1', 'info', 'airside', '안내 카운터', 4], ['NRT', 'T2', 'info', 'public', '안내 카운터', 5], ['NRT', 'T2', 'info', 'airside', '안내 카운터', 3],
   ['NRT', 'T1', 'exchange', 'public', 'GPA 환전소', 4], ['NRT', 'T1', 'storage', 'public', '코인 로커', 9], ['NRT', 'T2', 'storage', 'public', '코인 로커', 11],
   ['FUK', 'DOM', 'toilet', 'public', '배리어프리 화장실', 14], ['FUK', 'DOM', 'atm', 'public', '세븐은행 ATM', 4], ['FUK', 'INT', 'dutyfree', 'airside', '면세점', 4],

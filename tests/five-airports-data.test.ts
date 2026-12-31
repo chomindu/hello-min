@@ -126,6 +126,52 @@ test('하네다 가게는 모두 영업 시간을 알리고 자기 공식 페이
 test('하네다 제2터미널 유초 은행 ATM은 셋째 월요일에 늦게 여는 것을 알린다', () => {
   expect([shop('atm.t2-3').hours, shop('atm.t2-3').sourceUrl]).toEqual([{ type: 'text', text: '05:00–23:55, 매월 셋째 월요일은 07:00–23:55' }, 'https://tokyo-haneda.com/service/facilities/bank.html'])
 })
+test('하네다 시설은 모두 그 시설을 안내하는 공식 페이지를 출처로 적는다', () => {
+  const own = /^https:\/\/(tokyo-haneda\.com\/(ko\/)?(service\/facilities|shop_and_dine|access|lost)\/|platinumaps\.jp\/d\/haneda)/
+  expect(get('HND').facilities.filter(f => !own.test(f.sourceUrl!)).map(f => f.id)).toEqual([])
+})
+// 구역은 확인 중일 때도 공개 사이트에 나온다. 시설 목록과 다르면 가게 페이지와 공항 지도를 따른다.
+test.each([
+  ['출국 심사 뒤의 서점 겸 약국', 'airside', ['pharmacy.t3', 'pharmacy.t3-2']],
+  ['제2터미널 국제선 탑승구 옆 보험 자동판매기', 'airside', ['insurance.t2-3', 'insurance.t2-4']],
+  ['제2터미널 국제선 탑승구 옆 베이비룸', 'airside', ['nursing.t2-8']],
+  ['제2터미널 국내선 탑승구 옆 업무 공간', 'domestic', ['business.t2', 'business.t2-2']],
+])('하네다 시설은 실제로 있는 구역에 둔다: %s', (_, area, ids) => expect(ids.map(id => shop(id)?.area)).toEqual(ids.map(() => area)))
+// 시설 목록에 예전 시간이 남은 약국은 가게마다 있는 자기 페이지를 따른다.
+test.each([
+  ['공휴일에도 요일을 따르는 ATM', 'atm.t1-5', { type: 'text', text: '월 07:00–23:00, 화–금 06:00–23:00, 토 06:00–22:00, 일 08:00–21:00. 일본 공휴일에는 그 요일의 시간을 따릅니다' }],
+  ['평일에만 여는 치과', 'clinic.t1-2', { type: 'text', text: '평일 10:00–13:00(접수는 12:30까지), 14:00–18:00(접수는 17:30까지). 토·일·일본 공휴일에는 쉽니다' }],
+  ['주말에 낮에 쉬는 약국', 'pharmacy.t1', { type: 'text', text: '월–금 09:00–17:00. 토·일·일본 공휴일 09:00–12:00, 13:00–17:00' }],
+  ['아침 일찍 여는 약국', 'pharmacy.t2', { type: 'daily', open: '07:00', close: '20:00' }],
+  ['새벽까지 여는 약국', 'pharmacy.t3', { type: 'daily', open: '06:30', close: '01:00' }],
+  ['업무마다 시간이 다른 승차권 창구', 'ticket.t3', { type: 'text', text: 'JR 승차권 07:00–20:00, 관광 승차권·숙소 예약 06:00–23:00' }],
+  ['국내선만 있는 터미널의 유실물 문의', 'lost.t1', { type: 'daily', open: '09:00', close: '20:00' }],
+  ['국내선과 국제선이 있는 터미널의 유실물 문의', 'lost.t2', { type: 'text', text: '국내선 09:00–20:00, 국제선 24시간' }],
+  ['공식 페이지에 시간이 없는 와이파이', 'wifi.t3', { type: 'unknown' }],
+])('하네다 시설의 시간은 공식 페이지를 따른다: %s', (_, id, hours) => expect(shop(id).hours).toEqual(hours))
+test('하네다 시설은 이름만 보아도 무엇을 하는 곳인지 안다', () => {
+  expect(['deck.t2-2', 'storage.t2-4', 'delivery.t3-3', 'delivery.t3-4', 'insurance.t2', 'insurance.t2-2', 'insurance.t3-3'].map(id => shop(id).name)).toEqual([
+    "실내 전망층 'FLIGHT DECK TOKYO'", '야마토운수 수하물 보관', '야마토운수(보내는 곳)', '야마토운수(찾는 곳)', '도쿄해상 국내여행보험 카운터', '도쿄해상 해외여행보험 카운터', '도쿄해상 여행보험 자동판매기'])
+})
+test.each([
+  ['짐 보관 요금', 'storage.t1', ['120cm 미만 800엔', '200cm 미만 1,000엔', '300cm까지 2,000엔']], ['짐 포장 요금', 'wrapping.t3', ['160cm 미만 1,500엔', '골프 가방', '2,500엔']],
+  ['면세 확인 준비물', 'taxrefund.t3', ['짐을 부치기 전에', '여권']], ['회원 전용 라운지', 'lounge.t3-3', ['프라이어리티 패스 회원만']], ['반려동물 호텔 위치', 'pet.t2', ['P4 주차장']],
+  ['제2터미널로 가는 셔틀', 'shuttle.t1', ['첫차 04:55, 막차 01:23']], ['출국 심사 뒤 ATM 한도', 'atm.t3-2', ['30,000엔']],
+  ['제1터미널 유모차를 빌릴 수 있는 사람', 'stroller.t1', ['배웅하러 온 사람']], ['제2터미널 유모차를 빌릴 수 있는 사람', 'stroller.t2', ['배웅하러 온 사람']],
+])('하네다 시설을 쓰기 전에 알아야 할 것을 알린다: %s', (_, id, parts) => { for (const p of parts) expect(shop(id).description).toContain(p) })
+test('하네다 업무 공간의 요금은 가장 싼 값임을 알린다', () => {
+  const priced = get('HND').facilities.filter(f => f.category === 'business')
+  expect(priced.filter(f => !/요금 15분 \d+엔부터/.test(f.description!)).map(f => f.id)).toEqual([])
+})
+test('하네다 시설에는 공식 페이지에서 확인하지 못한 말을 적지 않는다', () => {
+  expect(['lost.t1', 'lost.t2', 'lost.t3', 'charging.t2-2'].filter(id => /비행기 안|와쿠라바/.test(shop(id).description!))).toEqual([])
+})
+// 사용자가 출처를 열어 비교할 때 목록 페이지와 다른 값이 틀린 것으로 보이지 않게 한다.
+test.each([['business.t2', '구역'], ['business.t2-2', '구역'], ['business.t2-3', '요금'], ['nursing.t2-5', '국제선'], ['insurance.t2-3', '국제선'], ['insurance.t2-4', '국제선']])('하네다 %s: 목록 페이지만 보고 알 수 없는 값(%s)은 확인한 방법을 출처에 적는다', (id, what) => expect(shop(id).sourcePage).toMatch(new RegExp(`\\(.*${what}.*\\)$`)))
+test('설명과 시간에 끊긴 문장이나 보이지 않는 글자를 남기지 않는다', () => {
+  const broken = details.flatMap(d => d.facilities).filter(f => [f.name, f.description, f.hours.type === 'text' ? f.hours.text : ''].some(t => /\.\.|[,(·]$|[\u200B-\u200D\uFEFF]/.test(t ?? '')))
+  expect(broken.map(f => f.id)).toEqual([])
+})
 test('출국 심사 후라고 설명한 시설은 그 구역에, 하네다 도착 면세점은 로비로 나오기 전 구역에 둔다', () => {
   expect(details.flatMap(d => d.facilities).filter(f => f.description?.includes('출국 심사 후') && f.area !== 'airside').map(f => f.id)).toEqual([])
   expect(['dutyfree.00145', 'dutyfree.00464'].map(id => shop(id).area)).toEqual(['arrival', 'arrival'])
