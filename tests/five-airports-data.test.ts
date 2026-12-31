@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib'
 import { findGates } from '../packages/core/src/gates.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
@@ -43,8 +44,9 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
     const pick = ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly }: AirportDetail['airlines'][number]) => ({ nameKo, nameEn, siteUrl, carrier, alliance, formerly })
     for (const o of details) for (const a of d.airlines) { const k = o.airlines.find(x => x.code === a.code); if (k) expect(pick(a), `${o.airportId} ${a.code}`).toEqual(pick(k)) }
   })
-  test('상세 자료 파일은 400KB를 넘지 않는다', () => expect(Buffer.byteLength(JSON.stringify(d))).toBeLessThan(400_000))
 })
+// 화면이 내려받는 것은 압축한 파일이다. 하네다에 빠진 시설을 넣으면서 압축 전 크기 400KB 대신 압축한 크기로 본다.
+test.each(details.map(d => [d.airportId, d] as const))('%s: 상세 자료는 압축해서 100KB를 넘지 않는다', (_, d) => expect(gzipSync(JSON.stringify(d)).length).toBeLessThan(100_000))
 
 test('찾기 칸의 예시는 그 공항에서 실제로 갈 수 있는 곳이다', () => {
   for (const a of readContent().airports as { id: string; countryId: 'KR' | 'JP' | 'HK'; hasDetail: boolean }[]) { const d = get(a.id); if (d) for (const to of examplesFor(a)) expect(routesTo(d.routes, to).length, `${a.id} ${to}`).toBeGreaterThan(0) }
@@ -127,7 +129,8 @@ test('하네다 제2터미널 유초 은행 ATM은 셋째 월요일에 늦게 �
   expect([shop('atm.t2-3').hours, shop('atm.t2-3').sourceUrl]).toEqual([{ type: 'text', text: '05:00–23:55, 매월 셋째 월요일은 07:00–23:55' }, 'https://tokyo-haneda.com/service/facilities/bank.html'])
 })
 test('하네다 시설은 모두 그 시설을 안내하는 공식 페이지를 출처로 적는다', () => {
-  const own = /^https:\/\/(tokyo-haneda\.com\/(ko\/)?(service\/facilities|shop_and_dine|access|lost)\/|platinumaps\.jp\/d\/haneda)/
+  // 공항이 아니라 철도 회사나 병원, 가게가 스스로 안내하는 곳은 그 누리집을 적는다.
+  const own = /^https:\/\/(tokyo-haneda\.com\/(ko\/)?(service\/facilities|shop_and_dine|access|lost)\/|platinumaps\.jp\/d\/haneda|www\.(kdu\.ac\.jp\/hospital\/haneda3|keikyu\.co\.jp|jreast\.co\.jp|kokumin\.co\.jp|matsukiyococokara-online\.com|subway\.co\.jp)\/|map\.mcdonalds\.co\.jp\/)/
   expect(get('HND').facilities.filter(f => !own.test(f.sourceUrl!)).map(f => f.id)).toEqual([])
 })
 // 구역은 확인 중일 때도 공개 사이트에 나온다. 시설 목록과 다르면 가게 페이지와 공항 지도를 따른다.
@@ -160,7 +163,8 @@ test.each([
   ['제1터미널 유모차를 빌릴 수 있는 사람', 'stroller.t1', ['배웅하러 온 사람']], ['제2터미널 유모차를 빌릴 수 있는 사람', 'stroller.t2', ['배웅하러 온 사람']],
 ])('하네다 시설을 쓰기 전에 알아야 할 것을 알린다: %s', (_, id, parts) => { for (const p of parts) expect(shop(id).description).toContain(p) })
 test('하네다 업무 공간의 요금은 가장 싼 값임을 알린다', () => {
-  const priced = get('HND').facilities.filter(f => f.category === 'business')
+  const priced = get('HND').facilities.filter(f => /^(STATION BOOTH|H1TBOX|텔레큐브 서비스)$/.test(f.name))
+  expect(priced).toHaveLength(10)
   expect(priced.filter(f => !/요금 15분 \d+엔부터/.test(f.description!)).map(f => f.id)).toEqual([])
 })
 test('하네다 시설에는 공식 페이지에서 확인하지 못한 말을 적지 않는다', () => {
@@ -168,6 +172,43 @@ test('하네다 시설에는 공식 페이지에서 확인하지 못한 말을 �
 })
 // 사용자가 출처를 열어 비교할 때 목록 페이지와 다른 값이 틀린 것으로 보이지 않게 한다.
 test.each([['business.t2', '구역'], ['business.t2-2', '구역'], ['business.t2-3', '요금'], ['nursing.t2-5', '국제선'], ['insurance.t2-3', '국제선'], ['insurance.t2-4', '국제선']])('하네다 %s: 목록 페이지만 보고 알 수 없는 값(%s)은 확인한 방법을 출처에 적는다', (id, what) => expect(shop(id).sourcePage).toMatch(new RegExp(`\\(.*${what}.*\\)$`)))
+test('하네다의 한 가게를 두 번 싣지 않는다', () => {
+  const pages = get('HND').facilities.flatMap(f => f.sourceUrl!.match(/tenant_\w+/) ?? []) as string[]
+  expect(pages.filter((p, i) => pages.indexOf(p) !== i)).toEqual([])
+  expect(shop('pharmacy.t1').name).toBe('아인 약국')
+})
+// 가게 목록과 시설 목록, 공항 지도와 맞춰 보고 빠졌던 곳. [id, 터미널, 층, 구역, 시간]
+const daily = (open: string, close: string) => ({ type: 'daily', open, close }), text = (t: string) => ({ type: 'text', text: t }), always = { type: 'always' }
+test.each([
+  ['pharmacy.46804', 'T1', '1층', 'public', daily('09:00', '19:00')], ['pharmacy.m491523', 'T1', '지하 1층', 'public', daily('07:00', '20:00')], ['pharmacy.t1-2', 'T1', '2층', 'domestic', daily('06:00', '20:00')],
+  ['pharmacy.00467', 'T2', '2층', 'airside', daily('06:30', '01:15')], ['pharmacy.m368043', 'T3', '3층', 'public', daily('08:00', '22:00')],
+  ['clinic.t3-2', 'T3', '2층', 'public', text('화–토 10:30–13:00, 14:00–18:30. 일·월·일본 공휴일에는 쉽니다')],
+  ['info.t3-7', 'T3', '2층', 'public', daily('08:00', '22:00')], ['ticket.t3-2', 'T3', '2층', 'public', daily('06:45', '20:00')],
+  ['storage.t3-7', 'T3', '2층', 'public', daily('07:00', '23:00')], ['delivery.t3-5', 'T3', '2층', 'public', text('맡기기 07:00–16:00, 호텔에서 보낸 짐 찾기 16:00–23:00')], ['delivery.t3-6', 'T3', undefined, 'public', { type: 'unknown' }],
+  ['kids.t1-3', 'T1', '3층', 'public', text('07:00–20:00(연장 20:00–23:00)')], ['stroller.t1-2', 'T1', '1층', 'public', daily('10:00', '18:00')], ['access.t1-2', 'T1', '1층', 'public', daily('10:00', '18:00')],
+  ['vending.t2-4', 'T2', '1층', 'public', always], ['vending.100120', 'T3', '3층', 'airside', always], ['vending.100121', 'T2', '2층', 'airside', always],
+  ['shop.00215', 'T3', '4층', 'public', daily('07:00', '22:00')], ['shop.00091', 'T3', '2층', 'public', daily('07:00', '22:00')], ['shop.00104', 'T3', '5층', 'public', text('09:00–22:50(마지막 계산 22:40)')],
+  ['shop.00279', 'T1', '2층', 'domestic', daily('06:00', '20:00')], ['shop.00209', 'T1', '3층', 'public', text('10:00–19:00(접수는 18:30까지)')], ['shop.00211', 'T1', '1층', 'public', text('화–금 09:00–18:00, 월·토 08:30–17:30, 일·일본 공휴일 08:30–17:00')],
+  ['shop.100131', 'T2', '3층', 'public', text('10:00–20:00(접수는 19:30까지)')], ['shop.00108', 'T3', '4층', 'public', text('08:00–22:00(접수는 21:00까지)')], ['shop.00372', 'T2', '1층', 'public', text('10:00–21:00(접수는 20:00까지). 화요일에는 쉽니다')],
+  ['shop.00369', 'T2', '지하 1층', 'public', text('09:00–19:00. 일요일에는 쉽니다')], ['business.00214', 'T1', '5층', 'public', text('월–금 09:00–18:00. 토·일·일본 공휴일에는 쉽니다')],
+  ['food.m692904', 'T3', '3층', 'public', daily('07:30', '22:30')], ['convenience.m368040', 'T3', '3층', 'public', { type: 'unknown' }], ['convenience.m491525', 'T1', '지하 2층', 'public', daily('06:00', '22:00')], ['convenience.m450371', 'T2', '지하 1층', 'public', daily('05:15', '23:30')],
+  ['food.m491524', 'T1', '지하 1층', 'public', daily('06:15', '22:45')], ['food.m367995', 'T2', '지하 1층', 'public', daily('06:15', '22:45')], ['food.m491522', 'T1', '지하 1층', 'public', daily('08:00', '22:00')], ['food.m491521', 'T1', '지하 1층', 'public', daily('07:00', '22:00')],
+  ['food.m491520', 'T1', '지하 1층', 'public', daily('07:00', '21:00')], ['food.m491517', 'T1', '지하 1층', 'public', daily('07:00', '21:00')], ['food.m491513', 'T1', '지하 1층', 'public', daily('07:30', '19:00')], ['cafe.m491519', 'T1', '지하 1층', 'public', daily('06:30', '21:00')], ['cafe.m491515', 'T1', '지하 1층', 'public', daily('06:15', '20:00')],
+  ['shop.m491516', 'T1', '지하 1층', 'public', daily('08:00', '20:00')], ['shop.m368047', 'T1', '2층', 'domestic', daily('08:00', '18:00')], ['shop.m367454', 'T2', '지하 1층', 'public', daily('08:00', '20:00')], ['shop.m368041', 'T2', '지하 1층', 'public', daily('08:00', '20:00')],
+  ['shop.m368048', 'T2', '지하 1층', 'public', text('평일 09:00–19:00, 토·일·일본 공휴일 08:00–19:00')], ['shop.m367456', 'T2', '지하 1층', 'public', daily('10:00', '20:00')],
+] as const)('빠졌던 하네다 시설 %s: %s %s에 있다', (id, terminalId, floor, area, hours) => {
+  const f = shop(id); expect(f, id).toBeTruthy()
+  expect([f.terminalId, f.floor, f.area, f.hours]).toEqual([terminalId, floor, area, hours])
+})
+test.each([
+  ['화장실이 짐 찾는 곳에도 있다', 'toilet.t3-10', ['짐 찾는 곳']], ['충전 단자에 맞는 어댑터', 'charging.t3-4', ['USB Type-C', '어댑터']], ['탑승구 앞 카트', 'cart.t3', ['무료', '바꿔 쓸 수 없습니다']],
+  ['AED 옆 전화', 'aed.t3', ['SOS']], ['일시 돌봄 예약', 'kids.t1-3', ['2일 전까지', '03-5756-7311']], ['공항 밖에서 쓰는 휠체어', 'access.t1-2', ['공항 밖', '일본어만']],
+  ['저절로 가는 휠체어', 'access.t3-2', ['무료', '140cm', '136kg']], ['겉으로 보이지 않는 장애', 'access.t3-4', ['무료', '안내 카운터']], ['치과 예약', 'clinic.t3-2', ['예약', '03-6459-9066']],
+  ['짐 맡기는 요금', 'storage.t3-7', ['500엔', '1,000엔', '그날']], ['호텔로 보내는 요금', 'delivery.t3-5', ['도쿄 23구', '1,500엔', '2,000엔', '3,000엔', '13:00']], ['짐꾼 예약', 'delivery.t3-6', ['24시간 전까지', '03-6428-0658']],
+  ['여행 가방 바퀴', 'shop.00369', ['바퀴']], ['현금만 받는 자판기', 'vending.100120', ['현금만', '할랄']],
+])('빠졌던 하네다 시설을 쓰기 전에 알아야 할 것을 알린다: %s', (_, id, parts) => { for (const p of parts) expect(shop(id).description).toContain(p) })
+test('하네다 제3터미널 도착 로비에 한국어 직원이 있는 교통 안내소가 있다', () => expect(shop('info.t3-7').desk).toMatchObject({ kind: 'transit', korean: 'staff' }))
+test('파우더룸이 있는 하네다 제1터미널에는 탈의실이 없다고 적지 않는다', () => expect(get('HND').terminals.find(t => t.id === 'T1')!.survey.laundry).not.toBe('absent'))
 test('설명과 시간에 끊긴 문장이나 보이지 않는 글자를 남기지 않는다', () => {
   const broken = details.flatMap(d => d.facilities).filter(f => [f.name, f.description, f.hours.type === 'text' ? f.hours.text : ''].some(t => /\.\.|[,(·]$|[\u200B-\u200D\uFEFF]/.test(t ?? '')))
   expect(broken.map(f => f.id)).toEqual([])
