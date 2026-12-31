@@ -1,6 +1,6 @@
 # 나리타국제공항 확인 목록
 
-초안 1517개, 확인 중 0개, 방향을 모르는 곳 344개
+초안 1616개, 확인 중 0개, 방향을 모르는 곳 302개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -36,32 +36,32 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 세븐은행 ATM | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 세븐은행 ATM | 제1터미널, 3층, 북쪽윙, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 지바은행 ATM | 제1터미널, 4층, 북쪽윙 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 유초은행 ATM | 제1터미널, 4층, 북쪽윙 | 07:00-21:00(평일) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 유초은행 ATM | 제1터미널, 4층, 북쪽윙 | 평일 07:00–21:00, 토·일·공휴일 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 미쓰비시UFJ은행 ATM | 제1터미널, 4층, 북쪽윙 | 07:00–22:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 210m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 이온은행 ATM | 제1터미널, 1층, 남쪽윙. 미니스톱 안 | 07:00–21:30 | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 230m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 70m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제1터미널, 4층, 남쪽윙 | 08:00-23:00(월) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 지바은행 ATM | 제1터미널, 4층, 남쪽윙 | 월 08:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제1터미널, 4층, 남쪽윙 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 엘리베이터로 4층, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 엘리베이터로 4층, 약 130m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 이온은행 ATM | 제1터미널, 1층, 중앙빌딩 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제1터미널, 1층, 중앙빌딩 | 08:00-24:00(월) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 지바은행 ATM | 제1터미널, 1층, 중앙빌딩 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 유초은행 ATM | 제1터미널, 1층, 중앙빌딩 | 00:05–23:55 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 게이요은행 ATM | 제1터미널, 1층, 중앙빌딩 | 08:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제1터미널, 1층, 중앙빌딩 | 06:00–23:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 140m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 미쓰이스미토모은행 ATM | 제1터미널, 1층, 중앙빌딩 | 07:00-23:00(월) | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 미쓰이스미토모은행 ATM | 제1터미널, 1층, 중앙빌딩 | 월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 130m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제1터미널, 3층, 제3 새터라이트, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제2터미널, 지하 1층 | 06:00–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 50m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제2터미널, 지하 1층, 세븐일레븐 안 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제2터미널, 1층 | 08:00-24:00(월) | 도착 로비 A 출구: 출구에서 오른쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 지바은행 ATM | 제2터미널, 1층 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 50m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 유초은행 ATM | 제2터미널, 1층 | 00:05–23:55 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 게이요은행 ATM | 제2터미널, 1층 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
-| 미쓰비시UFJ은행 ATM | 제2터미널, 1층 | 07:00-23:00(평일) | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 미쓰이스미토모은행 ATM | 제2터미널, 1층 | 07:00-23:00(월) | 도착 로비 A 출구: 출구에서 오른쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 미쓰비시UFJ은행 ATM | 제2터미널, 1층 | 평일 07:00–23:00, 토·일·공휴일 07:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 90m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
+| 미쓰이스미토모은행 ATM | 제2터미널, 1층 | 월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 80m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 지바은행 ATM | 제2터미널, 2층 | 08:00–21:00 | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 2층, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 2층, 약 110m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제2터미널, 3층 | 06:00–23:00 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 약 180m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 약 180m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제2터미널, 3층, 출국 심사 후 | 06:00–23:00 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제2터미널, 4층, 세븐일레븐 안 | 24시간 | 도착 로비 A 출구: 출구에서 오른쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 200m / 도착 로비 B 출구: 출구에서 왼쪽, 엘리베이터로 3층, 에스컬레이터로 4층, 약 220m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
-| 지바은행 ATM | 제3터미널, 1층 | 08:00-24:00(월) | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
+| 지바은행 ATM | 제3터미널, 1층 | 월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00 | 국제선 도착 출구: 출구에서 왼쪽, 약 40m | — | [출처](https://www.narita-airport.jp/ja/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제3터미널, 2층 | 시간 확인 중 | 국제선 도착 출구: 출구에서 정면, 에스컬레이터로 2층, 약 100m | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 | 세븐은행 ATM | 제3터미널, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.narita-airport.jp/ko/service/exchange/atm/) | ☐ |
 
@@ -709,8 +709,8 @@
 | 이케부쿠로·메지로·구단·고라쿠엔 버스 | 이케부쿠로, 메지로, 구단, 고라쿠엔 | — | — | 종류: 버스 / 현지 이름: 池袋・目白・九段・後楽園 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 히비야·긴자 버스 | 히비야, 긴자 | — | — | 종류: 버스 / 현지 이름: 日比谷・銀座 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 시부야·후타코타마가와 버스 | 시부야, 후타코타마가와 | — | — | 종류: 버스 / 현지 이름: 渋谷・二子玉川 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 아사쿠사·긴시초·도요스·도요초 버스 | 아사쿠사, 긴시초, 도요스, 도요초 | — | — | 종류: 버스 / 현지 이름: 浅草・錦糸町・豊洲・東陽町 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신주쿠·초후·고쿠분지 버스 | 신주쿠, 초후, 고쿠분지 | — | — | 종류: 버스 / 현지 이름: 新宿・調布・国分寺 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 아사쿠사·긴시초·도요스·도요초·신키바 버스 | 아사쿠사, 긴시초, 도요스, 도요초, 신키바 | — | — | 종류: 버스 / 현지 이름: 浅草・錦糸町・豊洲・東陽町・新木場 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신주쿠·초후·니시고쿠분지 버스 | 신주쿠, 초후, 와카바다이, 니시고쿠분지 | — | — | 종류: 버스 / 현지 이름: 新宿・調布・若葉台・西国分寺 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 하네다공항·에비스·시나가와 버스 | 하네다공항, 에비스, 시나가와 | — | — | 종류: 버스 / 현지 이름: 羽田空港・恵比寿・品川 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 가사이·이치노에·고이와 버스 | 가사이, 이치노에, 고이와 | — | — | 종류: 버스 / 현지 이름: 葛西・一之江・小岩 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 도쿄 스카이트리타운·긴시초·기치조지 버스 | 도쿄 스카이트리타운, 긴시초, 기치조지 | — | — | 종류: 버스 / 현지 이름: 東京スカイツリータウン・錦糸町・吉祥寺 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
@@ -722,6 +722,10 @@
 | 와코시·도코로자와 버스 | 와코시, 도코로자와 | — | — | 종류: 버스 / 현지 이름: 和光市・所沢 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 가루이자와 버스 | 가루이자와 | — | — | 종류: 버스 / 현지 이름: 軽井沢 / 운영: 도쿄 공항 교통 등 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 시스이 프리미엄 아웃렛·나리타역·항공과학박물관 버스 | 시스이 프리미엄 아웃렛, 나리타역, 항공과학박물관 | — | — | 종류: 버스 / 현지 이름: 酒々井プレミアム・アウトレット・成田駅 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 오다이바·아리아케·시오도메 버스 | 시바, 시오도메, 다케시바, 오다이바, 아리아케 | — | — | 종류: 버스 / 현지 이름: 芝・汐留・竹芝・お台場・有明 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 롯폰기·아카사카 버스 | 롯폰기, 아카사카 | — | — | 종류: 버스 / 현지 이름: 六本木・赤坂 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신주쿠 가부키초 버스 | 가부키초, 도큐 가부키초 타워 | — | — | 종류: 버스 / 현지 이름: 歌舞伎町(東急歌舞伎町タワー) / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 미쓰이 아울렛파크 기사라즈·모바라 버스 | 모바라역, 미쓰이 아울렛파크 기사라즈 | — | — | 종류: 버스 / 현지 이름: 茂原駅・三井アウトレットパーク木更津 / 운영: 여러 회사 / 표 사는 곳: 1층 버스 매표 카운터 / 예약: 확인 중 / 공식 안내: https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
 | 도쿄 정액 택시 | 도쿄 23구, 무사시노, 미타카 | — | — | 종류: 택시 / 현지 이름: 定額タクシー / 운영: 나리타공항 택시 운영위원회 가맹사 / 주의: 예약 없이 타면서 정액으로 가겠다고 말하세요. 고속도로를 타지 않으면 미터 요금입니다. / 예약: 예약 없이 탐 / 공식 안내: https://www.narita-airport.jp/ko/access/taxi/ / 돌아올 때: 확인 중 | [출처](https://www.narita-airport.jp/ko/access/taxi/) | ☐ |
 
 ## 대중교통 요금
@@ -750,70 +754,82 @@
 | JR 쾌속 에어포트 나리타 | 제2터미널, 지하 1층, 나리타공항 제2·제3터미널역(공항 제2빌딩역) JR 개찰구. 걸어서 약 5분 | — | 도착 로비 A 출구: 출구에서 오른쪽, 에스컬레이터로 지하 1층, 약 90m / 도착 로비 B 출구: 출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m | [출처](https://www.narita-airport.jp/ko/access/train/) | ☐ |
 | JR 쾌속 에어포트 나리타 | 제3터미널, 제2터미널 지하의 역까지 걸어서 약 10분 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/train/) | ☐ |
 | 도쿄역·긴자 저가버스 | 제1터미널, 1층, 7번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 120m / 남쪽윙 국제선 도착 출구: 출구에서 왼쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄역·긴자 저가버스 | 제2터미널, 1층, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄역·긴자 저가버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 도쿄역·긴자 저가버스 | 제2터미널, 1층, 6번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 170m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 도쿄역·긴자 저가버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 4번, 5번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 70m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 이케부쿠로 저가버스 | 제1터미널, 1층, 3번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 이케부쿠로 저가버스 | 제2터미널, 1층, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 이케부쿠로 저가버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 이케부쿠로 저가버스 | 제2터미널, 1층, 7번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 이케부쿠로 저가버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 6번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 시부야 저가버스 | 제1터미널, 1층, 3번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 시부야 저가버스 | 제2터미널, 1층, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 시부야 저가버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 시부야 저가버스 | 제2터미널, 1층, 7번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 시부야 저가버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 6번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 도요스 저가버스 | 제1터미널, 1층, 3번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도요스 저가버스 | 제2터미널, 1층, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도요스 저가버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 도요스 저가버스 | 제2터미널, 1층, 7번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 도요스 저가버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 6번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 신키바·시오미 저가버스 | 제1터미널, 1층, 3번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신키바·시오미 저가버스 | 제2터미널, 1층, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신키바·시오미 저가버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신키바·시오미 저가버스 | 제2터미널, 1층, 7번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 160m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 신키바·시오미 저가버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 6번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 100m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 도쿄시티에어터미널(T-CAT)·도쿄역·니혼바시 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄시티에어터미널(T-CAT)·도쿄역·니혼바시 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄시티에어터미널(T-CAT)·도쿄역·니혼바시 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 도쿄시티에어터미널(T-CAT)·도쿄역·니혼바시 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 도쿄시티에어터미널(T-CAT)·도쿄역·니혼바시 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 이케부쿠로·메지로·구단·고라쿠엔 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 이케부쿠로·메지로·구단·고라쿠엔 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 이케부쿠로·메지로·구단·고라쿠엔 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 이케부쿠로·메지로·구단·고라쿠엔 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 이케부쿠로·메지로·구단·고라쿠엔 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 히비야·긴자 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 히비야·긴자 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 히비야·긴자 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 히비야·긴자 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 히비야·긴자 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 시부야·후타코타마가와 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 시부야·후타코타마가와 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 시부야·후타코타마가와 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 아사쿠사·긴시초·도요스·도요초 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 아사쿠사·긴시초·도요스·도요초 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 아사쿠사·긴시초·도요스·도요초 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신주쿠·초후·고쿠분지 버스 | 제1터미널, 1층, 11번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 60m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신주쿠·초후·고쿠분지 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신주쿠·초후·고쿠분지 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 시부야·후타코타마가와 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 시부야·후타코타마가와 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
+| 아사쿠사·긴시초·도요스·도요초·신키바 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 아사쿠사·긴시초·도요스·도요초·신키바 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 아사쿠사·긴시초·도요스·도요초·신키바 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
+| 신주쿠·초후·니시고쿠분지 버스 | 제1터미널, 1층, 11번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 60m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신주쿠·초후·니시고쿠분지 버스 | 제2터미널, 1층, 16번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 180m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 신주쿠·초후·니시고쿠분지 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 8번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 140m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 하네다공항·에비스·시나가와 버스 | 제1터미널, 1층, 12번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 하네다공항·에비스·시나가와 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 하네다공항·에비스·시나가와 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 하네다공항·에비스·시나가와 버스 | 제2터미널, 1층, 15번 정류장 | — | 도착 로비 A 출구: 출구에서 정면, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 170m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 하네다공항·에비스·시나가와 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 7번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 가사이·이치노에·고이와 버스 | 제1터미널, 1층, 4번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 50m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 130m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가사이·이치노에·고이와 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가사이·이치노에·고이와 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 가사이·이치노에·고이와 버스 | 제2터미널, 1층, 12번 정류장 | — | 도착 로비 A 출구: 출구에서 정면, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 가사이·이치노에·고이와 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 10번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 180m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 도쿄 스카이트리타운·긴시초·기치조지 버스 | 제1터미널, 1층, 8번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄 스카이트리타운·긴시초·기치조지 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄 스카이트리타운·긴시초·기치조지 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 도쿄 스카이트리타운·긴시초·기치조지 버스 | 제2터미널, 1층, 10번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 도쿄 스카이트리타운·긴시초·기치조지 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 11번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 마쿠하리·이나게카이간 버스 | 제1터미널, 1층, 4번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 50m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 130m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 마쿠하리·이나게카이간 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 마쿠하리·이나게카이간 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 마쿠하리·이나게카이간 버스 | 제2터미널, 1층, 12번 정류장 | — | 도착 로비 A 출구: 출구에서 정면, 약 40m / 도착 로비 B 출구: 출구에서 왼쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 마쿠하리·이나게카이간 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 10번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 180m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 도쿄디즈니리조트·신우라야스·마이하마 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄디즈니리조트·신우라야스·마이하마 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 도쿄디즈니리조트·신우라야스·마이하마 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 도쿄디즈니리조트·신우라야스·마이하마 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 도쿄디즈니리조트·신우라야스·마이하마 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 요코하마(YCAT)·미나토미라이 버스 | 제1터미널, 1층, 12번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 240m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 80m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 요코하마(YCAT)·미나토미라이 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 요코하마(YCAT)·미나토미라이 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 요코하마(YCAT)·미나토미라이 버스 | 제2터미널, 1층, 15번 정류장 | — | 도착 로비 A 출구: 출구에서 정면, 약 50m / 도착 로비 B 출구: 출구에서 왼쪽, 약 170m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 요코하마(YCAT)·미나토미라이 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 7번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 신요코하마·마치다·신유리가오카 버스 | 제1터미널, 1층, 8번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신요코하마·마치다·신유리가오카 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 신요코하마·마치다·신유리가오카 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신요코하마·마치다·신유리가오카 버스 | 제2터미널, 1층, 10번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 신요코하마·마치다·신유리가오카 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 11번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 가와고에·사카도 버스 | 제1터미널, 1층, 8번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가와고에·사카도 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가와고에·사카도 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 가와고에·사카도 버스 | 제2터미널, 1층, 10번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 가와고에·사카도 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 11번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 와코시·도코로자와 버스 | 제1터미널, 1층, 8번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 와코시·도코로자와 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 와코시·도코로자와 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 와코시·도코로자와 버스 | 제2터미널, 1층, 10번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 와코시·도코로자와 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 11번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 가루이자와 버스 | 제1터미널, 1층, 11번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 220m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 60m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가루이자와 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 가루이자와 버스 | 제3터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 가루이자와 버스 | 제2터미널, 1층, 16번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 60m / 도착 로비 B 출구: 출구에서 왼쪽, 약 180m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 가루이자와 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 8번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 140m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 시스이 프리미엄 아웃렛·나리타역·항공과학박물관 버스 | 제1터미널, 1층, 30번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 280m / 남쪽윙 국제선 도착 출구: 출구에서 오른쪽, 약 120m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
-| 시스이 프리미엄 아웃렛·나리타역·항공과학박물관 버스 | 제2터미널, 정류장 번호는 매표 카운터나 안내판에서 확인하세요 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 시스이 프리미엄 아웃렛·나리타역·항공과학박물관 버스 | 제2터미널, 1층, 2번, 3번, 4번 정류장 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 오다이바·아리아케·시오도메 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 오다이바·아리아케·시오도메 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 오다이바·아리아케·시오도메 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
+| 롯폰기·아카사카 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 롯폰기·아카사카 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 롯폰기·아카사카 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
+| 신주쿠 가부키초 버스 | 제1터미널, 1층, 10번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 신주쿠 가부키초 버스 | 제2터미널, 1층, 17번 정류장 | — | 도착 로비 A 출구: 출구에서 왼쪽, 약 80m / 도착 로비 B 출구: 출구에서 왼쪽, 약 210m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 신주쿠 가부키초 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 9번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 160m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
+| 미쓰이 아울렛파크 기사라즈·모바라 버스 | 제1터미널, 1층, 8번 정류장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 150m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 40m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) | ☐ |
+| 미쓰이 아울렛파크 기사라즈·모바라 버스 | 제2터미널, 1층, 10번 정류장 | — | 도착 로비 A 출구: 출구에서 오른쪽, 약 100m / 도착 로비 B 출구: 출구에서 정면, 약 50m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T2 정류장 목록 | ☐ |
+| 미쓰이 아울렛파크 기사라즈·모바라 버스 | 제3터미널, 1층, 지바은행 ATM 옆 문으로 나가 건물을 따라 걷습니다, 11번 정류장 | — | 국제선 도착 출구: 출구에서 뒤쪽, 약 200m | [출처](https://www.narita-airport.jp/ko/access/bus/leaving-the-airport/) T3 정류장 목록 | ☐ |
 | 도쿄 정액 택시 | 제1터미널, 1층, 15번 승차장 | — | 북쪽윙 국제선 도착 출구: 출구에서 정면, 약 210m / 남쪽윙 국제선 도착 출구: 출구에서 정면, 약 60m | [출처](https://www.narita-airport.jp/ko/access/taxi/) | ☐ |
 | 도쿄 정액 택시 | 제2터미널, 1층, 28번, 31-A번 승차장 | — | 도착 로비 A 출구: 출구에서 정면, 약 130m / 도착 로비 B 출구: 출구에서 정면, 약 130m | [출처](https://www.narita-airport.jp/ko/access/taxi/) | ☐ |
 | 도쿄 정액 택시 | 제3터미널, 택시 타는 곳 | — | 방향 확인 중 | [출처](https://www.narita-airport.jp/ko/access/taxi/) | ☐ |

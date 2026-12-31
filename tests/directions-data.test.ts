@@ -25,7 +25,7 @@ describe.each(['HND', 'NRT', 'FUK', 'GMP', 'PUS'])('%s의 방향', code => {
     expect(rows.map(r => r.key).filter((k, i, all) => all.indexOf(k) !== i)).toEqual([])
   })
   test('어느 지도에서 읽었는지 알리고, 사람이 확인하기 전에는 확인됨이 아니다', () =>
-    expect(wrong(({ x }) => x.status !== 'draft' || !x.sourceUrl || !x.sourcePage || x.checkedAt !== '2026-12-31')).toEqual([]))
+    expect(wrong(({ x }) => x.status !== 'draft' || !x.sourceUrl || !x.sourcePage || !['2026-12-31', '2027-01-01'].includes(x.checkedAt!))).toEqual([]))
   test('그 출구가 있는 터미널에서 로비로 나온 사람이 갈 수 있는 곳에만 적는다', () =>
     expect(wrong(({ exit, place }) => place.terminalId !== exit.terminalId || place.area !== 'public')).toEqual([]))
   test('다른 층이면 그 층까지 가는 방법을 적고, 같은 층이면 적지 않는다', () => {
@@ -57,6 +57,8 @@ test.each([
   ['T2B', 'NRT.prayer.t2-2', '출구에서 왼쪽, 약 40m'], ['T2B', 'NRT.taxi-flat.t2', '출구에서 정면, 약 130m'], ['T2B', 'NRT.nex.t2', '출구에서 왼쪽, 에스컬레이터로 지하 1층, 약 90m'],
   ['T3A', 'NRT.ticket.t3', '출구에서 정면, 약 30m'], ['T3A', 'NRT.atm.t3', '출구에서 왼쪽, 약 40m'], ['T3A', 'NRT.info.t3-2', '출구에서 정면, 에스컬레이터로 2층, 약 150m'],
   ['T3A', 'NRT.prayer.t3', '출구에서 정면, 에스컬레이터로 2층, 약 210m'],
+  ['T2A', 'NRT.bus.01.t2', '출구에서 왼쪽, 약 80m'], ['T2B', 'NRT.lcb-shibuya.t2', '출구에서 정면, 약 50m'], ['T2A', 'NRT.bus.07.t2', '출구에서 정면, 약 50m'], ['T2B', 'NRT.lcb-tokyo.t2', '출구에서 정면, 약 50m'],
+  ['T3A', 'NRT.lcb-tokyo.t3', '출구에서 뒤쪽, 약 70m'], ['T3A', 'NRT.bus.01.t3', '출구에서 뒤쪽, 약 160m'],
   ['INTA', 'FUK.atm.int', '출구에서 오른쪽, 약 10m'], ['INTA', 'FUK.info.int-2', '출구에서 정면, 약 40m'], ['INTA', 'FUK.exchange.int', '출구에서 정면, 약 60m'], ['INTA', 'FUK.shop.int', '출구에서 왼쪽, 약 30m'],
   ['INTA', 'FUK.storage.int', '가장 가까운 곳은 출구에서 오른쪽, 약 40m'], ['INTA', 'FUK.shuttle.int', '출구에서 오른쪽, 약 110m'], ['INTA', 'FUK.taxi.int', '출구에서 오른쪽, 약 140m'], ['INTA', 'FUK.bus-hakata.int', '출구에서 정면, 약 90m'],
   ['INTA', 'FUK.bus-yufuin.int', '출구에서 정면, 약 80m'], ['INTA', 'FUK.access.int', '출구에서 왼쪽, 약 100m'], ['INTA', 'FUK.food.int-11', '출구에서 정면, 엘리베이터로 3층, 약 100m'], ['INTA', 'FUK.deck.int', '출구에서 정면, 엘리베이터로 3층, 갈아타고 4층, 약 200m'],
@@ -75,6 +77,6 @@ test('하네다 제1·제2터미널의 게이큐선 개찰구는 지하 2층이�
 })
 // 지도에 표지가 없거나, 공식 목록과 지도의 곳 수가 다르면 지어내지 않고 비워 둔다.
 test.each(['HND.sim.t2-2', 'HND.deck.t2-2', 'HND.post.t3', 'HND.smoking.t3', 'HND.nursing.t2-6', 'HND.water.t3', 'HND.aed.t3', 'HND.bus.other.t3', 'FUK.wifi.int',
-  'NRT.shuttle.t2', 'NRT.lost.t1', 'NRT.hotel.t2-2', 'NRT.shop.t1cb01_t0001u', 'NRT.lcb-tokyo.t2', 'NRT.bus.01.t2', 'NRT.bus.01.t3', 'NRT.skyliner.t3', 'NRT.taxi-flat.t3',
+  'NRT.shuttle.t2', 'NRT.lost.t1', 'NRT.hotel.t2-2', 'NRT.shop.t1cb01_t0001u', 'NRT.bus.17.t2', 'NRT.skyliner.t3', 'NRT.taxi-flat.t3',
   'GMP.sim.int-3', 'GMP.sim.int-4', 'GMP.info.int', 'GMP.cafe.int-2', 'GMP.food.int-5', 'PUS.sim.int-3', 'PUS.food.int', 'PUS.food.int-2', 'PUS.cafe.int', 'PUS.convenience.int', 'PUS.sim.int-7', 'PUS.bglrt-sasang.int'])('지도에서 확인하지 못한 %s의 방향은 비워 둔다', id =>
   expect(get(id.slice(0, 3)).directions.filter(x => x.targetId === id)).toEqual([]))

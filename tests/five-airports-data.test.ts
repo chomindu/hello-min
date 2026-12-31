@@ -18,7 +18,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
   const d = get(code)
   test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 없다', () => {
     for (const t of d.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
-    for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31']).toContain(x.checkedAt) } }
+    for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt) } }
   })
   test('왼쪽·오른쪽, 이름 속 층, 번역하지 않은 글을 싣지 않는다', () => {
     for (const f of d.facilities) {
@@ -56,6 +56,21 @@ test('도착 터미널과 층', () => {
   expect(Object.fromEntries(['HND', 'NRT', 'FUK', 'PUS', 'GMP'].map(c => [c, get(c).terminals.flatMap(t => t.exits.map(e => `${t.id} ${e.floor}`))]))).toEqual({
     HND: ['T3 2층', 'T2 2층'], NRT: ['T1 1층', 'T1 1층', 'T2 1층', 'T2 1층', 'T3 1층'], FUK: ['INT 1층'], PUS: ['INT 1층', 'INT 1층'], GMP: ['INT 1층'] })
 })
+// 공항 버스 페이지에서 터미널 단추를 누르면 나오는 정류장 번호. [노선, 제1, 제2, 제3터미널] (2027-01-01)
+test.each([['lcb-tokyo', '7번', '6번', '4번, 5번'], ['lcb-ikebukuro', '3번', '7번', '6번'], ['lcb-shibuya', '3번', '7번', '6번'], ['lcb-toyosu', '3번', '7번', '6번'], ['lcb-shinkiba', '3번', '7번', '6번'],
+  ...['01', '02', '03', '04', '05', '11', '18', '19', '20'].map(n => [`bus-${n}`, '10번', '17번', '9번']), ['bus-06', '11번', '16번', '8번'], ['bus-07', '12번', '15번', '7번'], ['bus-08', '4번', '12번', '10번'], ['bus-09', '8번', '10번', '11번'],
+  ['bus-10', '4번', '12번', '10번'], ['bus-12', '12번', '15번', '7번'], ...['13', '14', '15', '21'].map(n => [`bus-${n}`, '8번', '10번', '11번']), ['bus-16', '11번', '16번', '8번'], ['bus-17', '30번', '2번, 3번, 4번']])('나리타 %s 버스의 정류장 번호', (id, ...stops) => {
+  const r = get('NRT').routes.find(r => r.id === id)!
+  expect(r.boardings.map(b => b.platform)).toEqual(stops.map(n => `${n} 정류장`)); expect(r.boardings.map(b => b.floor)).toEqual(stops.map(() => '1층'))
+  for (const b of r.boardings) expect(b.description ?? '').not.toMatch(/정류장 번호/)
+})
+test.each([['오다이바', 'bus-18'], ['롯폰기', 'bus-19'], ['가부키초', 'bus-20'], ['기사라즈', 'bus-21'], ['신키바', 'bus-05'], ['니시고쿠분지', 'bus-06']])('나리타에서 %s 가는 버스가 있다', (to, id) =>
+  expect(routesTo(get('NRT').routes, to).map(w => w.route.id)).toContain(id))
+// 요일마다 다른 시간을 첫 줄만 적으면 다른 날에 헛걸음한다. 일본어 페이지의 시간을 모두 적는다.
+test.each([['t1-3', '평일 07:00–21:00, 토·일·공휴일 08:00–21:00'], ['t1-6', '월 08:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00'], ['t1-9', '월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00'], ['t2-3', '월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00'],
+  ['t3', '월 08:00–24:00, 화–토 00:00–24:00, 일 00:00–21:00'], ['t1-13', '월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00'], ['t2-7', '월 07:00–23:00, 화–토 06:00–23:00, 일 06:00–21:00'], ['t2-6', '평일 07:00–23:00, 토·일·공휴일 07:00–21:00']])('나리타 ATM %s의 시간을 요일마다 적는다', (id, text) =>
+  expect(get('NRT').facilities.find(f => f.id === `NRT.atm.${id}`)!.hours).toEqual({ type: 'text', text }))
+test('나리타 제1터미널 북쪽윙 3층 세븐은행 ATM의 시간', () => expect(get('NRT').facilities.find(f => f.id === 'NRT.atm.t1')!.hours).toEqual({ type: 'daily', open: '06:00', close: '23:00' }))
 // 제2터미널 도착 로비에는 A와 B 두 출구가 100m쯤 떨어져 있어, 왼쪽과 오른쪽이 서로 뒤바뀐다.
 test('나리타 제2터미널은 도착 로비 A와 B 출구를 따로 고른다', () =>
   expect(get('NRT').terminals.find(t => t.id === 'T2')!.exits.map(e => [e.id, e.name])).toEqual([['T2A', '도착 로비 A 출구'], ['T2B', '도착 로비 B 출구']]))
