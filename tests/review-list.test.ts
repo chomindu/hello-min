@@ -21,6 +21,9 @@ test('초안만 확인란과 출처가 있는 표에 넣고 개수를 맨 위에
 test('여러 곳을 나타내는 항목은 곳 수도 확인하게 한다', () => {
   expect(reviewAirport({ ...airport, facilities: [{ ...first, ...draft, places: 4 }] }, '테스트공항')).toContain('곳 수: 4')
 })
+test('여러 곳을 나타내는 항목의 방향은 가장 가까운 곳의 방향으로 적는다', () => {
+  expect(reviewAirport({ ...airport, facilities: [{ ...first, ...draft, places: 4 }] }, '테스트공항')).toContain('북쪽 출구: 가장 가까운 곳은 출구에서 오른쪽')
+})
 test('위치를 모르는 분류를 터미널마다 적는다', () => {
   const md = reviewAirport({ ...airport, terminals: airport.terminals.map(t => ({ ...t, survey: { pharmacy: 'unknown' as const, exchange: 'present' as const } })) }, '테스트공항')
   expect(md).toMatch(/제1터미널: .*약국/)
@@ -52,6 +55,10 @@ test('출입구 번호로 계산한 방향은 줄마다 세지 않고 배치도 
   expect(md).toMatch(/초안 2개/)
   expect(md).toMatch(/## 출입구 배치도[\s\S]*\| 제1터미널 \| 북쪽 출구 \| 1–2 \| 왼쪽 \|/)
   expect(md).toMatch(/시험은행 환전소 \| .*9번 출입구.* \| 배치도로 계산 \|/)
+})
+test('여러 출입구 앞에 걸친 곳은 번호를 범위로 적는다', () => {
+  const facilities = [{ ...first, ...draft, id: 'new1', door: [4, 7] as [number, number] }, ...detail.facilities]
+  expect(reviewAirport({ ...detail, facilities }, '테스트공항')).toMatch(/시험은행 환전소 \| .*4–7번 출입구/)
 })
 
 /** 화면에 글로 나오는 값만 모은다. 번호와 고르는 값은 뺀다. */

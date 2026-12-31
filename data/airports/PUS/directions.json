@@ -1,1 +1,11 @@
-[]
+[
+  {"exitId":"INTA","targetId":"PUS.exchange.int","side":"right","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김해공항 국제선 1층 그림(2023년 8월)의 GATE 4","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.sim.int","side":"front","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김해공항 1층 약도","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.sim.int-2","side":"front","status":"draft","sourceUrl":"https://www.lguplus.com/korea-sim/kor/pc/support/customer-service?tab=pus","sourcePage":"고객센터 안내 > 김해공항 약도","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.info.int","side":"front","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김해공항 국제선 1층 그림(2023년 8월)","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.ticket.int","side":"right","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김해공항 국제선 1층 그림(2023년 8월)의 GATE 4","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.sim.int-4","side":"right","status":"draft","sourceUrl":"https://www.wifidosirak.com/v3/reserv_delieverplace.aspx","sourcePage":"전국 수령·반납장소 > 김해국제공항 위치 그림","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.pharmacy.int","side":"left","floorMove":"엘리베이터로 2층","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김해공항 국제선 1층 그림(2023년 8월), 2층 그림(2023년 8월)","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.sim.int-5","side":"right","floorMove":"엘리베이터로 3층","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김해공항 3층 약도","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"PUS.cafe.int-7","side":"right","floorMove":"엘리베이터로 3층","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김해공항 국제선 1층 그림(2023년 8월), 3층 그림(2023년 8월)","checkedAt":"2026-12-31"}
+]

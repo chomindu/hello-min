@@ -58,7 +58,7 @@ function stopsText(r: Route): string {
 export function reviewAirport(d: AirportDetail, name: string): string {
   const terminal = (id: string) => d.terminals.find(t => t.id === id)?.name ?? id
   const exit = (id: string) => d.terminals.flatMap(t => t.exits).find(e => e.id === id)?.name ?? id
-  const where = (x: { terminalId: string; floor?: string; description?: string; area: Area; door?: number }) => [terminal(x.terminalId), x.floor, x.description, x.door && `${x.door}번 출입구`, x.area !== 'public' && AREA_LABELS[x.area]].filter(Boolean).join(', ')
+  const where = (x: { terminalId: string; floor?: string; description?: string; area: Area; door?: number | number[] }) => [terminal(x.terminalId), x.floor, x.description, x.door && `${[x.door].flat().join('–')}번 출입구`, x.area !== 'public' && AREA_LABELS[x.area]].filter(Boolean).join(', ')
   const hours = (h: AirportDetail['facilities'][number]['hours']) => ({ always: () => '24시간', daily: () => h.type === 'daily' ? `${h.open}–${h.close}` : '', text: () => h.type === 'text' ? h.text : '', unknown: () => '시간 확인 중' })[h.type]()
   const times = (x: { first?: string; last?: string }) => [x.first && `첫차 ${x.first}`, x.last && `막차 ${x.last}`].filter(Boolean).join(', ')
   const boardings = d.routes.flatMap(r => r.boardings)
@@ -68,7 +68,8 @@ export function reviewAirport(d: AirportDetail, name: string): string {
   const computed = new Set(doorDirections(d.terminals, targets).map(key))
   const written = d.directions.filter(x => !computed.has(key(x)))
   const maps = d.terminals.flatMap(t => t.doorMap ? [{ t, map: t.doorMap }] : [])
-  const direction = (id: string) => written.filter(x => x.targetId === id).map(x => `${exit(x.exitId)}: ${directionText(x)}`).join(' / ')
+  const several = new Set(d.facilities.filter(f => f.places).map(f => f.id))
+  const direction = (id: string) => written.filter(x => x.targetId === id).map(x => `${exit(x.exitId)}: ${directionText(x, several.has(id))}`).join(' / ')
     || (d.directions.some(x => x.targetId === id) ? '배치도로 계산' : '방향 확인 중')
   const walks: { to: string; walk: Walk }[] = [
     ...d.gates.flatMap(g => g.walk ? [{ to: [terminal(g.terminalId), g.concourse, '탑승구'].filter(Boolean).join(' '), walk: g.walk }] : []),

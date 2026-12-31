@@ -115,6 +115,8 @@ test('배치도에 없는 출구나 거꾸로 된 번호를 적으면 빌드가 
   expect(() => buildData(withDoors({ 없음: [1, 2] }), 'preview')).toThrow(/없는 출구 없음/)
   expect(() => buildData(withDoors({ M: [1, 2] }), 'preview')).toThrow(/없는 출구 M/)
   expect(() => buildData(withDoors({ N: [4, 3] }), 'preview')).toThrow(/출입구 범위가 거꾸로/)
+  const facilities = detail.facilities.map((f, i) => i === 0 ? { ...f, door: [7, 4] } : f)
+  expect(() => buildData({ content, details: [{ ...detail, facilities }] }, 'preview')).toThrow(/출입구 범위가 거꾸로/)
 })
 
 test('시설 이름에 층이나 출입구 번호를 넣지 않는다. 이름은 확인 전에도 공개된다', () => {

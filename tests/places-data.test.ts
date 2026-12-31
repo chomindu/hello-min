@@ -42,7 +42,7 @@ const OFFICIAL: [string, string, CategoryId, Area, string, number][] = [
   ['HND', 'T3', 'vending', 'public', '자판기', 14], ['HND', 'T3', 'vending', 'airside', '자판기', 8],
   ['NRT', 'T1', 'info', 'public', '안내 카운터', 7], ['NRT', 'T1', 'info', 'airside', '안내 카운터', 4], ['NRT', 'T2', 'info', 'public', '안내 카운터', 5], ['NRT', 'T2', 'info', 'airside', '안내 카운터', 3],
   ['NRT', 'T1', 'exchange', 'public', 'GPA 환전소', 4], ['NRT', 'T1', 'storage', 'public', '코인 로커', 9], ['NRT', 'T2', 'storage', 'public', '코인 로커', 11],
-  ['FUK', 'DOM', 'toilet', 'public', '배리어프리 화장실', 14], ['FUK', 'DOM', 'atm', 'public', '세븐은행 ATM', 4], ['FUK', 'INT', 'dutyfree', 'airside', '면세점', 4],
+  ['FUK', 'DOM', 'toilet', 'public', '배리어프리 화장실', 14], ['FUK', 'DOM', 'atm', 'public', '세븐은행 ATM', 4], ['FUK', 'INT', 'dutyfree', 'airside', '면세점', 5],
   ['HKG', 'T1', 'nursing', 'airside', '수유실(탑승 구역)', 18], ['HKG', 'T1', 'nursing', 'arrival', '수유실(입국심사 전)', 9], ['HKG', 'T2', 'nursing', 'public', '수유실', 3], ['HKG', 'T2', 'nursing', 'airside', '수유실(출국장 안)', 2],
   ['HKG', 'T1', 'smoking', 'airside', '흡연실', 5], ['HKG', 'T1', 'smoking', 'arrival', '흡연실(입국심사 전)', 2],
   ['HKG', 'T1', 'water', 'arrival', '식수대(Water Zone)', 6], ['HKG', 'T1', 'water', 'airside', '식수대(Water Zone)', 22], ['HKG', 'T2', 'water', 'public', '식수대(Water Zone)', 3], ['HKG', 'T2', 'water', 'airside', '식수대(Water Zone)', 2],

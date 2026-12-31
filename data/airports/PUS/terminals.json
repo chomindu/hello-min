@@ -1,4 +1,4 @@
 [
-  {"id":"INT","name":"국제선 청사","handlesArrivals":true,"exits":[{"id":"INTA","name":"국제선 도착 출구","floor":"1층"}],"survey":{}},
+  {"id":"INT","name":"국제선 청사","handlesArrivals":true,"exits":[{"id":"INTA","name":"제1입국장","floor":"1층"},{"id":"INTB","name":"제2입국장(확충 청사)","floor":"1층"}],"survey":{}},
   {"id":"DOM","name":"국내선 청사","handlesArrivals":true,"exits":[],"survey":{}}
 ]

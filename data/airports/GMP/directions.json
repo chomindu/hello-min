@@ -1,1 +1,12 @@
-[]
+[
+  {"exitId":"INTA","targetId":"GMP.exchange.int","side":"left","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김포공항 국제선 1층 그림(2023년 8월)","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.sim.int","side":"left","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.sim.int-2","side":"left","status":"draft","sourceUrl":"https://www.lguplus.com/korea-sim/kor/pc/support/customer-service?tab=gmp","sourcePage":"고객센터 안내 > 김포공항 약도","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.pharmacy.int","side":"right","floorMove":"엘리베이터로 3층","status":"draft","sourceUrl":"https://www.data.go.kr/data/15105780/fileData.do","sourcePage":"김포공항 국제선 1층 그림(2023년 8월), 3층 그림(2023년 8월)","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.arex-seoul.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.arex-icn.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.line9.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.line5.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.goldline.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"},
+  {"exitId":"INTA","targetId":"GMP.seohae.int","side":"left","floorMove":"에스컬레이터로 지하","status":"draft","sourceUrl":"https://m.globalroaming.kt.com/center/internal","sourcePage":"로밍 공항센터 > 김포공항 약도의 지하철 연결 에스컬레이터","checkedAt":"2026-12-31"}
+]

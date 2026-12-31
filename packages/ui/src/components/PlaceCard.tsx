@@ -43,7 +43,7 @@ export function PlaceCard({ item, name, maxDays, targetId, note, children, helpL
       {note}
       {item.area === 'public' ? null : <Tag>{AREA_NOTE[item.area]}</Tag>}
       {known ? <>
-        {here && item.area === 'public' ? <DirectionLine targetId={targetId} /> : null}
+        {here && item.area === 'public' ? <DirectionLine targetId={targetId} nearest={!!item.places} /> : null}
         {where ? <Txt>{where}</Txt> : null}
         {item.hours ? <HoursLine hours={item.hours} lastOrder={item.food?.lastOrder} /> : null}
         {children}

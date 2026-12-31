@@ -2,5 +2,9 @@
   {"exitId":"T1N","targetId":"KIX.delivery.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
   {"exitId":"T1S","targetId":"KIX.delivery.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
   {"exitId":"T1N","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
-  {"exitId":"T1S","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"}
+  {"exitId":"T1S","targetId":"KIX.storage.abc","side":"left","status":"draft","sourceUrl":"https://www.jalabc.com/airport_counter/kansai-airport.html","checkedAt":"2026-12-29"},
+  {"exitId":"T1N","targetId":"KIX.exchange.trc","side":"left","status":"draft","sourceUrl":"https://www.customs.go.jp/kyotsu/map/osaka/images/map(k-ciq).pdf","sourcePage":"오사카세관 약도의 1층(위치는 공항 시설 안내)","checkedAt":"2026-12-31"},
+  {"exitId":"T1S","targetId":"KIX.exchange.trc","side":"right","status":"draft","sourceUrl":"https://www.customs.go.jp/kyotsu/map/osaka/images/map(k-ciq).pdf","sourcePage":"오사카세관 약도의 1층(위치는 공항 시설 안내)","checkedAt":"2026-12-31"},
+  {"exitId":"T1N","targetId":"KIX.info.tour","side":"left","status":"draft","sourceUrl":"https://www.customs.go.jp/kyotsu/map/osaka/images/map(k-ciq).pdf","sourcePage":"오사카세관 약도의 1층(위치는 공항 시설 안내)","checkedAt":"2026-12-31"},
+  {"exitId":"T1S","targetId":"KIX.sim.gw1","side":"right","status":"draft","sourceUrl":"https://www.customs.go.jp/kyotsu/map/osaka/images/map(k-ciq).pdf","sourcePage":"오사카세관 약도의 1층(위치는 공항 시설 안내)","checkedAt":"2026-12-31"}
 ]

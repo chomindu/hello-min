@@ -1,3 +1,4 @@
+import { directionFor, directionText } from '../packages/core/src/directions.ts'
 import { CATEGORIES } from '../packages/core/src/schema.ts'
 import type { AirportDetail } from '../packages/core/src/schema.ts'
 import { routesTo } from '../packages/core/src/transit.ts'
@@ -74,3 +75,11 @@ test('홍콩 자료는 공항에서 살 수 있는 옥토퍼스와 전자담배�
   expect(JSON.stringify(c.prep.find((p: { id: string }) => p.id === 'hk.octopus'))).not.toContain('공항이나 역에서')
   expect(c.carry.find((x: { id: string }) => x.id === 'hk.ecig')).toMatchObject({ cabin: 'no', checkedBag: 'no' })
 })
+
+// 세관이 낸 약도에서 도착구를 등지고 로비를 보면 왼쪽이 남쪽, 오른쪽이 북쪽이다. 공항이 북쪽·중앙·남쪽이라고 적은 곳만 알린다.
+test.each([['T1N', 'KIX.exchange.trc', '출구에서 왼쪽'], ['T1S', 'KIX.exchange.trc', '출구에서 오른쪽'], ['T1N', 'KIX.info.tour', '출구에서 왼쪽'], ['T1S', 'KIX.sim.gw1', '출구에서 오른쪽']])('%s에서 %s 방향', (exit, id, text) => {
+  const found = directionFor(kix.directions, exit, id)
+  expect(found && directionText(found)).toBe(text)
+})
+test.each([['T1N', 'KIX.sim.gw1'], ['T1S', 'KIX.info.tour']])('출구와 같은 쪽에 있어 앞뒤를 알 수 없으면 비워 둔다: %s에서 %s', (exit, id) =>
+  expect(directionFor(kix.directions, exit, id)).toBeNull())

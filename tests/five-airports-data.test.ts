@@ -21,7 +21,6 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
     for (const x of everyChecked(d)) { expect(x.status).not.toBe('verified'); if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31']).toContain(x.checkedAt) } }
   })
   test('왼쪽·오른쪽, 이름 속 층, 번역하지 않은 글을 싣지 않는다', () => {
-    expect(d.directions).toEqual([])
     for (const f of d.facilities) {
       expect(`${f.name} ${f.description ?? ''}`, f.id).not.toMatch(/왼쪽|오른쪽|^※/)
       expect(f.name, f.id).not.toMatch(/\d층|\b\dF\b/); expect(`${f.name} ${f.description ?? ''}`, f.id).not.toMatch(KANA_HANJA)
@@ -55,8 +54,24 @@ test('층을 두 번 적지 않는다', () => { for (const c of ['HND', 'NRT', '
 
 test('도착 터미널과 층', () => {
   expect(Object.fromEntries(['HND', 'NRT', 'FUK', 'PUS', 'GMP'].map(c => [c, get(c).terminals.flatMap(t => t.exits.map(e => `${t.id} ${e.floor}`))]))).toEqual({
-    HND: ['T3 2층', 'T2 2층'], NRT: ['T1 1층', 'T1 1층', 'T2 1층', 'T3 1층'], FUK: ['INT 1층'], PUS: ['INT 1층'], GMP: ['INT 1층'] })
+    HND: ['T3 2층', 'T2 2층'], NRT: ['T1 1층', 'T1 1층', 'T2 1층', 'T2 1층', 'T3 1층'], FUK: ['INT 1층'], PUS: ['INT 1층', 'INT 1층'], GMP: ['INT 1층'] })
 })
+// 제2터미널 도착 로비에는 A와 B 두 출구가 100m쯤 떨어져 있어, 왼쪽과 오른쪽이 서로 뒤바뀐다.
+test('나리타 제2터미널은 도착 로비 A와 B 출구를 따로 고른다', () =>
+  expect(get('NRT').terminals.find(t => t.id === 'T2')!.exits.map(e => [e.id, e.name])).toEqual([['T2A', '도착 로비 A 출구'], ['T2B', '도착 로비 B 출구']]))
+// 한국어 페이지는 게이요은행을 지바은행으로 잘못 옮겼다. 일본어 페이지와 공항 지도는 게이요은행이다.
+test.each([['atm.t1-9', '지바은행 ATM'], ['atm.t1-11', '게이요은행 ATM'], ['atm.t2-3', '지바은행 ATM'], ['atm.t2-5', '게이요은행 ATM']])('나리타 %s은 %s이다', (id, name) =>
+  expect(get('NRT').facilities.find(f => f.id === `NRT.${id}`)!.name).toBe(name))
+test.each([['atm.t2-2', '세븐일레븐 안'], ['atm.t2-11', '세븐일레븐 안'], ['atm.t1-5', '미니스톱 안']])('나리타 %s은 %s에 있다고 알린다', (id, text) =>
+  expect(get('NRT').facilities.find(f => f.id === `NRT.${id}`)!.description).toContain(text))
+test.each([['hotel.t2-2', '지하 1층'], ['shuttle.t2', '1층'], ['shuttle.t3', '1층'], ['dutyfree.fa-so-la_arrival_duty_free_t3', '1층']])('나리타 %s의 층은 공항 지도대로 %s이다', (id, floor) =>
+  expect(get('NRT').facilities.find(f => f.id === `NRT.${id}`)!.floor).toBe(floor))
+test('나리타 FUKUTOMI는 주차장 건물에 있고 지금은 쉰다고 알린다', () => {
+  const f = get('NRT').facilities.find(f => f.id === 'NRT.shop.t1cb01_t0001u')!
+  expect(f.name).toBe('FUKUTOMI(임시 휴업 중)'); expect(f.description).toMatch(/P-1 주차장/); expect(f.description).not.toMatch(/중앙빌딩/)
+})
+test.each([['HND', 'https://platinumaps.jp/d/haneda?culture=ko'], ['NRT', 'https://www.narita-airport.jp/ko/map/']])('%s의 공식 지도를 열 수 있다', (id, url) =>
+  expect((readContent().airports as { id: string; mapUrl?: string }[]).find(a => a.id === id)!.mapUrl).toBe(url))
 test.each([['HND', '시나가와', 'keikyu-tokyo'], ['HND', '하마마쓰초', 'monorail'], ['HND', '나리타공항', 'nrt-rail'], ['NRT', '우에노', 'skyliner'], ['NRT', '신주쿠', 'nex'], ['NRT', '하네다공항', 'access-express'],
   ['FUK', '하카타역', 'subway-kuko'], ['FUK', '덴진', 'subway-kuko'], ['FUK', '유후인', 'bus-yufuin'], ['FUK', '다자이후', 'bus-dazaifu'], ['PUS', '해운대', 'limo-1'], ['PUS', '서면', 'limo-2'], ['PUS', '사상', 'bglrt-sasang'],
   ['GMP', '홍대', 'arex-seoul'], ['GMP', '여의도', 'line9'], ['GMP', '광화문', 'line5'], ['GMP', '인천공항', 'arex-icn']])('%s에서 %s 가는 노선에 %s가 있다', (code, to, id) => expect(routesTo(get(code).routes, to).map(w => w.route.id)).toContain(id))
@@ -66,6 +81,19 @@ test('후쿠오카 지하철은 국내선에서만 탄다고 알린다', () => {
   expect(subway.boardings.map(b => b.terminalId)).toEqual(['DOM']); expect(subway.caution).toMatch(/국내선 터미널에만/)
   expect(get('FUK').facilities.filter(f => f.category === 'shuttle').map(f => f.terminalId).sort()).toEqual(['DOM', 'INT'])
 })
+// 공항 지도에서 분홍으로 칠한 구역은 보안검사를 지나야 들어간다. 매장 페이지에도 "保安検査通過後エリア"라고 적혀 있다.
+test.each(['FUK.shop.int-5', 'FUK.cafe.int-2', 'FUK.shop.int-10', 'FUK.shop.int-11', 'FUK.shop.int-12', 'FUK.nursing.int'])('후쿠오카 %s은 보안검사를 지난 구역에 있다', id => expect(get('FUK').facilities.find(f => f.id === id)!.area).toBe('airside'))
+test.each([
+  ['INT', 'water', '1층', 2, 1], ['INT', 'water', '3층', 1, 6], ['INT', 'charging', '1층', 2, 1], ['INT', 'charging', '3층', 2, 11], ['INT', 'smoking', '1층', 1, 1], ['INT', 'smoking', '3층', 1, 1], ['INT', 'nursing', '1층', 1, 1], ['INT', 'dutyfree', '3층', 0, 5], ['DOM', 'charging', '2층', 1, 12],
+])('후쿠오카 지도의 표지 수대로 적는다: %s %s %s 로비 %i곳, 보안검사 뒤 %i곳', (t, c, floor, lobby, inside) => {
+  const count = (open: boolean) => get('FUK').facilities.filter(f => f.terminalId === t && f.category === c && f.floor === floor && (f.area === 'public') === open).reduce((n, f) => n + (f.places ?? 1), 0)
+  expect([count(true), count(false)]).toEqual([lobby, inside])
+})
+test('후쿠오카 국제선 택시는 번호별로 어디서 타는지 알린다', () => {
+  const taxi = get('FUK').routes.flatMap(r => r.boardings).find(b => b.id === 'FUK.taxi.int')!
+  expect(taxi.platform).toBe('2번, 3번 승차장'); expect(taxi.description).toMatch(/프리미엄 택시는 4번.*예약한 택시는 .*12번/)
+})
+test('이름이 같은 후쿠오카 국제선 4층 가챠 두 곳은 설명으로 구별한다', () => expect(get('FUK').facilities.filter(f => f.id === 'FUK.shop.int-15' || f.id === 'FUK.shop.int-16').map(f => f.description)).toEqual(['유료 대합실 B 앞', '북쪽 송영 데크 근처']))
 test.each([['51', 50], ['52B', 50], ['55', 53], ['503', 501], ['8', 1], ['82', 81]])('후쿠오카 탑승구 %s을 찾는다', (q, from) => expect(findGates(get('FUK').gates, q).map(g => g.from)).toEqual([from]))
 test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['HND', 'NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
 test('하네다와 나리타에는 밤새 여는 곳이 로비에 있다', () => { for (const [c, t] of [['HND', 'T3'], ['NRT', 'T2'], ['NRT', 'T3']]) expect(nightPlaces(get(c).facilities, t).length, `${c} ${t}`).toBeGreaterThan(0) })
@@ -216,6 +244,21 @@ test('설명과 시간에 끊긴 문장이나 보이지 않는 글자를 남기�
 test('출국 심사 후라고 설명한 시설은 그 구역에, 하네다 도착 면세점은 로비로 나오기 전 구역에 둔다', () => {
   expect(details.flatMap(d => d.facilities).filter(f => f.description?.includes('출국 심사 후') && f.area !== 'airside').map(f => f.id)).toEqual([])
   expect(['dutyfree.00145', 'dutyfree.00464'].map(id => shop(id).area)).toEqual(['arrival', 'arrival'])
+})
+test('김해공항 국제선은 확충 청사에도 입국장이 있어 나온 출구를 고르게 한다', () => expect(get('PUS').terminals.find(t => t.id === 'INT')!.exits.map(e => e.name)).toEqual(['제1입국장', '제2입국장(확충 청사)']))
+// 통신사와 은행이 공식 페이지에 적은 자리. 지도에 이름이 없는 곳은 출입구 번호가 가장 확실한 길잡이다.
+test.each([
+  ['GMP.sim.int', /^1번 출입구 옆/, '06:30', '23:00', 'globalroaming.kt.com'], ['GMP.sim.int-2', /^1번 출입구 옆/, '06:30', '23:00', 'lguplus.com'], ['GMP.sim.int-3', /^1번, 2번 출입구 옆/, '06:30', '23:00', 'tworld.co.kr'],
+  ['GMP.sim.int-4', /^2번 출입구 옆/, '06:00', '21:00', 'wifidosirak.com'], ['PUS.exchange.int', /^4번 출입구 앞/, '06:00', '21:00', 'busanbank.co.kr'], ['PUS.sim.int', /^2번과 3번 출입구 사이/, '06:00', '22:00', 'globalroaming.kt.com'],
+  ['PUS.sim.int-2', /^2번과 3번 출입구 사이.*제2입국장.*5번 출입구.*3번 출입구/, '06:00', '22:00', 'lguplus.com'], ['PUS.sim.int-3', /^3번 출입구 옆/, '06:00', '22:00', 'tworld.co.kr'], ['PUS.sim.int-4', /^3번 출입구 옆/, '06:00', '22:00', 'wifidosirak.com'],
+  ['PUS.sim.int-5', /^이디야커피 맞은편/, '06:00', '21:40', 'globalroaming.kt.com'], ['PUS.sim.int-7', /^2층 3번 출입구 바로 위/, '06:00', '21:30', 'tworld.co.kr'],
+])('%s의 자리와 시간을 운영하는 회사의 안내대로 적는다', (id, where, open, close, site) => {
+  const f = get(id.slice(0, 3)).facilities.find(x => x.id === id)!
+  expect(f.description).toMatch(where); expect(f.hours).toEqual({ type: 'daily', open, close }); expect(f.sourceUrl).toContain(site)
+})
+test.each(['GMP.pharmacy.int', 'PUS.pharmacy.int', 'PUS.cafe.int-7', 'PUS.sim.int-5', 'PUS.sim.int-7'])('공항 지도에서 보안검색 앞에 있는 %s는 모른다고 적지 않는다', id => {
+  const f = get(id.slice(0, 3)).facilities.find(x => x.id === id)!
+  expect(f.area).toBe('public'); expect(f.description).toMatch(/보안검색을 받기 전/); expect(f.description).not.toMatch(/아직 확인하지 못했습니다/)
 })
 test('보안검색 앞뒤를 모르는 한국 공항 시설은 모른다고 적는다', () => {
   for (const c of ['PUS', 'GMP']) expect(get(c).facilities.some(f => /아직 확인하지 못했습니다/.test(f.description ?? '')), c).toBe(true)

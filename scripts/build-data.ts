@@ -85,7 +85,10 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   ]
   if (!c.airports.some(a => a.id === d.airportId)) out.push(`${where}: 공항 목록에 없습니다`)
   for (const x of [...d.facilities, ...d.counters, ...boardings, ...d.gates]) if (!terminals.has(x.terminalId)) out.push(bad(x.id, '터미널', x.terminalId))
-  for (const x of [...d.facilities, ...d.counters, ...boardings]) if (x.nearExit && !exits.has(x.nearExit)) out.push(bad(x.id, '출구', x.nearExit))
+  for (const x of [...d.facilities, ...d.counters, ...boardings]) {
+    if (x.nearExit && !exits.has(x.nearExit)) out.push(bad(x.id, '출구', x.nearExit))
+    if (Array.isArray(x.door) && x.door[0] >= x.door[1]) out.push(`${where} [${x.id}]: 출입구 범위가 거꾸로입니다`)
+  }
   for (const t of d.terminals) for (const [exit, [low, high]] of Object.entries(t.doorMap?.spans ?? {})) {
     if (!t.exits.some(e => e.id === exit)) out.push(bad(t.id, '출구', exit))
     if (low > high) out.push(`${where} [${exit}]: 출입구 범위가 거꾸로입니다`)

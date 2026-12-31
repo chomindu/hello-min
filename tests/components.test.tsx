@@ -35,6 +35,9 @@ test('확인됨: 날짜와 출처, 위치, 방향, 영업시간', async () => {
   expect(screen.getByText(/07:00–23:00/)).toBeTruthy()
   expect(screen.getByText('영업 중')).toBeTruthy()
 })
+test('여러 곳을 나타내는 카드는 가장 가까운 곳의 방향이라고 알린다', async () => {
+  show(card({ places: 3 })); expect(await screen.findByText('가장 가까운 곳은 출구에서 오른쪽')).toBeTruthy(); expect(screen.queryByText('출구에서 오른쪽')).toBeNull()
+})
 test('오래됨', async () => { show(card({ checkedAt: '2026-01-01' })); expect(await screen.findByText(/오래된 정보일 수 있음/)).toBeTruthy() })
 test('초안', async () => { show(card({ status: 'draft' })); expect(await screen.findByText(/사람 확인 전/)).toBeTruthy() })
 test('확인 중: 공식 사이트와 안내소로 이어진다', async () => {

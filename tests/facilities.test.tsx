@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { screen, within } from '@testing-library/react'
+import { cleanup, screen, within } from '@testing-library/react'
 import type { AirportDetail, Facility } from '../packages/core/src/schema.ts'
-import { detail } from './fixtures/content.ts'
+import { content, detail } from './fixtures/content.ts'
 import { renderApp, SELECTION_KEY, T1N } from './render.tsx'
 
 const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -38,6 +38,12 @@ test('출구를 고르지 않으면 층과 설명만 보인다', async () => {
 test('방향 기준 문구가 보인다', async () => {
   renderApp('/facility?category=exchange')
   expect(await screen.findByText(/입국장 출구를 등지고 로비를 바라본 방향/)).toBeTruthy()
+})
+test('방향 기준 옆에서 공항 공식 지도를 열 수 있고, 지도 주소를 모르는 공항에는 없다', async () => {
+  renderApp('/facility?category=exchange')
+  expect((await screen.findByRole('link', { name: /공항 공식 지도/ })).getAttribute('href')).toBe('https://example.com/tst/map')
+  cleanup(); renderApp('/facility?category=exchange', { content: { ...content, airports: content.airports.map(a => ({ ...a, mapUrl: undefined })) } })
+  await screen.findByText(/입국장 출구를 등지고/); expect(screen.queryByRole('link', { name: /공항 공식 지도/ })).toBeNull()
 })
 test('다른 터미널의 시설은 섞이지 않고, 조사하지 않은 분류는 확인 중이다', async () => {
   renderApp('/facility?category=exchange', { selection: { airportId: 'TST', terminalId: 'T2', exitId: 'M' } })
