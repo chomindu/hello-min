@@ -100,3 +100,9 @@ test('노선 전체 요금은 요금 자체의 출처와 함께 확인 목록에
   expect(md).toMatch(/초안 1개/)
   expect(md).toMatch(/## 대중교통 요금[\s\S]*어른 1,500엔\(전 구간 요금\) \| \[출처\]\(https:\/\/example\.com\/fare\) \| ☐/)
 })
+test('장소를 확인했어도 방향이 초안이면 방향만 따로 적는다', () => {
+  const at = (targetId: string) => ({ ...detail, directions: detail.directions.map(x => x.targetId === targetId ? { ...x, ...draft } : x) })
+  expect(reviewAirport(at('r1.t1'), '테스트공항')).toMatch(/## 확인한 곳의 방향[^]*\| 시험공항선 \| 제1터미널, 2층, 1번 승강장 \| 북쪽 출구: [^|]+ \| \[출처\]\(https:\/\/example\.com\/a\) \| ☐ \|/)
+  expect(reviewAirport(at('ex1'), '테스트공항')).toMatch(/## 확인한 곳의 방향[^]*\| 시험은행 환전소 \|/)
+  expect(reviewAirport(detail, '테스트공항')).not.toContain('확인한 곳의 방향')
+})

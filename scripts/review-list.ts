@@ -69,8 +69,16 @@ export function reviewAirport(d: AirportDetail, name: string): string {
   const written = d.directions.filter(x => !computed.has(key(x)))
   const maps = d.terminals.flatMap(t => t.doorMap ? [{ t, map: t.doorMap }] : [])
   const several = new Set(d.facilities.filter(f => f.places).map(f => f.id))
-  const direction = (id: string) => written.filter(x => x.targetId === id).map(x => `${exit(x.exitId)}: ${directionText(x, several.has(id))}`).join(' / ')
+  const sides = (list: typeof written) => list.map(x => `${exit(x.exitId)}: ${directionText(x, several.has(x.targetId))}`).join(' / ')
+  const direction = (id: string) => sides(written.filter(x => x.targetId === id))
     || (d.directions.some(x => x.targetId === id) ? '배치도로 계산' : '방향 확인 중')
+  const routeName = (r: Route) => [r.name, r.number].filter(Boolean).join(' ')
+  const spot = (b: Route['boardings'][number]) => [where(b), b.buildingExit, b.platform].filter(Boolean).join(', ')
+  const named = [
+    ...d.facilities.map(x => ({ x, name: x.name, at: where(x) })),
+    ...d.counters.map(x => ({ x, name: d.airlines.find(a => a.id === x.airlineId)?.nameKo ?? x.airlineId, at: where(x) })),
+    ...d.routes.flatMap(r => r.boardings.map(x => ({ x, name: routeName(r), at: spot(x) }))),
+  ]
   const walks: { to: string; walk: Walk }[] = [
     ...d.gates.flatMap(g => g.walk ? [{ to: [terminal(g.terminalId), g.concourse, '탑승구'].filter(Boolean).join(' '), walk: g.walk }] : []),
     ...d.terminals.flatMap(t => t.counterWalk ? [{ to: `${t.name} 체크인 카운터`, walk: t.counterWalk }] : []),
@@ -86,7 +94,12 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     ...CATEGORIES.map(c => section(c.label, ['이름', '위치', '시간', '방향', '그 밖의 내용'], d.facilities.filter(f => f.category === c.id && isDraft(f)).map(f => [f.name, where(f), hours(f.hours), direction(f.id), extra(f, [...PLACE, 'name', 'hours']), source(f), '☐']))),
     section('대중교통 노선', ['노선', '방향', '첫차–막차', '서는 곳', '그 밖의 내용'], d.routes.filter(isDraft).map(r => [r.name, r.toward, times(r), stopsText(r), extra(r, ['name', 'toward', 'first', 'last', 'stops', 'boardings', 'services'], ' / '), source(r), '☐'])),
     ...(fares.length ? [section('대중교통 요금', ['노선', '방향', '요금'], fares.filter(f => isDraft(f.fare)).map(({ r, fare }) => [[r.name, r.number].filter(Boolean).join(' '), r.toward, fare.text, source(fare), '☐']))] : []),
-    section('대중교통 타는 곳', ['노선', '타는 곳', '첫차–막차', '방향'], d.routes.flatMap(r => r.boardings.filter(isDraft).map(b => [[r.name, r.number].filter(Boolean).join(' '), [where(b), b.buildingExit, b.platform].filter(Boolean).join(', '), times(b), direction(b.id), source(b), '☐']))),
+    section('대중교통 타는 곳', ['노선', '타는 곳', '첫차–막차', '방향'], d.routes.flatMap(r => r.boardings.filter(isDraft).map(b => [routeName(r), spot(b), times(b), direction(b.id), source(b), '☐']))),
+    // 장소가 확인됨이 되면 위 표에서 빠지므로, 아직 초안인 방향은 여기에 남긴다
+    ...[section('확인한 곳의 방향', ['이름', '위치', '방향'], named.filter(({ x }) => !isDraft(x)).flatMap(({ x, name, at }) => {
+      const mine = written.filter(w => w.targetId === x.id && isDraft(w))
+      return mine.length ? [[name, at, sides(mine), source(mine[0]), '☐']] : []
+    }))].filter(Boolean),
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매', '그 밖의 내용'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), [VALUES.method[a.purchase.method], a.purchase.agentName].filter(Boolean).join(': '), extra(a, ['nameKo', 'code', 'terminalIds']), source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도', '시간', '그 밖의 내용'], d.counters.filter(isDraft).map(c => [d.airlines.find(a => a.id === c.airlineId)?.nameKo ?? c.airlineId, where(c), VALUES.use[c.use], hours(c.hours), extra(c, [...PLACE, 'airlineId', 'use', 'hours']), source(c), '☐'])),
     section('탑승구', ['구역', '번호', '가는 방법', '그 밖의 내용'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, g.steps.map((s, i) => [`${i + 1}) ${s.text}`, s.shuttle && '[셔틀 이용]', s.noReturn && '[되돌아올 수 없음]'].filter(Boolean).join(' ')).join(' '), extra(g, ['terminalId', 'concourse', 'from', 'to', 'steps']), source(g), '☐'])),

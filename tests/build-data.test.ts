@@ -159,3 +159,14 @@ test('공개용은 노선을 확인했어도 확인 전 요금은 내보내지 �
   expect(fare('draft', 'public')).toBeUndefined()
   expect(buildData(withFare('draft'), 'public').details[0].routes[0].stops.length).toBeGreaterThan(0)
 })
+
+const withStops = (...statuses: string[]) => ({ content, details: [{ ...detail, directions: [], routes: detail.routes.map((r, i) => i === 0 ? { ...r, status: 'draft', sourceUrl: 'https://example.com/bus', checkedAt: '2027-01-01', ticketPlace: '1층 매표소', boardings: statuses.map((status, n) => ({ id: `b${n}`, terminalId: detail.terminals[n].id, area: 'public', floor: '1층', platform: `${n + 1}번 정류장`, status, sourceUrl: 'https://example.com/stop', checkedAt: '2027-01-01' })) } : r) }] })
+test('공개용은 노선을 확인하기 전이라도 확인한 타는 곳은 내보낸다', () => {
+  const route = (...s: string[]) => buildData(withStops(...s), 'public').details[0].routes[0]
+  expect(route('verified', 'verified').boardings.map(b => b.platform)).toEqual(['1번 정류장', '2번 정류장'])
+  // 확인하지 않은 터미널을 빼 버리면 화면이 그 터미널에서는 타지 못한다고 안내한다
+  expect(route('verified', 'draft').boardings.map(b => [b.id, b.platform])).toEqual([['b0', '1번 정류장'], ['b1', undefined]])
+  expect(route('draft', 'draft').boardings).toEqual([])
+  const { status, ticketPlace, stops, services, cards } = route('verified', 'verified')
+  expect({ status, ticketPlace, stops, services, cards }).toEqual({ status: 'unverified', ticketPlace: undefined, stops: [], services: [], cards: [] })
+})

@@ -154,7 +154,9 @@ function publicDetail(d: AirportDetail): AirportDetail {
     gates: d.gates.filter(shown).map(({ walk, ...g }) => ({ ...g, ...(walk && shown(walk) ? { walk } : {}) })),
     routes: d.routes.map(({ fare, ...r }) => shown(r) ? { ...r, boardings: r.boardings.map(boarding), ...(fare && shown(fare) ? { fare } : {}) } : {
       ...bare, id: r.id, kind: r.kind, name: r.name, nameLocal: r.nameLocal, number: r.number, operator: r.operator, toward: r.toward, officialUrl: r.officialUrl,
-      cards: [], reservation: 'unknown' as const, services: [], reverse: 'unknown' as const, stops: [], boardings: [],
+      cards: [], reservation: 'unknown' as const, services: [], reverse: 'unknown' as const, stops: [],
+      // 확인한 타는 곳이 있으면 싣는다. 확인 전인 터미널도 이름은 남겨야 거기서는 못 탄다고 잘못 안내하지 않는다
+      boardings: r.boardings.some(verified) ? r.boardings.map(boarding) : [],
     }),
   }
 }
