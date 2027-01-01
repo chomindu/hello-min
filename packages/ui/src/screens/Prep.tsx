@@ -7,7 +7,7 @@ import { CountryPicker } from '../components/CountryPicker.tsx'
 import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
-import { useContent, useViewCountry } from '../state/selection.tsx'
+import { useAirport, useContent, useViewCountry } from '../state/selection.tsx'
 import { useStoredList } from '../state/stored.ts'
 import { color } from '../theme.tsx'
 import { Recheck, TopicFold } from './Guide.tsx'
@@ -44,6 +44,7 @@ export const FlowPicker = ({ flow, onChange }: { flow: Flow; onChange(f: Flow): 
 export const levelText = (i: PrepItem) => i.level === 'required' ? '꼭 해야 함' : i.level === 'optional' ? '하면 편함' : `해당하는 사람만: ${i.who}`
 
 export function Checklist() {
+  const here = useAirport()
   const { country, flow, setFlow, done, setDone } = useTrip()
   const groups = groupPrep(useContent().prep, country.id, flow)
   return (
@@ -52,6 +53,8 @@ export function Checklist() {
       <FlowPicker flow={flow} onChange={setFlow} />
       <Recheck />
       <LinkTo to="/prep/online">온라인으로 신청할 수 있는 것만 보기</LinkTo>
+      {here?.airport.hasDetail && here.country.id === country.id ?
+        <LinkTo to="/transit">{here.airport.nameKo + ' 교통편 저장·확인'}</LinkTo> : null}
       {groups.map(g => (
         <View key={g.when} style={s.gapM}>
           <Heading level={2}>{WHEN[g.when]}</Heading>

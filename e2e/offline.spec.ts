@@ -20,6 +20,22 @@ test('저장이 끝나면 인터넷 없이 모든 메뉴가 열린다', async ({
   await expect(page.getByRole('heading', { name: '시험은행 환전소' })).toBeVisible()
 })
 
+test('오프라인에서 저장한 주 교통편과 대체편을 다시 열고 정류장을 확인한다', async ({ page, context }) => {
+  await page.goto('/transit/?q=종점')
+  await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
+  await context.setOffline(true)
+  await page.getByRole('button', { name: /교통편 비교/ }).click()
+  const rows = page.getByTestId('comparison-row')
+  await rows.first().getByText('주 교통편으로 저장').click()
+  await rows.last().getByText('대체편으로 저장').click()
+  await expect(page.getByText('대체편 저장 완료')).toBeVisible()
+  await page.goto('/transit/')
+  await expect(page.getByText(/주 교통편 · 시험공항선 급행/)).toBeVisible()
+  await expect(page.getByText(/대체편 · 종점 리무진/)).toBeVisible()
+  await page.getByRole('link', { name: /주 교통편 정류장/ }).click()
+  await expect(page.getByRole('list', { name: '정류장' })).toContainText('종점역')
+})
+
 test('저장 도중 끊기면 완료 대신 실패를 알린다', async ({ page, context }) => {
   let blocked = 0
   await context.route('**/data/airports/*.json*', r => { if (r.request().serviceWorker()) { blocked++; return r.abort() } return r.continue() })

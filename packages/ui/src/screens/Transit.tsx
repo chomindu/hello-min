@@ -12,6 +12,7 @@ import { usePlatform } from '../platform.tsx'
 import { useContent, useSelection } from '../state/selection.tsx'
 import { examplesFor, ExitPicker } from './Home.tsx'
 import { TransportCompare } from './TransportCompare.tsx'
+import { SavedPanel, useSavedTransit } from './SavedTransit.tsx'
 
 const KINDS: Record<Route['kind'], string> = { rail: '철도', metro: '지하철·모노레일', bus: '버스', nightbus: '심야버스', taxi: '택시', ferry: '배(페리)' }
 const RESERVE = { required: '예약해야 탈 수 있음', optional: '예약할 수 있음', none: '예약 없이 탐', unknown: '예약 여부 확인 중' }
@@ -22,6 +23,12 @@ const MAX_BARE = 3
 const MAX_OPEN = 8
 
 export function Transit() {
+  const { airport, terminal } = useSelection()
+  return <TerminalTransit key={airport.id + '/' + terminal.id} />
+}
+
+function TerminalTransit() {
+  const plans = useSavedTransit()
   const { detail, airport, terminal } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
   const ways = routesTo(detail.routes, q)
@@ -29,13 +36,14 @@ export function Transit() {
   return (
     <Page title="대중교통">
       <Field label="목적지나 역 이름으로 찾기" value={q} onChange={setQ} hint={`예: ${examplesFor(airport).join(', ')}`} />
+      <SavedPanel plans={plans} />
       <LinkTo to="/cards">교통카드 고르기와 쓰는 법</LinkTo>
       <LinkTo to="/use?tool=departureTime">귀국할 때 숙소 출발 시각 계산</LinkTo>
       <ExitPicker />
       <DirectionBase />
       {q.trim() ? <>
         <Heading level={2}>{`${q.trim()} 가는 방법`}</Heading>
-        <TransportCompare key={JSON.stringify([airport.id, terminal.id, q])} ways={ways} />
+        <TransportCompare key={JSON.stringify([airport.id, terminal.id, q])} ways={ways} plans={plans} />
         {found(ways.slice(0, MAX_OPEN))}
         {ways.length > MAX_OPEN ? <Fold boxed title={`다른 노선 ${ways.length - MAX_OPEN}개 더 보기`}>{found(ways.slice(MAX_OPEN))}</Fold> : null}
         {ways.length ? null : <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 교통 안내소에 갈아타는 방법을 물어보세요.</Notice>}
