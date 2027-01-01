@@ -26,6 +26,13 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && path === '/transit?q=난바') {
+    await page.getByRole('button', { name: /교통편 비교/ }).click()
+    await page.getByTestId('comparison-row').first().getByRole('button', { name: /입력/ }).click()
+    await page.getByLabel(/도보\(분\)/).fill('8')
+    await page.getByRole('radio', { name: '적게 걷기' }).click()
+    await expect(page.getByTestId('comparison-row').first()).toContainText('도보 8분')
+  }
   if (path === '/use?tool=departureTime') {
     await page.getByLabel('비행기 출발 시각').fill('0230')
     await page.getByLabel('공항에서 필요한 시간(분)').fill('150')
