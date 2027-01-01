@@ -10,8 +10,8 @@ test('저장이 끝나면 인터넷 없이 모든 메뉴가 열린다', async ({
   await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
-  for (const [tab, title] of [['공항 이용', '공항 이용'], ['여행 준비', '여행 준비'], ['회화', '회화'], ['시설', '테스트공항 · 제1터미널'], ['홈', '공항 도착 안내']]) {
+  await expect(page.getByRole('heading', { level: 1, name: '구루무' })).toBeVisible()
+  for (const [tab, title] of [['공항 이용', '공항 이용'], ['여행 준비', '여행 준비'], ['회화', '회화'], ['시설', '테스트공항 · 제1터미널'], ['홈', '구루무']]) {
     await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: tab }).click()
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
   }
@@ -77,7 +77,7 @@ test('방금 연 화면은 새 버전으로 저절로 바뀐다', async ({ page,
   await mark(page)
   deploy(); await update(page)
   await expect.poll(() => marked(page), { timeout: 20_000 }).toBe(false)
-  await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: '구루무' })).toBeVisible()
 })
 
 test('적던 것은 지우지 않고 다음 화면으로 옮길 때 새 버전으로 바뀐다', async ({ page, context }) => {

@@ -1,1 +1,1 @@
-{ "expo": { "name": "공항 도착 안내", "slug": "airport-guide", "scheme": "airportguide", "version": "0.0.1", "orientation": "default", "platforms": ["ios", "android"], "plugins": ["expo-router"] } }
+{ "expo": { "name": "구루무", "slug": "airport-guide", "scheme": "airportguide", "version": "0.0.1", "orientation": "default", "platforms": ["ios", "android"], "plugins": ["expo-router"] } }

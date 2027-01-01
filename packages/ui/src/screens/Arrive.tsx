@@ -1,7 +1,7 @@
 import { usePlatform } from '../platform.tsx'
 import { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { isNight, minutesToLast, nightPlaces, parseTime, ridesAt, servicesAt, timesFrom } from '@guide/core/arrive'
+import { hasWeekendTimes, timetableFor, isNight, minutesToLast, nightPlaces, parseTime, ridesAt, servicesAt, timesFrom } from '@guide/core/arrive'
 import type { Service } from '@guide/core/arrive'
 import { CATEGORIES } from '@guide/core/schema'
 import type { Facility, Route } from '@guide/core/schema'
@@ -9,7 +9,7 @@ import { categoryPath } from '@guide/core/search'
 import { countPlaces } from '@guide/core/status'
 import { localTime } from '@guide/core/time'
 import { routesTo } from '@guide/core/transit'
-import { Btn, Card, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Btn, Card, Choices, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { useNow, useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
@@ -28,6 +28,8 @@ export function Arrive() {
   const now = useNow()
   const [time, setTime] = useState('')
   const [to, setTo] = useState('')
+  const [weekend, setWeekend] = useState(false)
+  const split = detail.routes.some(hasWeekendTimes)
   const at = time.trim() ? parseTime(time) : localTime(now, airport.timeZone)
   return (
     <Page title="도착 계획">
@@ -35,8 +37,14 @@ export function Arrive() {
       <Field label="로비로 나오는 시각" value={time} onChange={setTime} hint="예: 23:30 (비워 두면 지금)" numeric />
       <Txt size={15}>입국심사와 짐 찾기에 걸리는 시간을 비행기 도착 시각에 더해 적으세요.</Txt>
       <Field label="가려는 곳" value={to} onChange={setTo} hint={`예: ${examplesFor(airport).join(', ')}`} />
-      <PlanActions key={airport.id + '/' + terminal.id} at={at} to={to.trim()}
-        restore={plan => { setTime(plan.at); setTo(plan.to) }} />
+      {split ? <>
+        <Txt bold>교통편 시간표</Txt>
+        <Choices label="교통편 시간표" options={[{ id: 'weekday', label: '평일' }, { id: 'weekend', label: '주말·공휴일' }]}
+          value={weekend ? 'weekend' : 'weekday'} onChange={id => setWeekend(id === 'weekend')} />
+        <Txt size={15}>자정을 넘긴 막차는 전날 시간표를 선택하세요. 요일별 시각이 있는 노선에만 적용됩니다.</Txt>
+      </> : null}
+      <PlanActions weekend={split ? weekend : undefined} key={airport.id + '/' + terminal.id} at={at} to={to.trim()}
+        restore={plan => { setTime(plan.at); setTo(plan.to); setWeekend(plan.weekend === true) }} />
       {at ? <>
         <Txt bold>{`${at} 기준`}</Txt>
         <Heading level={2}>1. 입국하고 짐 찾기</Heading>
@@ -44,7 +52,7 @@ export function Arrive() {
         <Heading level={2}>2. 로비에서 들를 곳</Heading>
         <Card>{servicesAt(detail.facilities, terminal.id, at).map(x => <ServiceLine key={x.category} service={x} />)}</Card>
         <Heading level={2}>{to.trim() ? `3. ${to.trim()}까지 가기` : '3. 시내로 가기'}</Heading>
-        <Rides routes={to.trim() ? routesTo(detail.routes, to).map(w => w.route) : detail.routes} at={at} />
+        <Rides weekend={weekend} routes={to.trim() ? routesTo(detail.routes, to).map(w => w.route) : detail.routes} at={at} />
         <LinkTo to={to.trim() ? `/transit?q=${encodeURIComponent(to.trim())}` : '/transit'}>요금과 정류장까지 자세히 보기</LinkTo>
         {isNight(at) ? <Night /> : null}
       </> : <Notice role="status">시각을 읽지 못했습니다. 23:30처럼 적어 주세요.</Notice>}
@@ -52,9 +60,10 @@ export function Arrive() {
   )
 }
 
-type Plan = { at: string; to: string }
+type Plan = { at: string; to: string; weekend?: boolean }
+const scheduleLabel = (weekend?: boolean) => weekend === undefined ? '' : weekend ? '주말·공휴일 시간표' : '평일 시간표'
 
-function PlanActions({ at, to, restore }: { at: string | null | undefined; to: string; restore(plan: Plan): void }) {
+function PlanActions({ at, to, weekend, restore }: { weekend?: boolean; at: string | null | undefined; to: string; restore(plan: Plan): void }) {
   const { airport, terminal } = useSelection()
   const { storage: defaultStorage, planStorage, sharePlan } = usePlatform()
   const storage = planStorage ?? defaultStorage
@@ -99,6 +108,7 @@ function PlanActions({ at, to, restore }: { at: string | null | undefined; to: s
     const text = [
       `${airport.nameKo} (${airport.id}) · ${terminal.name} (${terminal.id})`,
       `로비로 나오는 시각 ${at} (공항 현지 시각)`,
+      scheduleLabel(weekend),
       to && `목적지 ${to}`,
     ].filter(Boolean).join('\n')
     setNotice('')
@@ -113,11 +123,11 @@ function PlanActions({ at, to, restore }: { at: string | null | undefined; to: s
   return <Card>
     <Txt size={15}>이 기기에서 터미널별로 계획을 하나씩 저장할 수 있습니다.</Txt>
     {saved && !busy ? <>
-      <Txt bold>{`저장한 계획 · ${saved.at}${saved.to ? ' · ' + saved.to : ''}`}</Txt>
+      <Txt bold>{`저장한 계획 · ${saved.at}${saved.weekend === undefined ? '' : ' · ' + scheduleLabel(saved.weekend)}${saved.to ? ' · ' + saved.to : ''}`}</Txt>
       <Btn onPress={() => { restore(saved); setNotice('계획을 불러왔습니다.') }}>저장한 계획 불러오기</Btn>
       <Btn onPress={() => save(null)}>저장한 계획 삭제</Btn>
     </> : null}
-    {at && !busy ? <Btn onPress={() => save({ at, to })}>{saved ? '저장한 계획 덮어쓰기' : '계획 저장'}</Btn> : null}
+    {at && !busy ? <Btn onPress={() => save({ at, to, weekend })}>{saved ? '저장한 계획 덮어쓰기' : '계획 저장'}</Btn> : null}
     {at && sharePlan ? <Btn onPress={share}>계획 공유</Btn> : null}
     {notice ? <Txt role="status">{notice}</Txt> : null}
   </Card>
@@ -139,9 +149,9 @@ function ServiceLine({ service }: { service: Service }) {
   )
 }
 
-function Rides({ routes, at }: { routes: Route[]; at: string }) {
+function Rides({ routes, at, weekend }: { weekend: boolean; routes: Route[]; at: string }) {
   const { terminal } = useSelection()
-  const { running, waiting, unknown } = ridesAt(routes, terminal.id, at)
+  const { running, waiting, unknown } = ridesAt(routes.map(r => timetableFor(r, weekend)), terminal.id, at)
   if (!routes.length) return <Notice>바로 가는 노선을 찾지 못했습니다. 큰 역 이름으로 찾거나 안내소에 물어보세요.</Notice>
   return <>
     <Group id="running" title="이 시각에 다닙니다" routes={running} at={at} />

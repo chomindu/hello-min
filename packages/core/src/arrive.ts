@@ -33,6 +33,20 @@ export function timesFrom(route: Route, terminalId: string): { first?: string; l
   return { first: here?.first ?? route.first, last: here?.last ?? route.last }
 }
 
+const weekendTime = /^(\d{2}:\d{2})\(주말·공휴일 (\d{2}:\d{2})\)$/
+
+export function hasWeekendTimes(route: Route): boolean {
+  return [route, ...route.boardings].some(x => weekendTime.test(x.first ?? '') || weekendTime.test(x.last ?? ''))
+}
+
+/** 노선과 터미널 시각을 함께 골라 운행 판단과 화면 안내가 같은 시간표를 쓰게 한다. */
+export function timetableFor(route: Route, weekend: boolean): Route {
+  if (!hasWeekendTimes(route)) return route
+  const pick = (time?: string) => time?.match(weekendTime)?.[weekend ? 2 : 1] ?? time
+  const times = (x: { first?: string; last?: string }) => ({ first: pick(x.first), last: pick(x.last) })
+  return { ...route, ...times(route), boardings: route.boardings.map(b => ({ ...b, ...times(b) })) }
+}
+
 /** "23:09(이후 …)"처럼 설명이 붙은 시각에서 앞의 시각만 읽는다. */
 const clock = (t: string | undefined) => t?.match(/^\d{2}:\d{2}/)?.[0]
 

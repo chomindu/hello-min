@@ -1,3 +1,4 @@
+import { findStage, stagePath } from '../journey.ts'
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { searchAirports } from '@guide/core/search'
@@ -11,19 +12,25 @@ import { color, space, TOUCH } from '../theme.tsx'
 const GROUPS: [Service, string][] = [['international', '국제선이 오는 공항'], ['domestic', '국내선 공항']]
 
 export function Picker() {
-  const { countries, airports } = useContent()
-  const { detail, saved, choose, setTerminal, reset } = useGuideState()
+  const content = useContent()
+  const { detail, saved, choose, setTerminal, reset, setDestination } = useGuideState()
   const { useRoute, go } = usePlatform()
-  const onPickPage = useRoute().path === '/pick'
-  const [country, setCountry] = useState<string | null>(null)
+  const { path, params } = useRoute()
+  const onPickPage = path === '/pick'
+  const stage = findStage(params.stage)
+  const destination = stage ? stagePath(stage[0]) : '/'
+  const korea = stage?.[0] === 'departure' || stage?.[0] === 'home'
+  const countries = content.countries.filter(c => !stage || (c.id === 'KR') === korea)
+  const airports = stage ? content.airports.filter(a => (a.countryId === 'KR') === korea) : content.airports
+  const [country, setCountry] = useState<string | null>(korea ? 'KR' : null)
   const [q, setQ] = useState('')
 
   if (saved && detail && !saved.terminalId) return (
     <Page root title="터미널을 선택하세요">
-      <Txt>비행기에서 내려 나온 터미널을 고르세요. 입국장 안내판이나 탑승권에서 확인할 수 있습니다.</Txt>
+      <Txt>이번 항공편을 이용할 터미널을 고르세요. 항공권이나 공항 안내판에서 확인할 수 있습니다.</Txt>
       <View style={s.gapS}>
         {detail.terminals.filter(t => t.handlesArrivals).map(t => (
-          <Btn key={t.id} onPress={() => { setTerminal(t.id); if (onPickPage) go('/') }}>{t.name}</Btn>
+          <Btn key={t.id} onPress={() => { setTerminal(t.id); if (onPickPage) go(destination) }}>{t.name}</Btn>
         ))}
       </View>
       <Btn onPress={reset}>공항 다시 고르기</Btn>
@@ -31,7 +38,11 @@ export function Picker() {
   )
   const list = q.trim() ? searchAirports(airports, q) : searchAirports(airports.filter(a => a.countryId === country), '')
   const idle = list.filter(a => a.service === 'none')
-  const pick = (a: Airport) => { choose(a.id); if (onPickPage) go('/') }
+  const pick = (a: Airport) => {
+    if (stage && !korea) setDestination(a.countryId)
+    choose(a.id)
+    if (onPickPage) go(destination)
+  }
   return (
     <Page root title="공항을 선택하세요">
       <Field label="공항 검색" value={q} onChange={setQ} hint="공항 이름, 도시, 코드" />

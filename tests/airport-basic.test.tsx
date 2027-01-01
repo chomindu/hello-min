@@ -62,7 +62,7 @@ test('상세 공항에서 기본 정보만 있는 공항으로 바꾸면 앞 공
   const { user } = renderApp('/pick')
   await user.click(await screen.findByRole('button', { name: '한국' }))
   await user.click(await screen.findByRole('button', { name: /기본공항/ }))
-  expect(await screen.findByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: '구루무' })).toBeTruthy()
   expect(screen.getByText('기본공항')).toBeTruthy(); expect(screen.queryByText(/제1터미널/)).toBeNull()
   await user.click(screen.getByRole('link', { name: '기본 정보 보기' })); expect(await waiting()).toBeTruthy()
 })

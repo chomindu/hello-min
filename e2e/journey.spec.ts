@@ -20,7 +20,7 @@ test('공항 선택 후 두 번 안에 환전 위치를 본다', async ({ page }
 
 test('홈에서 공항을 고르고, 안내를 본 뒤 한 번에 홈으로 돌아온다', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: '구루무' })).toBeVisible()
   await page.getByRole('link', { name: '공항 고르기' }).click()
   await page.getByRole('button', { name: '일본' }).click()
   await page.getByRole('button', { name: /테스트공항/ }).click()
@@ -30,7 +30,7 @@ test('홈에서 공항을 고르고, 안내를 본 뒤 한 번에 홈으로 돌�
     await page.getByRole('navigation', { name: '한눈에 보기' }).getByRole('link', { name: link }).click()
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
     await tab(page, '홈')
-    await expect(page.getByRole('heading', { level: 1, name: '공항 도착 안내' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: '구루무' })).toBeVisible()
   }
 })
 

@@ -48,6 +48,8 @@ type State = {
   setExit(id: string | null): void
   reset(): void
   /** 여행 준비 화면에서 공항과 따로 고른 나라. */
+  destination: Country['id'] | null
+  setDestination(id: Country['id']): void
   viewCountry: Country['id'] | null
   setViewCountry(id: Country['id']): void
   phraseLang: Lang | null
@@ -77,6 +79,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Saved | null>(null)
   const [status, setStatus] = useState<State['status']>('loading')
   const [attempt, setAttempt] = useState(0)
+  const [destination, setDestination] = useState<Country['id'] | null>(null)
   const [viewCountry, setViewCountry] = useState<Country['id'] | null>(null)
   const [phraseLang, setPhraseLang] = useState<Lang | null>(null)
 
@@ -134,8 +137,8 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     setTerminal: id => { if (saved && detail) save(settle({ ...saved, terminalId: id, exitId: null }, detail)) },
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
-    viewCountry, setViewCountry, phraseLang, setPhraseLang,
-  }), [status, content, detail, saved, open, save, viewCountry, phraseLang])
+    destination, setDestination, viewCountry, setViewCountry, phraseLang, setPhraseLang,
+  }), [status, content, detail, saved, open, save, destination, viewCountry, phraseLang])
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>
 }
 

@@ -1,3 +1,5 @@
+import { Journey } from './Journey.tsx'
+import { findStage } from '../journey.ts'
 import { DepartureTime } from './DepartureTime.tsx'
 import type { ReactNode } from 'react'
 import { CATEGORIES, guideFor } from '@guide/core/schema'
@@ -38,7 +40,10 @@ const EXTRA: Record<string, ReactNode> = {
 }
 
 export function Use() {
-  if (usePlatform().useRoute().params.tool === 'departureTime') return <DepartureTime />
+  const { params } = usePlatform().useRoute()
+  const stage = findStage(params.stage)
+  if (stage) return <Journey stage={stage} />
+  if (params.tool === 'departureTime') return <DepartureTime />
   return (
     <Page root title="공항 이용">
       <LinkTo to="/trouble">문제가 생겼어요</LinkTo>

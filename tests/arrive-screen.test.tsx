@@ -92,3 +92,36 @@ test('공유할 때 공항, 터미널, 현지 시각과 목적지를 함께 보�
   for (const part of ['TST', 'T1', '12:00', '중앙역']) expect(message).toContain(part)
   expect(await screen.findByText(/복사했습니다/)).toBeTruthy()
 })
+
+test('주말 시간표로 막차를 계산하고 저장한 계획과 공유 문구에 반영한다', async () => {
+  let message = ''
+  const rail = { ...detail.routes[0], last: '00:29(주말·공휴일 23:30)' }
+  const { user } = renderApp('/arrive', {
+    detail: { ...detail, routes: [rail] },
+    platform: { sharePlan: async text => { message = text; return 'shared' } }
+  })
+  await user.type(await time(), '2310')
+  const weekend = screen.getByRole('radio', { name: '주말·공휴일' })
+  await user.click(weekend)
+  expect(screen.getByText(/막차 23:30까지 20분/)).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: '계획 저장' }))
+  await user.click(screen.getByRole('radio', { name: '평일' }))
+  expect(screen.queryByText(/막차 23:30까지/)).toBeNull()
+  await user.click(screen.getByRole('button', { name: '저장한 계획 불러오기' }))
+  expect(weekend.getAttribute('aria-checked')).toBe('true')
+  await user.click(screen.getByRole('button', { name: '계획 공유' }))
+  expect(message).toContain('주말·공휴일')
+  await user.clear(await time())
+  await user.type(await time(), '0010')
+  expect(screen.getByTestId('rides-waiting')).toBeTruthy()
+})
+
+test('터미널별 주말 첫차 전에는 운행 중으로 표시하지 않는다', async () => {
+  const rail = detail.routes[0]
+  const boardings = rail.boardings.map(b => ({ ...b, first: '05:34(주말·공휴일 05:44)' }))
+  const { user } = renderApp('/arrive', { detail: { ...detail, routes: [{ ...rail, boardings }] } })
+  await user.type(await time(), '0540')
+  expect(screen.getByTestId('rides-running')).toBeTruthy()
+  await user.click(screen.getByRole('radio', { name: '주말·공휴일' }))
+  expect(within(screen.getByTestId('rides-waiting')).getByText(/첫차 05:44/)).toBeTruthy()
+})
