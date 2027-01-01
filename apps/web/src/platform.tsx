@@ -65,6 +65,7 @@ export function useWebPlatform(): Platform {
         window.speechSynthesis.speak(utterance)
       },
     },
+    isForeground: () => !document.hidden,
     flightOrigin: '',
     useOnline: () => useSyncExternalStore(watchOnline, () => navigator.onLine, () => true),
   }), [router])

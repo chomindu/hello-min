@@ -1,7 +1,7 @@
 import { Link as RouterLink, useGlobalSearchParams, usePathname, useRouter } from 'expo-router'
 import { useMemo } from 'react'
 import { planStorage } from './planStorage.ts'
-import { Linking, Share } from 'react-native'
+import { AppState, Linking, Share } from 'react-native'
 import type { Platform } from '@guide/ui/platform'
 
 // 앱에 함께 담는 자료. `npm run data:preview`나 `npm run data`가 만든다.
@@ -43,6 +43,7 @@ export function useMobilePlatform(): Platform {
     Link: ({ to, children, accessibilityLabel }) => <RouterLink href={to as never} accessibilityLabel={accessibilityLabel}>{children}</RouterLink>,
     openUrl: url => { if (/^(https|tel):/.test(url)) void Linking.openURL(url) },
     speech: { available: async () => false, speak: () => {} },
+    isForeground: () => AppState.currentState === 'active',
     flightOrigin: process.env.EXPO_PUBLIC_FLIGHTS_ORIGIN,
     useOnline: () => true,
   }), [router])

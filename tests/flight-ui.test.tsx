@@ -40,3 +40,23 @@ it('저장된 귀국편에서 도착을 누르면 도착 공항과 다음 날 �
   expect(app.queryByText('운항 정보 조회')).toBeNull()
   expect(store.get('airport-guide:trip:v1')).toBe(trip)
 })
+
+it('동의 후 같은 편의 변경을 안내하고 편명을 수정하면 알림을 해제한다', async () => {
+  let calls = 0
+  vi.stubGlobal('fetch',async () => {
+    calls++
+    return Response.json({checkedAt:new Date(NOON.getTime() - (calls === 1 ? 90000 : 0)).toISOString(),
+      rows:[{flight:'KE123',scheduled:'12:30',city:'도쿄',gate:calls === 1 ? '12' : '22',status:'정상'}]})
+  })
+  const app = renderApp('/use?tool=flights', { content, selection:null, platform:{flightOrigin:''} })
+  await app.user.type(await app.findByLabelText('편명'),'KE123')
+  await app.user.click(app.getByText('운항 정보 조회'))
+  const toggle = await app.findByRole('checkbox',{name:/변경 알림/})
+  expect(toggle.getAttribute('aria-checked')).toBe('false')
+  await app.user.click(toggle)
+  await app.user.click(app.getByText('다시 조회'))
+  expect(await app.findByText(/탑승구 12 → 22/)).toBeTruthy()
+  expect(app.getByText(/출발 예정까지 30분/)).toBeTruthy()
+  await app.user.clear(app.getByLabelText('편명'))
+  expect(app.queryByRole('checkbox',{name:/변경 알림/})).toBeNull()
+})

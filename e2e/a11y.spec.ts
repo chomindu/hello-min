@@ -221,3 +221,30 @@ if (real) test('항공편 조회 결과와 공식 사이트 전환', async ({ pa
   await expect(page.getByText(/10:05.*10:25/)).toHaveCount(0)
   await expect(page.getByText(/공식 사이트의 운항 안내/)).toBeVisible()
 })
+
+if (real) test('운항 변경 알림은 동의한 동안만 갱신한다', async ({ page }) => {
+  let count = 0
+  const start = Date.parse('2027-01-02T03:00:00Z')
+  await page.clock.install({ time: new Date(start) })
+  await page.route('**/api/flights/**', route => {
+    count++
+    return route.fulfill({ json: {
+      checkedAt: new Date(start + (count - 1) * 120000).toISOString(),
+      rows: [{flight:'KE123', city:'도쿄', scheduled:'13:00', gate:count === 1 ? '12' : '30'}],
+    } })
+  })
+  await page.goto('/use/?tool=flights')
+  await page.getByLabel('편명', { exact:true }).fill('KE123')
+  await page.getByRole('button',{name:'운항 정보 조회'}).click()
+  const watch = page.getByRole('checkbox',{name:/변경 알림/})
+  await expect(watch).not.toBeChecked()
+  await watch.click()
+  await expect(watch).toBeChecked()
+  await page.clock.fastForward(121000)
+  await expect(page.getByText('탑승구 12 → 30')).toBeVisible()
+  await watch.click()
+  await expect(watch).not.toBeChecked()
+  await page.clock.fastForward(121000)
+  await expect(page.getByText(/조회 후 2분/)).toBeVisible()
+  expect(count).toBe(2)
+})

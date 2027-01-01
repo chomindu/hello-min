@@ -14,6 +14,7 @@ export type Platform = {
   Link: ComponentType<{ to: string; children: ReactNode; accessibilityLabel?: string }>
   openUrl(url: string): void
   speech: { available(lang: Lang): Promise<boolean>; speak(text: string, lang: Lang): void }
+  isForeground?(): boolean
   flightOrigin?: string
   useOnline(): boolean
 }

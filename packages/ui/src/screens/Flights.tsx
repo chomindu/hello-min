@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { board, type Board } from '@guide/core/flights'
 import { localDate, localTime } from '@guide/core/time'
-import { Btn, Card, Choices, ExternalLink, Field, LinkTo, Notice, Txt } from '../components/kit.tsx'
+import { changes } from '@guide/core/flight-watch'
+import { FlightActions } from './FlightActions.tsx'
+import { Btn, Card, Check, Choices, ExternalLink, Field, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useContent, useGuideState, useNow, useOptionalSelection } from '../state/selection.tsx'
@@ -22,6 +24,8 @@ export function Flights() {
   const [date, setDate] = useState<string | null>(leg?.date ?? null)
   const [number, setNumber] = useState(leg?.flightNo ?? '')
   const [result, setResult] = useState<Board>()
+  const [watching, setWatching] = useState(false)
+  const [updates, setUpdates] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const active = useRef<AbortController | null>(null)
@@ -38,6 +42,8 @@ export function Flights() {
   const reset = () => {
     active.current?.abort()
     active.current = null
+    setWatching(false)
+    setUpdates([])
     setResult(undefined)
     setMessage('')
     setBusy(false)
@@ -48,8 +54,8 @@ export function Flights() {
   }, [online, today])
 
   async function search() {
-    if (busy) return
-    reset()
+    if (busy || !online) return
+    setMessage('')
     const flight = number.normalize('NFKC').toUpperCase().replace(/\s/g, '')
     if (!/^(?!\d\d)[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(flight)) {
       return setMessage('항공사 코드와 숫자를 함께 입력해 주세요. 예시 KE123')
@@ -70,14 +76,32 @@ export function Flights() {
       const data = board.parse(await response.json())
       if (active.current !== controller) return
       if (data.rows.some(row => row.flight !== flight)) throw Error()
+      if (result && Date.parse(data.checkedAt) < Date.parse(result.checkedAt)) throw Error()
+      if (result && data.checkedAt !== result.checkedAt) {
+        const diff = changes(result, data)
+        if (diff.length) setUpdates(diff)
+        else if (JSON.stringify(result.rows) !== JSON.stringify(data.rows)) setUpdates([])
+      }
+      if (data.rows.length !== 1 || !data.rows[0]?.city || /결항|취소/.test(data.rows[0]?.status ?? '')) setWatching(false)
       setResult(data)
     } catch {
-      if (active.current === controller) setMessage(unavailable)
+      if (active.current === controller) {
+        reset()
+        setMessage(unavailable)
+      }
     } finally {
       clearTimeout(timer)
       if (active.current === controller) setBusy(false)
     }
   }
+
+  useEffect(() => {
+    if (!watching || busy || !online || !result) return
+    const timer = setInterval(() => {
+      if (platform.isForeground?.() !== false) void search()
+    }, 120000)
+    return () => clearInterval(timer)
+  }, [watching, busy, online, result])
 
   return <Page title="항공편 출발·도착 조회">
     {leg ? <Txt bold>{[params.leg === 'inbound' ? '오는 편' : '가는 편', leg.from.airport, '→', leg.to.airport, leg.flightNo].join(' ')}</Txt> : null}
@@ -113,10 +137,17 @@ export function Flights() {
       </> : <Txt>이 공항은 공식 사이트의 운항 안내에서 편명을 검색해 주세요.</Txt>}
     </Card>
     {message ? <Notice role="status">{message}</Notice> : null}
+    {online && result && result.rows.length === 1 && result.rows[0].city && !/결항|취소/.test(result.rows[0].status ?? '') ?
+      <Check label="변경 알림 받기 · 이 화면을 보는 동안 2분마다 조회" checked={watching} onChange={setWatching} /> : null}
     {online && result ? stale ? <Notice>조회 시각을 확인해 다시 조회해 주세요.</Notice> : <>
       <Txt bold>{[airport.id, departure ? '출발' : '도착', day, '현지 시각'].join(' · ')}</Txt>
       <Txt size={14}>{(icn ? '인천국제공항공사' : '한국공항공사') + ' · 서버 조회 ' + localDate(new Date(result.checkedAt), airport.timeZone) + ' ' + localTime(new Date(result.checkedAt), airport.timeZone)}</Txt>
       {age >= 120000 ? <Notice>조회 후 2분이 지났습니다. 다시 조회해 주세요.</Notice> : null}
+      {updates.length ? <Notice role="alert">
+        <Txt bold>최근 운항 변경</Txt>
+        {updates.map(line => <Txt key={line}>{line}</Txt>)}
+        <Btn onPress={() => setUpdates([])}>변경 내용 확인</Btn>
+      </Notice> : null}
       {!result.rows.length ? <Notice>해당 편명을 찾지 못했습니다. 날짜와 공동운항 편명을 확인해 주세요.</Notice> : null}
       {result.rows.map((row, i) => <Card key={i}>
         <Txt bold>{[row.flight, row.airline, row.city && row.city + (departure ? '행' : ' 출발')].filter(Boolean).join(' · ')}</Txt>
@@ -126,6 +157,8 @@ export function Flights() {
         {row.terminal ? <Txt>{'터미널 ' + row.terminal}</Txt> : null}
         {row.gate ? <Txt>{'탑승구 ' + row.gate}</Txt> : null}
         {row.carousel ? <Txt>{'수하물 벨트 ' + row.carousel}</Txt> : null}
+        {result.rows.length === 1 ? <FlightActions row={row} airport={airport.id} day={day} departure={departure}
+          zone={airport.timeZone} leg={leg} now={now} /> : null}
       </Card>)}
       <Txt>저장한 일정은 그대로 유지됩니다. 지연 시에도 수속 마감과 탑승구는 항공사와 현장 전광판에서 확인하세요.</Txt>
       <LinkTo to="/trouble">운항 변경 시 대처 방법</LinkTo>
