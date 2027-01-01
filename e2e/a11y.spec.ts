@@ -274,3 +274,17 @@ if (real) test('여행 대시보드에서 체크한 뒤 출국 안내를 보고 
   await page.getByRole('link',{name:'홈',exact:true}).click()
   await expect(check).toBeChecked()
 })
+
+if (real) test('공항 안 길찾기에서 출국장 도보 시간과 계산기를 연결한다', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('airport-guide:selection',JSON.stringify({airportId:'ICN',terminalId:'T1',exitId:'T1A'})))
+  await page.goto('/')
+  await page.getByRole('link',{name:'공항 안 길찾기'}).click()
+  await page.getByLabel('탑승구 번호').fill('110')
+  await expect(page.getByText(/걸어서 약 16분/)).toBeVisible()
+  await page.getByText('탑승구로 출발할 시각 계산').click()
+  await expect(page.getByLabel('남은 이동 시간(분)')).toBeVisible()
+  await page.getByRole('radio',{name:'출국심사 후'}).click()
+  await page.getByRole('radio',{name:'다른 터미널로 이동'}).click()
+  await expect(page.getByText(/일반구역 셔틀을 이용하기 전에/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

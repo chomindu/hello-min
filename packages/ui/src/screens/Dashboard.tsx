@@ -73,6 +73,7 @@ export function Dashboard({ trip }: { trip: Trip }) {
     </> : null}
     {cancelled ? <LinkTo to="/trouble">운항 변경 도움받기</LinkTo> :
       <LinkTo to={stagePath(stage)}>{title + ' 안내 열기'}</LinkTo>}
+    {!cancelled && !arrival && airport ? <LinkTo to={'/use?tool=indoor&leg=' + key}>저장한 일정으로 탑승구 길찾기</LinkTo> : null}
     {online && airport && leg.flightNo ? <LinkTo to={'/use?tool=flights&leg=' + key + (arrival ? '&direction=arrival' : '')}>
       {arrival ? '도착편 상태 확인' : '출발편 상태 확인'}
     </LinkTo> : null}

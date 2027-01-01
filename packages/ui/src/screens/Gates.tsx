@@ -40,7 +40,7 @@ export function Gates() {
   )
 }
 
-function Zone({ zone, gate }: { zone: GateZone; gate: string }) {
+export function Zone({ zone, gate, secured }: { zone: GateZone; gate: string; secured?: boolean }) {
   const { detail } = useSelection()
   const walks = walkTo(zone.walk, gate)
   const departure = detail.terminals.find(t => t.id === (zone.departureTerminalId ?? zone.terminalId))
@@ -71,7 +71,7 @@ function Zone({ zone, gate }: { zone: GateZone; gate: string }) {
       {walks.map(w => <Txt bold key={w.name}>{walkText(w)}</Txt>)}
       {zone.walk && !walks.length ? <Txt>걷는 시간 확인 중</Txt> : null}
       {zone.walk && walks.length ? <WalkNote walk={zone.walk} /> : null}
-      {departure && rail?.status === 'verified' ? <>
+      {!secured && departure && rail?.status === 'verified' ? <>
         <Heading level={3}>{`${departure.name} 공항철도역에서 출발한다면`}</Heading>
         <Field label="체크인 카운터 구역" value={counter} onChange={setCounter} hint="당일 안내판의 구역 문자 (예: A)" />
         {code && !toCounter.length ? <Txt>이 구역의 도보 시간은 확인되지 않았습니다.</Txt> : null}
