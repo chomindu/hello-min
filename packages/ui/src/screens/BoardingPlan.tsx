@@ -8,7 +8,7 @@ import { usePlatform } from '../platform.tsx'
 import { useGuideState, useNow, useSelection } from '../state/selection.tsx'
 
 export function BoardingPlan({ zone, gate }: { zone?: GateZone; gate: string }) {
-  const { airport, terminal } = useSelection()
+  const { airport, terminal, detail } = useSelection()
   const leg = savedLeg(useGuideState().trip, usePlatform().useRoute().params.leg, 'from', airport.id, terminal.id)
   const now = useNow()
   const today = localDate(now, airport.timeZone)
@@ -27,7 +27,7 @@ export function BoardingPlan({ zone, gate }: { zone?: GateZone; gate: string }) 
   const start = arrival === null ? null : arrival - Number(move) - Number(extra)
   return <Card><Fold title="탑승구로 출발할 시각 계산">
     {leg?.time ? <Txt>저장한 항공권 기준입니다. 이 화면에서 고친 값은 일정에 저장되지 않습니다.</Txt> : null}
-    <Txt>{`${airport.nameKo} 현지 시각 ${today} ${time} 기준입니다. 탑승구 번호를 바꾸면 입력이 초기화됩니다.`}</Txt>
+    <Txt>{`${airport.nameKo} 현지 시각 ${today} ${time} 기준입니다.${detail.gates.length ? ' 탑승구 번호를 바꾸면 입력이 초기화됩니다.' : ''}`}</Txt>
     <Field label="항공편 출발 날짜" value={date} onChange={setDate} hint={today} />
     <Field label="항공편 출발 시각" value={flight} onChange={setFlight} hint="예: 09:30" />
     <Txt>항공사에서 출발 몇 분 전까지 탑승구에 도착하라고 안내했는지 확인하세요.</Txt>

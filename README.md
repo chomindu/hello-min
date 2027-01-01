@@ -99,6 +99,14 @@ npm run preview          # http://localhost:4173 에서 열기
 npm run build            # 공개용. 확인 전 자료는 "확인 중"으로 나온다
 ```
 
+## 공개용 메뉴 점검
+
+[여행 순서별 검토 결과](docs/traveler-review.md)와 [세부 항목별 점검표](docs/review/traveler-menu.md)를 참고하세요.
+`npx tsx scripts/traveler-audit.ts`로 공개용 자료를 집계해 점검표를 다시 만들 수 있습니다.
+미리보기와 공개용의 차이를 확인하려면 `npm run build`로 공개용을 만든 뒤 `npm run preview`로 여세요.
+
+나라별 준비 항목이 아직 없을 때는 기본 확인 목록이 나옵니다. 여행 준비 화면의 체크는 나라와 갈 때·돌아올 때에 따라 기기에 따로 저장됩니다. 홈의 일정별 체크와는 별개입니다.
+
 ## 자료 고치기
 
 자료는 모두 `data/` 폴더의 JSON입니다.

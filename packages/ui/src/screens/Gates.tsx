@@ -18,17 +18,21 @@ const FLIGHTS = { international: '국제선', domestic: '국내선', both: '국�
 export function Gates() {
   const { detail, airport } = useSelection()
   const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
+  const searchable = detail.gates.length > 0
   const zones = findGates(detail.gates, q)
   const gate = String(parseGate(q)?.number ?? '')
   return (
     <Page title="탑승구 찾기">
       <Notice>탑승구는 바뀔 수 있으니 공항 안내 화면을 확인하세요</Notice>
       <LinkTo to="/trouble?issue=gate">탑승구가 바뀌었어요</LinkTo>
-      <Field label="탑승구 번호" value={q} onChange={setQ} hint={detail.gates.some(g => g.prefix) ? '앞 문자도 입력하세요 (예: R1)' : '탑승권에 적힌 번호 (예: 12)'} />
+      {searchable ? <Field label="탑승구 번호" value={q} onChange={setQ} hint={detail.gates.some(g => g.prefix) ? '앞 문자도 입력하세요 (예: R1)' : '탑승권에 적힌 번호 (예: 12)'} /> : null}
       {zones.map(z => <Zone key={z.id + "/" + gate} zone={z} gate={gate} />)}
-      {q.trim() && !zones.length ? <Card><Txt bold>확인되지 않은 탑승구입니다</Txt><Txt>번호를 다시 확인하거나 공항의 운항 안내를 보세요.</Txt>
+      {!searchable || (q.trim() && !zones.length) ? <Card>
+        <Txt bold>{searchable ? '확인되지 않은 탑승구입니다' : airport.nameKo + ' 탑승구 위치를 확인 중입니다.'}</Txt>
+        <Txt>{searchable ? '번호를 다시 확인하거나 공항의 운항 안내를 보세요.' : '전광판에서 편명으로 탑승구를 확인하고, 가까운 직원에게 탑승권을 보여 주고 길을 물어보세요.'}</Txt>
         {airport.mapUrl ? <ExternalLink url={airport.mapUrl}>공항 공식 지도</ExternalLink> : null}
         <LinkTo to="/info">현재 터미널 안내소 찾기</LinkTo>
+        {!searchable ? <LinkTo to="/phrases?situation=boarding&focus=boarding.gate">탑승구 위치 묻는 문장</LinkTo> : null}
       </Card> : null}
       <BoardingPlan key={airport.id + '/' + q} gate={gate} zone={zones.length === 1 ? zones[0] : undefined} />
       <Card>

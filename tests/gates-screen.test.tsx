@@ -55,3 +55,14 @@ test('탑승구를 찾지 못하면 공식 지도와 현재 터미널 안내소�
   expect((await screen.findByRole('link', { name: /공항 공식 지도/ })).getAttribute('href')).toBe('https://example.com/tst/map')
   expect(screen.getByRole('link', { name: /현재 터미널 안내소/ }).getAttribute('href')).toBe('/info')
 })
+
+test('탑승구 구간이 전혀 없으면 번호 입력 전에 공식 조회와 안내소부터 보여 준다', async () => {
+  const { user } = renderApp('/gates', { detail: { ...detail, gates: [] } })
+  expect(await screen.findByText(/탑승구 위치를 확인 중/)).toBeTruthy()
+  expect(screen.queryByLabelText('탑승구 번호')).toBeNull()
+  expect(screen.getByRole('link', { name: /공식 운항 조회/ })).toBeTruthy()
+  expect(screen.getByRole('link', { name: /현재 터미널 안내소/ }).getAttribute('href')).toBe('/info')
+  await user.click(screen.getByRole('button', { name: /탑승구로 출발할 시각 계산/ }))
+  expect(screen.getByLabelText('남은 이동 시간(분)')).toBeTruthy()
+  expect(screen.queryByText(/탑승구 번호를 바꾸면/)).toBeNull()
+})

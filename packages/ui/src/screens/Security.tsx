@@ -10,6 +10,7 @@ import { StatusLine } from '../components/StatusLine.tsx'
 import { useContent, useViewCountry } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { Recheck } from './Guide.tsx'
+import { AirportLink } from '../components/TravelLinks.tsx'
 
 const ALLOW = { yes: ['가능', color.open, '#E3F2E8'], limited: ['조건부', color.warn, color.warnBg], no: ['불가', color.stop, color.stopBg] } as const
 
@@ -18,6 +19,7 @@ export function Security() {
   const { guides, carry } = useContent()
   const [q, setQ] = useState('')
   const guide = guideFor(guides, country.id, 'use', 'security')
+  const available = carry.some(item => item.countryId === country.id)
   const found = searchCarry(carry, country.id, q)
   const official = guide?.links[0]
   return (
@@ -26,7 +28,11 @@ export function Security() {
       <CountryPicker label="출발하는 나라" />
       <Heading level={2}>물건별 반입 여부</Heading>
       <Recheck />
-      <Field label="물건 이름으로 찾기" value={q} onChange={setQ} hint="예: 보조배터리, 액체, 약" />
+      {available ? <Field label="물건 이름으로 찾기" value={q} onChange={setQ} hint="예: 보조배터리, 액체, 약" /> : <Card>
+        <Txt bold>{country.name + ' 출발편의 물품별 반입 기준을 확인 중입니다.'}</Txt>
+        <Txt>물건 이름과 용량, 수량을 준비해 운항 항공사에 기내 휴대와 위탁 가능 여부를 각각 문의하세요.</Txt>
+        <AirportLink country={country.id} />
+      </Card>}
       {found.map(c => (
         <Card key={c.id}>
           <Heading level={3}>{c.name}</Heading>
@@ -38,12 +44,11 @@ export function Security() {
           <StatusLine item={c} maxDays={90} />
         </Card>
       ))}
-      {found.length ? null : <View testID="unknown-item"><Card>
+      {!available || found.length ? null : <View testID="unknown-item"><Card>
         <Txt bold>확인되지 않은 물건</Txt><Txt>항공사나 공항 공식 안내에서 확인하세요.</Txt>
         {official ? <ExternalLink url={official.url}>{`공식 안내: ${official.label}`}</ExternalLink> : null}
       </Card></View>}
-      <Heading level={2}>검색 받는 순서</Heading>
-      <Card>{guide ? <GuideBody guide={guide} /> : <Txt>안내 확인 중</Txt>}</Card>
+      {guide ? <><Heading level={2}>검색 받는 순서</Heading><Card><GuideBody guide={guide} /></Card></> : null}
     </Page>
   )
 }

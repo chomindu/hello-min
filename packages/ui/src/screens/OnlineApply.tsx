@@ -2,12 +2,13 @@ import { View } from 'react-native'
 import { onlineItems } from '@guide/core/prep'
 import type { PrepItem } from '@guide/core/schema'
 import { CountryPicker } from '../components/CountryPicker.tsx'
-import { Card, Check, ExternalLink, Heading, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Check, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { useContent } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { FlowPicker, levelText, useTrip } from './Prep.tsx'
+import { EntryLinks } from '../components/TravelLinks.tsx'
 
 const COST = { free: '무료', paid: '유료', unknown: '확인 중' } as const
 
@@ -28,7 +29,12 @@ export function OnlineApply() {
       {show('government', '정부 절차', now.filter(i => i.online!.sector === 'government'))}
       {show('private', '민간 예약', now.filter(i => i.online!.sector === 'private'))}
       {show('notyet', '아직 시작하지 않은 제도', notYet)}
-      {now.length + notYet.length ? null : <Notice>온라인 신청 자료 확인 중</Notice>}
+      {now.length + notYet.length ? null : <Card>
+        <Heading level={2}>{flow === 'return' ? '한국 귀국 안내' : country.name + ' 여행 안내'}</Heading>
+        <Txt>온라인 신청 자료를 확인 중입니다. 신청이 필요 없는 것은 아닙니다. 본인에게 해당하는 절차를 공식 안내에서 확인하세요.</Txt>
+        <EntryLinks country={flow === 'return' ? 'KR' : country.id} />
+      </Card>}
+      <LinkTo to={flow === 'return' ? '/prep/checklist?flow=return' : '/prep/checklist'}>준비 목록 보기</LinkTo>
     </Page>
   )
 }

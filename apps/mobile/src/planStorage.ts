@@ -15,14 +15,14 @@ export const planStorage = {
 }
 
 const memory = new Map<string, string>()
-const favorites = 'airport-guide:favorites'
+const persistent = (key: string) => key === 'airport-guide:favorites' || key.startsWith('airport-guide:prep:')
 
 export const mobileStorage = {
   async get(key: string) {
-    return key === favorites ? planStorage.get(key) : memory.get(key) ?? null
+    return persistent(key) ? planStorage.get(key) : memory.get(key) ?? null
   },
   async set(key: string, value: string) {
-    if (key === favorites) return planStorage.set(key, value)
+    if (persistent(key)) return planStorage.set(key, value)
     memory.set(key, value)
   },
 }

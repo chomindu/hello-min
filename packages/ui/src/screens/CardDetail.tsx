@@ -24,6 +24,14 @@ export function CardDetail() {
   const detail = useOptionalSelection()?.detail
   const c = content.cards.find(x => x.id === id)
   if (!c) return <Page title="없는 교통카드입니다"><LinkTo to="/cards">교통카드 전체 보기</LinkTo></Page>
+  if (c.status === 'unverified') return <Page title={c.nameKo}>
+    <LocalText lang={localLang(c.countryId)}>{c.nameLocal}</LocalText>
+    <Card>
+      <Txt>사용 구간과 구매 방법을 확인 중입니다. 이용할 노선과 휴대폰 지원 여부, 충전·환불 조건을 먼저 확인하세요.</Txt>
+      <ExternalLink url={c.officialUrl}>공식 카드 안내</ExternalLink>
+    </Card>
+    <LinkTo to="/cards">교통카드 전체 보기</LinkTo>
+  </Page>
   const places = detail?.facilities.filter(f => c.buy.facilityIds.includes(f.id)) ?? []
   const country = content.countries.find(x => x.id === c.countryId)
   return (

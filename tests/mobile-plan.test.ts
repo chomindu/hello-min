@@ -30,3 +30,12 @@ test('모바일 회화 즐겨찾기는 앱을 다시 시작해도 남는다', as
   const { mobileStorage: reopened } = await import('../apps/mobile/src/planStorage.ts')
   expect(await reopened.get('airport-guide:favorites')).toBe('["where.ask.ja"]')
 })
+
+test('모바일 준비 목록은 앱을 다시 열어도 나라와 방향에 따라 구분된다', async () => {
+  const { mobileStorage } = await import('../apps/mobile/src/planStorage.ts')
+  await mobileStorage.set('airport-guide:prep:JP:return', '["짐"]')
+  vi.resetModules()
+  const { mobileStorage: reopened } = await import('../apps/mobile/src/planStorage.ts')
+  expect(await reopened.get('airport-guide:prep:JP:return')).toBe('["짐"]')
+  expect(await reopened.get('airport-guide:prep:JP:outbound')).toBeNull()
+})

@@ -30,6 +30,7 @@ export function Phrases() {
       <Heading level={2}>응급·분실</Heading>
       {urgent.length ? <Group id="emergency" /> : <Card><Txt bold>문장 준비 중</Txt><Txt>급하면 긴급 전화를 이용하거나 가까운 직원에게 도움을 청하세요.</Txt></Card>}
       <LinkTo to="/prep?topic=emergency">긴급 연락처 보기</LinkTo>
+      {!urgent.length && situation === 'emergency' ? <LinkTo to="/phrases?situation=basic">기본 도움 요청 문장 보기</LinkTo> : null}
       {starred.length ? <View testID="favorites" style={s.gapM}><Heading level={2}>즐겨찾기</Heading>{starred.map(set => <PhraseCard key={set[0].id} set={set} />)}</View> : null}
       <Heading level={2}>로비에서 바로 쓰는 대화</Heading>
       <Card><View testID="dialogues">{orderedDialogues(content.dialogues).map(d => <LinkTo key={d.id} to={`/dialogue?id=${d.id}`}>{d.title}</LinkTo>)}</View></Card>
@@ -50,7 +51,11 @@ function Group({ id, focus }: { id: SituationId; focus?: string }) {
       {says.length ? <><Heading level={3}>말할 문장</Heading>{says.map(set => <PhraseCard key={set[0].id} set={set} />)}</> : null}
       {signs.length ? <><Heading level={3}>표지판 단어</Heading>{signs.map(set => <PhraseCard key={set[0].id} set={set} />)}</> : null}
       {replies.length ? <><Heading level={3}>들을 수 있는 대답</Heading>{replies.map(set => <ReplyButton key={set[0].id} set={set} />)}</> : null}
-      {says.length + signs.length + replies.length ? null : <Txt>문장 준비 중</Txt>}
+      {!says.length && id !== 'basic' ? <>
+        <Txt>이 상황에서 말할 문장을 검수 중입니다.</Txt>
+        <LinkTo to="/phrases?situation=basic">기본 도움 요청 문장 보기</LinkTo>
+      </> : null}
+      {id === 'basic' && !says.length ? <Txt>문장 준비 중</Txt> : null}
     </View>
   )
 }
