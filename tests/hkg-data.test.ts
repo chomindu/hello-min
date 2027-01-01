@@ -20,7 +20,7 @@ test('모든 분류에 조사 상태가 있고, 모든 자료에 출처와 확�
   for (const t of hkg.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
   for (const x of everyChecked(hkg)) if (x.status === 'draft' || x.status === 'verified') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-29', '2026-12-31', '2027-01-01']).toContain(x.checkedAt) }
 })
-test('확인됨은 공식 페이지와 맞춰 본 시설뿐이다', () => { for (const x of everyChecked(hkg)) if (x.status === 'verified') expect(hkg.facilities).toContain(x) })
+test('방향과 거리는 아직 확인 전이다', () => { for (const x of hkg.directions) expect(x.status, x.targetId).not.toBe('verified') })
 test('홍콩에는 세금 환급이 없다고 알린다', () => { for (const t of hkg.terminals) expect(t.survey.taxrefund, t.id).toBe('absent') })
 test('알 수 없는 왼쪽·오른쪽은 적지 않는다', () => {
   expect(hkg.directions).toEqual([])

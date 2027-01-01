@@ -61,6 +61,13 @@ test('옛 이름과 터미널 초안의 출처를 함께 보여준다', async ()
   expect(r.getByText('구매 방법 확인 중')).toBeTruthy()
   expect(r.getAllByRole('link', { name: /출처/ }).map(a => a.getAttribute('href'))).toContain('https://example.com/list')
 })
+test('구매 방법을 모르면 터미널을 확인한 날짜를 구매 카드에 적지 않는다', async () => {
+  const airlines = detail.airlines.map(a => a.id === 'XX' ? { ...a, purchase: { ...a.purchase, status: 'verified' as const, sourceUrl: 'https://example.com/list', checkedAt: '2026-12-29' } } : a)
+  renderApp('/airlines?q=XX', { detail: { ...detail, airlines } })
+  const r = within(await result())
+  const at = (x: HTMLElement) => r.getByRole('heading', { name: '항공권 구매·변경' }).compareDocumentPosition(x)
+  expect(at(r.getAllByRole('link', { name: /출처/ }).find(a => a.getAttribute('href') === 'https://example.com/list')!)).toBe(Node.DOCUMENT_POSITION_PRECEDING)
+})
 test('항공사가 20곳이 넘어도 찾은 것을 모두 보여준다', async () => {
   const airlines = Array.from({ length: 25 }, (_, i) => ({ ...detail.airlines[0], id: `A${i}`, code: `Z${String.fromCharCode(65 + i)}`, nameKo: `묶음항공 ${i}` }))
   renderApp('/airlines?q=묶음항공', { detail: { ...detail, airlines: [...detail.airlines, ...airlines] } })

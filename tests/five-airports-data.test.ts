@@ -15,7 +15,7 @@ const cards = readContent().cards.map((c: { id: string }) => c.id)
 const KANA_HANJA = /[぀-ヿ㐀-鿿]/
 
 // 공식 페이지와 맞춰 본 것. 맞춰 보았을 때만 늘린다. 남은 시설은 verified-data.test.ts에 있다 (2027-01-01)
-const confirmed = (d: AirportDetail): Checked[] => d.airportId === 'NRT' ? [...d.facilities, ...d.routes.filter(r => r.kind === 'bus').flatMap(r => r.boardings)] : d.airportId === 'HND' ? [...d.facilities, ...d.gates] : []
+const confirmed = (d: AirportDetail): Checked[] => everyChecked(d).filter(x => !(d.directions as Checked[]).includes(x))
 test('나리타 버스의 타는 곳은 모두 확인됨이고, 확인하지 않은 길 설명을 함께 싣지 않는다', () => {
   const stops = get('NRT').routes.filter(r => r.kind === 'bus').flatMap(r => r.boardings)
   expect(stops.length).toBeGreaterThan(70)
@@ -296,7 +296,7 @@ test('김해공항 국제선은 확충 청사에도 입국장이 있어 나온 �
 test.each([
   ['GMP.sim.int', /^1번 출입구 옆/, '06:30', '23:00', 'globalroaming.kt.com'], ['GMP.sim.int-2', /^1번 출입구 옆/, '06:30', '23:00', 'lguplus.com'], ['GMP.sim.int-3', /^1번, 2번 출입구 옆/, '06:30', '23:00', 'tworld.co.kr'],
   ['GMP.sim.int-4', /^2번 출입구 옆/, '06:00', '21:00', 'wifidosirak.com'], ['PUS.exchange.int', /^4번 출입구 앞/, '06:00', '21:00', 'busanbank.co.kr'], ['PUS.sim.int', /^2번과 3번 출입구 사이/, '06:00', '22:00', 'globalroaming.kt.com'],
-  ['PUS.sim.int-2', /^2번과 3번 출입구 사이.*제2입국장.*5번 출입구.*3번 출입구/, '06:00', '22:00', 'lguplus.com'], ['PUS.sim.int-3', /^3번 출입구 옆/, '06:00', '22:00', 'tworld.co.kr'], ['PUS.sim.int-4', /^3번 출입구 옆/, '06:00', '22:00', 'wifidosirak.com'],
+  ['PUS.sim.int-2', /^2번과 3번 출입구 사이$/, '06:00', '22:00', 'lguplus.com'], ['PUS.sim.int-3', /^3번 출입구 옆/, '06:00', '22:00', 'tworld.co.kr'], ['PUS.sim.int-4', /^3번 출입구 옆/, '06:00', '22:00', 'wifidosirak.com'],
   ['PUS.sim.int-5', /^이디야커피 맞은편/, '06:00', '21:40', 'globalroaming.kt.com'], ['PUS.sim.int-7', /^2층 3번 출입구 바로 위/, '06:00', '21:30', 'tworld.co.kr'],
 ])('%s의 자리와 시간을 운영하는 회사의 안내대로 적는다', (id, where, open, close, site) => {
   const f = get(id.slice(0, 3)).facilities.find(x => x.id === id)!

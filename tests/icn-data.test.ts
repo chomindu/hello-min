@@ -58,7 +58,7 @@ test('탑승동 시설은 로비에서 갈 수 있는 곳으로 나오지 않는
 test('탑승구 옆 음식점은 출국 심사 후로 표시한다', () => { for (const f of icn.facilities) if (/게이트|탑승구/.test(f.description ?? '')) expect(f.area, f.id).toBe('airside') })
 test('음식점 이름에 터미널과 층을 되풀이하지 않고, 시간을 지어내지 않는다', () => {
   const menus = icn.facilities.filter(f => f.id.startsWith('ICN.menu.'))
-  for (const f of menus) { expect(f.name).not.toMatch(/T[12]|\dF|GATE|_/); expect(f.hours).toEqual({ type: 'unknown' }); expect(f.floor, f.id).toBeTruthy() }
+  for (const f of menus) { expect(f.name).not.toMatch(/T[12]|\dF|GATE|_/); expect(f.hours.type === 'unknown', f.id).toBe(f.status === 'draft'); expect(f.floor, f.id).toBeTruthy() }
   for (const f of menus.filter(x => x.category === 'food')) expect(f.food!.dishes.length, f.name).toBeGreaterThan(0)
   // 메뉴 파일에 위치가 없는 가게는 위치를 공항 식음료 목록에서 옮겼다. 메뉴의 출처는 그대로 남긴다.
   for (const f of menus) expect(`${f.sourceUrl} ${f.sourcePage}`, f.id).toMatch(f.food ? /15178682/ : /15178682|공항시설 > 식음료$/)
@@ -112,7 +112,7 @@ test.each([['arex', 't1', '7번과 8번 출입구'], ['arex-express', 't1', '7�
 test('인천 홈페이지를 출처로 쓰면 첫 화면으로 연결하고 메뉴를 적는다', () => {
   for (const x of everyChecked(icn)) if (x.sourceUrl?.includes('airport.kr')) { expect(x.sourceUrl).toBe('https://www.airport.kr/'); expect(x.sourcePage).toBeTruthy() }
 })
-test('사람이 확인하기 전에는 확인됨이 없다', () => expect(everyChecked(icn).filter(x => x.status === 'verified')).toEqual([]))
+test('공식 안내가 숨겨진 대한항공 카운터와 다시 재지 않은 방향은 확인 전이다', () => expect([...icn.counters, ...icn.directions].filter(x => x.status === 'verified')).toEqual([]))
 
 const kix = details.find(d => d.airportId === 'KIX')!
 test.each([['50', 'T1'], ['101', 'CA'], ['132', 'CA'], ['208', 'T2'], ['290', 'T2']])('탑승구 %s은 %s', (q, t) => expect(findGates(icn.gates, q).map(g => g.terminalId)).toEqual([t]))

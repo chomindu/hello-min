@@ -74,7 +74,10 @@ function AirlineResult({ airline }: { airline: Airline }) {
     <View testID="airline-result" style={s.gapM}>
       {airline.terminalIds.length ? null : <Notice role="status">터미널을 아직 확인하지 못했습니다. 항공권에 적힌 터미널을 먼저 확인하세요.</Notice>}
       {elsewhere ? <Notice role="status">{`이 항공사는 ${names}을 씁니다. 지금 고른 ${terminal.name}과 다릅니다.`}</Notice> : null}
-      <Card><AirlineLabel airline={airline} terminals={detail.terminals} /></Card>
+      <Card>
+        <AirlineLabel airline={airline} terminals={detail.terminals} />
+        {method === 'unknown' && airline.purchase.status !== 'unverified' ? <StatusLine item={airline.purchase} maxDays={90} /> : null}
+      </Card>
       <Heading level={2}>항공권 구매·변경</Heading>
       <Card>
         <Tag tone={method === 'airport' || method === 'agent' ? color.open : color.warn} bg={color.floor}>
@@ -82,7 +85,7 @@ function AirlineResult({ airline }: { airline: Airline }) {
         {agentName ? <Txt>{`대행사: ${agentName}`}</Txt> : null}
         <ExternalLink url={airline.siteUrl}>항공사 공식 사이트</ExternalLink>
         {airline.phone ? <PhoneLink phone={airline.phone} name="전화" /> : null}
-        {method === 'unknown' && airline.purchase.status === 'unverified' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
+        {method === 'unknown' ? null : <StatusLine item={airline.purchase} maxDays={90} />}
       </Card>
       {method === 'airport' || method === 'agent' ? mergeUnknown(buy, c => c.use).map(c => <CounterCard key={c.id} counter={c} />) : null}
       <Heading level={2}>체크인·수하물</Heading>
