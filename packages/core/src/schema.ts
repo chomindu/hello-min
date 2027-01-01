@@ -105,14 +105,17 @@ export const TerminalSchema = z.strictObject({
 })
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
 export type FoodKind = keyof typeof FOOD_KINDS
+const shuttleGuide = z.strictObject({
+  label: z.string().min(1), rideMinutes: z.number().int().positive(),
+  timetableUrl: https, accessUrl: https,
+  schedule: z.strictObject({ open: time, close: time }).optional(),
+  alternative: z.string().min(1).optional(),
+  steps: z.array(z.strictObject({ text: z.string().min(1), elevator: z.string().min(1).optional() })).min(1),
+})
 export const FacilitySchema = checked({
   ...place, id, category: z.enum(categoryIds), name: z.string().min(1), hours: HoursSchema,
-  /** 셔틀을 포함하는 이동 순서. 엘리베이터 경로가 확인된 단계만 바꿔 보여 준다. */
-  shuttleGuide: z.strictObject({
-    label: z.string().min(1), rideMinutes: z.number().int().positive(),
-    timetableUrl: https, accessUrl: https,
-    steps: z.array(z.strictObject({ text: z.string().min(1), elevator: z.string().min(1).optional() })).min(1),
-  }).optional(),
+  /** 한 승차장에서 목적지에 따라 다른 시간표를 쓸 수 있다. */
+  shuttleGuide: z.union([shuttleGuide, z.array(shuttleGuide).min(1)]).optional(),
   /** 이 항목이 나타내는 실제 곳 수(예: 한 층의 흡연실 6곳). 한 곳이면 적지 않는다. */
   places: z.number().int().min(2).optional(),
   food: z.strictObject({

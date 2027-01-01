@@ -52,17 +52,22 @@ type GuidedShuttle = Facility & { shuttleGuide: NonNullable<Facility['shuttleGui
 
 function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
   const { airport } = useSelection()
-  const [id, setId] = useState(options[0].id)
+  const directions = options.flatMap(item => {
+    const guides = Array.isArray(item.shuttleGuide) ? item.shuttleGuide : [item.shuttleGuide]
+    return guides.map(guide => ({ id: item.id + '/' + guide.label, label: guide.label, item, guide }))
+  })
+  const [id, setId] = useState(directions[0].id)
   const [elevator, setElevator] = useState(false)
-  const item = options.find(o => o.id === id) ?? options[0]
-  const { shuttleGuide: guide, hours } = item
+  const selected = directions.find(o => o.id === id) ?? directions[0]
+  const { item, guide } = selected
+  const hours = guide.schedule ? { type: 'daily' as const, ...guide.schedule } : item.hours
   const now = localTime(useNow(), airport.timeZone)
   return <Card>
     <Heading level={3}>{item.name}</Heading>
-    <Choices label="이동 방향" value={item.id} onChange={setId}
-      options={options.map(o => ({ id: o.id, label: o.shuttleGuide.label }))} />
+    <Choices label="이동 방향" value={selected.id} onChange={setId} options={directions} />
     {hours.type === 'daily' ? <>
-      <Txt bold>{`첫차 ${hours.open} · 막차 ${hours.close} (공항 현지 시각)`}</Txt>
+      <Txt bold>{`첫차 ${hours.open} · 막차 ${hours.close < hours.open ? '다음 날 ' : ''}${hours.close} (공항 현지 시각)`}</Txt>
+      {item.hours.type === 'text' ? <Txt>{item.hours.text}</Txt> : null}
       {openAt(hours, now) === false && now !== hours.close
         ? <Notice>시간표상 운행 시간이 아닙니다. 이동 전에 안내소에서 대체 교통편을 확인하세요.</Notice>
         : <Txt>실제 출발 시각은 승차장 안내판에서 확인하세요.</Txt>}
@@ -70,6 +75,7 @@ function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
     <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>
     {guide.steps.some(s => s.elevator) ? <Check label="엘리베이터 경로 보기" checked={elevator} onChange={setElevator} /> : null}
     {guide.steps.map((step, i) => <Txt key={i}>{`${i + 1}. ${elevator && step.elevator ? step.elevator : step.text}`}</Txt>)}
+    {guide.alternative ? <Notice>{guide.alternative}</Notice> : null}
     <LinkTo to={`/info?terminal=${item.terminalId}`}>출발 터미널 공항 안내소 찾기</LinkTo>
     <ExternalLink url={guide.timetableUrl}>공식 셔틀 시간표</ExternalLink>
     <ExternalLink url={guide.accessUrl}>공항 공식 이동 안내</ExternalLink>

@@ -41,6 +41,14 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
     }
     await expect(page.getByRole('link', { name: '막차와 대체편 확인' })).toBeVisible()
   }
+  if (real && selection.airportId === 'HND' && path === '/move') {
+    await page.getByRole('radio', { name: 'T3 → T2' }).click()
+    await expect(page.getByText(/제1터미널에서 내리지/)).toBeVisible()
+    await expect(page.getByText(/버스 탑승 약 10분/)).toBeVisible()
+    await page.getByRole('radio', { name: 'T1 → T3' }).click()
+    await expect(page.getByText(/막차 다음 날 01:32/)).toBeVisible()
+    await expect(page.getByRole('link', { name: /출발 터미널 공항 안내소/ })).toHaveAttribute('href', /terminal=T1/)
+  }
   if (real && selection.airportId === 'FUK' && path === '/move') {
     await expect(page.getByText(/5번 승차장/)).toBeVisible()
     await page.getByRole('radio', { name: '지하철역 → 국제선' }).click()
