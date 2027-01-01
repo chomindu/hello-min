@@ -120,10 +120,13 @@ const bare = { status: 'unverified' as const }
 
 function publicContent(c: Content): Content {
   return {
-    ...c, airports: c.airports.map(a => shown(a) ? a : {
-      ...bare, id: a.id, countryId: a.countryId, code: a.code, nameKo: a.nameKo, nameLocal: a.nameLocal, aliases: a.aliases, city: a.city, timeZone: a.timeZone,
-      service: a.service, operating: a.operating, siteUrl: a.siteUrl, hasDetail: a.hasDetail,
-    }),
+    ...c, airports: c.airports.map(({ departureBoard, ...a }) => ({
+      ...(shown(a) ? a : {
+        ...bare, id: a.id, countryId: a.countryId, code: a.code, nameKo: a.nameKo, nameLocal: a.nameLocal, aliases: a.aliases, city: a.city, timeZone: a.timeZone,
+        service: a.service, operating: a.operating, siteUrl: a.siteUrl, hasDetail: a.hasDetail,
+      }),
+      ...(departureBoard?.status === 'verified' ? { departureBoard } : {}),
+    })),
     guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown),
     phrases: c.phrases.filter(p => p.reviewed || !p.sensitive),
     cards: c.cards.map(k => shown(k) ? k : {

@@ -5,6 +5,7 @@ import { searchDetail } from '@guide/core/search'
 import { mergeUnknown } from '@guide/core/status'
 import { walkGroups, walkTo } from '@guide/core/walk'
 import { AirlineLabel } from '../components/AirlineLabel.tsx'
+import { DepartureBoard } from '../components/DepartureBoard.tsx'
 import { HowTo } from '../components/HowTo.tsx'
 import { Card, ExternalLink, Field, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
@@ -27,6 +28,7 @@ export function Airlines() {
       <Notice><Txt tone={color.warn}>카운터는 바뀔 수 있습니다. 출발 당일 공항 안내 화면을 확인하세요.</Txt>
         <Txt tone={color.warn}>공동운항편은 항공권에 적힌 실제 운항 항공사의 카운터로 가세요.</Txt></Notice>
       <Field label="항공사 검색" value={q} onChange={setQ} hint="항공사 이름, 코드, 편명 (예: KE)" />
+      <DepartureBoard />
       <ExitPicker />
       {q.trim() && !found.length ? <Txt>찾는 항공사가 없습니다. 항공권에 적힌 두 글자 코드로 찾아보세요.</Txt> : null}
       {found.map(a => <AirlineResult key={a.id} airline={a} />)}

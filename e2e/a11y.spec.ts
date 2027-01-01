@@ -26,6 +26,10 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && selection.airportId === 'ICN' && ['/airlines?q=KE', '/use?stage=departure', '/gates'].includes(path)) {
+    const name = path === '/gates' ? '공항 공식 운항 조회' : '공식 출발 시간표에서 카운터 확인'
+    await expect(page.getByRole('link', { name })).toHaveAttribute('href', 'https://www.airport.kr/ap_ko/869/subview.do')
+  }
   if (real && path === '/use?stage=city' && selection.airportId === 'FUK') {
     await page.getByRole('button', { name: /내 상황에 맞는 안내/ }).click()
     for (const label of ['아이와 함께 이동해요', '계단을 피하거나 이동 지원이 필요해요', '큰 짐이 있어요', '심야·새벽에 이동해요']) {

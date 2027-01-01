@@ -80,6 +80,8 @@ export const AirportSchema = checked({
   aliases: strings.optional(), city: z.string(), timeZone: z.string(),
   service: z.enum(services), operating: z.boolean(), notice: z.string().optional(), siteUrl: https, mapUrl: https.optional(),
   flightStatusUrl: https.optional(), phone: z.string().optional(), transitSummary: z.string().optional(),
+  /** 터미널과 카운터, 탑승구를 편명으로 조회할 수 있는 공식 출발 안내. */
+  departureBoard: checked({ instructions: z.string().min(1) }).optional(),
   /** 상세 자료 파일이 있는지. 빌드가 정한다. */
   hasDetail: z.boolean().default(false),
 }).superRefine((v, ctx) => {

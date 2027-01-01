@@ -1,4 +1,5 @@
 import { categoryPath } from '@guide/core/search'
+import { DepartureBoard } from '../components/DepartureBoard.tsx'
 import type { JourneyAnswers } from '../journey.ts'
 import { Btn, Card, Choices, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 
@@ -23,7 +24,10 @@ export function DepartureSteps({ terminal, countryKnown, answers, update, airlin
         {terminal ? <LinkTo to={categoryPath('selfcheckin', terminal)}>셀프 체크인 기기</LinkTo> : null}
       </> : pass === 'ready' ? <Txt>탑승권이 있어도 항공사 안내에서 별도 서류 확인이 필요한지 살펴보세요.</Txt>
         : <Txt>예약 확인서와 탑승권은 달라요. 공동운항편은 실제 운항사의 안내를 확인하세요.</Txt>}
-      {terminal ? <LinkTo to={query ? '/airlines?q=' + encodeURIComponent(query) : '/airlines'}>체크인 카운터 찾기</LinkTo> : null}
+      {terminal ? <>
+        <DepartureBoard />
+        <LinkTo to={query ? '/airlines?q=' + encodeURIComponent(query) : '/airlines'}>체크인 카운터 찾기</LinkTo>
+      </> : null}
     </Card>
     <Card>
       <Txt bold>항공사에 맡길 짐이 있나요?</Txt>

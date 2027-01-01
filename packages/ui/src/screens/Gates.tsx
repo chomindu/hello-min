@@ -5,6 +5,7 @@ import type { GateZone } from '@guide/core/schema'
 import { walkTo } from '@guide/core/walk'
 import { Card, ExternalLink, Field, Heading, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
+import { departureBoardUrl } from '../components/DepartureBoard.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { WalkNote, walkText } from '../components/WalkNote.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -27,7 +28,7 @@ export function Gates() {
       <Card>
         <Heading level={2}>탑승구 번호를 모를 때</Heading>
         <Txt>항공편 이름(예: KE123)으로 공항의 운항 안내에서 찾습니다. 인터넷이 필요합니다.</Txt>
-        <ExternalLink url={airport.flightStatusUrl ?? airport.siteUrl}>공항 공식 운항 조회</ExternalLink>
+        <ExternalLink url={departureBoardUrl(airport) ?? airport.flightStatusUrl ?? airport.siteUrl}>공항 공식 운항 조회</ExternalLink>
       </Card>
     </Page>
   )
