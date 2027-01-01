@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 const real = Boolean(process.env.E2E_REAL)
 const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; card: string; gate?: string }) => [
   '/', '/airport', '/pick', '/arrive', '/move', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
-  `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
+  `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?tool=departureTime', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
   '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]
 // 상세가 있는 공항과, 기본 정보만 있는 공항
@@ -25,6 +25,23 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (path === '/use?tool=departureTime') {
+    await page.getByLabel('비행기 출발 시각').fill('0230')
+    await page.getByLabel('공항에서 필요한 시간(분)').fill('150')
+    await page.getByLabel('공항까지 이동 시간(분)').fill('45')
+    await expect(page.getByText('숙소 출발 전날 23:15')).toBeVisible()
+    await expect(page.getByText('공항 도착 당일 00:00')).toBeVisible()
+  }
+  if (path === '/arrive') {
+    await page.getByLabel('로비로 나오는 시각').fill('2310')
+    await page.getByLabel('가려는 곳').fill('중앙역')
+    await page.getByRole('button', { name: '계획 저장', exact: true }).click()
+    await expect(page.getByText('계획을 저장했습니다.')).toBeVisible()
+    await page.reload()
+    await page.getByRole('button', { name: '저장한 계획 불러오기' }).click()
+    await expect(page.getByLabel('가려는 곳')).toHaveValue('중앙역')
+    await expect(page.getByText('23:10 기준')).toBeVisible()
+  }
   // 접힌 설명까지 펼쳐서 본다
   for (const fold of await page.getByRole('main').locator('[aria-expanded="false"]').all()) if (await fold.isVisible()) await fold.click()
 
