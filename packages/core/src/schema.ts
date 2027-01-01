@@ -135,6 +135,7 @@ export const CounterSchema = checked({
 })
 export const GateZoneSchema = checked({
   id, terminalId: id, concourse: z.string().optional(), floor: z.string().optional(), from: z.number().int().positive(), to: z.number().int().positive(),
+  prefix: z.string().regex(/^[A-Z]$/).optional(),
   suffixes: z.array(z.string().regex(/^[A-Z]$/)).optional(), flights: z.enum(['international', 'domestic', 'both']),
   steps: z.array(z.strictObject({ text: z.string(), shuttle: z.boolean().optional(), noReturn: z.boolean().optional() })), officialMinutes: z.number().optional(),
   /** 출국장에서 탑승구까지 걷는 시간. 가는 방법과 출처가 달라 따로 확인한다. */

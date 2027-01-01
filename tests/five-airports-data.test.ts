@@ -127,7 +127,12 @@ test.each([['GMP', 34, '왼쪽'], ['PUS', 3, '오른쪽']] as const)('%s 국제�
   expect(found).toHaveLength(1)
   expect(found[0]).toMatchObject({ terminalId: 'INT', flights: 'international', from: number, to: number, status: 'verified' })
   expect(found[0].steps[0].text).toContain(side)
-  for (const q of [String(number - 1), String(number + 1), number + 'A']) expect(findGates(gates, q)).toEqual([])
+  for (const q of [String(number - 1), code === 'GMP' ? '41' : '4', number + 'A']) expect(findGates(gates, q)).toEqual([])
+})
+test('김포 국제선 숫자 탑승구와 R 탑승구를 구별한다', () => {
+  const gates = get('GMP').gates
+  for (const q of ['35', '40', 'r1', 'Ｒ２']) expect(findGates(gates, q)).toHaveLength(1)
+  for (const q of ['1', '2', 'R3', 'R34', '1R']) expect(findGates(gates, q)).toHaveLength(0)
 })
 // 하네다 공식 지도의 탑승구 표시 (2027-01-01)
 test.each([['105', 'T3', '3층'], ['108A', 'T3', '3층'], ['114', 'T3', '3층'], ['131', 'T3', '1층'], ['139', 'T3', '1층'], ['140', 'T3', '2층'], ['149', 'T3', '2층'], ['66', 'T2', '2층'], ['73', 'T2', '2층'], ['700', 'T2', '1층'], ['47', 'T2', '2층'], ['51B', 'T2', '2층'], ['65', 'T2', '2층'], ['511', 'T2', '1층'],

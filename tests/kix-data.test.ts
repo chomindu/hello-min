@@ -25,7 +25,13 @@ test('다시 재지 않은 방향과, 공식 출처를 찾지 못한 항공사�
   for (const airline of kix.airlines) {
     const purchase = airline.purchase
     if (purchase.status === 'verified') {
-      expect(new URL(purchase.sourceUrl!).hostname, airline.code).toBe(new URL(airline.siteUrl!).hostname)
+      if (airline.code === 'CA') {
+        expect(purchase.sourceUrl).toBe('https://www.airchina.jp/JP/JP/info/self-service-check-in/international-list.html')
+      } else if (airline.code === 'MU') {
+        expect(purchase.sourceUrl).toBe('https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/D_Ariport/')
+      } else {
+        expect(new URL(purchase.sourceUrl!).hostname, airline.code).toBe(new URL(airline.siteUrl!).hostname)
+      }
     } else {
       expect(purchase.status, airline.code).toBe('draft')
     }

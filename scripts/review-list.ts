@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { gateRange } from '../packages/core/src/gates.ts'
 import { directionText, doorDirections, SIDES } from '../packages/core/src/directions.ts'
 import { AREA_LABELS, CATEGORIES, FOOD_KINDS, SERVICE_LABELS, SITUATIONS } from '../packages/core/src/schema.ts'
 import type { AirportDetail, Area, Checked, Content, Country, Walk } from '../packages/core/src/schema.ts'
@@ -102,7 +103,7 @@ export function reviewAirport(d: AirportDetail, name: string): string {
     }))].filter(Boolean),
     section('항공사와 터미널', ['항공사', '코드', '터미널', '구매', '그 밖의 내용'], d.airlines.filter(a => isDraft(a.purchase)).map(a => [a.nameKo, a.code, a.terminalIds.map(terminal).join(', '), [VALUES.method[a.purchase.method], a.purchase.agentName].filter(Boolean).join(': '), extra(a, ['nameKo', 'code', 'terminalIds']), source(a.purchase), '☐'])),
     section('항공사 카운터', ['항공사', '위치', '용도', '시간', '그 밖의 내용'], d.counters.filter(isDraft).map(c => [d.airlines.find(a => a.id === c.airlineId)?.nameKo ?? c.airlineId, where(c), VALUES.use[c.use], hours(c.hours), extra(c, [...PLACE, 'airlineId', 'use', 'hours']), source(c), '☐'])),
-    section('탑승구', ['구역', '번호', '가는 방법', '그 밖의 내용'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), `${g.from}–${g.to}`, g.steps.map((s, i) => [`${i + 1}) ${s.text}`, s.shuttle && '[셔틀 이용]', s.noReturn && '[되돌아올 수 없음]'].filter(Boolean).join(' ')).join(' '), extra(g, ['terminalId', 'concourse', 'from', 'to', 'steps']), source(g), '☐'])),
+    section('탑승구', ['구역', '번호', '가는 방법', '그 밖의 내용'], d.gates.filter(isDraft).map(g => [[terminal(g.terminalId), g.concourse].filter(Boolean).join(' '), gateRange(g), g.steps.map((s, i) => [`${i + 1}) ${s.text}`, s.shuttle && '[셔틀 이용]', s.noReturn && '[되돌아올 수 없음]'].filter(Boolean).join(' ')).join(' '), extra(g, ['terminalId', 'concourse', 'prefix', 'from', 'to', 'steps']), source(g), '☐'])),
     section('걷는 시간', ['어디까지', '출발하는 곳', '걸리는 시간', '재는 기준', '자료 날짜'], walks.filter(w => isDraft(w.walk)).flatMap(({ to, walk }) => walk.from.map(f => [to, f.name, walkGroups(f.minutes).map(g => `${g.minutes}분: ${g.places.join(', ')}`).join(' / '), walk.note, walk.asOf, source(walk), '☐']))),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }
