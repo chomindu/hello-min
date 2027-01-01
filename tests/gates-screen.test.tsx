@@ -22,7 +22,7 @@ test('두 터미널에 같은 번호가 있으면 둘 다 보여준다', async (
   expect(await screen.findByRole('heading', { name: /제1터미널/ })).toBeTruthy()
   expect(screen.getByRole('heading', { name: /제2터미널/ })).toBeTruthy()
 })
-test('없는 번호는 위치를 지어내지 않고 공식 운항 조회만 보여준다', async () => {
+test('없는 번호는 위치를 지어내지 않고 공식 운항 조회를 보여준다', async () => {
   renderApp('/gates?q=99')
   expect(await screen.findByText('확인되지 않은 탑승구입니다')).toBeTruthy()
   expect(screen.queryByRole('list', { name: /가는 방법/ })).toBeNull()
@@ -48,4 +48,10 @@ test('시간표에 없는 탑승구는 걷는 시간을 짐작하지 않는다',
 test('시간표가 없는 구역에는 걷는 시간 이야기를 꺼내지 않는다', async () => {
   renderApp('/gates?q=85', { detail: walking })
   expect(await screen.findByRole('heading', { name: /80–90번/ })).toBeTruthy(); expect(screen.queryByText(/걷는 시간|걸어서/)).toBeNull()
+})
+
+test('탑승구를 찾지 못하면 공식 지도와 현재 터미널 안내소를 연결한다', async () => {
+  renderApp('/gates?q=99')
+  expect((await screen.findByRole('link', { name: /공항 공식 지도/ })).getAttribute('href')).toBe('https://example.com/tst/map')
+  expect(screen.getByRole('link', { name: /현재 터미널 안내소/ }).getAttribute('href')).toBe('/info')
 })

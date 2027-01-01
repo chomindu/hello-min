@@ -101,6 +101,7 @@ function checkDetail(d: AirportDetail, c: Content): string[] {
   for (const a of d.airlines) for (const t of a.terminalIds) if (!terminals.has(t)) out.push(bad(a.id, '터미널', t))
   for (const x of d.counters) if (!airlines.has(x.airlineId)) out.push(bad(x.id, '항공사', x.airlineId))
   for (const g of d.gates) {
+    if (g.departureTerminalId && !terminals.has(g.departureTerminalId)) out.push(bad(g.id, '출발 터미널', g.departureTerminalId))
     if (g.from > g.to) out.push(`${where} [${g.id}]: 탑승구 범위가 거꾸로입니다`)
     for (const n of (g.walk?.from ?? []).flatMap(f => Object.keys(f.minutes))) if (!(Number(n) >= g.from && Number(n) <= g.to)) out.push(`${where} [${g.id}]: 구역에 없는 탑승구 ${n}`)
   }

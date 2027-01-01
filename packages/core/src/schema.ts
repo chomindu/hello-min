@@ -144,7 +144,7 @@ export const CounterSchema = checked({
   deadline: z.string().optional(), fee: z.string().optional(), payment: z.string().optional(),
 })
 export const GateZoneSchema = checked({
-  id, terminalId: id, concourse: z.string().optional(), floor: z.string().optional(), from: z.number().int().positive(), to: z.number().int().positive(),
+  id, terminalId: id, departureTerminalId: id.optional(), concourse: z.string().optional(), floor: z.string().optional(), from: z.number().int().positive(), to: z.number().int().positive(),
   prefix: z.string().regex(/^[A-Z]$/).optional(),
   suffixes: z.array(z.string().regex(/^[A-Z]$/)).optional(), flights: z.enum(['international', 'domestic', 'both']),
   steps: z.array(z.strictObject({ text: z.string(), shuttle: z.boolean().optional(), noReturn: z.boolean().optional() })), officialMinutes: z.number().optional(),

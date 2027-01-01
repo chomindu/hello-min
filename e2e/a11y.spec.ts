@@ -26,6 +26,13 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && selection.airportId === 'ICN' && path === '/gates?q=110') {
+    await page.getByLabel('체크인 카운터 구역').fill('A')
+    await expect(page.getByText(/두 구간 합계 약 32분/)).toBeVisible()
+    await page.getByLabel('탑승구 번호').fill('250')
+    await expect(page.getByLabel('체크인 카운터 구역')).toHaveValue('')
+    await expect(page.getByText(/두 구간 합계/)).toHaveCount(0)
+  }
   if (real && ['GMP', 'PUS'].includes(selection.airportId) && path.startsWith('/gates?q=')) {
     const number = path === '/gates?q=R1' ? 'R1–R2' : selection.airportId === 'GMP' ? 34 : 3
     await expect(page.getByRole('heading', { name: `국제선 청사 ${number}번 (국제선)` })).toBeVisible()
