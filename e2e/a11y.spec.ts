@@ -26,10 +26,24 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && path === '/airlines') {
+    await page.getByRole('button', { name: /체크인 후 보안검색대까지/ }).click()
+    if (!['ICN', 'HKG'].includes(selection.airportId)) {
+      await expect(page.getByRole('link', { name: /공식 출발 안내 확인/ })).toBeVisible()
+    }
+  }
   if (real && selection.airportId === 'ICN' && path === '/gates?q=110') {
     await page.getByLabel('체크인 카운터 구역').fill('A')
     await expect(page.getByText(/두 구간 합계 약 32분/)).toBeVisible()
+    await page.getByRole('button', { name: /탑승구로 출발할 시각 계산/ }).click()
+    await page.getByLabel('항공편 출발 날짜').fill('2027-01-02')
+    await page.getByLabel('항공편 출발 시각').fill('00:20')
+    await page.getByLabel(/탑승구 도착 기준/).fill('30')
+    await page.getByLabel(/대기와 여유/).fill('10')
+    await page.getByRole('button', { name: /2번 출국장.*16분 적용/ }).click()
+    await expect(page.getByText(/이동 시작 목표 2027-01-01 23:24/)).toBeVisible()
     await page.getByLabel('탑승구 번호').fill('250')
+    await expect(page.getByText(/이동 시작 목표 2027/)).toHaveCount(0)
     await expect(page.getByLabel('체크인 카운터 구역')).toHaveValue('')
     await expect(page.getByText(/두 구간 합계/)).toHaveCount(0)
   }

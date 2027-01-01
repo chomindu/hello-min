@@ -1,4 +1,4 @@
 [
-  {"id":"T1","name":"제1터미널","handlesArrivals":true,"exits":[{"id":"T1A","name":"A 도착홀(Arrivals Hall A)","floor":"5층"},{"id":"T1B","name":"B 도착홀(Arrivals Hall B)","floor":"5층"}],"survey":{"taxrefund":"absent"}},
-  {"id":"T2","name":"제2터미널(출발 전용)","handlesArrivals":false,"exits":[],"survey":{"taxrefund":"absent"}}
+  {"id":"T1","name":"제1터미널","handlesArrivals":true,"exits":[{"id":"T1A","name":"A 도착홀(Arrivals Hall A)","floor":"5층"},{"id":"T1B","name":"B 도착홀(Arrivals Hall B)","floor":"5층"}],"survey":{"taxrefund":"absent"},"landmarkWalk":{"status":"verified","checkedAt":"2027-01-01","sourceUrl":"https://www.hongkongairport.com/en/sustainability/environment/green-design.page","description":"T1과 새틀라이트 탑승동을 잇는 스카이 브리지 길이는 200m입니다. 개별 탑승구까지의 전체 거리는 다릅니다."}},
+  {"id":"T2","name":"제2터미널(출발 전용)","handlesArrivals":false,"exits":[],"survey":{"taxrefund":"absent"},"departureAccess":{"status":"verified","checkedAt":"2027-01-01","sourceUrl":"https://www.hongkongairport.com/en/media-centre/news-stories-updates/HKIA_T2_Departure","description":"T2 출발층에서 체크인과 수하물 위탁 후 e-Security 게이트를 지나 보안검색과 출국심사를 받으세요."}}
 ]

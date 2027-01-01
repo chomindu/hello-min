@@ -34,6 +34,11 @@ export function Move() {
         {mergeUnknown(remaining, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
         {shuttles.length ? null : <Card><Txt>터미널 사이 셔틀을 아직 확인하지 못했습니다.</Txt><LinkTo to="/info">안내소에 물어보기</LinkTo></Card>}
       </> : null}
+      {terminal.landmarkWalk?.status === 'verified' ? <Card>
+        <Heading level={2}>{`${terminal.name} 주변 도보 안내`}</Heading>
+        <Txt>{terminal.landmarkWalk.description}</Txt>
+        <StatusLine item={terminal.landmarkWalk} maxDays={180} />
+      </Card> : null}
       {others.map(o => o.airport ? <Card key={o.airport.id} style={{ backgroundColor: 'transparent', padding: 0 }}>
         <Heading level={2}>{`${o.airport.nameKo}으로`}</Heading>
         {o.routes.map(r => <RouteCard key={r.id} route={r} />)}

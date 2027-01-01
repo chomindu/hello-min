@@ -4,6 +4,7 @@ import { findGates, gateRange, parseGate } from '@guide/core/gates'
 import type { GateZone } from '@guide/core/schema'
 import { walkTo } from '@guide/core/walk'
 import { Card, ExternalLink, Field, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { BoardingPlan } from './BoardingPlan.tsx'
 import { Page } from '../components/Page.tsx'
 import { departureBoardUrl } from '../components/DepartureBoard.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
@@ -28,6 +29,7 @@ export function Gates() {
         {airport.mapUrl ? <ExternalLink url={airport.mapUrl}>공항 공식 지도</ExternalLink> : null}
         <LinkTo to="/info">현재 터미널 안내소 찾기</LinkTo>
       </Card> : null}
+      <BoardingPlan key={airport.id + '/' + q} gate={gate} zone={zones.length === 1 ? zones[0] : undefined} />
       <Card>
         <Heading level={2}>탑승구 번호를 모를 때</Heading>
         <Txt>항공편 이름(예: KE123)으로 공항의 운항 안내에서 찾습니다. 인터넷이 필요합니다.</Txt>

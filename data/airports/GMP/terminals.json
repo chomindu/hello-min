@@ -1,4 +1,4 @@
 [
-  {"id":"INT","name":"국제선 청사","handlesArrivals":true,"exits":[{"id":"INTA","name":"국제선 도착 출구","floor":"1층"}],"survey":{}},
-  {"id":"DOM","name":"국내선 청사","handlesArrivals":true,"exits":[],"survey":{}}
+  {"id":"INT","name":"국제선 청사","handlesArrivals":true,"exits":[{"id":"INTA","name":"국제선 도착 출구","floor":"1층"}],"survey":{},"departureAccess":{"status":"verified","checkedAt":"2027-01-01","sourceUrl":"https://www.jal.co.jp/jp/en/inter/airport/gmp/info/","description":"국제선 2층에서 체크인과 짐 위탁을 마치고 계단이나 에스컬레이터로 3층에 올라가 보안검색장 표지를 따르세요."}},
+  {"id":"DOM","name":"국내선 청사","handlesArrivals":true,"exits":[],"survey":{},"departureAccess":{"status":"verified","checkedAt":"2027-01-01","sourceUrl":"https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=2670","description":"국내선 출발장 공식 조회에서 신분 확인과 보안검색 등 구간별 평균을 확인하세요. 대기와 도보를 합친 값으로 국제선에는 적용되지 않습니다."}}
 ]

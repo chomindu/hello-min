@@ -95,6 +95,7 @@ export const WalkSchema = checked({
   note: z.string().optional(),
   from: z.array(z.strictObject({ name: z.string().min(1), minutes: z.record(z.string(), z.number().int().positive()) })).min(1),
 })
+const terminalNote = checked({ description: z.string().min(1) })
 export const TerminalSchema = z.strictObject({
   id, name: z.string(), handlesArrivals: z.boolean(), exits: z.array(z.strictObject({ id, name: z.string(), floor: z.string() })),
   survey: z.partialRecord(z.enum(categoryIds), z.enum(['present', 'absent', 'unknown'])),
@@ -102,6 +103,8 @@ export const TerminalSchema = z.strictObject({
   doorMap: checked({ lowSide: z.enum(['left', 'right']), spans: z.record(id, z.tuple([z.number().int(), z.number().int()])) }).optional(),
   /** 역에서 체크인 카운터 구역까지 걷는 시간. */
   counterWalk: WalkSchema.optional(),
+  departureAccess: terminalNote.optional(),
+  landmarkWalk: terminalNote.optional(),
 })
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
 export type FoodKind = keyof typeof FOOD_KINDS

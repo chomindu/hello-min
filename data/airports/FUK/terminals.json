@@ -1,4 +1,4 @@
 [
-  {"id":"INT","name":"국제선 여객터미널","handlesArrivals":true,"exits":[{"id":"INTA","name":"국제선 도착 출구","floor":"1층"}],"survey":{}},
+  {"id":"INT","name":"국제선 여객터미널","handlesArrivals":true,"exits":[{"id":"INTA","name":"국제선 도착 출구","floor":"1층"}],"survey":{},"departureAccess":{"status":"verified","checkedAt":"2027-01-01","sourceUrl":"https://www.fukuoka-airport.jp/en/flight/flow_int/","description":"국제선 3층 항공사 카운터에서 짐을 맡기고 같은 층 출발 구역의 보안검색대로 이동하세요. 이후 출국심사장으로 가세요."}},
   {"id":"DOM","name":"국내선 여객터미널","handlesArrivals":true,"exits":[],"survey":{}}
 ]

@@ -31,11 +31,15 @@ export function Airlines() {
       <DepartureBoard />
       <Fold boxed title="체크인 후 보안검색대까지">
         <Txt>{`선택한 곳은 ${terminal.name}입니다. 탑승권과 터미널이 맞는지 확인하고, 위탁할 짐을 모두 맡긴 뒤 이용할 수 있는 보안검색대 표지를 따라가세요.`}</Txt>
+        {terminal.departureAccess?.status === 'verified' ? <>
+          <Txt bold>{terminal.departureAccess.description}</Txt>
+          <ExternalLink url={terminal.departureAccess.sourceUrl!}>공식 출발 안내 확인</ExternalLink>
+        </> : null}
         <Txt>계단을 피하려면 카운터에서 엘리베이터 위치와 이동 지원을 문의하세요. 큰 짐은 별도 위탁 장소와 접수 완료 여부를 확인하세요.</Txt>
         {airport.mapUrl ? <ExternalLink url={airport.mapUrl}>공항 공식 지도</ExternalLink> : null}
         <LinkTo to={`/info?terminal=${terminal.id}`}>출발 터미널 안내소 찾기</LinkTo>
       </Fold>
-      {terminal.counterWalk?.status === 'verified' ? <LinkTo to="/gates">탑승구와 체크인 구역으로 이동 시간 확인</LinkTo> : null}
+      {terminal.counterWalk?.status === 'verified' ? <LinkTo to="/gates">탑승구와 체크인 구역으로 이동 시간 확인</LinkTo> : <LinkTo to="/gates">탑승구 위치와 출발 시각 계산</LinkTo>}
       <ExitPicker />
       {q.trim() && !found.length ? <Txt>찾는 항공사가 없습니다. 항공권에 적힌 두 글자 코드로 찾아보세요.</Txt> : null}
       {found.map(a => <AirlineResult key={a.id} airline={a} />)}
