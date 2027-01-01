@@ -64,12 +64,16 @@ function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
   const now = localTime(useNow(), airport.timeZone)
   return <Card>
     <Heading level={3}>{item.name}</Heading>
+    {item.airsideTransferUrl ? <>
+      <Notice>일반구역에서 타는 무료 버스입니다. 보안구역에서 환승 중이라면 밖으로 나가기 전에 환승 경로를 확인하세요.</Notice>
+      <ExternalLink url={item.airsideTransferUrl}>보안검색 후 환승 안내</ExternalLink>
+    </> : null}
     <Choices label="이동 방향" value={selected.id} onChange={setId} options={directions} />
     {hours.type === 'daily' ? <>
       <Txt bold>{`첫차 ${hours.open} · 막차 ${hours.close < hours.open ? '다음 날 ' : ''}${hours.close} (공항 현지 시각)`}</Txt>
       {item.hours.type === 'text' ? <Txt>{item.hours.text}</Txt> : null}
       {openAt(hours, now) === false && now !== hours.close
-        ? <Notice>시간표상 운행 시간이 아닙니다. 이동 전에 안내소에서 대체 교통편을 확인하세요.</Notice>
+        ? <Notice>이 승차장의 선택한 노선은 시간표상 운행 시간이 아닙니다. 다른 이동 방법은 아래 안내나 공항 안내소에서 확인하세요.</Notice>
         : <Txt>실제 출발 시각은 승차장 안내판에서 확인하세요.</Txt>}
     </> : null}
     <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>

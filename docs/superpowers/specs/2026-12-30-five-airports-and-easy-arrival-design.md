@@ -147,3 +147,9 @@
 - 도착 계획의 시각 계산은 자정을 넘는 막차, 하루 한 번뿐인 차, 터미널마다 다른 막차까지 자동 검사한다.
 - 공항 자료는 출처, 날짜, 층이 든 이름, 번역하지 않은 글자, 보안구역 구분, 크기(압축해서 100KB 이하)를 자동 검사한다.
 - 새 화면도 휴대폰 너비 360px, 글자 200%, 접근성 검사를 통과한다.
+
+### 나리타 터미널 이동 보강 (2027-01-01)
+
+- [공항 셔틀 안내](https://www.narita-airport.jp/ko/access/shuttlebus/)의 승차장별 첫차·막차와 배차 간격을 반영했다. 대표 노선 기준으로 시간 경고를 표시하고 다른 승차장과 경유편은 별도로 안내한다. T3 → T1의 13분은 구간별 3분과 10분의 합이며 T2 정차 시간은 제외한다.
+- [T2·T3 연결 통로](https://www.narita-airport.jp/ko/access/shuttlebus/walking-through/)의 도보 기준점은 방향별로 다르다. 일반구역으로 나가기 전에는 [환승 안내](https://www.narita-airport.jp/ko/airportguide/connect/)를 먼저 확인하도록 했다.
+- T3 도착 면세점은 [매장 안내](https://www.narita-airport.jp/ko/shop/shop-search/fa-so-la_arrival_duty_free_t3/)에 여전히 2층으로 표시된다. 기존 지도 기록(1층)과 불일치해 공개를 보류한다.

@@ -115,6 +115,7 @@ const shuttleGuide = z.strictObject({
 export const FacilitySchema = checked({
   ...place, id, category: z.enum(categoryIds), name: z.string().min(1), hours: HoursSchema,
   /** 한 승차장에서 목적지에 따라 다른 시간표를 쓸 수 있다. */
+  airsideTransferUrl: https.optional(),
   shuttleGuide: z.union([shuttleGuide, z.array(shuttleGuide).min(1)]).optional(),
   /** 이 항목이 나타내는 실제 곳 수(예: 한 층의 흡연실 6곳). 한 곳이면 적지 않는다. */
   places: z.number().int().min(2).optional(),

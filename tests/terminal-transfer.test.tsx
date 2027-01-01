@@ -76,3 +76,34 @@ test('HEARTS 공항버스는 출발 터미널별 시각과 편도 요금을 구�
   expect(bus.caution).toMatch(/덴진.*후쿠오카시청/)
   expect(bus.caution).toMatch(/H019.*수요일부터 일요일/)
 })
+
+test('나리타 일반구역 셔틀은 여섯 방향의 승차장과 시간, 대안을 구별한다', async () => {
+  const { user } = renderApp('/move', {
+    content, detail: details.find(d => d.airportId === 'NRT')!,
+    selection: { airportId: 'NRT', terminalId: 'T1', exitId: 'T1N' },
+    now: new Date('2027-01-01T10:00:00Z'),
+  })
+  expect(await screen.findAllByRole('radio')).toHaveLength(6)
+  for (const [name, stop, minutes, first, last, extra] of [
+    ['T1 → T2', '6번', 10, '09:06', '17:01', '23:16'],
+    ['T1 → T3', '6번', 14, '05:10', '23:16', '히가시나리타역'],
+    ['T2 → T1', '18번', 10, '05:02', '23:35', '23:33'],
+    ['T2 → T3', '1번', 6, '05:00', '23:03', '2층 출발 로비'],
+    ['T3 → T2', '2번', 3, '05:08', '23:13', '1층 도착 로비'],
+    ['T3 → T1', '3번', 13, '05:23', '23:29', 'T2를 거쳐'],
+  ] as const) {
+    await user.click(screen.getByRole('radio', { name }))
+    expect(screen.getByText(new RegExp(stop + ' 승차장'))).toBeTruthy()
+    expect(screen.getByText(new RegExp('버스 탑승 약 ' + minutes + '분'))).toBeTruthy()
+    expect(screen.getByText(new RegExp('첫차 ' + first + '.*막차 ' + last))).toBeTruthy()
+    expect(screen.getByText(new RegExp(extra))).toBeTruthy()
+  }
+  expect(screen.getByRole('link', { name: /보안검색 후 환승/ })).toBeTruthy()
+})
+
+test('나리타 셔틀의 배차 간격은 터미널별 직통과 순환을 구분한다', () => {
+  const stops = details.find(d => d.airportId === 'NRT')!.facilities.filter(f => f.category === 'shuttle')
+  for (const [id, text] of [['T1', '직통 10분'], ['T2', '17:40'], ['T3', '17:45']]) {
+    expect(stops.find(f => f.terminalId === id)?.hours).toMatchObject({ type: 'text', text: expect.stringContaining(text) })
+  }
+})
