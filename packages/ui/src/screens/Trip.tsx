@@ -114,6 +114,7 @@ export function TripEditor() {
   }
   return <Page title={trip ? '여행 수정' : '나의 여행 만들기'}>
     <Txt>이 기기에 여행 한 건을 저장합니다. 아는 공항부터 고르고 나머지는 미정으로 두세요. 출발과 도착은 각 공항의 현지 날짜와 시각을 적으세요. 예약번호와 여권번호는 입력하지 마세요.</Txt>
+    {trip?.checklist ? <Txt>여행을 다시 저장하거나 삭제하면 준비 항목의 체크 기록도 지워집니다.</Txt> : null}
     <Flight title="가는 편" leg={draft.outbound} outbound change={outbound => update({ ...draft, outbound })} />
     <Flight title="오는 편" leg={draft.inbound} outbound={false} change={inbound => update({ ...draft, inbound })} />
     {draft.outbound.to.airport && draft.inbound.from.airport && draft.outbound.to.airport !== draft.inbound.from.airport

@@ -10,7 +10,8 @@ const leg = z.object({
   arrivalTime: z.string().optional(), checkinLead: z.string().optional(), gateLead: z.string().optional(),
   city: z.string().optional(),
 })
-const schema = z.object({ outbound: leg, inbound: leg })
+const checklist = z.partialRecord(z.enum(['prepare','departure','arrival','city','return','home']), z.array(z.string().max(80)).max(3))
+const schema = z.object({ outbound: leg, inbound: leg, checklist: checklist.optional().catch(undefined) })
 export type Trip = z.infer<typeof schema>
 export type Leg = Trip['outbound']
 export type Point = Leg['from']

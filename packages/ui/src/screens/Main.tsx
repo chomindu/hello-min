@@ -5,6 +5,7 @@ import { Tiles } from '../components/Tiles.tsx'
 import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 import { stages, stagePath } from '../journey.ts'
+import { Dashboard } from './Dashboard.tsx'
 import { TripCard } from './Trip.tsx'
 import { Picker } from './Picker.tsx'
 
@@ -19,11 +20,12 @@ const SHORTCUTS = [
 ] as const
 
 export function Main() {
-  const { saved, detail } = useGuideState()
+  const { saved, detail, trip } = useGuideState()
   // 공항만 고르고 터미널이 남았으면 마저 고른다
   if (detail && saved && !saved.terminalId) return <Picker />
   return (
     <Page root title="구루무">
+      {trip ? <Dashboard trip={trip} /> : null}
       <View role="navigation" aria-label="여행 순서 따라가기" style={s.gapS}>
         <Heading level={2}>지금 무엇을 하시나요?</Heading>
         <Tiles items={stages.map(([id, title]) => [title, stagePath(id)] as const)} />

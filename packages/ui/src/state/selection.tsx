@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ActivityIndicator, View } from 'react-native'
+import type { RecentFlight } from '@guide/core/dashboard'
 import { TRIP_KEY, readTrip, type Trip } from '@guide/core/trip'
 import { localDate } from '@guide/core/time'
 import type { Airport, AirportDetail, Content, Country, Exit, Lang, Terminal } from '@guide/core/schema'
@@ -47,7 +48,11 @@ type State = {
   retry(): void
   answers: Record<string, JourneyAnswers>
   updateAnswers(key: string, change: JourneyAnswers): void
+  recent: RecentFlight | null
+  setRecent(value: RecentFlight | null): void
   trip: Trip | null
+  progressStatus: 'saved' | 'saving' | 'failed'
+  saveChecks(checklist: NonNullable<Trip['checklist']>): void
   tripReadError: boolean
   saveTrip(trip: Trip | null): Promise<void>
   choose(airportId: string, terminalId?: string | null): void
@@ -87,6 +92,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<State['status']>('loading')
   const storage = platform.planStorage ?? platform.storage
   const [answers, setAnswers] = useState<Record<string, JourneyAnswers>>({})
+  const [recent, setRecent] = useState<RecentFlight | null>(null)
   const [trip, setTrip] = useState<Trip | null>(null)
   const [tripReadError, setTripReadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -94,14 +100,34 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [viewCountry, setViewCountry] = useState<Country['id'] | null>(null)
   const [phraseLang, setPhraseLang] = useState<Lang | null>(null)
 
-  const saveTrip = useCallback(async (next: Trip | null) => {
-    await storage.set(TRIP_KEY, next ? JSON.stringify(next) : '')
+  // Serialize writes so a pending checklist update cannot restore a deleted trip.
+  const writes = useRef(Promise.resolve())
+  const [progressStatus, setProgressStatus] = useState<State['progressStatus']>('saved')
+  const persist = useCallback((next: Trip | null) => {
+    const write = writes.current.then(() => storage.set(TRIP_KEY, next ? JSON.stringify(next) : ''))
+    writes.current = write.catch(() => {})
+    return write
+  }, [storage])
+
+  const saveChecks = useCallback((checklist: NonNullable<Trip['checklist']>) => {
+    if (!trip) return
+    const next = { ...trip, checklist }
+    setTrip(next)
+    setProgressStatus('saving')
+    persist(next).then(() => setProgressStatus('saved'), () => setProgressStatus('failed'))
+  }, [trip, persist])
+
+  const saveTrip = useCallback(async (value: Trip | null) => {
+    const next = value && { outbound: value.outbound, inbound: value.inbound }
+    await persist(next)
+    setProgressStatus('saved')
+    setRecent(null)
     setAnswers({})
     setTrip(next)
     setTripReadError(false)
     setDestination(null)
     setViewCountry(null)
-  }, [storage])
+  }, [persist])
 
   const save = useCallback((next: Saved | null) => {
     setSaved(next)
@@ -159,7 +185,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   }, [attempt])
 
   const value = useMemo<State>(() => ({
-    answers,
+    progressStatus, saveChecks, recent, setRecent, answers,
     updateAnswers: (key, change) => setAnswers(previous => ({ ...previous, [key]: { ...previous[key], ...change } })),
     status, content, detail, saved, trip, tripReadError, saveTrip,
     airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
@@ -169,7 +195,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
     destination, setDestination, viewCountry, setViewCountry, phraseLang, setPhraseLang,
-  }), [answers, status, content, detail, saved, trip, tripReadError, saveTrip, open, save, destination, viewCountry, phraseLang])
+  }), [progressStatus, saveChecks, recent, answers, status, content, detail, saved, trip, tripReadError, saveTrip, open, save, destination, viewCountry, phraseLang])
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>
 }
 

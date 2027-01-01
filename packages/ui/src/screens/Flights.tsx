@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { board, type Board } from '@guide/core/flights'
 import { localDate, localTime } from '@guide/core/time'
+import { matchingFlight } from '@guide/core/dashboard'
 import { changes } from '@guide/core/flight-watch'
 import { FlightActions } from './FlightActions.tsx'
 import { Btn, Card, Check, Choices, ExternalLink, Field, LinkTo, Notice, Txt } from '../components/kit.tsx'
@@ -15,13 +16,14 @@ export function Flights() {
   const platform = usePlatform()
   const online = platform.useOnline()
   const { params } = platform.useRoute()
-  const { trip } = useGuideState()
+  const { trip, setRecent } = useGuideState()
   const leg = params.leg === 'outbound' || params.leg === 'inbound' ? trip?.[params.leg] : undefined
   const airports = useContent().airports.filter(a => a.operating && a.hasDetail)
   const selected = useOptionalSelection()
-  const [direction, setDirection] = useState('departure')
-  const [id, setId] = useState(leg?.from.airport ?? selected?.airport.id ?? 'ICN')
-  const [date, setDate] = useState<string | null>(leg?.date ?? null)
+  const arrival = !!leg && params.direction === 'arrival'
+  const [direction, setDirection] = useState(arrival ? 'arrival' : 'departure')
+  const [id, setId] = useState((arrival ? leg?.to.airport : leg?.from.airport) || selected?.airport.id || 'ICN')
+  const [date, setDate] = useState<string | null>((arrival ? leg?.arrivalDate : leg?.date) || null)
   const [number, setNumber] = useState(leg?.flightNo ?? '')
   const [result, setResult] = useState<Board>()
   const [watching, setWatching] = useState(false)
@@ -65,6 +67,7 @@ export function Flights() {
         (icn ? delta < -3 || delta > 6 : day !== today)) {
       return setMessage(icn ? '오늘 기준 3일 전부터 6일 후까지 날짜를 확인해 주세요.' : '오늘 국제선만 조회할 수 있습니다.')
     }
+    setRecent(null)
     const controller = new AbortController()
     active.current = controller
     const timer = setTimeout(() => controller.abort(), 10000)
@@ -83,6 +86,9 @@ export function Flights() {
         else if (JSON.stringify(result.rows) !== JSON.stringify(data.rows)) setUpdates([])
       }
       if (data.rows.length !== 1 || !data.rows[0]?.city || /결항|취소/.test(data.rows[0]?.status ?? '')) setWatching(false)
+      if (leg && matchingFlight(leg, departure, airport.id, day, data)) {
+        setRecent({ leg, departure, board: data })
+      }
       setResult(data)
     } catch {
       if (active.current === controller) {

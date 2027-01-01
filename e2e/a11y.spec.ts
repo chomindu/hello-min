@@ -248,3 +248,29 @@ if (real) test('운항 변경 알림은 동의한 동안만 갱신한다', async
   await expect(page.getByText(/조회 후 2분/)).toBeVisible()
   expect(count).toBe(2)
 })
+
+if (real) test('여행 대시보드에서 체크한 뒤 출국 안내를 보고 홈으로 돌아온다', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T02:30:00Z'))
+  await page.addInitScript(() => {
+    if (localStorage.getItem('airport-guide:trip:v1')) return
+    const home = { airport:'ICN', terminal:'T1' }
+    const away = { airport:'HKG', terminal:'T1' }
+    localStorage.setItem('airport-guide:trip:v1', JSON.stringify({
+      outbound:{ from:home, to:away, date:'2027-01-01', time:'12:00', airline:'', flightNo:'KE123' },
+      inbound:{ from:away, to:home, date:'2027-01-04', airline:'' },
+    }))
+  })
+  await page.goto('/')
+  await expect(page.getByText('출발 예정까지 30분')).toBeVisible()
+  const check = page.getByRole('checkbox',{name:'여권·탑승권 확인'})
+  await check.click()
+  await expect(check).toBeChecked()
+  await expect(page.getByText(/준비 확인 1.*기기에 저장됨/)).toBeVisible()
+  await page.reload()
+  await expect(check).toBeChecked()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole('link',{name:'한국 출국 안내 열기'}).click()
+  await expect(page.getByText(/여행 순서 2/)).toBeVisible()
+  await page.getByRole('link',{name:'홈',exact:true}).click()
+  await expect(check).toBeChecked()
+})
