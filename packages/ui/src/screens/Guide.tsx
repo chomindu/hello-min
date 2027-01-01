@@ -19,10 +19,11 @@ const RECHECK = ['visa', 'declareIn', 'declareOut', 'customs', 'security']
 export const Recheck = () => <Notice>출발 전에 공식 안내를 다시 확인하세요</Notice>
 
 /** 주제 하나를 접어서 보여주고, 주소의 topic과 같으면 펼쳐 둔다. */
-export function TopicFold({ section, topic, title, children }: { section: Guide['section']; topic: string; title: string; children?: ReactNode }) {
+export function TopicFold({ section, topic, title, children, selectedTopic }: { selectedTopic?: string; section: Guide['section']; topic: string; title: string; children?: ReactNode }) {
   const country = useViewCountry()
   const guide = guideFor(useContent().guides, country.id, section, topic)
-  const wanted = usePlatform().useRoute().params.topic
+  const requested = usePlatform().useRoute().params.topic
+  const wanted = selectedTopic ?? requested
   return (
     <Card><Fold key={`${topic}-${wanted === topic}`} title={title} open={wanted === topic}>
       {RECHECK.includes(topic) ? <Recheck /> : null}

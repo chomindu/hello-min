@@ -23,6 +23,7 @@ export function Gates() {
   return (
     <Page title="탑승구 찾기">
       <Notice>탑승구는 바뀔 수 있으니 공항 안내 화면을 확인하세요</Notice>
+      <LinkTo to="/trouble?issue=gate">탑승구가 바뀌었어요</LinkTo>
       <Field label="탑승구 번호" value={q} onChange={setQ} hint={detail.gates.some(g => g.prefix) ? '앞 문자도 입력하세요 (예: R1)' : '탑승권에 적힌 번호 (예: 12)'} />
       {zones.map(z => <Zone key={z.id + "/" + gate} zone={z} gate={gate} />)}
       {q.trim() && !zones.length ? <Card><Txt bold>확인되지 않은 탑승구입니다</Txt><Txt>번호를 다시 확인하거나 공항의 운항 안내를 보세요.</Txt>

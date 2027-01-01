@@ -60,7 +60,8 @@ export function DepartureSteps({ terminal, countryKnown, answers, update, airlin
         : <Txt>편명과 목적지로 전광판을 확인하세요. 아직 번호가 없으면 안내가 나올 때까지 전광판을 볼 수 있는 곳에서 기다리세요.</Txt>}
       <Txt>탑승 마감과 출발 시각은 다릅니다. 면세품을 수령하거나 식사하기 전에 탑승구까지 갈 시간을 먼저 확인하세요.</Txt>
       {terminal ? <>
-        <LinkTo to="/gates">탑승구 위치 찾기</LinkTo>
+        {gate === 'changed' ? <LinkTo to="/trouble?issue=gate">새 탑승구로 경로 다시 찾기</LinkTo>
+          : <LinkTo to="/gates">탑승구 위치 찾기</LinkTo>}
         <LinkTo to="/facilities?mode=area&area=airside">출국심사 후 시설 찾기</LinkTo>
       </> : null}
       <LinkTo to="/trouble?topic=delay">항공편이 바뀌었어요</LinkTo>

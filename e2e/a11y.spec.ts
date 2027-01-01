@@ -26,6 +26,16 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && path === '/trouble' && selection.airportId === 'NRT') {
+    const choose = (name: string) => page.getByRole('radio', { name, exact: true }).click()
+    await choose('터미널 착오')
+    await choose('보안검색 전 일반구역')
+    await choose('제3터미널')
+    await choose('T3 → T1')
+    await expect(page.getByText(/3번 승차장에서 T2를 거쳐/)).toBeVisible()
+    await choose('보안검색 후 또는 잘 모르겠어요')
+    await expect(page.getByRole('radiogroup', { name: '이동 방향' })).toHaveCount(0)
+  }
   if (real && path === '/airlines') {
     await page.getByRole('button', { name: /체크인 후 보안검색대까지/ }).click()
     if (!['ICN', 'HKG'].includes(selection.airportId)) {

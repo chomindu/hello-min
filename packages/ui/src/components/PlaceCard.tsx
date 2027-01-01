@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { verifiedDirection } from '@guide/core/directions'
 import { isOpen } from '@guide/core/time'
-import type { Area, Checked, Hours } from '@guide/core/schema'
+import type { Area, Checked, Facility, Hours } from '@guide/core/schema'
 import { useNow, useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
 import { DirectionLine } from './DirectionLine.tsx'
-import { Card, Heading, LinkTo, s, Tag, Txt } from './kit.tsx'
+import { Card, Heading, LinkTo, PhoneLink, s, Tag, Txt } from './kit.tsx'
 import { StatusLine } from './StatusLine.tsx'
 
 export function hoursText(h: Hours): string {
@@ -28,7 +28,7 @@ export function HoursLine({ hours, lastOrder }: { hours: Hours; lastOrder?: stri
 
 export const AREA_NOTE = { airside: '출국 심사 후 이용', arrival: '로비로 나오기 전에만 이용', domestic: '국내선 보안검색 후 이용' } as const
 
-type PlaceItem = Checked & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours; food?: { lastOrder?: string }; /** 이 카드가 나타내는 실제 곳 수. 한 곳이면 없다. */ places?: number }
+type PlaceItem = Checked & Pick<Facility, 'lostContacts'> & { terminalId: string; floor?: string; description?: string; area: Area; hours?: Hours; food?: { lastOrder?: string }; /** 이 카드가 나타내는 실제 곳 수. 한 곳이면 없다. */ places?: number }
 type Props = { item: PlaceItem; name: string; maxDays: 90 | 180; targetId: string; note?: ReactNode; children?: ReactNode; helpLink?: boolean }
 
 export function PlaceCard({ item, name, maxDays, targetId, note, children, helpLink = true }: Props) {
@@ -46,6 +46,7 @@ export function PlaceCard({ item, name, maxDays, targetId, note, children, helpL
         {here && item.area === 'public' ? <DirectionLine targetId={targetId} nearest={!!item.places} /> : null}
         {where ? <Txt>{where}</Txt> : null}
         {item.hours ? <HoursLine hours={item.hours} lastOrder={item.food?.lastOrder} /> : null}
+        {item.lostContacts?.map(c => <PhoneLink key={c.phone} name={`${c.label} (${c.hours})`} phone={c.phone} />)}
         {children}
       </> : null}
       <StatusLine item={item} maxDays={maxDays} />

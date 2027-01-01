@@ -29,6 +29,7 @@ export function Airlines() {
         <Txt tone={color.warn}>공동운항편은 항공권에 적힌 실제 운항 항공사의 카운터로 가세요.</Txt></Notice>
       <Field label="항공사 검색" value={q} onChange={setQ} hint="항공사 이름, 코드, 편명 (예: KE)" />
       <DepartureBoard />
+      <LinkTo to="/trouble?issue=checkin">체크인 마감이 임박했어요</LinkTo>
       <Fold boxed title="체크인 후 보안검색대까지">
         <Txt>{`선택한 곳은 ${terminal.name}입니다. 탑승권과 터미널이 맞는지 확인하고, 위탁할 짐을 모두 맡긴 뒤 이용할 수 있는 보안검색대 표지를 따라가세요.`}</Txt>
         {terminal.departureAccess?.status === 'verified' ? <>

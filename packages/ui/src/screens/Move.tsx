@@ -27,6 +27,7 @@ export function Move() {
   return (
     <Page title="터미널·공항 이동">
       <Notice>항공사마다 터미널이 다릅니다. 움직이기 전에 항공권에 적힌 터미널을 확인하세요.</Notice>
+      <LinkTo to="/trouble?issue=terminal">터미널을 잘못 왔어요</LinkTo>
       <LinkTo to="/airlines">내 항공사 터미널 찾기</LinkTo>
       {detail.terminals.length > 1 ? <>
         <Heading level={2}>다른 터미널로</Heading>
@@ -53,9 +54,9 @@ export function Move() {
   )
 }
 
-type GuidedShuttle = Facility & { shuttleGuide: NonNullable<Facility['shuttleGuide']> }
+export type GuidedShuttle = Facility & { shuttleGuide: NonNullable<Facility['shuttleGuide']> }
 
-function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
+export function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
   const { airport, detail } = useSelection()
   const directions = options.flatMap(item => {
     const guides = Array.isArray(item.shuttleGuide) ? item.shuttleGuide : [item.shuttleGuide]

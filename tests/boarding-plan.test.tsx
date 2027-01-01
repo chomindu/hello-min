@@ -69,6 +69,7 @@ test('도착 목표가 지난 경우 직원 확인을 우선하고 잘못된 분
   const field = screen.getByLabelText(/남은 이동 시간/)
   await user.type(field, '10')
   expect(screen.getByText(/항공사 직원에게 즉시/)).toBeTruthy()
+  expect(screen.getByRole('link', { name: /탑승 관련 요청 문장/ }).getAttribute('href')).toBe('/phrases?situation=boarding')
   await user.type(field, '00.5')
   expect(screen.queryByText(/이동 시작 목표/)).toBeNull()
   expect(screen.getByText(/정수로 입력/)).toBeTruthy()

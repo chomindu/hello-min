@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { GateZone } from '@guide/core/schema'
 import { localDate, localTime } from '@guide/core/time'
 import { walkTo } from '@guide/core/walk'
-import { Btn, Card, Field, Fold, Notice, Txt } from '../components/kit.tsx'
+import { Btn, Card, Field, Fold, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { useNow, useSelection } from '../state/selection.tsx'
 
 // 대상 공항은 일광 절약 시간을 쓰지 않는다. 현지 달력의 날짜와 분으로 자정 경계를 계산한다.
@@ -53,6 +53,7 @@ export function BoardingPlan({ zone, gate }: { zone?: GateZone; gate: string }) 
         {current >= arrival ? <Notice tone="stop" role="alert">탑승구 도착 목표 시각이 됐거나 지났습니다. 항공사 직원에게 즉시 탑승 가능 여부를 확인하세요.</Notice>
           : current > start ? <Notice tone="stop" role="alert">이동 시작 목표가 지났습니다. 탑승구를 다시 확인하고 바로 이동하세요.</Notice>
           : <Txt bold role="status">{current === start ? '지금 이동을 시작하세요.' : `이동 시작까지 ${start - current}분 남았습니다.`}</Txt>}
+        {current >= start ? <LinkTo to="/phrases?situation=boarding">직원에게 보여줄 탑승 관련 요청 문장</LinkTo> : null}
       </>)}
     <Txt size={14}>입력값으로 계산한 계획입니다. 화면을 열어 둔 동안 1분마다 갱신하며 알림은 보내지 않습니다. 탑승구 변경과 실제 마감은 항공사 안내를 확인하세요.</Txt>
   </Fold></Card>

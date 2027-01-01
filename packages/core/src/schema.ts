@@ -104,6 +104,7 @@ export const TerminalSchema = z.strictObject({
   /** 역에서 체크인 카운터 구역까지 걷는 시간. */
   counterWalk: WalkSchema.optional(),
   departureAccess: terminalNote.optional(),
+  baggageHelp: terminalNote.optional(),
   landmarkWalk: terminalNote.optional(),
 })
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
@@ -118,6 +119,7 @@ const shuttleGuide = z.strictObject({
 export const FacilitySchema = checked({
   ...place, id, category: z.enum(categoryIds), name: z.string().min(1), hours: HoursSchema,
   /** 한 승차장에서 목적지에 따라 다른 시간표를 쓸 수 있다. */
+  lostContacts: z.array(z.strictObject({ label: z.string().min(1), phone: z.string().min(1), hours: z.string().min(1) })).optional(),
   airsideTransferUrl: https.optional(),
   shuttleGuide: z.union([shuttleGuide, z.array(shuttleGuide).min(1)]).optional(),
   /** 이 항목이 나타내는 실제 곳 수(예: 한 층의 흡연실 6곳). 한 곳이면 적지 않는다. */

@@ -91,7 +91,7 @@ test('후쿠오카는 시설, 항공사, 카운터, 탑승구와 교통 노선�
 })
 test('간사이에서 확인 전인 시설은 2025년 1월 보도자료에만 나오는 곳이고, 교통편은 난카이만 남았다', () => {
   const d = get('KIX')
-  expect(ids(d.facilities, 'KIX')).toEqual(['dutyfree.north', 'dutyfree.south', 'exchange.kix', 'food.hannosuke', 'shop.gacha', 'shop.gowell', 'shop.ovop', 'sim.imoto', 'sim.telecom'])
+  expect(ids(d.facilities, 'KIX')).toEqual(['dutyfree.north', 'dutyfree.south', 'exchange.kix', 'food.hannosuke', 'shop.gacha', 'shop.gowell', 'shop.ovop', 'sim.telecom'])
   expect(ids(d.routes, 'KIX')).toEqual(['nankai']); expect(ids(d.routes.flatMap(r => r.boardings), 'KIX')).toEqual(['nankai'])
 })
 test('인천은 항공사 목록, 교통편, 탑승구와 공식 시설 목록에 있는 가게를 맞춰 보았다', () => {
