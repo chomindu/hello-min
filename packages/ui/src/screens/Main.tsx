@@ -5,6 +5,7 @@ import { Tiles } from '../components/Tiles.tsx'
 import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 import { stages, stagePath } from '../journey.ts'
+import { TripCard } from './Trip.tsx'
 import { Picker } from './Picker.tsx'
 
 /** 순서와 관계없이 쓸 수 있는 기능별 바로가기. 공항이 필요한 화면은 누른 뒤에 공항을 고르게 한다. */
@@ -27,6 +28,7 @@ export function Main() {
         <Heading level={2}>지금 무엇을 하시나요?</Heading>
         <Tiles items={stages.map(([id, title]) => [title, stagePath(id)] as const)} />
       </View>
+      <TripCard />
       <MyAirport />
       <Heading level={2}>필요한 정보 바로 찾기</Heading>
       <View role="navigation" aria-label="한눈에 보기" style={st.board}>

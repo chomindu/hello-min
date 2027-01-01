@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ActivityIndicator, View } from 'react-native'
+import { TRIP_KEY, readTrip, type Trip } from '@guide/core/trip'
 import { localDate } from '@guide/core/time'
 import type { Airport, AirportDetail, Content, Country, Exit, Lang, Terminal } from '@guide/core/schema'
 import { Btn, Heading, s, Txt } from '../components/kit.tsx'
@@ -43,7 +44,10 @@ type State = {
   detail: AirportDetail | null
   saved: Saved | null
   retry(): void
-  choose(airportId: string): void
+  trip: Trip | null
+  tripReadError: boolean
+  saveTrip(trip: Trip | null): Promise<void>
+  choose(airportId: string, terminalId?: string | null): void
   setTerminal(id: string): void
   setExit(id: string | null): void
   reset(): void
@@ -78,10 +82,21 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [detail, setDetail] = useState<AirportDetail | null>(null)
   const [saved, setSaved] = useState<Saved | null>(null)
   const [status, setStatus] = useState<State['status']>('loading')
+  const storage = platform.planStorage ?? platform.storage
+  const [trip, setTrip] = useState<Trip | null>(null)
+  const [tripReadError, setTripReadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [destination, setDestination] = useState<Country['id'] | null>(null)
   const [viewCountry, setViewCountry] = useState<Country['id'] | null>(null)
   const [phraseLang, setPhraseLang] = useState<Lang | null>(null)
+
+  const saveTrip = useCallback(async (next: Trip | null) => {
+    await storage.set(TRIP_KEY, next ? JSON.stringify(next) : '')
+    setTrip(next)
+    setTripReadError(false)
+    setDestination(null)
+    setViewCountry(null)
+  }, [storage])
 
   const save = useCallback((next: Saved | null) => {
     setSaved(next)
@@ -118,6 +133,15 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
         const next = content ?? await loadContent(platform)
         if (!current) return
         setContent(next)
+        try {
+          const raw = await storage.get(TRIP_KEY)
+          if (!current) return
+          setTrip(readTrip(raw, next.airports))
+          setTripReadError(false)
+        } catch {
+          if (!current) return
+          setTripReadError(true)
+        }
         const wanted = saved ?? parse(await platform.storage.get(KEY).catch(() => null))
         if (!current) return
         if (wanted && next.airports.some(a => a.id === wanted.airportId)) await open(wanted, next.airports, () => current)
@@ -130,15 +154,15 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   }, [attempt])
 
   const value = useMemo<State>(() => ({
-    status, content, detail, saved,
+    status, content, detail, saved, trip, tripReadError, saveTrip,
     airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
     retry: () => setAttempt(n => n + 1),
-    choose: airportId => { setViewCountry(null); void open({ airportId, terminalId: null, exitId: null }, content?.airports ?? []) },
+    choose: (airportId, terminalId = null) => { setViewCountry(null); void open({ airportId, terminalId, exitId: null }, content?.airports ?? []) },
     setTerminal: id => { if (saved && detail) save(settle({ ...saved, terminalId: id, exitId: null }, detail)) },
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
     destination, setDestination, viewCountry, setViewCountry, phraseLang, setPhraseLang,
-  }), [status, content, detail, saved, open, save, destination, viewCountry, phraseLang])
+  }), [status, content, detail, saved, trip, tripReadError, saveTrip, open, save, destination, viewCountry, phraseLang])
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>
 }
 

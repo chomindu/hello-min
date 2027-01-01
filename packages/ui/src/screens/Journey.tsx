@@ -3,6 +3,7 @@ import { Card, Choices, Heading, LinkTo, Notice, Txt } from '../components/kit.t
 import { Page } from '../components/Page.tsx'
 import { stages, stagePath } from '../journey.ts'
 import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
+import { usePlatform } from '../platform.tsx'
 import { Picker } from './Picker.tsx'
 
 type Stage = typeof stages[number]
@@ -11,32 +12,59 @@ export function Journey({ stage }: { stage: Stage }) {
   const [id, title] = stage
   const index = stages.indexOf(stage)
   const next = stages[index + 1]
-  const { saved, detail, destination, setDestination, viewCountry, setViewCountry } = useGuideState()
+  const manual = usePlatform().useRoute().params.manual === '1'
+  const { saved, detail, trip, choose, destination, setDestination, viewCountry, setViewCountry } = useGuideState()
   const here = useAirport()
   const selection = useOptionalSelection()
   const domestic = id === 'departure' || id === 'home'
   const preparing = id === 'prepare'
-  const abroad = useContent().countries.filter(c => c.id !== 'KR')
+  const { countries, airports } = useContent()
+  const abroad = countries.filter(c => c.id !== 'KR')
+  const leg = id === 'home' || id === 'return' ? trip?.inbound : trip?.outbound
+  const point = id === 'departure' || id === 'return' ? leg?.from : leg?.to
+  const planned = manual ? undefined : airports.find(a => a.id === point?.airport)
+  const terminal = point?.terminal
+  const active = planned && !preparing
+  const missingAirport = trip && !manual && !preparing && !planned
+  const segment = id === 'return' ? '귀국편 출발' : id === 'departure' ? '한국 출발' : id === 'home' ? '한국 도착' : '여행지 도착'
+  const unavailable = active && saved?.airportId === planned.id && !detail?.terminals.some(t => t.id === terminal)
+  const switching = active && terminal && !unavailable && (saved?.airportId !== planned.id || saved?.terminalId !== terminal)
+  useEffect(() => {
+    if (switching) choose(planned.id, terminal)
+  }, [switching, choose, planned, terminal])
   const foreignAirport = here && here.country.id !== 'KR' ? here.country.id : null
-  const country = domestic ? 'KR' : destination ?? foreignAirport
-  const matches = here && here.country.id === country
+  const country = domestic ? 'KR' : planned?.countryId ?? destination ?? (missingAirport ? null : foreignAirport)
+  const matches = !missingAirport && here && here.country.id === country
   useEffect(() => {
     if (country && country !== viewCountry) setViewCountry(country)
   }, [country, viewCountry, setViewCountry])
-  if (detail && saved && !saved.terminalId) return <Picker />
-  const local = matches && selection
+  if (switching) return <Txt role="status">여행에 저장한 공항으로 이동합니다.</Txt>
+  const needsTerminal = active && (!terminal || unavailable)
+  if (!needsTerminal && detail && saved && !saved.terminalId) return <Picker />
+  const local = !needsTerminal && matches && selection
   const departing = id === 'departure' || id === 'return'
   const arriving = id === 'arrival' || id === 'home'
   return <Page title={title}>
     <Txt bold>{`여행 순서 ${index + 1} / ${stages.length}`}</Txt>
-    {!preparing ? <Card>
+    {leg ? <Card>
+      <Txt bold>{leg === trip?.outbound ? '가는 편' : '오는 편'}</Txt>
+      {leg.date ? <Txt>{`출발일 ${leg.date}`}</Txt> : null}
+      {leg.airline ? <Txt>{leg.airline}</Txt> : null}
+      {preparing && planned ? <Txt>{`여행지 · ${planned.nameKo}`}</Txt> : null}
+      <LinkTo to="/use?tool=trip">여행 수정</LinkTo>
+    </Card> : null}
+    {missingAirport || needsTerminal ? <Card>
+      <Txt bold>{planned ? `${planned.nameKo} · 터미널 미정` : `${segment} 공항 미정`}</Txt>
+      <Txt>항공권에서 공항과 터미널을 확인한 뒤 여행을 수정하거나 지금 이용할 공항을 선택하세요.</Txt>
+      <LinkTo to={`/pick?stage=${id}`}>이번 단계에서만 공항 선택</LinkTo>
+    </Card> : !preparing ? <Card>
       {matches ? <Txt bold>{[here.airport.nameKo, selection?.terminal.name].filter(Boolean).join(' · ')}</Txt>
         : here ? <Notice>{`선택한 ${here.airport.nameKo}은 이번 단계와 다른 나라에 있습니다.`}</Notice>
         : <Txt>공항을 고르면 해당 공항의 시설과 교통을 볼 수 있습니다.</Txt>}
       <LinkTo to={`/pick?stage=${id}`}>{matches ? '공항·터미널 바꾸기' : domestic ? '한국 공항 선택' : '여행지 공항 선택'}</LinkTo>
       {matches && !selection ? <LinkTo to="/airport">공항 기본 정보 보기</LinkTo> : null}
     </Card> : null}
-    {!domestic && (preparing || !matches) ? <Card>
+    {!planned && !domestic && (preparing || !matches) ? <Card>
       <Txt bold>여행지를 선택하세요</Txt>
       <Choices label="여행지" value={country ?? null} options={abroad.map(c => ({ id: c.id, label: c.name }))} onChange={setDestination} />
     </Card> : null}

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 const real = Boolean(process.env.E2E_REAL)
 const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; card: string; gate?: string }) => [
-  '/', '/use?stage=prepare', '/use?stage=departure', '/use?stage=arrival', '/use?stage=city', '/use?stage=return', '/use?stage=home',
+  '/', '/use?tool=trip', '/use?stage=prepare', '/use?stage=departure', '/use?stage=arrival', '/use?stage=city', '/use?stage=return', '/use?stage=home',
   '/airport', '/pick', '/arrive', '/move', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
   `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?tool=departureTime', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
   '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
@@ -61,5 +61,31 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
       return { by: document.documentElement.scrollWidth - width, who: [...document.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > width + 1).slice(-3).map(e => e.textContent?.slice(0, 50)) }
     })
     expect(over, size).toEqual({ by: 0, who: [] })
+  }
+})
+
+if (real) test('왕복 여행을 저장한 뒤 인천·하네다·나리타·김포로 자동 전환한다', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: '나의 여행 만들기' }).click()
+  for (const [label, airport, terminal] of [
+    ['가는 편 출발', 'ICN', '제1여객터미널'], ['가는 편 도착', 'HND', '제3터미널'],
+    ['오는 편 출발', 'NRT', '제2터미널'], ['오는 편 도착', 'GMP', '국제선 청사'],
+  ]) {
+    await page.getByRole('radiogroup', { name: label + ' 공항' }).getByRole('radio', { name: new RegExp(airport) }).click()
+    await page.getByRole('radiogroup', { name: label + ' 터미널' }).getByRole('radio', { name: new RegExp(terminal) }).click()
+  }
+  await page.getByLabel('가는 편 출발 날짜').fill('2027-05-03')
+  await page.getByLabel('오는 편 출발 날짜').fill('2027-05-06')
+  await expect(page.getByText(/여행지 도착 공항과 귀국편 출발 공항이 다릅니다/)).toBeVisible()
+  await page.getByRole('button', { name: '여행 저장' }).click()
+  await expect(page.getByText(/가는 편.*인천국제공항.*하네다공항/)).toBeVisible()
+  await page.reload()
+  for (const [step, place] of [
+    ['한국 출국', '인천국제공항 · 제1여객터미널'], ['다음 단계 · 여행지 입국', '하네다공항 · 제3터미널'],
+    ['다음 단계 · 시내 이동', '하네다공항 · 제3터미널'], ['다음 단계 · 귀국편 탑승', '나리타국제공항 · 제2터미널'],
+    ['다음 단계 · 한국 도착', '김포국제공항 · 국제선 청사'],
+  ]) {
+    await page.getByRole('link', { name: step, exact: true }).click()
+    await expect(page.getByText(place)).toBeVisible()
   }
 })

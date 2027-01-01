@@ -13,12 +13,12 @@ const GROUPS: [Service, string][] = [['international', '국제선이 오는 공�
 
 export function Picker() {
   const content = useContent()
-  const { detail, saved, choose, setTerminal, reset, setDestination } = useGuideState()
+  const { detail, saved, choose, setTerminal, reset, setDestination, trip } = useGuideState()
   const { useRoute, go } = usePlatform()
   const { path, params } = useRoute()
   const onPickPage = path === '/pick'
   const stage = findStage(params.stage)
-  const destination = stage ? stagePath(stage[0]) : '/'
+  const destination = stage ? stagePath(stage[0]) + (trip ? '&manual=1' : '') : '/'
   const korea = stage?.[0] === 'departure' || stage?.[0] === 'home'
   const countries = content.countries.filter(c => !stage || (c.id === 'KR') === korea)
   const airports = stage ? content.airports.filter(a => (a.countryId === 'KR') === korea) : content.airports

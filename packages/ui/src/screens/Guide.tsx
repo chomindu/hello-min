@@ -1,3 +1,4 @@
+import { TripEditor } from './Trip.tsx'
 import { Journey } from './Journey.tsx'
 import { findStage } from '../journey.ts'
 import { DepartureTime } from './DepartureTime.tsx'
@@ -43,6 +44,7 @@ export function Use() {
   const { params } = usePlatform().useRoute()
   const stage = findStage(params.stage)
   if (stage) return <Journey stage={stage} />
+  if (params.tool === 'trip') return <TripEditor />
   if (params.tool === 'departureTime') return <DepartureTime />
   return (
     <Page root title="공항 이용">
