@@ -1,3 +1,4 @@
+import { DepartureTime } from './DepartureTime.tsx'
 import type { ReactNode } from 'react'
 import { CATEGORIES, guideFor } from '@guide/core/schema'
 import type { Guide } from '@guide/core/schema'
@@ -32,11 +33,12 @@ const FakeSites = () => <Notice><Txt tone={color.warn}>비슷한 이름의 가�
 const EXTRA: Record<string, ReactNode> = {
   declareIn: <><FakeSites /><LinkTo to="/prep/online">온라인으로 미리 신청하기</LinkTo></>,
   declareOut: <><FakeSites /><LinkTo to="/howto?topic=taxrefund">세금 환급 방법</LinkTo></>,
-  departure: <><LinkTo to="/airlines">체크인 카운터 찾기</LinkTo><LinkTo to="/use/security">보안검색 받는 방법</LinkTo><LinkTo to="/gates">탑승구 찾기</LinkTo></>,
+  departure: <><LinkTo to="/use?tool=departureTime">숙소 출발 시각 계산</LinkTo><LinkTo to="/airlines">체크인 카운터 찾기</LinkTo><LinkTo to="/use/security">보안검색 받는 방법</LinkTo><LinkTo to="/gates">탑승구 찾기</LinkTo></>,
   security: <LinkTo to="/use/security">물건별 반입 여부 찾기</LinkTo>,
 }
 
 export function Use() {
+  if (usePlatform().useRoute().params.tool === 'departureTime') return <DepartureTime />
   return (
     <Page root title="공항 이용">
       <LinkTo to="/trouble">문제가 생겼어요</LinkTo>

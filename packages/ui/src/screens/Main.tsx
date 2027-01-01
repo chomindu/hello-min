@@ -12,7 +12,7 @@ const STAGES = [
   ['떠나기 전', [['준비 목록', '/prep/checklist'], ['온라인 신청', '/prep/online'], ['여권·비자', '/prep?topic=visa'], ['교통카드', '/cards'], ['유심·로밍', '/howto?topic=sim'], ['화폐', '/prep?topic=currency']]],
   ['도착해서', [['도착 계획', '/arrive'], ['입국 순서', '/use?topic=arrival'], ['입국 신고', '/use?topic=declareIn'], ['환전', '/facility?category=exchange'], ['식당', '/food'], ['시설 찾기', '/airport'], ['공항 회화', '/phrases']]],
   ['시내로 갈 때', [['대중교통', '/transit'], ['표 사는 곳', '/facility?category=ticket'], ['렌터카', '/facility?category=rental'], ['터미널·공항 이동', '/move']]],
-  ['돌아갈 때', [['출국 순서', '/use?topic=departure'], ['항공사 찾기', '/airlines'], ['탑승구', '/gates'], ['보안검색', '/use/security'], ['세금 환급', '/howto?topic=taxrefund'], ['출국 신고', '/use?topic=declareOut']]],
+  ['돌아갈 때', [['숙소 출발 시각 계산', '/use?tool=departureTime'], ['출국 순서', '/use?topic=departure'], ['항공사 찾기', '/airlines'], ['탑승구', '/gates'], ['보안검색', '/use/security'], ['세금 환급', '/howto?topic=taxrefund'], ['출국 신고', '/use?topic=declareOut']]],
 ] as const
 
 export function Main() {
