@@ -83,10 +83,14 @@ export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; f
   // 시간은 한 터미널 기준이라, 다른 터미널을 골랐으면 기준을 밝힌다
   const fromName = from && from !== terminal.id ? detail.terminals.find(t => t.id === from)?.name : undefined
   const here = route.boardings.find(b => b.terminalId === terminal.id && (b.first || b.last))
-  const { first, last } = here ?? route
+  const single = route.boardings.length === 1 ? route.boardings[0] : undefined
+  const other = single?.status === 'verified' && single.terminalId !== terminal.id ? single : undefined
+  const schedule = here ?? (other && (other.first || other.last) ? other : undefined)
+  const basis = schedule ? detail.terminals.find(t => t.id === schedule.terminalId && t.id !== terminal.id)?.name : fromName
+  const { first, last } = schedule ?? route
   const firstLast = [first && `첫차 ${first}`, last && `막차 ${last}`].filter(Boolean).join(', ')
   const cardNames = route.cards.map(id => cards.find(c => c.id === id)?.nameKo ?? id).join(', ')
-  const times = [firstLast && (!here && fromName ? `${fromName} 기준 ${firstLast}` : firstLast), route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
+  const times = [firstLast && (basis ? `${basis} 기준 ${firstLast}` : firstLast), route.interval && `간격 ${route.interval}`].filter(Boolean).join(', ')
   const fare = way?.stop?.fare ?? route.fare?.text
   const lines = [!way?.stop && fare && `요금: ${fare}`, route.ticketPlace && `표 사는 곳: ${route.ticketPlace}`, cardNames && `쓸 수 있는 카드: ${cardNames}`, RESERVE[route.reservation], times].filter(Boolean)
   return (
@@ -102,6 +106,10 @@ export function RouteCard({ route, way, full, at }: { route: Route; way?: Way; f
         <Txt>{fare ? `요금: ${fare}` : '요금 확인 중'}</Txt>
       </> : null}
       <Boardings route={route} terminal={terminal} />
+      {other ? <>
+        <Txt>{[other.floor, other.platform, other.description].filter(Boolean).join(', ') || '승차 위치를 현장에서 확인하세요.'}</Txt>
+        <LinkTo to="/move">터미널 이동 방법</LinkTo>
+      </> : null}
       {route.caution ? <Notice>{route.caution}</Notice> : null}
       {lines.map(t => <Txt key={String(t)}>{String(t)}</Txt>)}
       {full || !route.stops.length ? null : <LinkTo to={`/transit/route?id=${route.id}`} label={`${route.name} 정류장 표 보기`}>정류장 표 보기</LinkTo>}

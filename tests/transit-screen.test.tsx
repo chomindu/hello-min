@@ -6,6 +6,16 @@ import { renderApp } from './render.tsx'
 const T2 = { airportId: 'TST', terminalId: 'T2', exitId: 'M' }
 const card = async (name: string) => within(await screen.findByTestId(`route-${name}`))
 
+test('다른 터미널에서만 타는 노선은 승차 위치와 그 터미널 기준 시각을 함께 안내한다', async () => {
+  const rail = detail.routes[0]
+  const boarding = { ...rail.boardings[0], description: '무료 셔틀로 이동', first: '05:43', last: '00:00' }
+  renderApp('/transit?q=종점', { selection: T2, detail: { ...detail, routes: [{ ...rail, boardings: [boarding] }] } })
+  const result = await card('r1')
+  expect(result.getByText(/무료 셔틀로 이동/)).toBeTruthy()
+  expect(result.getByText(/제1터미널 기준 첫차 05:43, 막차 00:00/)).toBeTruthy()
+  expect(result.queryByTestId('arrow')).toBeNull()
+})
+
 test('교통 화면에 교통카드 설명으로 가는 링크가 있다', async () => {
   renderApp('/transit')
   expect((await screen.findByRole('link', { name: /교통카드 고르기/ })).getAttribute('href')).toBe('/cards')

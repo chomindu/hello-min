@@ -62,6 +62,18 @@ test('후쿠오카공항역 첫차 기준 소요 시간과 금요일 연장 운�
   expect(subway.stops.slice(1).map(s => s.minutes?.all)).toEqual([3, 5, 7, 8, 11, 13, 15, 16, 18, 20, 22, 24])
   expect(subway.caution).toMatch(/평일 시간표.*금요일.*00:15.*00:35/)
 })
+test('후쿠오카공항 K13에서 출발하는 지하철 편도 보통 운임은 역별 어른·어린이 요금표와 같다', () => {
+  const route = get('FUK').routes.find(r => r.id === 'subway-kuko')!
+  expect(route.fare).toMatchObject({ status: 'verified', sourceUrl: 'https://subway.city.fukuoka.lg.jp/fare/pdf/renrakuA4Side.pdf' })
+  expect(route.stops[0]).toMatchObject({ number: 'K13', terminalId: 'DOM', minutes: { all: 0 } })
+  expect(route.stops[0].fare).toBeUndefined()
+  const amounts = [[210, 110], [260, 130], [300, 150], [340, 170]]
+  const zones = [1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4]
+  expect(route.stops.slice(1).map(s => [s.number, s.fare])).toEqual(zones.map((zone, i) => {
+    const [adult, child] = amounts[zone - 1]
+    return ['K' + String(12 - i).padStart(2, '0'), `어른 ${adult}엔 · 어린이 ${child}엔`]
+  }))
+})
 test('후쿠오카 택시 승차장은 터미널별 공식 안내와 같다', () => {
   const taxi = get('FUK').routes.find(r => r.id === 'taxi')!
   expect(taxi.boardings.find(b => b.terminalId === 'DOM')).toMatchObject({
