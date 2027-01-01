@@ -55,7 +55,10 @@ export function DepartureSteps({ terminal, countryKnown, answers, update, airlin
         : gate === 'known' ? <Txt>탑승동과 층을 확인하세요. 트램이나 셔틀을 타기 전에 행선지와 돌아올 수 있는지 확인하세요.</Txt>
         : <Txt>편명과 목적지로 전광판을 확인하세요. 아직 번호가 없으면 안내가 나올 때까지 전광판을 볼 수 있는 곳에서 기다리세요.</Txt>}
       <Txt>탑승 마감과 출발 시각은 다릅니다. 면세품을 수령하거나 식사하기 전에 탑승구까지 갈 시간을 먼저 확인하세요.</Txt>
-      {terminal ? <LinkTo to="/gates">탑승구 위치 찾기</LinkTo> : null}
+      {terminal ? <>
+        <LinkTo to="/gates">탑승구 위치 찾기</LinkTo>
+        <LinkTo to="/facilities?mode=area&area=airside">출국심사 후 시설 찾기</LinkTo>
+      </> : null}
       <LinkTo to="/trouble?topic=delay">항공편이 바뀌었어요</LinkTo>
       <LinkTo to="/trouble?topic=missed">비행기를 놓쳤어요</LinkTo>
     </Card>
@@ -99,6 +102,7 @@ export function ArrivalSteps({ terminal, countryKnown, answers, update, home }: 
           : claim === 'reported' ? <Txt role="status">접수를 마쳤습니다. 접수번호와 항공사 연락처를 보관하세요.</Txt>
           : claim === 'done' ? <Txt>내 짐표와 가방의 번호가 같은지, 파손된 곳이 없는지 확인하세요.</Txt>
           : <Txt>출발지와 편명으로 수하물 수취대를 찾으세요. 대형 짐은 별도 수령 장소도 확인하세요.</Txt>}
+        {terminal ? <LinkTo to="/facilities?mode=area&area=arrival">입국 로비로 나오기 전 시설 찾기</LinkTo> : null}
         {claim !== 'none' && claim !== 'reported' ? <LinkTo to="/trouble?topic=baggage">짐이 안 나와요</LinkTo> : null}
         {claim === 'problem' ? <Btn onPress={() => update({ claim: 'reported' })}>접수를 마쳤어요</Btn> : null}
       </Card>
@@ -109,7 +113,7 @@ export function ArrivalSteps({ terminal, countryKnown, answers, update, home }: 
           {countryKnown ? <LinkTo to="/use?topic=declareIn">입국 신고 확인</LinkTo> : null}
           {terminal ? <>
             <LinkTo to="/arrive">도착 계획</LinkTo>
-            <LinkTo to="/airport">도착 로비 시설 찾기</LinkTo>
+            <LinkTo to="/facilities?mode=area&area=public">도착 로비 시설 찾기</LinkTo>
             {home ? <LinkTo to="/transit">귀가 교통편</LinkTo> : null}
           </> : null}
         </Card>

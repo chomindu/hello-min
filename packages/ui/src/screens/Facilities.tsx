@@ -1,3 +1,4 @@
+import { AreaFinder } from './AreaFinder.tsx'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { sortNearest } from '@guide/core/directions'
@@ -113,6 +114,10 @@ function PharmacyHelp({ view }: { view: Terminal }) {
 }
 
 export function Facilities() {
+  return usePlatform().useRoute().params.mode === 'area' ? <AreaFinder /> : <AllFacilities />
+}
+
+function AllFacilities() {
   const { detail, terminal } = useSelection()
   const [view, setView] = useViewTerminal()
   const groups = [...new Set(CATEGORIES.map(c => c.group))]
@@ -126,6 +131,7 @@ export function Facilities() {
   const { Link } = usePlatform()
   return (
     <Page title="전체 시설">
+      <LinkTo to="/facilities?mode=area">구역별 시설 찾기</LinkTo>
       <TerminalChooser view={view} onChange={setView} />
       {groups.map(g => (
         <Card key={g}>

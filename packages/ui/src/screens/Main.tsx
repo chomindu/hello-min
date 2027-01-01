@@ -14,7 +14,7 @@ const SHORTCUTS = [
   ['여행 준비', [['준비 목록', '/prep/checklist'], ['온라인 신청', '/prep/online'], ['여권·비자', '/prep?topic=visa'], ['교통카드', '/cards'], ['유심·로밍', '/howto?topic=sim'], ['화폐', '/prep?topic=currency']]],
   ['체크인·탑승', [['숙소 출발 시각 계산', '/use?tool=departureTime'], ['항공사 찾기', '/airlines'], ['탑승구', '/gates'], ['보안검색', '/use/security'], ['환승', '/use?topic=transfer'], ['세금 환급', '/howto?topic=taxrefund']]],
   ['입국·출국', [['출국 순서', '/use?topic=departure'], ['출국 신고', '/use?topic=declareOut'], ['입국 순서', '/use?topic=arrival'], ['입국 신고', '/use?topic=declareIn'], ['도착 계획', '/arrive'], ['공항 회화', '/phrases']]],
-  ['공항 시설', [['시설 찾기', '/airport'], ['환전', '/facility?category=exchange'], ['식당', '/food'], ['화장실', '/facility?category=toilet'], ['약국', '/facility?category=pharmacy'], ['안내소', '/info']]],
+  ['공항 시설', [['구역별 시설 찾기', '/facilities?mode=area'], ['시설 찾기', '/airport'], ['환전', '/facility?category=exchange'], ['식당', '/food'], ['화장실', '/facility?category=toilet'], ['약국', '/facility?category=pharmacy'], ['안내소', '/info']]],
   ['교통·이동', [['대중교통', '/transit'], ['표 사는 곳', '/facility?category=ticket'], ['렌터카', '/facility?category=rental'], ['터미널·공항 이동', '/move']]],
 ] as const
 

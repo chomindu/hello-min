@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 const real = Boolean(process.env.E2E_REAL)
 const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; card: string; gate?: string }) => [
   '/', '/use?tool=trip', '/use?stage=prepare', '/use?stage=departure', '/use?stage=arrival', '/use?stage=city', '/use?stage=return', '/use?stage=home',
-  '/airport', '/pick', '/arrive', '/move', '/facilities', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
+  '/airport', '/pick', '/arrive', '/move', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
   `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?tool=departureTime', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
   '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]
@@ -18,7 +18,7 @@ const AIRPORTS = real ? [
   { selection: { airportId: 'FUK', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '하카타', route: 'subway-kuko', card: 'SUICA', gate: '55' }) },
   { selection: { airportId: 'GMP', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '홍대', route: 'arex-seoul', card: 'TMONEY' }) },
   { selection: { airportId: 'PUS', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '해운대', route: 'limo-1', card: 'EZL' }) },
-  { selection: { airportId: 'CJU', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/use', '/prep', '/cards'] },
+  { selection: { airportId: 'CJU', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/use', '/prep', '/cards'] },
 ] : [{ selection: { airportId: 'TST', terminalId: 'T1', exitId: 'N' }, list: paths({ to: '난바', route: 'r1', card: 'ALPHA' }) }]
 
 for (const { selection, list } of AIRPORTS) for (const path of list) test(`${selection.airportId} ${path} 화면이 넘치지 않고 누구나 쓸 수 있다`, async ({ page, context }) => {

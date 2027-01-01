@@ -6,6 +6,12 @@ export function directionFor(directions: Direction[], exitId: string | null, tar
   return directions.find(d => d.exitId === exitId && d.targetId === targetId) ?? null
 }
 
+// 검토 목록에서는 초안도 찾지만 여행객에게는 확인된 방향만 사용한다.
+export function verifiedDirection(directions: Direction[], exitId: string | null, targetId: string): Direction | null {
+  const d = directionFor(directions, exitId, targetId)
+  return d?.status === 'verified' ? d : null
+}
+
 /** nearest: 여러 곳을 하나로 묶어 적은 항목. 방향은 그 가운데 가장 가까운 곳의 것이다. */
 export function directionText(d: Direction, nearest = false): string {
   return [`${nearest ? '가장 가까운 곳은 ' : ''}출구에서 ${SIDES[d.side]}`, d.floorMove, d.distanceM && `약 ${d.distanceM}m`].filter(Boolean).join(', ')
@@ -42,7 +48,7 @@ export function sortNearest<T extends { id: string; floor?: string; area: Area }
   items: T[], directions: Direction[], exit: { id: string; floor: string } | null): T[] {
   const rank = (i: T) => [
     i.area === 'public' ? 0 : 1,
-    directionFor(directions, exit?.id ?? null, i.id)?.distanceM ?? Number.MAX_SAFE_INTEGER,
+    verifiedDirection(directions, exit?.id ?? null, i.id)?.distanceM ?? Number.MAX_SAFE_INTEGER,
     exit && i.floor === exit.floor ? 0 : 1,
   ]
   return items.map(i => ({ i, r: rank(i) })).sort((a, b) => a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2]).map(x => x.i)

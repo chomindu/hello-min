@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
-import { directionFor } from '@guide/core/directions'
+import { verifiedDirection } from '@guide/core/directions'
 import { isOpen } from '@guide/core/time'
 import type { Area, Checked, Hours } from '@guide/core/schema'
 import { useNow, useSelection } from '../state/selection.tsx'
@@ -35,7 +35,7 @@ export function PlaceCard({ item, name, maxDays, targetId, note, children, helpL
   const { detail, exit, terminal } = useSelection()
   const known = item.status !== 'unverified' && item.status !== 'absent'
   const here = item.terminalId === terminal.id
-  const lost = item.status === 'unverified' || (known && here && exit !== null && !directionFor(detail.directions, exit.id, targetId))
+  const lost = item.status === 'unverified' || (known && here && exit !== null && !verifiedDirection(detail.directions, exit.id, targetId))
   const where = [here ? null : detail.terminals.find(t => t.id === item.terminalId)?.name, item.floor, item.description].filter(Boolean).join(' ')
   return (
     <Card>

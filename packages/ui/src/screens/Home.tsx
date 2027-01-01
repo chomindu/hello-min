@@ -38,6 +38,7 @@ export function Home() {
   return (
     <Page root title={`${airport.nameKo} · ${terminal.name}`}>
       <LinkTo to="/pick">공항·터미널 바꾸기</LinkTo>
+      <LinkTo to="/facilities?mode=area">구역별 시설 찾기</LinkTo>
       <ExitPicker />
       <Field label="시설·항공사·탑승구·노선 검색" value={q} onChange={setQ} hint={`예: 환전, KE, 12, ${examplesFor(airport)[0]}`} />
       {q.trim() ? (

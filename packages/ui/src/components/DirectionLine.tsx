@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native'
-import { directionFor, directionText } from '@guide/core/directions'
+import { verifiedDirection, directionText } from '@guide/core/directions'
 import { useSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 import { ExternalLink, Txt } from './kit.tsx'
@@ -10,7 +10,7 @@ const ARROW = { left: '←', right: '→', front: '↑', back: '↓' } as const
 export function DirectionLine({ targetId, nearest }: { targetId: string; /** 여러 곳을 묶어 적은 항목 */ nearest?: boolean }) {
   const { detail, exit } = useSelection()
   if (!exit) return null
-  const d = directionFor(detail.directions, exit.id, targetId)
+  const d = verifiedDirection(detail.directions, exit.id, targetId)
   if (!d) return <Txt tone={color.warn}>방향 확인 중</Txt>
   return (
     <View style={st.sign}>
