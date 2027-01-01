@@ -206,3 +206,18 @@ if (real) test('환승을 확인하고 수하물 도움말에서 돌아와 접�
   await page.getByRole('button', { name: '접수를 마쳤어요' }).click()
   await expect(onward).toBeVisible()
 })
+
+if (real) test('항공편 조회 결과와 공식 사이트 전환', async ({ page }) => {
+  await page.route('**/api/flights/**', route => route.fulfill({ json: {
+    checkedAt: new Date().toISOString(), rows: [{ flight: 'KE123', scheduled: '10:05', updated: '10:25', status: '지연' }],
+  }}))
+  await page.goto('/')
+  await page.getByRole('link', { name: '항공편 출발·도착 조회' }).click()
+  await page.getByLabel('편명', { exact: true }).fill('ke 123')
+  await page.getByRole('button', { name: '운항 정보 조회' }).click()
+  await expect(page.getByText(/10:05.*10:25/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole('radio', { name: /HND/ }).click()
+  await expect(page.getByText(/10:05.*10:25/)).toHaveCount(0)
+  await expect(page.getByText(/공식 사이트의 운항 안내/)).toBeVisible()
+})

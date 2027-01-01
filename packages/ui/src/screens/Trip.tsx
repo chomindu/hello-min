@@ -28,6 +28,7 @@ export function TripCard() {
       {[trip.outbound, trip.inbound].map((leg, i) => <View key={i} style={s.gapS}>
         <Txt>{`${i ? '오는 편' : '가는 편'} · ${legSummary(leg, airports)}`}</Txt>
         {leg.arrivalDate ? <Txt>{`도착 예정 ${leg.arrivalDate} ${leg.arrivalTime ?? ''}`}</Txt> : null}
+        <LinkTo to={i ? '/use?tool=flights&leg=inbound' : '/use?tool=flights&leg=outbound'}>{i ? '오는 편 운항 조회' : '가는 편 운항 조회'}</LinkTo>
         {showDeparture(leg) ? <LinkTo to={i ? '/use?stage=return' : '/use?stage=departure'}>{i ? '귀국편 출발 전 수속 확인' : '가는 편 출발 전 수속 확인'}</LinkTo> : null}
       </View>)}
       <LinkTo to="/use?tool=trip">여행 수정</LinkTo>

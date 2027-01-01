@@ -11,6 +11,7 @@ import { GuideBody } from '../components/GuideBody.tsx'
 import { HowTo } from '../components/HowTo.tsx'
 import { Card, Fold, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
+import { Flights } from './Flights.tsx'
 import { usePlatform } from '../platform.tsx'
 import { useContent, useViewCountry } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
@@ -45,6 +46,7 @@ export function Use() {
   const { params } = usePlatform().useRoute()
   const stage = findStage(params.stage)
   if (stage) return <Journey stage={stage} />
+  if (params.tool === 'flights') return <Flights key={params.leg} />
   if (params.tool === 'trip') return <TripEditor />
   if (params.tool === 'departureTime') return <DepartureTime />
   return (

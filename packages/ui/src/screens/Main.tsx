@@ -28,6 +28,7 @@ export function Main() {
         <Heading level={2}>지금 무엇을 하시나요?</Heading>
         <Tiles items={stages.map(([id, title]) => [title, stagePath(id)] as const)} />
       </View>
+      <LinkTo to="/use?tool=flights">항공편 출발·도착 조회</LinkTo>
       <TripCard />
       <MyAirport />
       <Heading level={2}>필요한 정보 바로 찾기</Heading>

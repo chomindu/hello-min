@@ -43,6 +43,7 @@ export function useMobilePlatform(): Platform {
     Link: ({ to, children, accessibilityLabel }) => <RouterLink href={to as never} accessibilityLabel={accessibilityLabel}>{children}</RouterLink>,
     openUrl: url => { if (/^(https|tel):/.test(url)) void Linking.openURL(url) },
     speech: { available: async () => false, speak: () => {} },
+    flightOrigin: process.env.EXPO_PUBLIC_FLIGHTS_ORIGIN,
     useOnline: () => true,
   }), [router])
 }
