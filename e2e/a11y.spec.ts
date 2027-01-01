@@ -41,6 +41,15 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
     }
     await expect(page.getByRole('link', { name: '막차와 대체편 확인' })).toBeVisible()
   }
+  if (real && path === '/move') {
+    const facilities = page.getByRole('link', { name: /도착 후 .*시설 보기/ })
+    await expect(facilities).toHaveAttribute('href', /facilities\/?\?terminal=/)
+    const destination = (await facilities.innerText()).replace(/^도착 후 | 시설 보기$/g, '')
+    await facilities.click()
+    await expect(page.getByRole('radio', { name: destination, exact: true })).toHaveAttribute('aria-checked', 'true')
+    await page.goto(path)
+    await expect(facilities).toBeVisible()
+  }
   if (real && selection.airportId === 'NRT' && path === '/move') {
     await page.getByRole('radio', { name: 'T2 → T3' }).click()
     await expect(page.getByText(/도보|연결 통로/).filter({ hasText: '2층 출발 로비' })).toBeVisible()

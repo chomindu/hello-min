@@ -107,3 +107,40 @@ test('나리타 셔틀의 배차 간격은 터미널별 직통과 순환을 구�
     expect(stops.find(f => f.terminalId === id)?.hours).toMatchObject({ type: 'text', text: expect.stringContaining(text) })
   }
 })
+
+test.each([
+  ['ICN', 'T1', 'T1B', 'T2', '8번 출입구 앞에서 공항04', '7번 출입구 앞에서 공항03'],
+  ['KIX', 'T1', 'T1N', 'T2', '에어로플라자 1층', '에어로플라자에서 내려'],
+  ['GMP', 'INT', 'INTA', 'DOM', '오른쪽 5번', '왼쪽 8번'],
+  ['PUS', 'INT', 'INTA', 'DOM', '국제선 1번', '국내선 4번'],
+  ['HKG', 'T1', 'T1A', 'T2', 'T2 출발층', 'T1 표지'],
+])('%s 방향을 바꾸면 승차 지점과 도착지 시설도 함께 바뀐다', async (airportId, terminalId, exitId, to, first, second) => {
+  const { user } = renderApp('/move', {
+    content, detail: details.find(d => d.airportId === airportId)!,
+    selection: { airportId, terminalId, exitId },
+  })
+  const choices = await screen.findAllByRole('radio')
+  expect(choices).toHaveLength(2)
+  const target = () => screen.getByRole('link', { name: /도착 후 .*시설 보기/ }).getAttribute('href')
+  expect(target()).toBe('/facilities?terminal=' + to)
+  expect(screen.getByText(new RegExp(first))).toBeTruthy()
+  if (airportId === 'HKG') {
+    expect(screen.queryByText(/버스 탑승 약|첫차 05:30/)).toBeNull()
+    expect(screen.getByText(/출국심사 후/)).toBeTruthy()
+  }
+  await user.click(choices[1])
+  expect(screen.getByText(new RegExp(second))).toBeTruthy()
+  expect(target()).toBe('/facilities?terminal=' + terminalId)
+  expect(screen.queryByText(new RegExp(first))).toBeNull()
+})
+
+test('8개 공항 모든 이동 방향이 실제 다른 터미널로 연결된다', () => {
+  for (const d of details) {
+    const ids = d.terminals.map(t => t.id).filter(id => id !== 'CA') // 인천 탑승동은 보안구역 전용
+    for (const from of ids) {
+      const targets = d.facilities.filter(f => f.terminalId === from && f.shuttleGuide)
+        .flatMap(f => [f.shuttleGuide!].flat().map(g => g.destinationId))
+      expect(targets.sort(), d.airportId + from).toEqual(ids.filter(id => id !== from).sort())
+    }
+  }
+})

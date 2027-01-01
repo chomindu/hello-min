@@ -106,8 +106,8 @@ export const TerminalSchema = z.strictObject({
 export const FOOD_KINDS = { korean: '한식', japanese: '일식', chinese: '중식·홍콩식', western: '양식', light: '분식·간편식', cafe: '카페·디저트', bar: '주점' } as const
 export type FoodKind = keyof typeof FOOD_KINDS
 const shuttleGuide = z.strictObject({
-  label: z.string().min(1), rideMinutes: z.number().int().positive(),
-  timetableUrl: https, accessUrl: https,
+  label: z.string().min(1), destinationId: id, rideMinutes: z.number().int().positive().optional(),
+  walk: z.boolean().optional(), timetableUrl: https.optional(), accessUrl: https,
   schedule: z.strictObject({ open: time, close: time }).optional(),
   alternative: z.string().min(1).optional(),
   steps: z.array(z.strictObject({ text: z.string().min(1), elevator: z.string().min(1).optional() })).min(1),

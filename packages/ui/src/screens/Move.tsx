@@ -51,7 +51,7 @@ export function Move() {
 type GuidedShuttle = Facility & { shuttleGuide: NonNullable<Facility['shuttleGuide']> }
 
 function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
-  const { airport } = useSelection()
+  const { airport, detail } = useSelection()
   const directions = options.flatMap(item => {
     const guides = Array.isArray(item.shuttleGuide) ? item.shuttleGuide : [item.shuttleGuide]
     return guides.map(guide => ({ id: item.id + '/' + guide.label, label: guide.label, item, guide }))
@@ -60,28 +60,36 @@ function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
   const [elevator, setElevator] = useState(false)
   const selected = directions.find(o => o.id === id) ?? directions[0]
   const { item, guide } = selected
+  const destination = detail.terminals.find(t => t.id === guide.destinationId)
   const hours = guide.schedule ? { type: 'daily' as const, ...guide.schedule } : item.hours
   const now = localTime(useNow(), airport.timeZone)
   return <Card>
-    <Heading level={3}>{item.name}</Heading>
+    <Heading level={3}>{guide.walk ? '출국심사 전 터미널 도보 이동' : item.name}</Heading>
     {item.airsideTransferUrl ? <>
       <Notice>일반구역에서 타는 무료 버스입니다. 보안구역에서 환승 중이라면 밖으로 나가기 전에 환승 경로를 확인하세요.</Notice>
       <ExternalLink url={item.airsideTransferUrl}>보안검색 후 환승 안내</ExternalLink>
     </> : null}
     <Choices label="이동 방향" value={selected.id} onChange={setId} options={directions} />
-    {hours.type === 'daily' ? <>
+    {!guide.walk && hours.type === 'text' ? <Txt>{hours.text}</Txt> : null}
+    {!guide.walk && hours.type === 'daily' ? <>
       <Txt bold>{`첫차 ${hours.open} · 막차 ${hours.close < hours.open ? '다음 날 ' : ''}${hours.close} (공항 현지 시각)`}</Txt>
-      {item.hours.type === 'text' ? <Txt>{item.hours.text}</Txt> : null}
+      {guide.schedule && item.hours.type === 'text' ? <Txt>{item.hours.text}</Txt> : null}
       {openAt(hours, now) === false && now !== hours.close
         ? <Notice>이 승차장의 선택한 노선은 시간표상 운행 시간이 아닙니다. 다른 이동 방법은 아래 안내나 공항 안내소에서 확인하세요.</Notice>
         : <Txt>실제 출발 시각은 승차장 안내판에서 확인하세요.</Txt>}
     </> : null}
-    <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>
+    {guide.rideMinutes
+      ? <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>
+      : <Txt>이동 시간은 현장 안내판이나 안내소에서 확인하세요.</Txt>}
     {guide.steps.some(s => s.elevator) ? <Check label="엘리베이터 경로 보기" checked={elevator} onChange={setElevator} /> : null}
     {guide.steps.map((step, i) => <Txt key={i}>{`${i + 1}. ${elevator && step.elevator ? step.elevator : step.text}`}</Txt>)}
     {guide.alternative ? <Notice>{guide.alternative}</Notice> : null}
     <LinkTo to={`/info?terminal=${item.terminalId}`}>출발 터미널 공항 안내소 찾기</LinkTo>
-    <ExternalLink url={guide.timetableUrl}>공식 셔틀 시간표</ExternalLink>
+    {destination ? <>
+      <LinkTo to={`/facilities?terminal=${destination.id}`}>{`도착 후 ${destination.name} 시설 보기`}</LinkTo>
+      <LinkTo to={`/info?terminal=${destination.id}`}>{`도착 후 ${destination.name} 안내소 찾기`}</LinkTo>
+    </> : null}
+    {guide.timetableUrl ? <ExternalLink url={guide.timetableUrl}>공식 셔틀 시간표</ExternalLink> : null}
     <ExternalLink url={guide.accessUrl}>공항 공식 이동 안내</ExternalLink>
     <StatusLine item={item} maxDays={90} />
   </Card>
