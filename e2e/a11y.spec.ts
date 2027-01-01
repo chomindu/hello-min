@@ -16,8 +16,8 @@ const AIRPORTS = real ? [
   { selection: { airportId: 'HND', terminalId: 'T3', exitId: 'T3A' }, list: paths({ to: '시나가와', route: 'keikyu-tokyo', card: 'SUICA' }) },
   { selection: { airportId: 'NRT', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '우에노', route: 'skyliner', card: 'PASMO' }) },
   { selection: { airportId: 'FUK', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '하카타', route: 'subway-kuko', card: 'SUICA', gate: '55' }) },
-  { selection: { airportId: 'GMP', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '홍대', route: 'arex-seoul', card: 'TMONEY' }) },
-  { selection: { airportId: 'PUS', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '해운대', route: 'limo-1', card: 'EZL' }) },
+  { selection: { airportId: 'GMP', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '홍대', route: 'arex-seoul', card: 'TMONEY', gate: '34' }) },
+  { selection: { airportId: 'PUS', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '해운대', route: 'limo-1', card: 'EZL', gate: '3' }) },
   { selection: { airportId: 'CJU', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/use', '/prep', '/cards'] },
 ] : [{ selection: { airportId: 'TST', terminalId: 'T1', exitId: 'N' }, list: paths({ to: '난바', route: 'r1', card: 'ALPHA' }) }]
 
@@ -26,6 +26,10 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && ['GMP', 'PUS'].includes(selection.airportId) && path.startsWith('/gates?q=')) {
+    const number = selection.airportId === 'GMP' ? 34 : 3
+    await expect(page.getByRole('heading', { name: `국제선 청사 ${number}번 (국제선)` })).toBeVisible()
+  }
   if (real && selection.airportId === 'ICN' && ['/airlines?q=KE', '/use?stage=departure', '/gates'].includes(path)) {
     const name = path === '/gates' ? '공항 공식 운항 조회' : '공식 출발 시간표에서 카운터 확인'
     await expect(page.getByRole('link', { name })).toHaveAttribute('href', 'https://www.airport.kr/ap_ko/869/subview.do')

@@ -120,7 +120,15 @@ test('후쿠오카 국제선 택시는 번호별로 어디서 타는지 알린�
 })
 test('이름이 같은 후쿠오카 국제선 4층 가챠 두 곳은 설명으로 구별한다', () => expect(get('FUK').facilities.filter(f => f.id === 'FUK.shop.int-15' || f.id === 'FUK.shop.int-16').map(f => f.description)).toEqual(['유료 대합실 B 앞', '북쪽 송영 데크 근처']))
 test.each([['51', 50], ['52B', 50], ['55', 53], ['503', 501], ['8', 1], ['82', 81]])('후쿠오카 탑승구 %s을 찾는다', (q, from) => expect(findGates(get('FUK').gates, q).map(g => g.from)).toEqual([from]))
-test('탑승구 범위를 확인하지 못한 공항은 비워 둔다', () => { for (const c of ['NRT', 'PUS', 'GMP']) expect(get(c).gates, c).toEqual([]) })
+test('탑승구 범위를 확인하지 못한 나리타는 비워 둔다', () => expect(get('NRT').gates).toEqual([]))
+test.each([['GMP', 34, '왼쪽'], ['PUS', 3, '오른쪽']] as const)('%s 국제선은 확인된 탑승구만 안내한다', (code, number, side) => {
+  const gates = get(code).gates
+  const found = findGates(gates, String(number))
+  expect(found).toHaveLength(1)
+  expect(found[0]).toMatchObject({ terminalId: 'INT', flights: 'international', from: number, to: number, status: 'verified' })
+  expect(found[0].steps[0].text).toContain(side)
+  for (const q of [String(number - 1), String(number + 1), number + 'A']) expect(findGates(gates, q)).toEqual([])
+})
 // 하네다 공식 지도의 탑승구 표시 (2027-01-01)
 test.each([['105', 'T3', '3층'], ['108A', 'T3', '3층'], ['114', 'T3', '3층'], ['131', 'T3', '1층'], ['139', 'T3', '1층'], ['140', 'T3', '2층'], ['149', 'T3', '2층'], ['66', 'T2', '2층'], ['73', 'T2', '2층'], ['700', 'T2', '1층'], ['47', 'T2', '2층'], ['51B', 'T2', '2층'], ['65', 'T2', '2층'], ['511', 'T2', '1층'],
   ['5A', 'T1', '2층'], ['22', 'T1', '2층'], ['29', 'T1', '2층'], ['30', 'T1', '1층'], ['91', 'T1', '1층']])('하네다 탑승구 %s은 %s %s', (q, t, f) => expect(findGates(get('HND').gates, q).map(g => [g.terminalId, g.floor])).toEqual([[t, f]]))

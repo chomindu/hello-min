@@ -92,7 +92,10 @@ test('인천은 항공사 목록, 교통편, 탑승구와 공식 시설 목록�
 test.each(['PUS', 'GMP'])('%s에서 보안검색 앞뒤를 모르는 시설은 확인됨이 아니다', id => { for (const f of get(id).facilities) if (UNSURE.test(f.description ?? '')) expect(f.status, f.id).toBe('draft') })
 test('김해와 김포에서 그 밖에 확인 전인 시설', () => {
   const rest = (id: string) => ids(get(id).facilities.filter(f => !UNSURE.test(f.description ?? '')), id)
-  expect(rest('PUS')).toEqual(['lounge.int', 'lounge.int-2', 'lounge.int-3', 'lounge.int-4', 'sim.int-4', 'ticket.int']); expect(rest('GMP')).toEqual(['lounge.int-2', 'lounge.int-4', 'shuttle.dom', 'shuttle.int', 'sim.int-3', 'sim.int-4'])
+  expect(rest('PUS')).toEqual(['lounge.int', 'lounge.int-2', 'lounge.int-4', 'sim.int-4', 'ticket.int']); expect(rest('GMP')).toEqual(['lounge.int-2', 'lounge.int-4', 'shuttle.dom', 'shuttle.int', 'sim.int-3', 'sim.int-4'])
+  expect(get('PUS').facilities.find(f => f.id === 'PUS.lounge.int-3')).toMatchObject({
+    status: 'verified', area: 'airside', terminalId: 'INT', floor: '3층', description: expect.stringMatching(/출국심사.*에스컬레이터.*3층/)
+  })
 })
 test('김해는 경전철, 김포는 공항철도와 골드라인 노선을 맞춰 보았다', () => {
   const done = (id: string) => get(id).routes.filter(r => r.status === 'verified').map(r => r.id).sort()

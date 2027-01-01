@@ -38,10 +38,11 @@ function Zone({ zone, gate }: { zone: GateZone; gate: string }) {
   const { detail } = useSelection()
   const walks = walkTo(zone.walk, gate)
   const terminal = detail.terminals.find(t => t.id === zone.terminalId)?.name ?? ''
+  const numbers = zone.from === zone.to ? zone.from : `${zone.from}–${zone.to}`
   return (
     <Card>
-      <Heading level={2}>{`${terminal} ${zone.from}–${zone.to}번 (${FLIGHTS[zone.flights]})`}</Heading>
-      <Txt>{[zone.concourse, zone.floor].filter(Boolean).join(', ')}</Txt>
+      <Heading level={2}>{`${terminal} ${numbers}번 (${FLIGHTS[zone.flights]})`}</Heading>
+      {zone.concourse || zone.floor ? <Txt>{[zone.concourse, zone.floor].filter(Boolean).join(', ')}</Txt> : null}
       <View role="list" aria-label={`${terminal} 가는 방법`} style={s.gapS}>
         {zone.steps.map((step, i) => (
           <View role="listitem" key={i} style={s.row}>

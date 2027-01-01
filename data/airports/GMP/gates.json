@@ -1,1 +1,3 @@
-[]
+[
+  {"id":"GMP.int.34","terminalId":"INT","from":34,"to":34,"flights":"international","steps":[{"text":"국제선 청사 3층에서 보안검색과 출국심사를 마친 뒤 왼쪽으로 이동하세요."},{"text":"4층 라운지로 올라가는 엘리베이터와 계단 근처에서 34번 탑승구 표지를 확인하세요."}],"status":"verified","sourceUrl":"https://www.evaair.com/en-my/fly-prepare/at-the-airport/lounges/partner-lounges/northeast-asia/","sourcePage":"Seoul Gimpo International Airport (GMP)","checkedAt":"2027-01-01"}
+]

@@ -3,6 +3,12 @@ import { screen, within } from '@testing-library/react'
 import { detail } from './fixtures/content.ts'
 import { renderApp } from './render.tsx'
 
+test('단일 탑승구는 번호를 한 번만 표시한다', async () => {
+  const gate = { ...detail.gates[0], from: 34, to: 34, flights: 'international' as const }
+  renderApp('/gates?q=34', { detail: { ...detail, gates: [gate] } })
+  expect(await screen.findByRole('heading', { name: '제1터미널 34번 (국제선)' })).toBeTruthy()
+})
+
 test('단계가 순서대로 나오고 셔틀과 되돌아올 수 없는 구간을 글로 표시한다', async () => {
   const { user } = renderApp('/gates')
   await user.type(await screen.findByLabelText(/탑승구 번호/), '５')
