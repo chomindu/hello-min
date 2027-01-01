@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native'
 import { TRIP_KEY, readTrip, type Trip } from '@guide/core/trip'
 import { localDate } from '@guide/core/time'
 import type { Airport, AirportDetail, Content, Country, Exit, Lang, Terminal } from '@guide/core/schema'
+import type { JourneyAnswers } from '../journey.ts'
 import { Btn, Heading, s, Txt } from '../components/kit.tsx'
 import { usePlatform } from '../platform.tsx'
 import type { Platform } from '../platform.tsx'
@@ -44,6 +45,8 @@ type State = {
   detail: AirportDetail | null
   saved: Saved | null
   retry(): void
+  answers: Record<string, JourneyAnswers>
+  updateAnswers(key: string, change: JourneyAnswers): void
   trip: Trip | null
   tripReadError: boolean
   saveTrip(trip: Trip | null): Promise<void>
@@ -83,6 +86,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Saved | null>(null)
   const [status, setStatus] = useState<State['status']>('loading')
   const storage = platform.planStorage ?? platform.storage
+  const [answers, setAnswers] = useState<Record<string, JourneyAnswers>>({})
   const [trip, setTrip] = useState<Trip | null>(null)
   const [tripReadError, setTripReadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -92,6 +96,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
 
   const saveTrip = useCallback(async (next: Trip | null) => {
     await storage.set(TRIP_KEY, next ? JSON.stringify(next) : '')
+    setAnswers({})
     setTrip(next)
     setTripReadError(false)
     setDestination(null)
@@ -154,6 +159,8 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   }, [attempt])
 
   const value = useMemo<State>(() => ({
+    answers,
+    updateAnswers: (key, change) => setAnswers(previous => ({ ...previous, [key]: { ...previous[key], ...change } })),
     status, content, detail, saved, trip, tripReadError, saveTrip,
     airport: content?.airports.find(a => a.id === saved?.airportId) ?? null,
     retry: () => setAttempt(n => n + 1),
@@ -162,7 +169,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     setExit: id => { if (saved) save({ ...saved, exitId: id }) },
     reset: () => { setDetail(null); save(null) },
     destination, setDestination, viewCountry, setViewCountry, phraseLang, setPhraseLang,
-  }), [status, content, detail, saved, trip, tripReadError, saveTrip, open, save, destination, viewCountry, phraseLang])
+  }), [answers, status, content, detail, saved, trip, tripReadError, saveTrip, open, save, destination, viewCountry, phraseLang])
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>
 }
 

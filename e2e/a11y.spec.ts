@@ -89,3 +89,22 @@ if (real) test('왕복 여행을 저장한 뒤 인천·하네다·나리타·김
     await expect(page.getByText(place)).toBeVisible()
   }
 })
+
+if (real) test('환승을 확인하고 수하물 도움말에서 돌아와 접수를 마친다', async ({ page, context }) => {
+  await context.addInitScript(() => localStorage.setItem('airport-guide:selection', JSON.stringify({ airportId: 'HND', terminalId: 'T3', exitId: 'T3A' })))
+  await page.goto('/use?stage=arrival')
+  const radio = (name: string) => page.getByRole('radio', { name, exact: true })
+  const onward = page.getByRole('link', { name: '다음 단계 · 시내 이동' })
+  await radio('환승해요').click()
+  await expect(onward).toHaveCount(0)
+  await expect(page.getByRole('link', { name: '환승 안내소 찾기' })).toBeVisible()
+  await radio('입국해요').click()
+  await radio('짐이 없거나 파손됐어요').click()
+  await page.getByRole('link', { name: '짐이 안 나와요' }).click()
+  await expect(page.getByRole('heading', { name: '문제가 생겼어요' })).toBeVisible()
+  await page.getByRole('button', { name: '이전 화면으로' }).click()
+  await expect(radio('짐이 없거나 파손됐어요')).toBeChecked()
+  await expect(onward).toHaveCount(0)
+  await page.getByRole('button', { name: '접수를 마쳤어요' }).click()
+  await expect(onward).toBeVisible()
+})
