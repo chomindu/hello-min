@@ -5,7 +5,7 @@ import type { AirportDetail, Checked } from '../packages/core/src/schema.ts'
 import { examplesFor } from '../packages/ui/src/screens/Home.tsx'
 import { nightPlaces, timesFrom } from '../packages/core/src/arrive.ts'
 import { isOpen } from '../packages/core/src/time.ts'
-import { routesTo } from '../packages/core/src/transit.ts'
+import { routesTo, stopsFor } from '../packages/core/src/transit.ts'
 import { buildData, readAll, readContent } from '../scripts/build-data.ts'
 
 const details = buildData(readAll(), 'preview').details
@@ -335,4 +335,16 @@ test('김포 5호선은 중간까지만 가는 늦은 열차를 알리고, 골�
 test('요일마다 여는 시각이 다른 나리타 베니토라', () => {
   const f = get('NRT').facilities.find(f => f.id === 'NRT.food.t3-benitora')!
   expect(f.hours).toEqual({ type: 'text', text: '월·목·금·토·일 05:00부터, 화·수 07:30부터' }); expect(f.food!.lastOrder).toBe('21:00')
+})
+
+test('김포공항 서해선 21개 역을 두 방면으로 나누고 능곡과 시흥능곡을 구별한다', () => {
+  const rail = get('GMP').routes.find(r => r.id === 'seohae')!
+  expect(stopsFor(rail, 'ilsan').some(x => x.stop.nameKo === '원시')).toBe(false)
+  expect(stopsFor(rail, 'wonsi').some(x => x.stop.nameKo === '일산')).toBe(false)
+  expect(rail.stops).toHaveLength(21)
+  const stations = (id: string) => rail.stops.filter(s => s.serves.includes(id)).map(s => s.nameKo)
+  expect(stations('ilsan')).toEqual('김포공항 능곡 대곡 곡산 백마 풍산 일산'.split(' '))
+  expect(stations('wonsi')).toEqual('김포공항 원종 부천종합운동장 소사 소새울 시흥대야 신천 신현 시흥시청 시흥능곡 달미 선부 초지 시우 원시'.split(' '))
+  expect(routesTo([rail], '능곡역')[0].services).toEqual(['ilsan'])
+  expect(routesTo([rail], '시흥능곡역')[0].services).toEqual(['wonsi'])
 })

@@ -155,7 +155,7 @@ export const RouteSchema = checked({
   id, kind: z.enum(['rail', 'metro', 'bus', 'nightbus', 'taxi', 'ferry']), name: z.string(), nameLocal: z.string(), number: z.string().optional(),
   operator: z.string(), toward: z.string(), caution: z.string().optional(), ticketPlace: z.string().optional(), cards: strings,
   reservation: z.enum(['required', 'optional', 'none', 'unknown']), first: z.string().optional(), last: z.string().optional(), interval: z.string().optional(),
-  officialUrl: https, services: z.array(z.strictObject({ id, name: z.string() })), reverse: z.enum(['same', 'separate', 'unknown']),
+  officialUrl: https, separateDirections: z.boolean().optional(), services: z.array(z.strictObject({ id, name: z.string() })), reverse: z.enum(['same', 'separate', 'unknown']),
   stops: z.array(StopSchema), boardings: z.array(BoardingSchema), fare: FareSchema.optional(),
 })
 export const GuideSchema = checked({

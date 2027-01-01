@@ -44,5 +44,8 @@ export const timedFrom = (route: Route): string | null =>
   route.stops.find(s => s.terminalId && Object.values(s.minutes ?? {}).includes(0))?.terminalId ?? null
 
 export function stopsFor(route: Route, serviceId: string | null): { stop: Stop; stopsHere: boolean }[] {
-  return route.stops.map(stop => ({ stop, stopsHere: serviceId === null || stop.serves.includes(serviceId) }))
+  const stops = route.separateDirections && serviceId
+    ? route.stops.filter(stop => stop.serves.includes(serviceId))
+    : route.stops
+  return stops.map(stop => ({ stop, stopsHere: serviceId === null || stop.serves.includes(serviceId) }))
 }

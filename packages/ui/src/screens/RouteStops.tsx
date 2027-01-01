@@ -24,7 +24,7 @@ export function RouteStops() {
       <RouteCard route={route} full />
       {route.stops.length ? <>
         <Heading level={2}>정류장 순서</Heading>
-        {route.services.length > 1 ? <Choices label="열차·버스 종류" options={route.services.map(x => ({ id: x.id, label: x.name }))} value={service} onChange={setChosen} /> : null}
+        {route.services.length > 1 ? <Choices label={route.separateDirections ? '방면' : '열차·버스 종류'} options={route.services.map(x => ({ id: x.id, label: x.name }))} value={service} onChange={setChosen} /> : null}
         <Card>
           <View role="list" aria-label="정류장">
             {stopsFor(route, service).map(({ stop, stopsHere }, i) => (
