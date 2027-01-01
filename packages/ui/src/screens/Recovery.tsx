@@ -15,8 +15,8 @@ export const issues = [
   { id: 'checkin', label: '체크인 마감 임박', phrase: 'airline' },
   { id: 'baggage', label: '위탁 수하물 미도착', phrase: 'baggage' },
   { id: 'lost', label: '개인 물건 분실', phrase: 'emergency' },
-  { id: 'lasttrain', label: '막차 놓침', phrase: 'transit' },
-  { id: 'offline', label: '인터넷 끊김', phrase: 'basic' },
+  { id: 'lasttrain', label: '막차 놓침', phrase: 'transit', focus: 'transit.missed' },
+  { id: 'offline', label: '인터넷 끊김', phrase: 'where', focus: 'wifi.connect' },
   { id: 'help', label: '직원에게 질문', phrase: 'where' },
 ]
 
@@ -66,7 +66,7 @@ export function Recovery({ issue, onChange }: { issue?: string; onChange(value: 
         <Txt>탑승권과 현재 위치 표지를 직원에게 보여 주세요. 연결이 끊겼다면 마지막으로 본 탑승구와 시각을 현장에서 다시 확인하세요.</Txt>
         {here ? <LinkTo to={categoryPath('info', id)}>현재 터미널 안내소 찾기</LinkTo> : null}
       </> : null}
-      <LinkTo to={`/phrases?situation=${current.phrase}`}>현지어로 도움 요청</LinkTo>
+      <LinkTo to={`/phrases?situation=${current.phrase}${current.focus ? '&focus=' + current.focus : ''}`}>현지어로 도움 요청</LinkTo>
     </> : null}
   </Card>
 }

@@ -200,3 +200,14 @@ test('김해 C10–C14는 공식 자료에 기재된 편명에 한정한다', ()
     expect(c.zone).toBeUndefined()
   }
 })
+
+test('인천 두 터미널 공용 구역 안내데스크에서 휠체어와 유모차 대여를 문의할 수 있다', () => {
+  const desks = get('ICN').facilities.filter(f => f.category === 'info' && f.desk?.kind === 'airport' && f.area === 'public')
+  for(const [terminalId, floor, doors] of [['T1','1층',[5,10]],['T1','3층',[8]],['T2','1층',[2,5]],['T2','3층',[2,7]]] as const) {
+    const found = desks.filter(f => f.terminalId === terminalId && f.floor === floor && f.status === 'verified')
+    expect(found.map(f => f.description?.split('번 출입구 앞')[0])).toEqual(doors.map(String))
+    if (floor === '1층') expect(found.map(f => f.door)).toEqual(doors)
+    else expect(found.every(f => f.door === undefined)).toBe(true)
+    for(const f of found) expect(f.desk?.topics).toEqual(expect.arrayContaining(['휠체어 대여','유모차 대여']))
+  }
+})

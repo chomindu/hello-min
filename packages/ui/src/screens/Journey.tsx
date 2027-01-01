@@ -49,6 +49,7 @@ export function Journey({ stage }: { stage: Stage }) {
   const arriving = id === 'arrival' || id === 'home'
   const key = [id, country, local ? local.airport.id : '', local ? local.terminal.id : ''].join('/')
   const current = answers[key] ?? {}
+  const situation = recommendedSituation(id, current)
   const steps = {
     terminal: local ? local.terminal.id : undefined,
     countryKnown: Boolean(country),
@@ -90,6 +91,7 @@ export function Journey({ stage }: { stage: Stage }) {
     {bound && departing && leg && local ? <FlightActions leg={leg} legKey={legKey} zone={local.airport.timeZone} answers={current} /> : null}
     {city && (id === 'city' || (id === 'home' && current.purpose === 'enter' && !pause && ['done', 'reported', 'none'].includes(current.claim ?? ''))) ?
       <Card><LinkTo to={`/transit?leg=${legKey}`}>{`${city} 교통편 찾기`}</LinkTo></Card> : null}
+    {matches || !here ? <LinkTo to={`/phrases?situation=${situation}`}>{`${title} 추천 회화`}</LinkTo> : null}
     <TravelerNeeds key={key} stage={id} answers={current} update={steps.update}
       local={!preparing && local ? local : null} />
     {preparing ? <>
@@ -126,6 +128,14 @@ export function Journey({ stage }: { stage: Stage }) {
     <LinkTo to="/trouble">도움이 필요해요</LinkTo>
     {pause ? null : next ? <LinkTo to={stagePath(next[0])}>{`다음 단계 · ${next[1]}`}</LinkTo> : <LinkTo to="/">홈으로 돌아가기</LinkTo>}
   </Page>
+}
+
+function recommendedSituation(stage: Stage[0], answers: JourneyAnswers) {
+  if (stage === 'prepare') return 'basic'
+  if (stage === 'city') return 'transit'
+  if (stage === 'departure' || stage === 'return') return answers.pass === 'ready' ? 'boarding' : 'airline'
+  if (answers.purpose === 'transfer' || answers.purpose === 'unsure') return 'basic'
+  return answers.claim === 'problem' || answers.claim === 'waiting' ? 'baggage' : 'immigration'
 }
 
 function FlightActions({ leg, legKey, zone, answers }: {

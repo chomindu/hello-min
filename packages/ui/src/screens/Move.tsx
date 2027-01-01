@@ -7,7 +7,8 @@ import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, Txt } from
 import { StatusLine } from '../components/StatusLine.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
-import { useContent, useNow, useSelection } from '../state/selection.tsx'
+import { preferElevator } from './TravelerNeeds.tsx'
+import { useContent, useGuideState, useNow, useSelection } from '../state/selection.tsx'
 import { RouteCard } from './Transit.tsx'
 
 /** 갈아탈 때 서로 오가는 공항과, 노선 자료에서 그 공항을 찾는 이름 */
@@ -63,7 +64,8 @@ export function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
     return guides.map(guide => ({ id: item.id + '/' + guide.label, label: guide.label, item, guide }))
   })
   const [id, setId] = useState(directions[0].id)
-  const [elevator, setElevator] = useState(false)
+  const preferred = preferElevator(useGuideState().answers.travelers?.needs)
+  const [elevator, setElevator] = useState(preferred)
   const selected = directions.find(o => o.id === id) ?? directions[0]
   const { item, guide } = selected
   const destination = detail.terminals.find(t => t.id === guide.destinationId)
@@ -87,6 +89,9 @@ export function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
     {guide.rideMinutes
       ? <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>
       : <Txt>이동 시간은 현장 안내판이나 안내소에서 확인하세요.</Txt>}
+    {preferred ? <Notice>{guide.steps.some(s => s.elevator)
+      ? '엘리베이터가 확인된 단계만 대체할 수 있습니다. 나머지 구간은 직원에게 확인하세요.'
+      : '이 경로의 엘리베이터 이용 여부는 확인되지 않았습니다. 이동 전에 직원에게 문의하세요.'}</Notice> : null}
     {guide.steps.some(s => s.elevator) ? <Check label="엘리베이터 경로 보기" checked={elevator} onChange={setElevator} /> : null}
     {guide.steps.map((step, i) => <Txt key={i}>{`${i + 1}. ${elevator && step.elevator ? step.elevator : step.text}`}</Txt>)}
     {guide.alternative ? <Notice>{guide.alternative}</Notice> : null}

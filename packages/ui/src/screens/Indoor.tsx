@@ -3,7 +3,8 @@ import { CATEGORIES, type Area } from '@guide/core/schema'
 import { findGates, parseGate } from '@guide/core/gates'
 import { normalize } from '@guide/core/text'
 import { sortNearest, verifiedDirection } from '@guide/core/directions'
-import { Btn, Card, Choices, ExternalLink, Field, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
+import { matchingCategories, preferElevator } from './TravelerNeeds.tsx'
+import { Btn, Card, Check, Choices, ExternalLink, Field, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
@@ -42,7 +43,8 @@ export function Indoor() {
 function RoutePicker() {
   const { airport, terminal, detail } = useSelection()
   const [area, setArea] = useState<Area>('public')
-  const [target, setTarget] = useState('gate')
+  const personal = usePlatform().useRoute().params.target === 'personal'
+  const [target, setTarget] = useState(personal ? 'facility' : 'gate')
   const shuttles = detail.facilities.filter((f): f is GuidedShuttle => f.terminalId === terminal.id &&
     f.area === 'public' && f.category === 'shuttle' && f.status === 'verified' && !!f.shuttleGuide)
   return <>
@@ -54,7 +56,7 @@ function RoutePicker() {
       <Txt bold>어디로 가세요?</Txt>
       <Choices label="이동 목적" options={targets} value={target} onChange={setTarget} />
     </Card>
-    {target === 'facility' ? <Facilities area={area} /> : target === 'gate' ?
+    {target === 'facility' ? <Facilities area={area} initial={personal} /> : target === 'gate' ?
       area === 'arrival' ? <Card><Notice>환승 중이면 입국장으로 나가기 전에 환승 표지와 항공사 안내를 확인하세요.</Notice>
         <LinkTo to="/use?topic=transfer">환승 순서 확인</LinkTo></Card> :
         <GateRoute key={area} area={area} /> :
@@ -93,17 +95,23 @@ function GateRoute({ area }: { area: Area }) {
   </>
 }
 
-function Facilities({ area }: { area: Area }) {
+function Facilities({ area, initial }: { area: Area; initial: boolean }) {
   const { terminal, detail, exit } = useSelection()
+  const needs = useGuideState().answers.travelers?.needs ?? []
+  const categories = matchingCategories(needs)
+  const [personal, setPersonal] = useState(initial && categories.size > 0)
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(6)
   const origin = area === 'public' ? exit : null
   const term = normalize(query)
   const results = sortNearest(detail.facilities.filter(f => f.status === 'verified' && f.area === area &&
+    (!personal || categories.has(f.category) || f.desk?.topics.some(t =>
+      (preferElevator(needs) && t.includes('휠체어')) || (needs.includes('family') && t.includes('유모차')))) &&
     f.terminalId === terminal.id && (!term || [f.name, labels.get(f.category), f.food?.nameLocal, f.description]
       .some(value => value && normalize(value).includes(term)))), detail.directions, origin)
   return <>
     {area === 'public' && terminal.exits.length ? <ExitPicker /> : null}
+    {categories.size ? <Check label="맞춤 시설만 보기" checked={personal} onChange={on => {setPersonal(on); setLimit(6)}} /> : null}
     <Field label="시설 이름 또는 종류" hint="예시 환전, 약국, 렌터카" value={query} onChange={v => {setQuery(v); setLimit(6)}} />
     {!results.length ? <Notice>현재 구역에서 확인된 시설이 없습니다. 다른 구역으로 이동하기 전 안내소에 문의하세요.</Notice> :
       <Txt>{'현재 구역에서 확인된 항목 ' + results.length + '개'}</Txt>}

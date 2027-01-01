@@ -95,3 +95,24 @@ test('숫자가 들어가는 대답은 상대가 숫자를 넣으면 뜻이 완�
   await user.type(big.getByLabelText(/数字/), '14')
   expect(big.getByRole('heading', { name: '14층이에요' })).toBeTruthy(); expect(big.getByText('14階です')).toBeTruthy()
 })
+
+test('시내 이동에서 교통 회화로 연결한다', async () => {
+  renderApp('/use?stage=city')
+  expect((await screen.findByRole('link', { name: '시내 이동 추천 회화' })).getAttribute('href')).toBe('/phrases?situation=transit')
+})
+
+test('막차를 놓쳤을 때 추천 문장이 응급 목록보다 먼저 한 번 나온다', async () => {
+  const missed: Phrase = { ...help, situation: 'transit', id: 'transit.missed.ja', ko: '막차를 놓쳤어요', local: '終電を逃しました' }
+  renderApp('/phrases?situation=transit&focus=transit.missed', { content: { ...withHelp, phrases: [
+    ...withHelp.phrases, { ...missed, id: 'transit.last.ja', ko: '막차가 몇 시예요?' }, missed,
+  ] } })
+  const first = await screen.findByText('막차를 놓쳤어요')
+  for (const other of ['막차가 몇 시예요?', '도와주세요']) expect(first.compareDocumentPosition(screen.getByText(other)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+test('오프라인에서 음성이 없으면 큰 글씨로 안내하고 검수 상태도 유지한다', async () => {
+  const { user } = renderApp('/dialogue?id=sim', { platform: { useOnline: () => false } })
+  expect((await screen.findAllByText(/일본어 음성을 사용할 수 없어요/)).length).toBeGreaterThan(0)
+  await user.click(screen.getByRole('button', { name: /걸어서 갈 수 있나요.*일본어.*크게 보기/ }))
+  expect(within(await screen.findByRole('dialog')).getByText('검수 전')).toBeTruthy()
+})

@@ -34,7 +34,7 @@ export function LangPicker() {
 
 function useSpeech(langs: string) {
   const { speech } = usePlatform()
-  const [ready, setReady] = useState<Lang[]>([])
+  const [ready, setReady] = useState<Lang[] | null>(null)
   useEffect(() => {
     let current = true
     const list = langs.split(',') as Lang[]
@@ -44,7 +44,7 @@ function useSpeech(langs: string) {
   return { ready, speak: speech.speak }
 }
 
-type Big = { lang: Lang; local: string; ko: string; reading: string; reply: boolean }
+type Big = { lang: Lang; local: string; ko: string; reading: string; reply: boolean; reviewed?: boolean }
 function BigText({ big, onClose, children }: { big: Big | null; onClose(): void; children?: ReactNode }) {
   return (
     <Modal visible={big !== null} animationType="none" onRequestClose={onClose}>
@@ -52,6 +52,7 @@ function BigText({ big, onClose, children }: { big: Big | null; onClose(): void;
         {big.reply
           ? <>{big.ko.includes('○○') ? <Txt bold size={22}>상대가 숫자를 넣으면 뜻이 나옵니다</Txt> : <Heading level={1}>{big.ko}</Heading>}<LocalText lang={big.lang} size={22}>{big.local}</LocalText></>
           : <><LocalText lang={big.lang} size={40} bold>{big.local}</LocalText><Txt size={18}>{big.ko}</Txt><Txt size={18} tone={color.muted}>{big.reading}</Txt></>}
+        {big.reviewed === false ? <Tag tone={color.warn} bg={color.warnBg}>검수 전</Tag> : null}
         {children}
         <Btn kind="main" onPress={onClose}>닫기</Btn>
       </ScrollView> : null}
@@ -104,9 +105,10 @@ export function PhraseCard({ set }: { set: Phrase[] }) {
             <Txt tone={color.muted}>{v.reading}</Txt>
             {p.reviewed ? null : <Tag tone={color.warn} bg={color.warnBg}>검수 전</Tag>}
             <View style={s.wrap}>
-              <Btn label={`${shownKo}, ${LANG_NAMES[p.lang]}로 크게 보기`} onPress={() => setBig({ lang: p.lang, ...v, ko: shownKo, reply: false })}>크게 보기</Btn>
-              {ready.includes(p.lang) ? <Btn label={`${shownKo}, ${LANG_NAMES[p.lang]} 듣기`} onPress={() => speak(v.local, p.lang)}>듣기</Btn> : null}
+              <Btn label={`${shownKo}, ${LANG_NAMES[p.lang]}로 크게 보기`} onPress={() => setBig({ lang: p.lang, ...v, ko: shownKo, reply: false, reviewed: p.reviewed })}>크게 보기</Btn>
+              {ready?.includes(p.lang) ? <Btn label={`${shownKo}, ${LANG_NAMES[p.lang]} 듣기`} onPress={() => speak(v.local, p.lang)}>듣기</Btn> : null}
             </View>
+            {ready && !ready.includes(p.lang) ? <Txt size={14} tone={color.muted}>{`${LANG_NAMES[p.lang]} 음성을 사용할 수 없어요. ‘크게 보기’로 보여 주세요.`}</Txt> : null}
           </View>
         )
       })}

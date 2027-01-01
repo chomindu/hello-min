@@ -12,13 +12,21 @@ import { useStoredList } from '../state/stored.ts'
 export function Phrases() {
   const content = useContent()
   const langs = usePhraseLangs()
-  const wanted = usePlatform().useRoute().params.situation
+  const { situation, focus } = usePlatform().useRoute().params
+  const wanted = SITUATIONS.find(x => x.id === situation && x.id !== 'emergency')
+  const online = usePlatform().useOnline()
   const [favorites] = useStoredList('airport-guide:favorites')
   const starred = favorites.map(id => phraseSet(content, keyOf(id), langs)).filter(set => set.length)
   const urgent = phraseSets(content, 'emergency', 'say', langs)
   return (
     <Page root title="회화">
       <LangPicker />
+      {!online ? <Txt>오프라인에서도 문장을 눌러 크게 보여 줄 수 있어요.</Txt> : null}
+      {wanted ? <>
+        <Heading level={2}>{`추천 회화 · ${wanted.label}`}</Heading>
+        <LinkTo to="/prep?topic=emergency">긴급 연락처 바로가기</LinkTo>
+        <Group id={wanted.id} focus={focus} />
+      </> : null}
       <Heading level={2}>응급·분실</Heading>
       {urgent.length ? <Group id="emergency" /> : <Card><Txt bold>문장 준비 중</Txt><Txt>급하면 긴급 전화를 이용하거나 가까운 직원에게 도움을 청하세요.</Txt></Card>}
       <LinkTo to="/prep?topic=emergency">긴급 연락처 보기</LinkTo>
@@ -26,15 +34,17 @@ export function Phrases() {
       <Heading level={2}>로비에서 바로 쓰는 대화</Heading>
       <Card><View testID="dialogues">{orderedDialogues(content.dialogues).map(d => <LinkTo key={d.id} to={`/dialogue?id=${d.id}`}>{d.title}</LinkTo>)}</View></Card>
       <Heading level={2}>상황별 단어와 문장</Heading>
-      {SITUATIONS.filter(x => x.id !== 'emergency').map(x => <Card key={x.id}><Fold key={String(wanted === x.id)} title={x.label} open={wanted === x.id}><Group id={x.id} /></Fold></Card>)}
+      {SITUATIONS.filter(x => x.id !== 'emergency' && x !== wanted).map(x => <Card key={x.id}><Fold title={x.label}><Group id={x.id} /></Fold></Card>)}
     </Page>
   )
 }
 
-function Group({ id }: { id: SituationId }) {
+function Group({ id, focus }: { id: SituationId; focus?: string }) {
   const content = useContent()
   const langs = usePhraseLangs()
   const [signs, says, replies] = (['sign', 'say', 'reply'] as const).map(kind => phraseSets(content, id, kind, langs))
+  const index = says.findIndex(set => keyOf(set[0].id) === focus)
+  if (index > 0) says.unshift(...says.splice(index, 1))
   return (
     <View style={s.gapM}>
       {says.length ? <><Heading level={3}>말할 문장</Heading>{says.map(set => <PhraseCard key={set[0].id} set={set} />)}</> : null}

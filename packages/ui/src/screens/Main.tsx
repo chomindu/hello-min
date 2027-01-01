@@ -5,6 +5,7 @@ import { Tiles } from '../components/Tiles.tsx'
 import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
 import { color, space } from '../theme.tsx'
 import { stages, stagePath } from '../journey.ts'
+import { HomeNeeds } from './TravelerNeeds.tsx'
 import { Dashboard } from './Dashboard.tsx'
 import { TripCard } from './Trip.tsx'
 import { Picker } from './Picker.tsx'
@@ -30,6 +31,7 @@ export function Main() {
         <Heading level={2}>지금 무엇을 하시나요?</Heading>
         <Tiles items={stages.map(([id, title]) => [title, stagePath(id)] as const)} />
       </View>
+      <HomeNeeds />
       <LinkTo to="/use?tool=indoor">공항 안 길찾기</LinkTo>
       <LinkTo to="/use?tool=flights">항공편 출발·도착 조회</LinkTo>
       <TripCard />

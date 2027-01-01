@@ -47,3 +47,37 @@ it('후쿠오카 국제선에서 제공하는 엘리베이터 경로 선택', as
   await app.user.click(check)
   expect(check.getAttribute('aria-checked')).toBe('true')
 })
+
+it('후쿠오카 국제선 대여 위치와 보안검색 제한을 표시하고 이동 지원 선택을 반영한다',async () => {
+  const fuk = details.find(d=>d.airportId==='FUK')!
+  for (const category of ['access','stroller']) {
+    const rentals = fuk.facilities.filter(f=>f.category===category && f.name.includes('대여') && f.terminalId==='INT')
+    expect(rentals.map(f=>f.floor).sort()).toEqual(['1층','3층'])
+    for(const item of rentals) {
+      expect(item.status).toBe('verified')
+      expect(item.area).toBe('public')
+      expect(item.description).toContain('보안검색')
+      expect(item.sourceUrl).toContain('information-office')
+    }
+  }
+  const app = renderApp('/',{content,detail:fuk,selection:{airportId:'FUK',terminalId:'INT',exitId:'INTA'}})
+  await app.user.click(await app.findByRole('button',{name:/내 상황에 맞는 안내/}))
+  await app.user.click(app.getByRole('checkbox',{name:'휠체어를 이용해요'}))
+  await app.user.click(app.getByText('공항 안 길찾기'))
+  await app.user.click(app.getByText('다른 터미널로 이동'))
+  expect(app.getByRole('checkbox',{name:'엘리베이터 경로 보기'}).getAttribute('aria-checked')).toBe('true')
+  await app.user.click(app.getByText('편의시설 찾기'))
+  await app.user.click(app.getByText('맞춤 시설만 보기'))
+  expect(app.getAllByText(/휠체어 대여/).length).toBeGreaterThanOrEqual(2)
+  await app.user.click(app.getByText('출국심사 후'))
+  expect(app.queryByText(/휠체어 대여/)).toBeNull()
+})
+
+it('맞춤 시설 링크는 추천 목록을 바로 열고 인천 대여 안내데스크를 보여준다',async () => {
+  const app = renderApp('/use?stage=departure',{content,detail,selection:{airportId:'ICN',terminalId:'T1',exitId:'T1A'}})
+  await app.user.click(await app.findByRole('button',{name:/내 상황에 맞는 안내/}))
+  await app.user.click(app.getByRole('checkbox',{name:'아이와 함께 이동해요'}))
+  await app.user.click(app.getByText('현재 구역의 맞춤 시설 찾기'))
+  expect((await app.findByRole('checkbox',{name:'맞춤 시설만 보기'})).getAttribute('aria-checked')).toBe('true')
+  expect(app.getByText(/5번 출입구 앞.*유모차 대여/)).toBeTruthy()
+})

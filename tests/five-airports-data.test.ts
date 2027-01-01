@@ -25,7 +25,16 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
   const d = get(code)
   test('모든 분류에 조사 상태가 있고, 조사한 자료에 출처와 날짜가 있으며, 확인됨은 공식 페이지와 맞춰 본 것뿐이다', () => {
     for (const t of d.terminals) expect(Object.keys(t.survey).sort()).toEqual(CATEGORIES.map(c => c.id).sort())
-    for (const x of everyChecked(d)) { if (x.status === 'verified') expect(confirmed(d)).toContain(x); if (x.status === 'draft' || x.status === 'verified') { expect(x.sourceUrl).toBeTruthy(); expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt) } }
+    for (const x of everyChecked(d)) {
+      if (x.status === 'verified') expect(confirmed(d)).toContain(x)
+      if (x.status !== 'draft' && x.status !== 'verified') continue
+      expect(x.sourceUrl).toBeTruthy()
+      if (code === 'FUK' && /information-office0[69]\.html$/.test(x.sourceUrl ?? '')) {
+        expect(x.checkedAt).toBe('2027-01-02')
+      } else {
+        expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt)
+      }
+    }
   })
   test('왼쪽·오른쪽, 이름 속 층, 번역하지 않은 글을 싣지 않는다', () => {
     for (const f of d.facilities) {

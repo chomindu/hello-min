@@ -52,3 +52,16 @@ test('입국 여부가 불명확하거나 환승할 때는 로비 교통편을 �
   expect(late()).toBeNull()
   expect(screen.getByText(/로비로 나가지 마세요/)).toBeTruthy()
 })
+
+test('홈에서 고른 고령자 동반과 휠체어 안내가 여행 단계로 이어진다',async () => {
+  const app = renderApp('/',{selection:null})
+  await app.user.click(await open())
+  await app.user.click(check('고령자와 함께 이동해요'))
+  await app.user.click(check('휠체어를 이용해요'))
+  expect(screen.getByText(/휴식 장소와 만날 곳/)).toBeTruthy()
+  await app.user.click(screen.getByRole('link',{name:'한국 출국'}))
+  expect(await screen.findByText(/휠체어를 맡기고 돌려받을 위치/)).toBeTruthy()
+  expect(check('고령자와 함께 이동해요').getAttribute('aria-checked')).toBe('true')
+  await app.user.click(screen.getByText('상황 선택 초기화'))
+  expect(check('휠체어를 이용해요').getAttribute('aria-checked')).toBe('false')
+})
