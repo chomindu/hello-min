@@ -8,6 +8,8 @@ export const findStage = (id?: string) => stages.find(([key]) => key === id)
 
 /** 여행 중 다른 안내를 보고 돌아올 때만 유지한다. 기기에 저장하지 않는다. */
 export type JourneyAnswers = {
+  needs?: ('first' | 'family' | 'access' | 'bags' | 'night')[]
+  urgent?: boolean
   pass?: 'ready' | 'needed'
   drop?: 'yes' | 'no' | 'done'
   gate?: 'known' | 'pending' | 'changed'

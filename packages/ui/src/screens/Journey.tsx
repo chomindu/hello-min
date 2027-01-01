@@ -6,6 +6,7 @@ import { useAirport, useContent, useGuideState, useOptionalSelection } from '../
 import { usePlatform } from '../platform.tsx'
 import { ArrivalSteps, DepartureSteps } from './AirportSteps.tsx'
 import { Picker } from './Picker.tsx'
+import { TravelerNeeds } from './TravelerNeeds.tsx'
 
 type Stage = typeof stages[number]
 
@@ -78,6 +79,8 @@ export function Journey({ stage }: { stage: Stage }) {
       <Txt bold>여행지를 선택하세요</Txt>
       <Choices label="여행지" value={country ?? null} options={abroad.map(c => ({ id: c.id, label: c.name }))} onChange={setDestination} />
     </Card> : null}
+    <TravelerNeeds key={key} stage={id} answers={current} update={steps.update}
+      local={!preparing && local ? local : null} />
     {preparing ? <>
       <Heading level={2}>항공권부터 확인하세요</Heading>
       <Card>

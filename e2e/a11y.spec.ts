@@ -26,6 +26,13 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: /^없는/ })).toHaveCount(0)
+  if (real && path === '/use?stage=city' && selection.airportId === 'FUK') {
+    await page.getByRole('button', { name: /내 상황에 맞는 안내/ }).click()
+    for (const label of ['아이와 함께 이동해요', '계단을 피하거나 이동 지원이 필요해요', '큰 짐이 있어요', '심야·새벽에 이동해요']) {
+      await page.getByRole('checkbox', { name: label }).click()
+    }
+    await expect(page.getByRole('link', { name: '막차와 대체편 확인' })).toBeVisible()
+  }
   if (real && path === '/transit?q=난바') {
     await page.getByRole('button', { name: /교통편 비교/ }).click()
     await page.getByTestId('comparison-row').first().getByRole('button', { name: /입력/ }).click()
