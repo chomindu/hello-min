@@ -1,6 +1,6 @@
 # 김포국제공항 확인 목록
 
-초안 99개, 확인 중 0개, 방향을 모르는 곳 116개
+초안 91개, 확인 중 0개, 방향을 모르는 곳 116개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -8,22 +8,6 @@
 
 - 국제선 청사: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 버스, 택시·호출 차량, 매표소, 교통카드, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 일반 상점, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세관, 검역(건강), 동식물 검역
 - 국내선 청사: 유심·포켓 와이파이·로밍, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 교통카드, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 면세점·면세품 인도장, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 여행자보험, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
-- 탑승구 구역 전체
-
-## 유심·포켓 와이파이·로밍
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| SKT 로밍센터 | 국제선 청사, 1층, 1번, 2번 출입구 옆. 유심 교체는 하지 않습니다 | 06:30–23:00 | 방향 확인 중 | — | [출처](https://m.tworld.co.kr/product/roaming/info/center) | ☐ |
-| 와이파이도시락 | 국제선 청사, 1층, 2번 출입구 옆. 공항 사정에 따라 시간이 바뀔 수 있습니다 | 06:00–21:00 | 방향 확인 중 | — | [출처](https://www.wifidosirak.com/v3/reserv_delieverplace.aspx) | ☐ |
-
-
-## 터미널 간 셔틀
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 무료 청사 간 셔틀버스 | 국제선 청사, 국내선 청사까지 약 5분. 지하도로 걸으면 약 15분. 타는 곳은 안내판에서 확인하세요 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118613/fileData.do) | ☐ |
-| 무료 청사 간 셔틀버스 | 국내선 청사, 국제선 청사까지 약 5분. 지하도로 걸으면 약 15분. 타는 곳은 안내판에서 확인하세요 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118613/fileData.do) | ☐ |
 
 ## 식당
 
@@ -155,12 +139,10 @@
 | 중화항공 | CI | 국제선 청사 | 확인 중 | 영문 이름: China Airlines / 공식 사이트: https://www.china-airlines.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 이스타항공 | ZE | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Eastar Jet / 공식 사이트: https://www.eastarjet.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 제주항공 | 7C | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Jeju Air / 공식 사이트: https://www.jejuair.net/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 상하이항공 | FM | 국제선 청사 | 확인 중 | 영문 이름: Shanghai Airlines / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 타이거에어 타이완 | IT | 국제선 청사 | 확인 중 | 영문 이름: Tigerair Taiwan / 공식 사이트: https://www.tigerairtw.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 트리니티항공 | TW | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Trinity Airways / 공식 사이트: https://www.twayair.com/ / 옛 이름: 티웨이항공, T'way Air / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중국국제항공 | CA | 국제선 청사 | 확인 중 | 영문 이름: Air China / 공식 사이트: https://www.airchina.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중국남방항공 | CZ | 국제선 청사 | 확인 중 | 영문 이름: China Southern / 공식 사이트: https://www.csair.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 중국동방항공 | MU | 국제선 청사 | 확인 중 | 영문 이름: China Eastern / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 에어서울 | RS | 국내선 청사 | 확인 중 | 영문 이름: Air Seoul / 공식 사이트: https://flyairseoul.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 에어부산 | BX | 국내선 청사 | 확인 중 | 영문 이름: Air Busan / 공식 사이트: https://www.airbusan.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 진에어 | LJ | 국내선 청사 | 확인 중 | 영문 이름: Jin Air / 공식 사이트: https://www.jinair.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
@@ -174,12 +156,10 @@
 | 이스타항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 제주항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 피치항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 상하이항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 타이거에어 타이완 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 트리니티항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중국국제항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중국남방항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 중국동방항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 에어서울 | 국내선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 에어부산 | 국내선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 진에어 | 국내선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |

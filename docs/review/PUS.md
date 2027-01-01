@@ -1,20 +1,18 @@
 # 김해국제공항 확인 목록
 
-초안 92개, 확인 중 0개, 방향을 모르는 곳 101개
+초안 87개, 확인 중 0개, 방향을 모르는 곳 103개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
 ## 아직 위치를 찾지 못한 것
 
-- 국제선 청사: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 렌터카, 교통카드, 관광 패스·입장권 교환, 주차장, 터미널 간 셔틀, 자판기, 식수대, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 여행자보험, 세관, 검역(건강), 동식물 검역
-- 국내선 청사: 환전, ATM·은행, 유심·포켓 와이파이·로밍, 무료 와이파이, 화장실, 만남의 장소, 버스, 택시·호출 차량, 교통카드, 관광 패스·입장권 교환, 주차장, 터미널 간 셔틀, 자판기, 식수대, 면세점·면세품 인도장, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
-- 탑승구 구역 전체
+- 국제선 청사: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 렌터카, 교통카드, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 여행자보험, 세관, 검역(건강), 동식물 검역
+- 국내선 청사: 환전, ATM·은행, 유심·포켓 와이파이·로밍, 무료 와이파이, 화장실, 만남의 장소, 버스, 택시·호출 차량, 교통카드, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 면세점·면세품 인도장, 항공권 구매·체크인, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 배송, 포장, 카트, 외투 보관, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
 
 ## 유심·포켓 와이파이·로밍
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 와이파이도시락(와이드모바일) | 국제선 청사, 1층, 3번 출입구 옆. 항공편에 따라 시간이 바뀔 수 있습니다 | 06:00–22:00 | 제1입국장: 출구에서 오른쪽 | — | [출처](https://www.wifidosirak.com/v3/reserv_delieverplace.aspx) | ☐ |
 | LG유플러스 로밍카운터 | 국제선 청사, 3층, 보안검색 앞인지 뒤인지 아직 확인하지 못했습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
 
 
@@ -94,7 +92,6 @@
 | 대한항공 라운지 | 국내선 청사, 2층, 보안검색 앞인지 뒤인지 아직 확인하지 못했습니다 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
 | 스카이허브라운지 | 국제선 청사, 2층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
 | 대한항공 라운지 | 국제선 청사, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
-| 에어부산 라운지 | 국제선 청사, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
 | 하이네켄 라운지바 | 국제선 청사, 3층, 출국 심사 후 | 시간 확인 중 | 방향 확인 중 | — | [출처](https://www.data.go.kr/data/15118981/fileData.do) | ☐ |
 
 
@@ -137,6 +134,7 @@
 | KT 로밍센터 | 국제선 청사, 1층, 2번과 3번 출입구 사이 | 제1입국장: 출구에서 정면 | [출처](https://m.globalroaming.kt.com/center/internal) 로밍 공항센터 > 김해공항 1층 약도 | ☐ |
 | LG유플러스 로밍센터 | 국제선 청사, 1층, 2번과 3번 출입구 사이 | 제1입국장: 출구에서 정면 | [출처](https://www.lguplus.com/korea-sim/kor/pc/support/customer-service?tab=pus) 고객센터 안내 > 김해공항 약도 | ☐ |
 | 공항종합안내(관광안내) | 국제선 청사, 1층 | 제1입국장: 출구에서 정면 | [출처](https://www.data.go.kr/data/15105780/fileData.do) 김해공항 국제선 1층 그림(2023년 8월) | ☐ |
+| 와이파이도시락(와이드모바일) | 국제선 청사, 1층, 3번 출입구 옆. 항공편에 따라 시간이 바뀔 수 있습니다 | 제1입국장: 출구에서 오른쪽 | [출처](https://www.wifidosirak.com/v3/reserv_delieverplace.aspx) 전국 수령·반납장소 > 김해국제공항 위치 그림 | ☐ |
 | 누가약국 | 국제선 청사, 2층, 보안검색을 받기 전 구역에 있습니다. 2번과 3번 출입구 사이입니다 | 제1입국장: 출구에서 왼쪽, 엘리베이터로 2층 | [출처](https://www.data.go.kr/data/15105780/fileData.do) 김해공항 국제선 1층 그림(2023년 8월), 2층 그림(2023년 8월) | ☐ |
 | KT 로밍카운터 | 국제선 청사, 3층, 이디야커피 맞은편. 보안검색을 받기 전 구역에 있습니다 | 제1입국장: 출구에서 오른쪽, 엘리베이터로 3층 | [출처](https://m.globalroaming.kt.com/center/internal) 로밍 공항센터 > 김해공항 3층 약도 | ☐ |
 | 이디야커피 | 국제선 청사, 3층, 보안검색을 받기 전 구역에 있습니다 | 제1입국장: 출구에서 오른쪽, 엘리베이터로 3층 | [출처](https://www.data.go.kr/data/15105780/fileData.do) 김해공항 국제선 1층 그림(2023년 8월), 3층 그림(2023년 8월) | ☐ |
@@ -148,7 +146,6 @@
 | 에어부산 | BX | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Air Busan / 공식 사이트: https://www.airbusan.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 중국국제항공 | CA | 국제선 청사 | 확인 중 | 영문 이름: Air China / 공식 사이트: https://www.airchina.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 중화항공 | CI | 국제선 청사 | 확인 중 | 영문 이름: China Airlines / 공식 사이트: https://www.china-airlines.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
-| 중국동방항공 | MU | 국제선 청사 | 확인 중 | 영문 이름: China Eastern / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 중국남방항공 | CZ | 국제선 청사 | 확인 중 | 영문 이름: China Southern / 공식 사이트: https://www.csair.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 이스타항공 | ZE | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Eastar Jet / 공식 사이트: https://www.eastarjet.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 에바항공 | BR | 국제선 청사 | 확인 중 | 영문 이름: EVA Air / 공식 사이트: https://www.evaair.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
@@ -160,7 +157,6 @@
 | 말레이시아항공 | MH | 국제선 청사 | 확인 중 | 영문 이름: Malaysia Airlines / 공식 사이트: https://www.malaysiaairlines.com/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 몽골항공(MIAT) | OM | 국제선 청사 | 확인 중 | 영문 이름: MIAT Mongolian Airlines / 공식 사이트: https://www.miat.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 필리핀항공 | PR | 국제선 청사 | 확인 중 | 영문 이름: Philippine Airlines / 공식 사이트: https://www.philippineairlines.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
-| 상하이항공 | FM | 국제선 청사 | 확인 중 | 영문 이름: Shanghai Airlines / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 싱가포르항공 | SQ | 국제선 청사 | 확인 중 | 영문 이름: Singapore Airlines / 공식 사이트: https://www.singaporeair.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 춘추항공 | 9C | 국제선 청사 | 확인 중 | 영문 이름: Spring Airlines / 공식 사이트: https://www.ch.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 스타럭스항공 | JX | 국제선 청사 | 확인 중 | 영문 이름: STARLUX Airlines / 공식 사이트: https://www.starlux-airlines.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
@@ -180,7 +176,6 @@
 | 말레이시아항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 몽골항공(MIAT) | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 필리핀항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
-| 상하이항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 싱가포르항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 춘추항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |
 | 스타럭스항공 | 국제선 청사, 2층, 2층 출발층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimhae_International_Airport) | ☐ |

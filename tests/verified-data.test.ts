@@ -91,8 +91,15 @@ test('후쿠오카는 시설, 항공사, 카운터, 탑승구와 교통 노선�
 })
 test('간사이에서 확인 전인 시설은 2025년 1월 보도자료에만 나오는 곳이고, 교통편은 난카이만 남았다', () => {
   const d = get('KIX')
-  expect(ids(d.facilities, 'KIX')).toEqual(['dutyfree.north', 'dutyfree.south', 'exchange.kix', 'food.hannosuke', 'shop.gacha', 'shop.gowell', 'shop.ovop', 'sim.telecom'])
+  expect(ids(d.facilities, 'KIX')).toEqual(['dutyfree.north', 'dutyfree.south', 'exchange.kix', 'shop.gacha', 'shop.gowell', 'shop.ovop', 'sim.telecom'])
   expect(ids(d.routes, 'KIX')).toEqual(['nankai']); expect(ids(d.routes.flatMap(r => r.boardings), 'KIX')).toEqual(['nankai'])
+})
+test('간사이 가네코한노스케는 보안검색 전 2층 푸드코트에서 매일 7시부터 22시까지 연다', () => {
+  expect(get('KIX').facilities.find(f => f.id === 'KIX.food.hannosuke')).toMatchObject({
+    terminalId: 'T1', floor: '2층', area: 'public', description: expect.stringContaining('Tasty Street'),
+    hours: { type: 'daily', open: '07:00', close: '22:00' },
+    status: 'verified', checkedAt: '2027-01-02', sourceUrl: 'https://kaneko-hannosuke.com/shop/?id=0020037&top=',
+  })
 })
 test('인천은 항공사 목록, 교통편, 탑승구와 공식 시설 목록에 있는 가게를 맞춰 보았다', () => {
   const d = get('ICN')

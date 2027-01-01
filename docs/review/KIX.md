@@ -1,12 +1,12 @@
 # 간사이국제공항 확인 목록
 
-초안 76개, 확인 중 0개, 방향을 모르는 곳 74개
+초안 70개, 확인 중 0개, 방향을 모르는 곳 79개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
 ## 아직 위치를 찾지 못한 것
 
-- 제1터미널: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 약국, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 카트, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
+- 제1터미널: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 약국, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 카트, 샤워실, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
 - 제2터미널: 환전, ATM·은행, 무료 와이파이, 안내소, 화장실, 만남의 장소, 택시·호출 차량, 렌터카, 교통카드, 관광 패스·입장권 교환, 주차장, 식당, 카페, 편의점, 자판기, 식수대, 약국, 일반 상점, 면세점·면세품 인도장, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 보관소·보관함, 배송, 포장, 카트, 외투 보관, 라운지, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
 - 탑승구 구역 전체
 
@@ -21,15 +21,7 @@
 
 | 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 이모토노 와이파이 | 제1터미널, 4층, 상업 구역. 포켓 와이파이 대여, 유심 | 06:30–23:00 | 방향 확인 중 | — | [출처](https://prtimes.jp/main/html/rd/p/000000293.000045236.html) | ☐ |
 | 텔레콤스퀘어 | 제1터미널, 4층, 상업 구역. 포켓 와이파이 대여, 유심 | 06:30–23:00 | 방향 확인 중 | — | [출처](https://prtimes.jp/main/html/rd/p/000000293.000045236.html) | ☐ |
-
-
-## 식당
-
-| 이름 | 위치 | 시간 | 방향 | 그 밖의 내용 | 출처 | 확인 |
-|---|---|---|---|---|---|---|
-| 니혼바시 텐동 가네코한노스케 | 제1터미널, 2층, 상업 구역 | 07:00–22:00 | 방향 확인 중 | 음식: 현지 이름: 日本橋 天丼 金子半之助; 음식 종류: 일식; 메뉴 예: 텐동(튀김덮밥), 튀김 | [출처](https://prtimes.jp/main/html/rd/p/000000293.000045236.html) | ☐ |
 
 
 ## 일반 상점
@@ -84,7 +76,6 @@
 | 파라타항공 | WE | 제1터미널 | 확인 중 | 영문 이름: Parata Air / 공식 사이트: https://www.parataair.com/ / 옛 이름: 플라이강원, Fly Gangwon / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 제주항공 | 7C | 제2터미널 | 확인 중 | 영문 이름: Jeju Air / 공식 사이트: https://www.jejuair.net/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 춘추항공 | 9C | 제2터미널 | 확인 중 | 영문 이름: Spring Airlines / 공식 사이트: https://www.ch.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 전일본공수 | NH | 제1터미널 | 확인 중 | 영문 이름: ANA / 공식 사이트: https://www.ana.co.jp/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩익스프레스 | UO | 제1터미널 | 확인 중 | 영문 이름: HK Express / 공식 사이트: https://www.hkexpress.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩항공 | HX | 제1터미널 | 확인 중 | 영문 이름: Hong Kong Airlines / 공식 사이트: https://www.hongkongairlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 그레이터베이항공 | HB | 제1터미널 | 확인 중 | 영문 이름: Greater Bay Airlines / 공식 사이트: https://www.greaterbay-airlines.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
@@ -92,8 +83,6 @@
 | 중화항공 | CI | 제1터미널 | 확인 중 | 영문 이름: China Airlines / 공식 사이트: https://www.china-airlines.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 스타럭스항공 | JX | 제1터미널 | 확인 중 | 영문 이름: STARLUX Airlines / 공식 사이트: https://www.starlux-airlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 타이거에어 타이완 | IT | 제1터미널 | 확인 중 | 영문 이름: Tigerair Taiwan / 공식 사이트: https://www.tigerairtw.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 중국국제항공 | CA | 제1터미널 | 확인 중 | 영문 이름: Air China / 공식 사이트: https://www.airchina.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 중국동방항공 | MU | 제1터미널 | 확인 중 | 영문 이름: China Eastern / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 상하이항공 | FM | 제1터미널 | 확인 중 | 영문 이름: Shanghai Airlines / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 중국남방항공 | CZ | 제1터미널 | 확인 중 | 영문 이름: China Southern / 공식 사이트: https://www.csair.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 하이난항공 | HU | 제1터미널 | 확인 중 | 영문 이름: Hainan Airlines / 공식 사이트: https://www.hainanairlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
@@ -119,7 +108,6 @@
 | 타이 라이온에어 | SL | 제1터미널 | 확인 중 | 영문 이름: Thai Lion Air / 공식 사이트: https://www.lionairthai.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 말레이시아항공 | MH | 제1터미널 | 확인 중 | 영문 이름: Malaysia Airlines / 공식 사이트: https://www.malaysiaairlines.com/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 바틱에어 말레이시아 | OD | 제1터미널 | 확인 중 | 영문 이름: Batik Air Malaysia / 공식 사이트: https://www.batikair.com.my/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 싱가포르항공 | SQ | 제1터미널 | 확인 중 | 영문 이름: Singapore Airlines / 공식 사이트: https://www.singaporeair.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 스쿠트 | TR | 제1터미널 | 확인 중 | 영문 이름: Scoot / 공식 사이트: https://www.flyscoot.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 에미레이트항공 | EK | 제1터미널 | 확인 중 | 영문 이름: Emirates / 공식 사이트: https://www.emirates.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 에티하드항공 | EY | 제1터미널 | 확인 중 | 영문 이름: Etihad Airways / 공식 사이트: https://www.etihad.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
