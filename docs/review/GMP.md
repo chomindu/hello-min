@@ -1,6 +1,6 @@
 # 김포국제공항 확인 목록
 
-초안 106개, 확인 중 0개, 방향을 모르는 곳 116개
+초안 99개, 확인 중 0개, 방향을 모르는 곳 116개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -151,14 +151,10 @@
 
 | 항공사 | 코드 | 터미널 | 구매 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 전일본공수 | NH | 국제선 청사 | 확인 중 | 영문 이름: ANA / 공식 사이트: https://www.ana.co.jp/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 일본항공 | JL | 국제선 청사 | 확인 중 | 영문 이름: Japan Airlines / 공식 사이트: https://www.jal.co.jp/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 대한항공 | KE | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Korean Air / 공식 사이트: https://www.koreanair.com/ / 옛 이름: 아시아나항공, Asiana Airlines, OZ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중화항공 | CI | 국제선 청사 | 확인 중 | 영문 이름: China Airlines / 공식 사이트: https://www.china-airlines.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 에바항공 | BR | 국제선 청사 | 확인 중 | 영문 이름: EVA Air / 공식 사이트: https://www.evaair.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 이스타항공 | ZE | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Eastar Jet / 공식 사이트: https://www.eastarjet.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 제주항공 | 7C | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Jeju Air / 공식 사이트: https://www.jejuair.net/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 피치항공 | MM | 국제선 청사 | 확인 중 | 영문 이름: Peach / 공식 사이트: https://www.flypeach.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 상하이항공 | FM | 국제선 청사 | 확인 중 | 영문 이름: Shanghai Airlines / 공식 사이트: https://www.ceair.com/ / 구분: 일반 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 타이거에어 타이완 | IT | 국제선 청사 | 확인 중 | 영문 이름: Tigerair Taiwan / 공식 사이트: https://www.tigerairtw.com/ / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 트리니티항공 | TW | 국제선 청사, 국내선 청사 | 확인 중 | 영문 이름: Trinity Airways / 공식 사이트: https://www.twayair.com/ / 옛 이름: 티웨이항공, T'way Air / 구분: 저비용 항공사 | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
@@ -173,11 +169,8 @@
 
 | 항공사 | 위치 | 용도 | 시간 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|---|
-| 전일본공수 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 일본항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 대한항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 중화항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
-| 에바항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 이스타항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 제주항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |
 | 피치항공 | 국제선 청사, 2층, 2층 출발 수속층. 카운터 위치는 그날 안내판에서 확인하세요 | 체크인 | 시간 확인 중 | — | [출처](https://en.wikipedia.org/wiki/Gimpo_International_Airport) | ☐ |

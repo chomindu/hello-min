@@ -120,12 +120,38 @@ test('간사이 항공사별 공식 터미널과 국제선 체크인 위치를 �
   const d = get('KIX')
   const checked = d.airlines.filter(a => a.purchase.status === 'verified')
   expect(checked.map(a => [a.code, a.terminalIds.join()])).toEqual([
-    ['MM', 'T2'], ['JL', 'T1'], ['GK', 'T1'], ['JQ', 'T1'], ['CX', 'T1'], ['BR', 'T1']
+    ['MM', 'T2'], ['JL', 'T1'], ['GK', 'T1'], ['JQ', 'T1'], ['7G', 'T1'], ['CX', 'T1'], ['BR', 'T1'], ['AY', 'T1']
   ])
   expect(checked.every(a => a.purchase.method === 'unknown')).toBe(true)
-  expect(d.airlines.filter(a => a.purchase.status === 'draft')).toHaveLength(59)
+  expect(d.airlines.filter(a => a.purchase.status === 'draft')).toHaveLength(57)
   const counter = (code: string) => d.counters.find(c => c.airlineId === code && c.use === 'checkin')
   expect(counter('MM')).toMatchObject({ terminalId: 'T2', floor: '1층', status: 'verified', description: expect.stringContaining('50분') })
   expect(counter('JL')).toMatchObject({ terminalId: 'T1', floor: '4층', status: 'verified', description: expect.stringContaining('C·D·E') })
   expect(counter('CX')).toMatchObject({ terminalId: 'T1', floor: '4층', zone: 'E', status: 'verified', description: expect.stringContaining('60분') })
+})
+
+test('간사이 스타플라이어는 1터미널 2층 ANA 카운터에서 수속한다', () => {
+  expect(get('KIX').counters.find(c => c.airlineId === '7G')).toMatchObject({
+    terminalId: 'T1', floor: '2층', use: 'checkin', status: 'verified', description: expect.stringContaining('ANA')
+  })
+})
+
+test('김포 국제선은 터미널과 체크인 위치를 따로 확인한다', () => {
+  const d = get('GMP')
+  const airlines = d.airlines.filter(a => a.purchase.status === 'verified')
+  expect(airlines.map(a => a.code).sort()).toEqual(['BR', 'JL', 'MM', 'NH'])
+  for (const a of airlines) {
+    expect(a.terminalIds).toEqual(['INT'])
+    expect(new URL(a.purchase.sourceUrl!).hostname).toBe(new URL(a.siteUrl!).hostname)
+    expect(a.purchase.method).toBe('unknown')
+  }
+  const counters = d.counters.filter(c => c.status === 'verified')
+  expect(counters.map(c => c.airlineId).sort()).toEqual(['BR', 'JL', 'NH'])
+  for (const c of counters) expect(c).toMatchObject({ terminalId: 'INT', floor: '2층', use: 'checkin' })
+  const counter = (code: string) => counters.find(c => c.airlineId === code)!
+  expect(counter('NH').zone).toBe('D1–D8')
+  expect(counter('JL').zone).toBe('C')
+  expect(counter('JL').description).toMatch(/JL090.*06:00.*JL092.*JL094.*60분/)
+  expect(counter('BR').description).toMatch(/화·수·금·토.*B2–B6.*40분/)
+  expect(d.counters.find(c => c.airlineId === 'MM')?.status).toBe('draft')
 })

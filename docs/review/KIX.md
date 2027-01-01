@@ -1,6 +1,6 @@
 # 간사이국제공항 확인 목록
 
-초안 78개, 확인 중 0개, 방향을 모르는 곳 73개
+초안 76개, 확인 중 0개, 방향을 모르는 곳 74개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -85,7 +85,6 @@
 | 제주항공 | 7C | 제2터미널 | 확인 중 | 영문 이름: Jeju Air / 공식 사이트: https://www.jejuair.net/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 춘추항공 | 9C | 제2터미널 | 확인 중 | 영문 이름: Spring Airlines / 공식 사이트: https://www.ch.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 전일본공수 | NH | 제1터미널 | 확인 중 | 영문 이름: ANA / 공식 사이트: https://www.ana.co.jp/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 스타플라이어 | 7G | 제1터미널 | 확인 중 | 영문 이름: StarFlyer / 공식 사이트: https://www.starflyer.jp/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩익스프레스 | UO | 제1터미널 | 확인 중 | 영문 이름: HK Express / 공식 사이트: https://www.hkexpress.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩항공 | HX | 제1터미널 | 확인 중 | 영문 이름: Hong Kong Airlines / 공식 사이트: https://www.hongkongairlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 그레이터베이항공 | HB | 제1터미널 | 확인 중 | 영문 이름: Greater Bay Airlines / 공식 사이트: https://www.greaterbay-airlines.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
@@ -126,7 +125,6 @@
 | 에티하드항공 | EY | 제1터미널 | 확인 중 | 영문 이름: Etihad Airways / 공식 사이트: https://www.etihad.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 카타르항공 | QR | 제1터미널 | 확인 중 | 영문 이름: Qatar Airways / 공식 사이트: https://www.qatarairways.com/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 튀르키예항공 | TK | 제1터미널 | 확인 중 | 영문 이름: Turkish Airlines / 공식 사이트: https://www.turkishairlines.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 핀에어 | AY | 제1터미널 | 확인 중 | 영문 이름: Finnair / 공식 사이트: https://www.finnair.com/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 루프트한자 | LH | 제1터미널 | 확인 중 | 영문 이름: Lufthansa / 공식 사이트: https://www.lufthansa.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | KLM 네덜란드항공 | KL | 제1터미널 | 확인 중 | 영문 이름: KLM / 공식 사이트: https://www.klm.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 에어프랑스 | AF | 제1터미널 | 확인 중 | 영문 이름: Air France / 공식 사이트: https://www.airfrance.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
