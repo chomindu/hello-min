@@ -13,7 +13,7 @@ export type Platform = {
   back(): void
   Link: ComponentType<{ to: string; children: ReactNode; accessibilityLabel?: string }>
   openUrl(url: string): void
-  speech: { available(lang: Lang): Promise<boolean>; speak(text: string, lang: Lang): void }
+  speech: { available(lang: Lang): Promise<boolean>; speak(text: string, lang: Lang, failed?: () => void): void }
   isForeground?(): boolean
   flightOrigin?: string
   useOnline(): boolean

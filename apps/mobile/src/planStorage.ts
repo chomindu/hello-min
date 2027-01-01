@@ -13,3 +13,16 @@ export const planStorage = {
     else if (file.exists) file.delete()
   },
 }
+
+const memory = new Map<string, string>()
+const favorites = 'airport-guide:favorites'
+
+export const mobileStorage = {
+  async get(key: string) {
+    return key === favorites ? planStorage.get(key) : memory.get(key) ?? null
+  },
+  async set(key: string, value: string) {
+    if (key === favorites) return planStorage.set(key, value)
+    memory.set(key, value)
+  },
+}

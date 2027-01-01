@@ -22,3 +22,11 @@ test('모바일 계획은 앱을 다시 열어도 터미널별로 남고 삭제�
   await reopened.set('arrival:T1', '')
   expect(disk.size).toBe(0)
 })
+
+test('모바일 회화 즐겨찾기는 앱을 다시 시작해도 남는다', async () => {
+  const { mobileStorage } = await import('../apps/mobile/src/planStorage.ts')
+  await mobileStorage.set('airport-guide:favorites', '["where.ask.ja"]')
+  vi.resetModules()
+  const { mobileStorage: reopened } = await import('../apps/mobile/src/planStorage.ts')
+  expect(await reopened.get('airport-guide:favorites')).toBe('["where.ask.ja"]')
+})

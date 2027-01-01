@@ -57,10 +57,15 @@ export function useWebPlatform(): Platform {
           await new Promise(done => { window.speechSynthesis.addEventListener('voiceschanged', done, { once: true }); setTimeout(done, 1000) })
         return Boolean(voiceFor(lang))
       },
-      speak: (text, lang) => {
+      speak: (text, lang, failed) => {
         const utterance = new SpeechSynthesisUtterance(text)
         utterance.lang = TAGS[lang]
-        utterance.voice = voiceFor(lang) ?? null
+        const voice = voiceFor(lang)
+        if (!voice) return failed?.()
+        utterance.voice = voice
+        utterance.onerror = event => {
+          if (event.error !== 'canceled' && event.error !== 'interrupted') failed?.()
+        }
         window.speechSynthesis.cancel()
         window.speechSynthesis.speak(utterance)
       },

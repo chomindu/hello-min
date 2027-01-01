@@ -41,7 +41,11 @@ function useSpeech(langs: string) {
     Promise.all(list.map(l => speech.available(l).catch(() => false))).then(ok => { if (current) setReady(list.filter((_, i) => ok[i])) })
     return () => { current = false }
   }, [langs, speech])
-  return { ready, speak: speech.speak }
+  function speak(text: string, lang: Lang) {
+    const failed = () => setReady(list => list?.filter(l => l !== lang) ?? null)
+    try { speech.speak(text, lang, failed) } catch { failed() }
+  }
+  return { ready, speak }
 }
 
 type Big = { lang: Lang; local: string; ko: string; reading: string; reply: boolean; reviewed?: boolean }

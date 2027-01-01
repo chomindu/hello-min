@@ -116,3 +116,12 @@ test('오프라인에서 음성이 없으면 큰 글씨로 안내하고 검수 �
   await user.click(screen.getByRole('button', { name: /걸어서 갈 수 있나요.*일본어.*크게 보기/ }))
   expect(within(await screen.findByRole('dialog')).getByText('검수 전')).toBeTruthy()
 })
+
+test('음성 재생 중 오류가 나면 해당 언어의 큰 글씨로 안내한다', async () => {
+  const { user } = renderApp('/dialogue?id=sim', { platform: { speech: {
+    available: async () => true, speak: (_text, _lang, failed) => failed?.(),
+  } } })
+  await user.click(await screen.findByRole('button', { name: /유심 묻기.*일본어 듣기/ }))
+  expect(await screen.findByText(/일본어 음성을 사용할 수 없어요/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: /유심 묻기.*영어 듣기/ })).toBeTruthy()
+})

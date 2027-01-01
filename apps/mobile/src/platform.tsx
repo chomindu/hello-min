@@ -1,6 +1,7 @@
 import { Link as RouterLink, useGlobalSearchParams, usePathname, useRouter } from 'expo-router'
 import { useMemo } from 'react'
-import { planStorage } from './planStorage.ts'
+import { mobileStorage, planStorage } from './planStorage.ts'
+import { speech } from './speech.ts'
 import { AppState, Linking, Share } from 'react-native'
 import type { Platform } from '@guide/ui/platform'
 
@@ -17,9 +18,6 @@ const FILES: Record<string, () => unknown> = {
   'airports/PUS.json': () => require('../../web/public/data/airports/PUS.json'),
 }
 
-/** 앱 출시 계획에서 기기 저장소, 음성, 연결 상태를 붙인다. 지금은 같은 화면이 앱으로 묶이는지 확인하는 용도다. */
-const memory = new Map<string, string>()
-
 export function useMobilePlatform(): Platform {
   const router = useRouter()
   return useMemo<Platform>(() => ({
@@ -28,7 +26,7 @@ export function useMobilePlatform(): Platform {
       const result = await Share.share({ message })
       return result.action === Share.dismissedAction ? 'cancelled' : 'shared'
     },
-    storage: { get: async key => memory.get(key) ?? null, set: async (key, value) => { memory.set(key, value) } },
+    storage: mobileStorage,
     loadJson: async path => {
       const file = FILES[path]
       if (!file) throw new Error(`없는 자료 ${path}`)
@@ -42,7 +40,7 @@ export function useMobilePlatform(): Platform {
     back: () => router.canGoBack() ? router.back() : router.replace('/'),
     Link: ({ to, children, accessibilityLabel }) => <RouterLink href={to as never} accessibilityLabel={accessibilityLabel}>{children}</RouterLink>,
     openUrl: url => { if (/^(https|tel):/.test(url)) void Linking.openURL(url) },
-    speech: { available: async () => false, speak: () => {} },
+    speech,
     isForeground: () => AppState.currentState === 'active',
     flightOrigin: process.env.EXPO_PUBLIC_FLIGHTS_ORIGIN,
     useOnline: () => true,
