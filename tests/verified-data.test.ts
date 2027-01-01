@@ -120,14 +120,30 @@ test('간사이 항공사별 공식 터미널과 국제선 체크인 위치를 �
   const d = get('KIX')
   const checked = d.airlines.filter(a => a.purchase.status === 'verified')
   expect(checked.map(a => [a.code, a.terminalIds.join()])).toEqual([
-    ['MM', 'T2'], ['JL', 'T1'], ['GK', 'T1'], ['JQ', 'T1'], ['7G', 'T1'], ['CX', 'T1'], ['BR', 'T1'], ['AY', 'T1']
+    ['MM', 'T2'], ['JL', 'T1'], ['NH', 'T1'], ['GK', 'T1'], ['JQ', 'T1'], ['7G', 'T1'], ['CX', 'T1'], ['BR', 'T1'], ['SQ', 'T1'], ['AY', 'T1']
   ])
   expect(checked.every(a => a.purchase.method === 'unknown')).toBe(true)
-  expect(d.airlines.filter(a => a.purchase.status === 'draft')).toHaveLength(57)
+  expect(d.airlines.filter(a => a.purchase.status === 'draft')).toHaveLength(55)
   const counter = (code: string) => d.counters.find(c => c.airlineId === code && c.use === 'checkin')
   expect(counter('MM')).toMatchObject({ terminalId: 'T2', floor: '1층', status: 'verified', description: expect.stringContaining('50분') })
   expect(counter('JL')).toMatchObject({ terminalId: 'T1', floor: '4층', status: 'verified', description: expect.stringContaining('C·D·E') })
   expect(counter('CX')).toMatchObject({ terminalId: 'T1', floor: '4층', zone: 'E', status: 'verified', description: expect.stringContaining('60분') })
+})
+
+test('간사이 ANA는 국제선과 국내선 층을 구분하고 싱가포르항공은 셀프 체크인 터미널만 확인한다', () => {
+  const d = get('KIX')
+  for (const code of ['NH', 'SQ']) {
+    const airline = d.airlines.find(a => a.code === code)!
+    expect(new URL(airline.purchase.sourceUrl!).hostname).toBe(new URL(airline.siteUrl!).hostname)
+  }
+  const counters = d.counters.filter(c => c.airlineId === 'NH')
+  expect(counters).toHaveLength(2)
+  for (const [kind, floor] of [['국제선', '4층'], ['국내선', '2층']]) {
+    expect(counters.find(c => c.description?.includes(kind))).toMatchObject({
+      terminalId: 'T1', floor, use: 'checkin', status: 'verified', sourceUrl: expect.stringMatching(/^https:\/\/www\.ana\.co\.jp\//)
+    })
+  }
+  expect(d.counters.some(c => c.airlineId === 'SQ')).toBe(false)
 })
 
 test('간사이 스타플라이어는 1터미널 2층 ANA 카운터에서 수속한다', () => {
