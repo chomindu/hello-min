@@ -168,6 +168,10 @@ if (real) test('왕복 여행을 저장한 뒤 인천·하네다·나리타·김
   }
   await page.getByLabel('가는 편 출발 날짜').fill('2027-05-03')
   await page.getByLabel('오는 편 출발 날짜').fill('2027-05-06')
+  await page.getByLabel('오는 편 편명').fill('ke123')
+  await page.getByLabel('오는 편 출발 시각').fill('00:20')
+  await page.getByLabel('오는 편 체크인 마감(출발 전 분)').fill('60')
+  await page.getByLabel('가는 편 도착 후 목적지').fill('시나가와')
   await expect(page.getByText(/여행지 도착 공항과 귀국편 출발 공항이 다릅니다/)).toBeVisible()
   await page.getByRole('button', { name: '여행 저장' }).click()
   await expect(page.getByText(/가는 편.*인천국제공항.*하네다공항/)).toBeVisible()
@@ -179,6 +183,8 @@ if (real) test('왕복 여행을 저장한 뒤 인천·하네다·나리타·김
   ]) {
     await page.getByRole('link', { name: step, exact: true }).click()
     await expect(page.getByText(place)).toBeVisible()
+    if (step.endsWith('귀국편 탑승')) await expect(page.getByText(/체크인 마감.*2027-05-05 23:20/)).toBeVisible()
+    if (step.endsWith('시내 이동')) await expect(page.getByRole('link', { name: '시나가와 교통편 찾기' })).toBeVisible()
   }
 })
 

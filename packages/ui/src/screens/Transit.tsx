@@ -1,3 +1,4 @@
+import { savedLeg } from '@guide/core/trip'
 import { useState } from 'react'
 import { View } from 'react-native'
 import type { Route, Terminal } from '@guide/core/schema'
@@ -9,7 +10,7 @@ import { Card, ExternalLink, Field, Fold, Heading, LinkTo, LocalText, localLang,
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { usePlatform } from '../platform.tsx'
-import { useContent, useSelection } from '../state/selection.tsx'
+import { useContent, useGuideState, useSelection } from '../state/selection.tsx'
 import { examplesFor, ExitPicker } from './Home.tsx'
 import { TransportCompare } from './TransportCompare.tsx'
 import { SavedPanel, useSavedTransit } from './SavedTransit.tsx'
@@ -30,7 +31,9 @@ export function Transit() {
 function TerminalTransit() {
   const plans = useSavedTransit()
   const { detail, airport, terminal } = useSelection()
-  const [q, setQ] = useState(usePlatform().useRoute().params.q ?? '')
+  const { params } = usePlatform().useRoute()
+  const leg = savedLeg(useGuideState().trip, params.leg, 'to', airport.id, terminal.id)
+  const [q, setQ] = useState(params.q ?? leg?.city?.trim() ?? '')
   const ways = routesTo(detail.routes, q)
   const found = (list: Way[]) => list.map(w => <RouteCard key={w.route.id} route={w.route} way={w} />)
   return (

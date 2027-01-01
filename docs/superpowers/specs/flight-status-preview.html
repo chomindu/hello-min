@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구루무 · 운항 정보 시안</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#132e48;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:510px;margin:auto;padding:24px 14px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:23px;margin:0}h2{font-size:18px;margin:0}small,footer{color:#49677a;font-size:14px}
+header b{background:#ffdf8a;padding:5px 10px;border-radius:7px;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:19px 0 12px}
+button{flex:auto;padding:10px;border:1px solid #b0c2d1;color:inherit;background:white;border-radius:10px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#11354f;border-color:#11354f}
+article{background:white;border-radius:20px;overflow:hidden;box-shadow:0 9px 28px #11354f10}
+section{padding:20px}section+section{border-top:1px dashed #c6d3dc}
+.route{background:#11354f;color:#fff} .route div{display:flex;align-items:center;justify-content:space-between}
+.route strong{font-size:30px;letter-spacing:.04em}.route span{color:#bbdbe5}
+p{margin:7px 0 0}.times{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.times b{font-size:25px;font-variant-numeric:tabular-nums}#status{color:#123344;background:#91e5d4;border-radius:18px;padding:4px 12px;font-weight:700}
+aside{padding:16px;background:#e0f3f0;border-radius:13px;margin:15px 0}footer{padding:6px}
+</style><main>
+<header><h1>구루무 · 내 항공편</h1><b>시안 · 가상 데이터</b></header>
+<nav aria-label="운항 상태 시뮬레이션"></nav>
+<div aria-live="polite">
+<article>
+<section class="route"><div><b>가는 편　GM 0123</b><b id="status"></b></div>
+<div><strong>ICN 인천</strong><span>→</span><strong>HKG 홍콩</strong></div><span>5월 3일 · 각 공항 현지 시각</span></section>
+<section><h2>출발 · 인천</h2><div class="times"><span>예정 09:00</span><b id="dep"></b></div><p id="gate"></p></section>
+<section><h2>도착 · 홍콩</h2><div class="times"><span>예정 12:00</span><b id="arr"></b></div><p id="belt"></p></section>
+<section><small id="source"></small></section>
+</article>
+<aside><h2>지금 할 일</h2><p id="action"></p></aside>
+</div><footer>위 버튼으로 상황을 바꿔 보세요. 실제 항공편이나 공항 운영 정보를 조회하지 않습니다.</footer></main>
+<script>
+const cases = [
+ ['정상','예상 09:00','예상 12:00','T1 · 25번 탑승구','08:10','탑승권과 전광판에서 편명과 탑승구를 확인한 뒤 이동하세요.'],
+ ['지연','예상 10:10','예상 13:10','T1 · 25번 탑승구','08:15','체크인과 수하물 위탁 마감이 바뀌었는지 항공사에 확인하세요. 기존 계획을 자동으로 늦추지 않습니다.'],
+ ['탑승구 변경','예상 09:00','예상 12:00','T1 · 기존 25번 → 새 32번','08:18','이전 경로를 중단하세요. 전광판에서 32번을 확인하고 지금 위치에서 다시 계산하세요.'],
+ ['도착','실제 09:06','실제 12:05','출발 완료','13:06','수하물표를 준비하세요. 마중객은 승객이 일반구역으로 나왔는지 확인하세요.'],
+ ['결항','','','탑승구 안내 중단','08:20','이동을 멈추고 운항사에 대체편과 위탁한 짐의 처리 방법을 문의하세요.'],
+ ['오프라인','','','최신 탑승구 확인 필요','','저장된 항공권 일정만 표시합니다. 전광판에서 다시 확인하세요.']
+]
+const el = id => document.getElementById(id)
+function show(i){
+ const [name,dep,arr,gate,updated,action] = cases[i]
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ const values = {status:name,dep,arr,gate,action,belt:i===3?'수하물 수취대 8번':i===4?'도착 안내 중단':'수취대 미확인',source:updated?'예시 운항 정보 · 인천 시각 '+updated+' 확인':'기기에 저장한 일정 · 운항 정보 확인 불가'}
+ for(const [id,text] of Object.entries(values)) el(id).textContent=text
+ el('status').style.background=i===4?'#ffbbb3':i===0||i===3?'#91e5d4':'#ffdf8a'
+ document.querySelector('aside').style.background=i===4?'#ffe4de':i===0||i===3?'#e0f3f0':'#fff1cd'
+}
+cases.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);document.querySelector('nav').append(b)})
+show(0)
+</script></html>

@@ -3,29 +3,19 @@ import type { GateZone } from '@guide/core/schema'
 import { localDate, localTime } from '@guide/core/time'
 import { walkTo } from '@guide/core/walk'
 import { Btn, Card, Field, Fold, LinkTo, Notice, Txt } from '../components/kit.tsx'
-import { useNow, useSelection } from '../state/selection.tsx'
-
-// 대상 공항은 일광 절약 시간을 쓰지 않는다. 현지 달력의 날짜와 분으로 자정 경계를 계산한다.
-function stamp(day: string, clock: string) {
-  if (!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(day) || !/^([01]?[0-9]|2[0-3]):?[0-5][0-9]$/.test(clock)) return null
-  const date = new Date(day + 'T00:00:00Z')
-  if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(day)) return null
-  const digits = clock.replace(':', '')
-  return date.getTime() / 60000 + Number(digits.slice(0, -2)) * 60 + Number(digits.slice(-2))
-}
-
-function display(minutes: number) {
-  return new Date(minutes * 60000).toISOString().slice(0, 16).replace('T', ' ')
-}
+import { display, savedLeg, stamp } from '@guide/core/trip'
+import { usePlatform } from '../platform.tsx'
+import { useGuideState, useNow, useSelection } from '../state/selection.tsx'
 
 export function BoardingPlan({ zone, gate }: { zone?: GateZone; gate: string }) {
-  const { airport } = useSelection()
+  const { airport, terminal } = useSelection()
+  const leg = savedLeg(useGuideState().trip, usePlatform().useRoute().params.leg, 'from', airport.id, terminal.id)
   const now = useNow()
   const today = localDate(now, airport.timeZone)
   const time = localTime(now, airport.timeZone)
-  const [date, setDate] = useState('')
-  const [flight, setFlight] = useState('')
-  const [lead, setLead] = useState('')
+  const [date, setDate] = useState(leg?.date ?? '')
+  const [flight, setFlight] = useState(leg?.time ?? '')
+  const [lead, setLead] = useState(leg?.gateLead ?? '')
   const [move, setMove] = useState('')
   const [extra, setExtra] = useState('')
   const walks = zone?.status === 'verified' && zone.walk?.status === 'verified' ? walkTo(zone.walk, gate) : []
@@ -36,6 +26,7 @@ export function BoardingPlan({ zone, gate }: { zone?: GateZone; gate: string }) 
   const arrival = departure === null ? null : departure - Number(lead)
   const start = arrival === null ? null : arrival - Number(move) - Number(extra)
   return <Card><Fold title="탑승구로 출발할 시각 계산">
+    {leg?.time ? <Txt>저장한 항공권 기준입니다. 이 화면에서 고친 값은 일정에 저장되지 않습니다.</Txt> : null}
     <Txt>{`${airport.nameKo} 현지 시각 ${today} ${time} 기준입니다. 탑승구 번호를 바꾸면 입력이 초기화됩니다.`}</Txt>
     <Field label="항공편 출발 날짜" value={date} onChange={setDate} hint={today} />
     <Field label="항공편 출발 시각" value={flight} onChange={setFlight} hint="예: 09:30" />

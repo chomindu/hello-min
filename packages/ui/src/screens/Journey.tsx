@@ -1,8 +1,9 @@
+import { deadlines, display, type Leg } from '@guide/core/trip'
 import { useEffect } from 'react'
 import { Card, Choices, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { stages, stagePath, type JourneyAnswers } from '../journey.ts'
-import { useAirport, useContent, useGuideState, useOptionalSelection } from '../state/selection.tsx'
+import { useAirport, useContent, useGuideState, useNow, useOptionalSelection } from '../state/selection.tsx'
 import { usePlatform } from '../platform.tsx'
 import { ArrivalSteps, DepartureSteps } from './AirportSteps.tsx'
 import { Picker } from './Picker.tsx'
@@ -54,6 +55,9 @@ export function Journey({ stage }: { stage: Stage }) {
     answers: current,
     update: (change: JourneyAnswers) => updateAnswers(key, change),
   }
+  const legKey = id === 'return' || id === 'home' ? 'inbound' : 'outbound'
+  const bound = Boolean(!manual && local && planned?.id === local.airport.id && local.terminal.id === terminal)
+  const city = bound && leg?.city?.trim()
   const pause = arriving && (current.purpose === 'transfer' || current.purpose === 'unsure' || current.claim === 'problem')
   return <Page title={title}>
     <Txt bold>{`여행 순서 ${index + 1} / ${stages.length}`}</Txt>
@@ -61,6 +65,10 @@ export function Journey({ stage }: { stage: Stage }) {
       <Txt bold>{leg === trip?.outbound ? '가는 편' : '오는 편'}</Txt>
       {leg.date ? <Txt>{`출발일 ${leg.date}`}</Txt> : null}
       {leg.airline ? <Txt>{leg.airline}</Txt> : null}
+      {!manual && (leg.flightNo || leg.time || leg.arrivalTime) ? <>
+        <Txt bold>{[leg.flightNo, leg.time && '출발 예정 ' + leg.time, leg.arrivalTime && '도착 예정 ' + leg.arrivalDate + ' ' + leg.arrivalTime].filter(Boolean).join(' · ')}</Txt>
+        <Txt size={14}>항공권에 적힌 각 공항의 현지 시각입니다. 실제 운항은 전광판에서 확인하세요.</Txt>
+      </> : null}
       {preparing && planned ? <Txt>{`여행지 · ${planned.nameKo}`}</Txt> : null}
       <LinkTo to="/use?tool=trip">여행 수정</LinkTo>
     </Card> : null}
@@ -79,6 +87,9 @@ export function Journey({ stage }: { stage: Stage }) {
       <Txt bold>여행지를 선택하세요</Txt>
       <Choices label="여행지" value={country ?? null} options={abroad.map(c => ({ id: c.id, label: c.name }))} onChange={setDestination} />
     </Card> : null}
+    {bound && departing && leg && local ? <FlightActions leg={leg} legKey={legKey} zone={local.airport.timeZone} answers={current} /> : null}
+    {city && (id === 'city' || (id === 'home' && current.purpose === 'enter' && !pause && ['done', 'reported', 'none'].includes(current.claim ?? ''))) ?
+      <Card><LinkTo to={`/transit?leg=${legKey}`}>{`${city} 교통편 찾기`}</LinkTo></Card> : null}
     <TravelerNeeds key={key} stage={id} answers={current} update={steps.update}
       local={!preparing && local ? local : null} />
     {preparing ? <>
@@ -96,10 +107,10 @@ export function Journey({ stage }: { stage: Stage }) {
     {departing ? <>
       {id === 'return' ? <Card>
         <Txt bold>귀국 항공권의 출발 공항을 다시 확인하세요.</Txt>
-        <LinkTo to="/use?tool=departureTime">숙소 출발 시각 계산</LinkTo>
+        <LinkTo to={bound ? "/use?tool=departureTime&leg=inbound" : "/use?tool=departureTime"}>숙소 출발 시각 계산</LinkTo>
         {country ? <LinkTo to="/howto?topic=taxrefund">짐을 맡기기 전 세금 환급 확인</LinkTo> : null}
       </Card> : null}
-      <DepartureSteps {...steps} airline={leg?.airline} />
+      <DepartureSteps {...steps} airline={manual ? undefined : leg?.airline} />
     </> : null}
     {arriving ? <ArrivalSteps {...steps} home={id === 'home'} /> : null}
     {id === 'city' ? <Card>
@@ -115,4 +126,30 @@ export function Journey({ stage }: { stage: Stage }) {
     <LinkTo to="/trouble">도움이 필요해요</LinkTo>
     {pause ? null : next ? <LinkTo to={stagePath(next[0])}>{`다음 단계 · ${next[1]}`}</LinkTo> : <LinkTo to="/">홈으로 돌아가기</LinkTo>}
   </Page>
+}
+
+function FlightActions({ leg, legKey, zone, answers }: {
+  leg: Leg; legKey: string; zone: string; answers: JourneyAnswers
+}) {
+  const now = useNow()
+  const online = usePlatform().useOnline()
+  const times = deadlines(leg, now, zone)
+  const checkin = answers.pass !== 'ready'
+  return <Card>
+    <Txt bold>지금 확인할 일</Txt>
+    {!online ? <Notice>오프라인에서는 저장한 일정만 볼 수 있습니다. 변경 사항은 현장 전광판에서 확인하세요.</Notice> : null}
+    {times && times.checkin !== null ? <Txt>{`체크인 마감 · ${display(times.checkin)}`}</Txt> : null}
+    {times && times.gate !== null ? <Txt>{`탑승구 도착 목표 · ${display(times.gate)}`}</Txt> : null}
+    {times && times.current >= times.flight ? <Notice>저장한 출발 시각이 됐거나 지났습니다. 운항사에 현재 상태를 확인하세요.</Notice>
+      : times && checkin && times.checkin !== null && times.current >= times.checkin ?
+        <Notice>저장한 체크인 마감 시각이 지났거나 지금입니다. 운항사 직원에게 바로 문의하세요.</Notice>
+      : times && times.gate !== null && times.current >= times.gate ?
+        <Notice>탑승구 도착 목표 시각이 됐거나 지났습니다. 직원에게 탑승 가능 여부를 확인하세요.</Notice> : null}
+    {checkin ? <Txt>운항사 카운터와 탑승권을 확인하세요. 짐 위탁 마감은 별도로 확인하세요.</Txt>
+      : answers.drop === 'yes' ? <Txt>위탁 전 환급·반납 여부를 확인한 뒤 짐을 맡기세요.</Txt>
+      : answers.gate === 'changed' ? <LinkTo to="/trouble?issue=gate">변경된 탑승구 확인</LinkTo>
+      : <Txt>전광판에서 편명과 탑승구를 확인하세요.</Txt>}
+    {legKey === 'outbound' && leg.time ? <LinkTo to="/use?tool=departureTime&leg=outbound">저장한 시각으로 공항 출발 계획</LinkTo> : null}
+    {leg.time ? <LinkTo to={`/gates?leg=${legKey}`}>저장한 시각으로 탑승구 이동 계획</LinkTo> : null}
+  </Card>
 }

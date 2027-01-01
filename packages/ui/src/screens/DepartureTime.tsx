@@ -1,4 +1,7 @@
-﻿import { useState } from 'react'
+﻿import { savedLeg } from '@guide/core/trip'
+import { usePlatform } from '../platform.tsx'
+import { useGuideState, useOptionalSelection } from '../state/selection.tsx'
+import { useState } from 'react'
 import { Card, Field, LinkTo, Notice, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 
@@ -28,7 +31,11 @@ function Schedule({ flight, airport, travel }: { flight: string; airport: string
 }
 
 export function DepartureTime() {
-  const [flight, setFlight] = useState('')
+  const local = useOptionalSelection()
+  const { trip } = useGuideState()
+  const { leg } = usePlatform().useRoute().params
+  const saved = local && savedLeg(trip, leg, 'from', local.airport.id, local.terminal.id)
+  const [flight, setFlight] = useState(saved?.time ?? '')
   const [airport, setAirport] = useState('')
   const [travel, setTravel] = useState('')
   return <Page title="숙소 출발 시각 계산">
