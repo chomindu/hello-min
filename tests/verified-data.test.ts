@@ -54,11 +54,20 @@ test('하네다에서 나리타로 가는 공항버스 요금을 적는다', () 
 // 나머지 다섯 공항: 공식 출처와 맞춰 본 것만 확인됨이고, 남은 것은 아래 목록과 같다 (2027-01-01)
 const ids = (xs: { id: string; status: string }[], id: string) => open(xs).map(x => x.replace(`${id}.`, '')).sort()
 const UNSURE = /보안검색 앞인지 뒤인지 아직 확인하지 못했습니다/
-test('후쿠오카는 시설, 항공사, 카운터, 탑승구를 모두 맞춰 보았고 지하철과 택시만 남았다', () => {
+test('후쿠오카 택시 승차장은 터미널별 공식 안내와 같다', () => {
+  const taxi = get('FUK').routes.find(r => r.id === 'taxi')!
+  expect(taxi.boardings.find(b => b.terminalId === 'DOM')).toMatchObject({
+    platform: '일반 3·10번, 프리미엄 4번, 대형 6·11번, 예약 7번', status: 'verified'
+  })
+  expect(taxi.boardings.find(b => b.terminalId === 'INT')).toMatchObject({
+    description: expect.stringContaining('A4 출입구 밖 12번'), status: 'verified'
+  })
+})
+test('후쿠오카는 시설, 항공사, 카운터, 탑승구를 모두 맞춰 보았고 지하철만 남았다', () => {
   const d = get('FUK')
   expect(ids(d.facilities, 'FUK')).toEqual([]); expect(ids(d.counters, 'FUK')).toEqual([]); expect(ids(d.gates, 'FUK')).toEqual([])
   expect(d.airlines.filter(a => a.purchase.status !== 'verified').map(a => a.code)).toEqual([])
-  expect(ids(d.routes, 'FUK')).toEqual(['subway-kuko', 'taxi'])
+  expect(ids(d.routes, 'FUK')).toEqual(['subway-kuko'])
 })
 test('간사이에서 확인 전인 시설은 2025년 1월 보도자료에만 나오는 곳이고, 교통편은 난카이만 남았다', () => {
   const d = get('KIX')
