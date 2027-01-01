@@ -115,3 +115,17 @@ test.each([['bus-HM', 'required'], ['bus-TS', 'required'], ['bus-UH', 'none'], [
 test('간사이 JR의 첫차는 평일과 주말을 나누어 적는다', () => expect(['jr', 'haruka'].map(id => get('KIX').routes.find(r => r.id === id)!.first)).toEqual(['05:50(주말·공휴일 05:54)', '06:31(주말·공휴일 06:40)']))
 test('후쿠오카 공항 버스 안내에 없는 라라포트를 적지 않는다', () => expect(JSON.stringify(get('FUK').routes.find(r => r.id === 'bus-hakata-dom'))).not.toContain('라라포트'))
 test('시설 id에 웹 주소가 섞이지 않는다', () => { for (const d of details) for (const f of d.facilities) expect(f.id).not.toMatch(/[:/]/) })
+
+test('간사이 항공사별 공식 터미널과 국제선 체크인 위치를 구분한다', () => {
+  const d = get('KIX')
+  const checked = d.airlines.filter(a => a.purchase.status === 'verified')
+  expect(checked.map(a => [a.code, a.terminalIds.join()])).toEqual([
+    ['MM', 'T2'], ['JL', 'T1'], ['GK', 'T1'], ['JQ', 'T1'], ['CX', 'T1'], ['BR', 'T1']
+  ])
+  expect(checked.every(a => a.purchase.method === 'unknown')).toBe(true)
+  expect(d.airlines.filter(a => a.purchase.status === 'draft')).toHaveLength(59)
+  const counter = (code: string) => d.counters.find(c => c.airlineId === code && c.use === 'checkin')
+  expect(counter('MM')).toMatchObject({ terminalId: 'T2', floor: '1층', status: 'verified', description: expect.stringContaining('50분') })
+  expect(counter('JL')).toMatchObject({ terminalId: 'T1', floor: '4층', status: 'verified', description: expect.stringContaining('C·D·E') })
+  expect(counter('CX')).toMatchObject({ terminalId: 'T1', floor: '4층', zone: 'E', status: 'verified', description: expect.stringContaining('60분') })
+})

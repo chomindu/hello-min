@@ -21,7 +21,15 @@ test('초안에도 출처와 확인 날짜가 있다', () => {
   for (const x of [...kix.facilities, ...kix.directions]) if (x.status === 'draft') { expect(x.sourceUrl).toBeTruthy(); expect(x.checkedAt).toBeTruthy() }
 })
 test('다시 재지 않은 방향과, 공식 출처를 찾지 못한 항공사는 확인 전이다', () => {
-  expect(kix.directions.filter(x => x.status === 'verified')).toEqual([]); expect(kix.airlines.filter(a => a.purchase.status === 'verified')).toEqual([])
+  expect(kix.directions.filter(x => x.status === 'verified')).toEqual([])
+  for (const airline of kix.airlines) {
+    const purchase = airline.purchase
+    if (purchase.status === 'verified') {
+      expect(new URL(purchase.sourceUrl!).hostname, airline.code).toBe(new URL(airline.siteUrl!).hostname)
+    } else {
+      expect(purchase.status, airline.code).toBe('draft')
+    }
+  }
 })
 
 test('철도 두 회사의 노선이 모두 있다', () =>

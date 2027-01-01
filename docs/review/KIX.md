@@ -1,6 +1,6 @@
 # 간사이국제공항 확인 목록
 
-초안 84개, 확인 중 0개, 방향을 모르는 곳 70개
+초안 78개, 확인 중 0개, 방향을 모르는 곳 73개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -9,7 +9,6 @@
 - 제1터미널: ATM·은행, 무료 와이파이, 화장실, 만남의 장소, 택시·호출 차량, 관광 패스·입장권 교환, 주차장, 자판기, 식수대, 약국, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 카트, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
 - 제2터미널: 환전, ATM·은행, 무료 와이파이, 안내소, 화장실, 만남의 장소, 택시·호출 차량, 렌터카, 교통카드, 관광 패스·입장권 교환, 주차장, 식당, 카페, 편의점, 자판기, 식수대, 약국, 일반 상점, 면세점·면세품 인도장, 셀프 체크인 기기, 수하물 위탁, 대형·특수 수하물, 수하물 저울, 분실 수하물, 환승 안내, 자동출입국심사, 교통약자 우대 출국장, 보관소·보관함, 배송, 포장, 카트, 외투 보관, 라운지, 샤워실, 호텔·캡슐호텔, 충전 장소, 흡연실, 기도실, 전망대, 세탁·탈의실, 수유실·유아 휴게실, 어린이 놀이터, 유모차 대여, 반려동물 시설, 휠체어·교통약자 지원, 엘리베이터, 병원·응급실, 자동심장충격기(AED), 경찰, 유실물, 여행자보험, 우체국·택배, 업무 공간·인쇄, 세금 환급, 세관, 검역(건강), 동식물 검역
 - 탑승구 구역 전체
-- 항공사 카운터 전체
 
 ## 환전
 
@@ -84,19 +83,13 @@
 | 에어로케이항공 | RF | 제1터미널 | 확인 중 | 영문 이름: Aero K / 공식 사이트: https://www.aerok.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 파라타항공 | WE | 제1터미널 | 확인 중 | 영문 이름: Parata Air / 공식 사이트: https://www.parataair.com/ / 옛 이름: 플라이강원, Fly Gangwon / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 제주항공 | 7C | 제2터미널 | 확인 중 | 영문 이름: Jeju Air / 공식 사이트: https://www.jejuair.net/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 피치항공 | MM | 제2터미널 | 확인 중 | 영문 이름: Peach / 공식 사이트: https://www.flypeach.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 춘추항공 | 9C | 제2터미널 | 확인 중 | 영문 이름: Spring Airlines / 공식 사이트: https://www.ch.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 일본항공 | JL | 제1터미널 | 확인 중 | 영문 이름: Japan Airlines / 공식 사이트: https://www.jal.co.jp/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 전일본공수 | NH | 제1터미널 | 확인 중 | 영문 이름: ANA / 공식 사이트: https://www.ana.co.jp/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 제트스타 재팬 | GK | 제1터미널 | 확인 중 | 영문 이름: Jetstar Japan / 공식 사이트: https://www.jetstar.com/jp/ja/home / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 제트스타 | JQ | 제1터미널 | 확인 중 | 영문 이름: Jetstar / 공식 사이트: https://www.jetstar.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 스타플라이어 | 7G | 제1터미널 | 확인 중 | 영문 이름: StarFlyer / 공식 사이트: https://www.starflyer.jp/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 캐세이퍼시픽항공 | CX | 제1터미널 | 확인 중 | 영문 이름: Cathay Pacific / 공식 사이트: https://www.cathaypacific.com/ / 구분: 일반 항공사 / 동맹: 원월드 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩익스프레스 | UO | 제1터미널 | 확인 중 | 영문 이름: HK Express / 공식 사이트: https://www.hkexpress.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 홍콩항공 | HX | 제1터미널 | 확인 중 | 영문 이름: Hong Kong Airlines / 공식 사이트: https://www.hongkongairlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 그레이터베이항공 | HB | 제1터미널 | 확인 중 | 영문 이름: Greater Bay Airlines / 공식 사이트: https://www.greaterbay-airlines.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 에어마카오 | NX | 제1터미널 | 확인 중 | 영문 이름: Air Macau / 공식 사이트: https://www.airmacau.com.mo/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
-| 에바항공 | BR | 제1터미널 | 확인 중 | 영문 이름: EVA Air / 공식 사이트: https://www.evaair.com/ / 구분: 일반 항공사 / 동맹: 스타얼라이언스 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 중화항공 | CI | 제1터미널 | 확인 중 | 영문 이름: China Airlines / 공식 사이트: https://www.china-airlines.com/ / 구분: 일반 항공사 / 동맹: 스카이팀 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 스타럭스항공 | JX | 제1터미널 | 확인 중 | 영문 이름: STARLUX Airlines / 공식 사이트: https://www.starlux-airlines.com/ / 구분: 일반 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
 | 타이거에어 타이완 | IT | 제1터미널 | 확인 중 | 영문 이름: Tigerair Taiwan / 공식 사이트: https://www.tigerairtw.com/ / 구분: 저비용 항공사 | [출처](https://johokotu.seesaa.net/article/407050720.html) | ☐ |
