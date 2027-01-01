@@ -1,0 +1,24 @@
+﻿import { expect, test, vi } from 'vitest'
+
+const disk = vi.hoisted(() => new Map<string, string>())
+vi.mock('expo-file-system', () => ({
+  Paths: { document: 'docs' },
+  File: class {
+    constructor(public directory: string, public name: string) {}
+    get exists() { return disk.has(this.name) }
+    text() { return Promise.resolve(disk.get(this.name)) }
+    write(value: string) { disk.set(this.name, value) }
+    delete() { disk.delete(this.name) }
+  },
+}))
+
+test('모바일 계획은 앱을 다시 열어도 터미널별로 남고 삭제하면 파일도 지운다', async () => {
+  const { planStorage } = await import('../apps/mobile/src/planStorage.ts')
+  await planStorage.set('arrival:T1', '준비')
+  vi.resetModules()
+  const { planStorage: reopened } = await import('../apps/mobile/src/planStorage.ts')
+  expect(await reopened.get('arrival:T1')).toBe('준비')
+  expect(await reopened.get('arrival:T2')).toBeNull()
+  await reopened.set('arrival:T1', '')
+  expect(disk.size).toBe(0)
+})

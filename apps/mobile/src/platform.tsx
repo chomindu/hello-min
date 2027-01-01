@@ -1,6 +1,7 @@
 import { Link as RouterLink, useGlobalSearchParams, usePathname, useRouter } from 'expo-router'
 import { useMemo } from 'react'
-import { Linking } from 'react-native'
+import { planStorage } from './planStorage.ts'
+import { Linking, Share } from 'react-native'
 import type { Platform } from '@guide/ui/platform'
 
 // 앱에 함께 담는 자료. `npm run data:preview`나 `npm run data`가 만든다.
@@ -22,6 +23,11 @@ const memory = new Map<string, string>()
 export function useMobilePlatform(): Platform {
   const router = useRouter()
   return useMemo<Platform>(() => ({
+    planStorage,
+    sharePlan: async message => {
+      const result = await Share.share({ message })
+      return result.action === Share.dismissedAction ? 'cancelled' : 'shared'
+    },
     storage: { get: async key => memory.get(key) ?? null, set: async (key, value) => { memory.set(key, value) } },
     loadJson: async path => {
       const file = FILES[path]

@@ -4,6 +4,8 @@ import type { Lang } from '@guide/core/schema'
 
 /** 웹과 앱에서 다르게 동작하는 기능. 각 앱이 만들어 넣어 준다. */
 export type Platform = {
+  sharePlan?(text: string): Promise<'shared' | 'copied' | 'cancelled'>
+  planStorage?: Platform['storage']
   storage: { get(key: string): Promise<string | null>; set(key: string, value: string): Promise<void> }
   loadJson(path: string): Promise<unknown>
   useRoute(): { path: string; params: Record<string, string> }

@@ -68,3 +68,27 @@ test('도착 계획은 항목 수가 아니라 실제 곳 수를 적는다', asy
   const line = within(await screen.findByTestId('service-info'))
   expect(line.getByText('가안내 1층 4곳, 나안내 1층 외 3곳')).toBeTruthy(); expect(line.getByText('영업 시간을 모르는 곳 5곳')).toBeTruthy()
 })
+
+test('도착 계획을 저장하고 다시 열어 불러오거나 삭제한다', async () => {
+  const app = renderApp('/arrive')
+  await app.user.type(await time(), '2310')
+  await app.user.type(screen.getByLabelText('가려는 곳'), '중앙역')
+  await app.user.click(screen.getByRole('button', { name: '계획 저장' }))
+  app.unmount()
+  const next = renderApp('/arrive', { store: app.store })
+  await next.user.click(await screen.findByRole('button', { name: '저장한 계획 불러오기' }))
+  expect(screen.getByDisplayValue('중앙역')).toBeTruthy()
+  expect(screen.getByText('23:10 기준')).toBeTruthy()
+  await next.user.click(screen.getByRole('button', { name: '저장한 계획 삭제' }))
+  expect(screen.queryByRole('button', { name: '저장한 계획 불러오기' })).toBeNull()
+  expect([...app.store.values()].join('')).not.toContain('중앙역')
+})
+
+test('공유할 때 공항, 터미널, 현지 시각과 목적지를 함께 보낸다', async () => {
+  let message = ''
+  const { user } = renderApp('/arrive', { platform: { sharePlan: async text => { message = text; return 'copied' } } })
+  await user.type(await screen.findByLabelText('가려는 곳'), '중앙역')
+  await user.click(screen.getByRole('button', { name: '계획 공유' }))
+  for (const part of ['TST', 'T1', '12:00', '중앙역']) expect(message).toContain(part)
+  expect(await screen.findByText(/복사했습니다/)).toBeTruthy()
+})

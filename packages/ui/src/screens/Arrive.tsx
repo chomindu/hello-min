@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { usePlatform } from '../platform.tsx'
+import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { isNight, minutesToLast, nightPlaces, parseTime, ridesAt, servicesAt, timesFrom } from '@guide/core/arrive'
 import type { Service } from '@guide/core/arrive'
@@ -8,7 +9,7 @@ import { categoryPath } from '@guide/core/search'
 import { countPlaces } from '@guide/core/status'
 import { localTime } from '@guide/core/time'
 import { routesTo } from '@guide/core/transit'
-import { Card, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
+import { Btn, Card, Field, Fold, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { useNow, useSelection } from '../state/selection.tsx'
 import { color } from '../theme.tsx'
@@ -34,6 +35,8 @@ export function Arrive() {
       <Field label="로비로 나오는 시각" value={time} onChange={setTime} hint="예: 23:30 (비워 두면 지금)" numeric />
       <Txt size={15}>입국심사와 짐 찾기에 걸리는 시간을 비행기 도착 시각에 더해 적으세요.</Txt>
       <Field label="가려는 곳" value={to} onChange={setTo} hint={`예: ${examplesFor(airport).join(', ')}`} />
+      <PlanActions key={airport.id + '/' + terminal.id} at={at} to={to.trim()}
+        restore={plan => { setTime(plan.at); setTo(plan.to) }} />
       {at ? <>
         <Txt bold>{`${at} 기준`}</Txt>
         <Heading level={2}>1. 입국하고 짐 찾기</Heading>
@@ -47,6 +50,77 @@ export function Arrive() {
       </> : <Notice role="status">시각을 읽지 못했습니다. 23:30처럼 적어 주세요.</Notice>}
     </Page>
   )
+}
+
+type Plan = { at: string; to: string }
+
+function PlanActions({ at, to, restore }: { at: string | null | undefined; to: string; restore(plan: Plan): void }) {
+  const { airport, terminal } = useSelection()
+  const { storage: defaultStorage, planStorage, sharePlan } = usePlatform()
+  const storage = planStorage ?? defaultStorage
+  const key = `airport-guide:arrival:${airport.id}:${terminal.id}`
+  const [saved, setSaved] = useState<Plan | null>(null)
+  const [busy, setBusy] = useState(true)
+  const [notice, setNotice] = useState('')
+  useEffect(() => {
+    let active = true
+    async function load() {
+      try {
+        const raw = await storage.get(key)
+        if (!active || !raw) return
+        const plan = JSON.parse(raw)
+        if (typeof plan?.at !== 'string' || !parseTime(plan.at) || typeof plan.to !== 'string') throw new Error()
+        setSaved(plan)
+      } catch {
+        if (active) setNotice('저장한 계획을 읽지 못했습니다.')
+      } finally {
+        if (active) setBusy(false)
+      }
+    }
+    void load()
+    return () => { active = false }
+  }, [key, storage])
+
+  async function save(plan: Plan | null) {
+    setBusy(true)
+    try {
+      await storage.set(key, plan ? JSON.stringify(plan) : '')
+      setSaved(plan)
+      setNotice(plan ? '계획을 저장했습니다.' : '저장한 계획을 삭제했습니다.')
+    } catch {
+      setNotice(plan ? '계획을 저장하지 못했습니다.' : '계획을 삭제하지 못했습니다.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function share() {
+    if (!sharePlan || !at) return
+    const text = [
+      `${airport.nameKo} (${airport.id}) · ${terminal.name} (${terminal.id})`,
+      `로비로 나오는 시각 ${at} (공항 현지 시각)`,
+      to && `목적지 ${to}`,
+    ].filter(Boolean).join('\n')
+    setNotice('')
+    try {
+      const result = await sharePlan(text)
+      if (result === 'copied') setNotice('계획을 복사했습니다. 대화창에 붙여 넣으세요.')
+    } catch {
+      setNotice('공유하지 못했습니다. 아래 내용을 직접 전달하세요.\n' + text)
+    }
+  }
+
+  return <Card>
+    <Txt size={15}>이 기기에서 터미널별로 계획을 하나씩 저장할 수 있습니다.</Txt>
+    {saved && !busy ? <>
+      <Txt bold>{`저장한 계획 · ${saved.at}${saved.to ? ' · ' + saved.to : ''}`}</Txt>
+      <Btn onPress={() => { restore(saved); setNotice('계획을 불러왔습니다.') }}>저장한 계획 불러오기</Btn>
+      <Btn onPress={() => save(null)}>저장한 계획 삭제</Btn>
+    </> : null}
+    {at && !busy ? <Btn onPress={() => save({ at, to })}>{saved ? '저장한 계획 덮어쓰기' : '계획 저장'}</Btn> : null}
+    {at && sharePlan ? <Btn onPress={share}>계획 공유</Btn> : null}
+    {notice ? <Txt role="status">{notice}</Txt> : null}
+  </Card>
 }
 
 function ServiceLine({ service }: { service: Service }) {

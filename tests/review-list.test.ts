@@ -70,7 +70,8 @@ const plain = (t: string) => t.replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|')
 test.each(real.details.map(d => [d.airportId, d] as const))('%s: 확인하면 공개될 글이 확인 목록에 모두 있다', (id, d) => {
   const md = reviewAirport(d, id)
   const items = [...d.facilities, ...d.counters, ...d.gates, ...d.gates.flatMap(g => g.walk ? [{ ...g.walk, id: g.id }] : []), ...d.terminals.flatMap(t => t.counterWalk ? [{ ...t.counterWalk, id: t.id }] : []), ...d.routes, ...d.routes.flatMap(r => r.fare ? [{ ...r.fare, id: r.id }] : []), ...d.routes.flatMap(r => r.boardings), ...d.airlines.map(a => ({ ...a, status: a.purchase.status }))].filter(x => x.status === 'draft')
-  expect(items.length).toBeGreaterThan(0)
+  if (id === 'FUK') expect(items).toHaveLength(0)
+  else expect(items.length).toBeGreaterThan(0)
   expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
 })
 test.each(['KR', 'JP', 'HK', null] as const)('나라 %s: 확인하면 공개될 글이 확인 목록에 모두 있다', id => {

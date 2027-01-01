@@ -28,6 +28,18 @@ function Link({ to, children, accessibilityLabel }: { to: string; children: Reac
 export function useWebPlatform(): Platform {
   const router = useRouter()
   return useMemo<Platform>(() => ({
+    sharePlan: async text => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ text })
+          return 'shared'
+        } catch (error) {
+          if (error instanceof Error && error.name === 'AbortError') return 'cancelled'
+        }
+      }
+      await navigator.clipboard.writeText(text)
+      return 'copied'
+    },
     storage: { get: async key => window.localStorage.getItem(key), set: async (key, value) => window.localStorage.setItem(key, value) },
     loadJson: async path => {
       const res = await fetch(`/data/${path}`)
