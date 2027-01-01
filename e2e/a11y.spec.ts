@@ -41,7 +41,17 @@ for (const { selection, list } of AIRPORTS) for (const path of list) test(`${sel
     }
     await expect(page.getByRole('link', { name: '막차와 대체편 확인' })).toBeVisible()
   }
+  if (real && selection.airportId === 'FUK' && path === '/move') {
+    await expect(page.getByText(/5번 승차장/)).toBeVisible()
+    await page.getByRole('radio', { name: '지하철역 → 국제선' }).click()
+    await page.getByRole('checkbox', { name: '엘리베이터 경로 보기' }).click()
+    await expect(page.getByText(/남 엘리베이터/)).toBeVisible()
+    await expect(page.getByRole('link', { name: /출발 터미널 공항 안내소/ })).toHaveAttribute('href', /terminal=DOM/)
+  }
   if (real && selection.airportId === 'FUK' && path === '/transit?q=하카타') {
+    const bus = page.getByTestId('route-bus-hearts')
+    await expect(bus).toContainText('어른 600엔 · 어린이 300엔')
+    await expect(bus).toContainText('첫차 09:00, 막차 19:45')
     const metro = page.getByTestId('route-subway-kuko')
     await expect(metro).toContainText('어른 260엔 · 어린이 130엔')
     await expect(metro).toContainText('5번 승차장에서 무료 셔틀버스')

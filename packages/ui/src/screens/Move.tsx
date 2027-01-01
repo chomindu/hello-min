@@ -1,9 +1,13 @@
+import { useState } from 'react'
+import type { Facility } from '@guide/core/schema'
+import { localTime, openAt } from '@guide/core/time'
 import { mergeUnknown } from '@guide/core/status'
 import { routesTo } from '@guide/core/transit'
-import { Card, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
+import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
+import { StatusLine } from '../components/StatusLine.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
-import { useContent, useSelection } from '../state/selection.tsx'
+import { useContent, useNow, useSelection } from '../state/selection.tsx'
 import { RouteCard } from './Transit.tsx'
 
 /** 갈아탈 때 서로 오가는 공항과, 노선 자료에서 그 공항을 찾는 이름 */
@@ -17,6 +21,8 @@ export function Move() {
   const { airports } = useContent()
   const shuttles = detail.facilities.filter(f => f.category === 'shuttle' && f.status !== 'absent')
     .sort((a, b) => Number(b.terminalId === terminal.id) - Number(a.terminalId === terminal.id))
+  const guided = shuttles.filter((f): f is GuidedShuttle => f.status === 'verified' && !!f.shuttleGuide)
+  const remaining = shuttles.filter(f => !guided.some(g => g.id === f.id))
   const others = (NEARBY[airport.id] ?? []).map(n => ({ airport: airports.find(a => a.id === n.id), routes: routesTo(detail.routes, n.find).map(w => w.route) }))
   return (
     <Page title="터미널·공항 이동">
@@ -24,7 +30,8 @@ export function Move() {
       <LinkTo to="/airlines">내 항공사 터미널 찾기</LinkTo>
       {detail.terminals.length > 1 ? <>
         <Heading level={2}>다른 터미널로</Heading>
-        {mergeUnknown(shuttles, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
+        {guided.length ? <ShuttleSteps key={airport.id + terminal.id} options={guided} /> : null}
+        {mergeUnknown(remaining, f => f.name).map(f => <PlaceCard key={f.id} item={f} name={f.name} maxDays={180} targetId={f.id} />)}
         {shuttles.length ? null : <Card><Txt>터미널 사이 셔틀을 아직 확인하지 못했습니다.</Txt><LinkTo to="/info">안내소에 물어보기</LinkTo></Card>}
       </> : null}
       {others.map(o => o.airport ? <Card key={o.airport.id} style={{ backgroundColor: 'transparent', padding: 0 }}>
@@ -39,4 +46,33 @@ export function Move() {
       </Card>
     </Page>
   )
+}
+
+type GuidedShuttle = Facility & { shuttleGuide: NonNullable<Facility['shuttleGuide']> }
+
+function ShuttleSteps({ options }: { options: GuidedShuttle[] }) {
+  const { airport } = useSelection()
+  const [id, setId] = useState(options[0].id)
+  const [elevator, setElevator] = useState(false)
+  const item = options.find(o => o.id === id) ?? options[0]
+  const { shuttleGuide: guide, hours } = item
+  const now = localTime(useNow(), airport.timeZone)
+  return <Card>
+    <Heading level={3}>{item.name}</Heading>
+    <Choices label="이동 방향" value={item.id} onChange={setId}
+      options={options.map(o => ({ id: o.id, label: o.shuttleGuide.label }))} />
+    {hours.type === 'daily' ? <>
+      <Txt bold>{`첫차 ${hours.open} · 막차 ${hours.close} (공항 현지 시각)`}</Txt>
+      {openAt(hours, now) === false && now !== hours.close
+        ? <Notice>시간표상 운행 시간이 아닙니다. 이동 전에 안내소에서 대체 교통편을 확인하세요.</Notice>
+        : <Txt>실제 출발 시각은 승차장 안내판에서 확인하세요.</Txt>}
+    </> : null}
+    <Txt>{`버스 탑승 약 ${guide.rideMinutes}분에 걷는 시간과 대기 시간을 더하세요.`}</Txt>
+    {guide.steps.some(s => s.elevator) ? <Check label="엘리베이터 경로 보기" checked={elevator} onChange={setElevator} /> : null}
+    {guide.steps.map((step, i) => <Txt key={i}>{`${i + 1}. ${elevator && step.elevator ? step.elevator : step.text}`}</Txt>)}
+    <LinkTo to={`/info?terminal=${item.terminalId}`}>출발 터미널 공항 안내소 찾기</LinkTo>
+    <ExternalLink url={guide.timetableUrl}>공식 셔틀 시간표</ExternalLink>
+    <ExternalLink url={guide.accessUrl}>공항 공식 이동 안내</ExternalLink>
+    <StatusLine item={item} maxDays={90} />
+  </Card>
 }
