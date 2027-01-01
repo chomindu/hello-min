@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+﻿import { StyleSheet, View } from 'react-native'
 import { Card, Heading, LinkTo, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { Tiles } from '../components/Tiles.tsx'
@@ -33,7 +33,7 @@ export function Main() {
       </View>
       <HomeNeeds />
       <LinkTo to="/use?tool=indoor">공항 안 길찾기</LinkTo>
-      <LinkTo to="/use?tool=flights">항공편 출발·도착 조회</LinkTo>
+      <LinkTo to="/use?tool=flights&board=1">항공편 출발·도착 조회</LinkTo>
       <TripCard />
       <MyAirport />
       <Heading level={2}>필요한 정보 바로 찾기</Heading>
@@ -83,3 +83,4 @@ const st = StyleSheet.create({
   airport: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space.m, paddingVertical: space.xs },
   name: { flexShrink: 1, minWidth: 0 },
 })
+

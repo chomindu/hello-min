@@ -3,11 +3,20 @@ import { buildData, readAll } from '../scripts/build-data.ts'
 import { renderApp, NOON } from './render.tsx'
 const { content } = buildData(readAll(),'public')
 afterEach(() => vi.unstubAllGlobals())
+it('나라별 공항과 전광판 범용 항목을 표시한다', async () => {
+  const app = renderApp('/use?tool=flights&board=1', { content, selection:null, platform:{flightOrigin:''} })
+  expect(await app.findByLabelText('나라')).toBeTruthy()
+  expect(app.getByText(/오늘 전체 출발 항공편/)).toBeTruthy()
+  expect(app.getByText(/터미널·탑승구·수하물 벨트/)).toBeTruthy()
+  expect(app.getByText(/전체 전광판 API 연결 전/)).toBeTruthy()
+})
+
 it('공항 선택 없이 홈에서 편명을 검색하고 조건 변경 시 옛 결과를 숨긴다', async () => {
   const fn = vi.fn(async (_url: string) => Response.json({ checkedAt: NOON.toISOString(), rows: [{ flight: 'KE123', scheduled: '09:10', status: '결항' }] }))
   vi.stubGlobal('fetch',fn)
   const app = renderApp('/', { content, selection:null, platform:{flightOrigin:''} })
   await app.user.click(await app.findByText('항공편 출발·도착 조회'))
+  await app.user.click(app.getByRole('radio', { name: '편명 검색' }))
   await app.user.type(await app.findByLabelText('편명'), 'ke 123')
   await app.user.click(app.getByText('운항 정보 조회'))
   expect(await app.findByText(/결항/)).toBeTruthy()
@@ -18,6 +27,7 @@ it('공항 선택 없이 홈에서 편명을 검색하고 조건 변경 시 옛 
 
 it('날짜를 타이핑하지 않고 내일 도착편을 찾을 수 있다', async () => {
   const app = renderApp('/use?tool=flights', { content, selection:null, platform:{flightOrigin:''} })
+  await app.user.click(await app.findByRole('radio', { name: '편명 검색' }))
   await app.user.click(await app.findByText('도착'))
   await app.user.click(app.getByText('내일'))
   expect((app.getByLabelText('공항 현지 날짜') as HTMLInputElement).value).toBe('2026-12-30')
@@ -49,6 +59,7 @@ it('동의 후 같은 편의 변경을 안내하고 편명을 수정하면 알�
       rows:[{flight:'KE123',scheduled:'12:30',city:'도쿄',gate:calls === 1 ? '12' : '22',status:'정상'}]})
   })
   const app = renderApp('/use?tool=flights', { content, selection:null, platform:{flightOrigin:''} })
+  await app.user.click(await app.findByRole('radio', { name: '편명 검색' }))
   await app.user.type(await app.findByLabelText('편명'),'KE123')
   await app.user.click(app.getByText('운항 정보 조회'))
   const toggle = await app.findByRole('checkbox',{name:/변경 알림/})

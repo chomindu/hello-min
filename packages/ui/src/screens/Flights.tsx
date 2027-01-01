@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { board, type Board } from '@guide/core/flights'
 import { localDate, localTime } from '@guide/core/time'
 import { matchingFlight } from '@guide/core/dashboard'
@@ -10,6 +10,7 @@ import { usePlatform } from '../platform.tsx'
 import { useContent, useGuideState, useNow, useOptionalSelection } from '../state/selection.tsx'
 
 const directions = [{ id: 'departure', label: '출발' }, { id: 'arrival', label: '도착' }]
+const scopes = [{ id: 'all', label: '전체 항공편' }, { id: 'flight', label: '편명 검색' }]
 const unavailable = '앱에서 운항 정보를 불러올 수 없습니다. 공항 공식 사이트에서 확인해 주세요.'
 
 export function Flights() {
@@ -18,10 +19,13 @@ export function Flights() {
   const { params } = platform.useRoute()
   const { trip, setRecent } = useGuideState()
   const leg = params.leg === 'outbound' || params.leg === 'inbound' ? trip?.[params.leg] : undefined
-  const airports = useContent().airports.filter(a => a.operating && a.hasDetail)
+  const { countries, airports: allAirports } = useContent()
+  const [countryId, setCountryId] = useState(useOptionalSelection()?.airport.countryId ?? 'KR')
+  const airports = allAirports.filter(a => a.countryId === countryId && a.operating)
   const selected = useOptionalSelection()
   const arrival = !!leg && params.direction === 'arrival'
   const [direction, setDirection] = useState(arrival ? 'arrival' : 'departure')
+const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all' : 'flight')
   const [id, setId] = useState((arrival ? leg?.to.airport : leg?.from.airport) || selected?.airport.id || 'ICN')
   const [date, setDate] = useState<string | null>((arrival ? leg?.arrivalDate : leg?.date) || null)
   const [number, setNumber] = useState(leg?.flightNo ?? '')
@@ -33,6 +37,7 @@ export function Flights() {
   const active = useRef<AbortController | null>(null)
   const now = useNow()
   const airport = airports.find(a => a.id === id) ?? airports[0]
+  if (!airport) return <Page title="항공편 출발·도착 조회"><Choices label="나라" options={countries.map(c => ({ id: c.id, label: c.name }))} value={countryId} onChange={v => setCountryId(v as typeof countryId)} /><Notice>이 나라의 공항 목록이 준비되지 않았습니다.</Notice></Page>
   const today = localDate(now, airport.timeZone)
   const day = date === null ? today : date
   const icn = airport.id === 'ICN'
@@ -112,6 +117,7 @@ export function Flights() {
   return <Page title="항공편 출발·도착 조회">
     {leg ? <Txt bold>{[params.leg === 'inbound' ? '오는 편' : '가는 편', leg.from.airport, '→', leg.to.airport, leg.flightNo].join(' ')}</Txt> : null}
     <Card>
+      <Choices label="나라" options={countries.map(c => ({ id: c.id, label: c.name }))} value={countryId} onChange={v => { reset(); setCountryId(v); const first = allAirports.find(a => a.countryId === v && a.operating); setId(first?.id ?? '') }} />
       <Choices label="운항 방향" options={directions} value={direction} onChange={value => {
         reset()
         setDirection(value)
@@ -124,7 +130,16 @@ export function Flights() {
       <Choices label="조회 공항" options={airports.map(a => ({ id:a.id, label:a.nameKo + ' ' + a.id }))}
         value={airport.id} onChange={v => { reset(); setId(v); setDate(null) }} />
       {leg && !departure && !leg.arrivalDate ? <Txt>도착일이 저장되지 않았습니다. 현지 날짜를 확인해 주세요.</Txt> : null}
-      {supported ? <>
+      <Choices label="항공편 범위" options={scopes} value={scope} onChange={v => { reset(); setScope(v as 'all' | 'flight') }} />
+      {scope === 'all' ? <Card>
+        <Txt bold>{'오늘 전체 ' + (departure ? '출발' : '도착') + ' 항공편'}</Txt>
+        <Txt>{airport.nameKo + ' · ' + day + ' · 현지 시각'}</Txt>
+        <Txt>항공편·항공사, 상대 공항, 예정·변경 시각, 운항 상태를 표시합니다.</Txt>
+        <Txt>터미널·탑승구·수하물 벨트는 공항 자료에서 제공할 때 표시합니다.</Txt>
+        <Notice>전체 전광판 API 연결 전입니다. 현재는 편명을 입력해 지원되는 운항 조회를 사용할 수 있습니다.</Notice>
+        <ExternalLink url={(departure && airport.flightStatusUrl) || airport.siteUrl}>{airport.nameKo + ' 공식 전광판 보기'}</ExternalLink>
+      </Card> : null}
+      {supported && scope === 'flight' ? <>
         <Field label="편명" hint="예시 KE123" value={number} onChange={v => { reset(); setNumber(v) }} />
         {icn ? <>
           <Choices label="빠른 날짜 선택" value={day} options={['어제', '오늘', '내일'].map((label, i) => ({
@@ -172,3 +187,7 @@ export function Flights() {
     <ExternalLink url={(departure && airport.flightStatusUrl) || airport.siteUrl}>{airport.nameKo + ' 공식 사이트에서 확인'}</ExternalLink>
   </Page>
 }
+
+
+
+
