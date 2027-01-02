@@ -4,6 +4,7 @@ import { Platform as Native, Pressable, StyleSheet, Text, TextInput, View } from
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native'
 import type { Lang } from '@guide/core/schema'
 import { usePlatform } from '../platform.tsx'
+import { useTranslation } from '../language.tsx'
 import { color, space, TOUCH } from '../theme.tsx'
 
 const web = Native.OS === 'web'
@@ -13,7 +14,8 @@ export const type = (size: number, ratio = 1.5): TextStyle =>
 
 type TxtProps = { children: ReactNode; size?: number; bold?: boolean; tone?: string; style?: StyleProp<TextStyle>; testID?: string; role?: 'alert' | 'status' }
 export function Txt({ children, size = 16, bold, tone = color.ink, style, testID, role }: TxtProps) {
-  return <Text role={role} testID={testID} style={[type(size, size > 20 ? 1.3 : 1.5), { color: tone, fontWeight: bold ? '700' : '400' }, style]}>{children}</Text>
+  const translated = useTranslation(typeof children === 'string' ? children : undefined)
+  return <Text role={role} testID={testID} style={[type(size, size > 20 ? 1.3 : 1.5), { color: tone, fontWeight: bold ? '700' : '400' }, style]}>{translated ?? children}</Text>
 }
 
 export function LocalText({ lang, children, size = 18, bold, tone = color.ink }: { lang: Lang; children: ReactNode; size?: number; bold?: boolean; tone?: string }) {
@@ -26,13 +28,14 @@ export function LocalText({ lang, children, size = 18, bold, tone = color.ink }:
 export const localLang = (countryId: 'KR' | 'JP' | 'HK'): Lang => countryId === 'JP' ? 'ja' : countryId === 'HK' ? 'yue' : 'en'
 
 export function Heading({ level, children, tone = color.ink }: { level: 1 | 2 | 3; children: ReactNode; tone?: string }) {
-  return <Text role="heading" aria-level={level} style={[type([26, 20, 17][level - 1], 1.35), { color: tone, fontWeight: '700' }]}>{children}</Text>
+  const translated = useTranslation(typeof children === 'string' ? children : undefined)
+  return <Text role="heading" aria-level={level} style={[type([26, 20, 17][level - 1], 1.35), { color: tone, fontWeight: '700' }]}>{translated ?? children}</Text>
 }
 
 type BtnProps = { children: string; onPress(): void; label?: string; kind?: 'main' | 'plain'; expanded?: boolean }
 export function Btn({ children, onPress, label, kind = 'plain', expanded }: BtnProps) {
   return (
-    <Pressable role="button" aria-label={label} aria-expanded={expanded} onPress={onPress} style={[s.btn, kind === 'main' && s.btnMain]}>
+    <Pressable role="button" aria-label={useTranslation(label)} aria-expanded={expanded} onPress={onPress} style={[s.btn, kind === 'main' && s.btnMain]}>
       <Txt bold tone={kind === 'main' ? color.paper : color.link}>{children}</Txt>
     </Pressable>
   )
@@ -41,7 +44,7 @@ export function Btn({ children, onPress, label, kind = 'plain', expanded }: BtnP
 /** 화면 안에서 이동하는 링크. */
 export function LinkTo({ to, children, label }: { to: string; children: ReactNode; label?: string }) {
   const { Link } = usePlatform()
-  return <View style={s.link}><Link to={to} accessibilityLabel={label}>{typeof children === 'string' ? <View style={s.linkBox}><Txt bold tone={color.link} style={s.underline}>{children}</Txt></View> : children}</Link></View>
+  return <View style={s.link}><Link to={to} accessibilityLabel={useTranslation(label)}>{typeof children === 'string' ? <View style={s.linkBox}><Txt bold tone={color.link} style={s.underline}>{children}</Txt></View> : children}</Link></View>
 }
 
 /** 공식 사이트나 전화. 인터넷이 없으면 그렇다고 적는다. */
@@ -53,7 +56,7 @@ export function ExternalLink({ url, children }: { url: string; children: string 
   return (
     <View style={s.link}>
       <Text role="link" {...(open as object)} style={[type(16), s.linkText, { color: color.link, fontWeight: '700' }]}>
-        {children}{needsNet ? ' (인터넷 연결 필요)' : ''}
+        {useTranslation(children)}{useTranslation(needsNet ? ' (인터넷 연결 필요)' : '')}
       </Text>
     </View>
   )
@@ -64,7 +67,7 @@ export const PhoneLink = ({ phone, name }: { phone: string; name: string }) => <
 type Option<T> = { id: T; label: string }
 export function Choices<T extends string>({ label, options, value, onChange }: { label: string; options: Option<T>[]; value: T | null; onChange(id: T): void }) {
   return (
-    <View role="radiogroup" aria-label={label} style={s.wrap}>
+    <View role="radiogroup" aria-label={useTranslation(label)} style={s.wrap}>
       {options.map(o => (
         <Pressable key={o.id} role="radio" aria-checked={o.id === value} onPress={() => onChange(o.id)} style={[s.choice, o.id === value && s.choiceOn]}>
           <Txt bold={o.id === value} tone={o.id === value ? color.paper : color.ink}>{o.label}</Txt>
@@ -76,7 +79,7 @@ export function Choices<T extends string>({ label, options, value, onChange }: {
 
 export function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange(on: boolean): void }) {
   return (
-    <Pressable role="checkbox" aria-checked={checked} aria-label={label} onPress={() => onChange(!checked)} style={s.check}>
+    <Pressable role="checkbox" aria-checked={checked} aria-label={useTranslation(label)} onPress={() => onChange(!checked)} style={s.check}>
       <View style={[s.box, checked && s.boxOn]}>{checked ? <Txt bold size={15} tone={color.paper}>✓</Txt> : null}</View>
       <Txt style={s.flex}>{label}</Txt>
     </Pressable>
@@ -87,7 +90,7 @@ export function Field({ label, value, onChange, hint, numeric }: { label: string
   return (
     <View style={s.field}>
       <Txt bold size={15}>{label}</Txt>
-      <TextInput aria-label={label} value={value} onChangeText={onChange} placeholder={hint} placeholderTextColor={color.muted}
+      <TextInput aria-label={useTranslation(label)} value={value} onChangeText={onChange} placeholder={useTranslation(hint)} placeholderTextColor={color.muted}
         autoCorrect={false} autoCapitalize="none" inputMode={numeric ? 'text' : 'search'} style={[type(17), s.input]} />
     </View>
   )

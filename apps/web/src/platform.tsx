@@ -4,7 +4,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import type { Lang } from '@guide/core/schema'
-import type { Platform } from '@guide/ui/platform'
+import type { Platform, TranslationEngine } from '@guide/ui/platform'
+
+type BrowserAPI = { create(options: { sourceLanguage: string; targetLanguage: string }): Promise<TranslationEngine> }
 
 const TAGS: Record<Lang, string> = { ja: 'ja', en: 'en', yue: 'zh-HK' }
 const voiceFor = (lang: Lang) => window.speechSynthesis?.getVoices().find(v => v.lang.replace('_', '-').startsWith(TAGS[lang]))
@@ -28,6 +30,14 @@ function Link({ to, children, accessibilityLabel }: { to: string; children: Reac
 export function useWebPlatform(): Platform {
   const router = useRouter()
   return useMemo<Platform>(() => ({
+    setLanguage: lang => {
+      document.documentElement.lang = lang
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    },
+    createTranslator: async lang => {
+      const api = (globalThis as { Translator?: BrowserAPI }).Translator
+      return api?.create({ sourceLanguage: 'ko', targetLanguage: lang })
+    },
     sharePlan: async text => {
       if (navigator.share) {
         try {

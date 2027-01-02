@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { LanguageProvider } from './language.tsx'
 import { LinkTo, Txt } from './components/kit.tsx'
 import { Page } from './components/Page.tsx'
 import { PlatformProvider, usePlatform } from './platform.tsx'
@@ -9,7 +10,7 @@ import { Picker } from './screens/Picker.tsx'
 import { NowContext, Ready, SelectionProvider, useAirport, useOptionalSelection } from './state/selection.tsx'
 
 export function GuideRoot({ platform, now = null, children }: { platform: Platform; now?: Date | null; children: ReactNode }) {
-  return <PlatformProvider value={platform}><NowContext.Provider value={now}><SelectionProvider>{children}</SelectionProvider></NowContext.Provider></PlatformProvider>
+  return <PlatformProvider value={platform}><LanguageProvider><NowContext.Provider value={now}><SelectionProvider>{children}</SelectionProvider></NowContext.Provider></LanguageProvider></PlatformProvider>
 }
 
 function Current() {

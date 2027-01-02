@@ -1,0 +1,72 @@
+// @vitest-environment jsdom
+import { expect, it, vi } from 'vitest'
+import { renderApp } from './render.tsx'
+import { languages, label } from '../packages/core/src/languages.ts'
+
+it('16개 언어 모두 공항 선택과 출발 준비 안내를 기기에서 표시한다', () => {
+  expect(languages).toHaveLength(16)
+  for (const { id } of languages) {
+    for (const source of ['공항을 선택하세요', '여행지를 선택하세요', '항공권부터 확인하세요', '여행 순서', '추천 회화']) {
+      expect(label(id, source), id + ' ' + source).toBeTruthy()
+    }
+  }
+})
+
+it('기기 번역이 없어도 여행 단계의 안내와 링크가 바뀐다', async () => {
+  const app = renderApp('/use?stage=prepare', { selection: null })
+  await app.user.click(await app.findByRole('button', { name: /한국어.*Language/ }))
+  await app.user.click(app.getByRole('radio', { name: 'English' }))
+  expect(app.getByText('Step 1 / 6')).toBeTruthy()
+  expect(app.getByText('Check your ticket first')).toBeTruthy()
+  expect(app.getByText(/Check the airport code/)).toBeTruthy()
+  expect(app.getByText('Before departure · Useful phrases')).toBeTruthy()
+  expect(app.getByText('I need help')).toBeTruthy()
+  expect(app.getByText('Next steps · Leaving Korea')).toBeTruthy()
+})
+
+it('앱 상단에서 고른 언어가 홈과 여행 준비 안내에 적용되고 다시 열어도 유지된다', async () => {
+  const app = renderApp('/', { selection: null })
+  await app.user.click(await app.findByRole('button', { name: /한국어.*Language/ }))
+  expect(app.getAllByRole('radio')).toHaveLength(16)
+  await app.user.click(app.getByRole('radio', { name: 'English' }))
+  expect(app.getByText('What are you doing now?')).toBeTruthy()
+  expect(app.getByText('Travel weather')).toBeTruthy()
+  expect(app.queryByText('다국어 번역기')).toBeNull()
+  await app.user.click(app.getByRole('link', { name: 'Travel prep' }))
+  expect(app.getByText('Pre-trip checklist')).toBeTruthy()
+  expect(app.getByRole('link', { name: 'Travel prep, current tab' })).toBeTruthy()
+  app.unmount()
+  const next = renderApp('/phrases', { store: app.store })
+  expect(await next.findByText('Emergencies and lost items')).toBeTruthy()
+  expect(next.queryByText('다국어 번역기')).toBeNull()
+  await next.user.click(next.getByRole('button', { name: /English.*Language/ }))
+  await next.user.click(next.getByRole('radio', { name: '한국어' }))
+  expect(next.getByText('응급·분실')).toBeTruthy()
+})
+
+it('언어 전환은 회화 원문과 선택한 공항을 바꾸지 않는다', async () => {
+  const app = renderApp('/dialogue?id=sim')
+  await app.findByText('sim質問')
+  const before = app.store.get('airport-guide:selection')
+  await app.user.click(app.getByRole('button', { name: /한국어.*Language/ }))
+  await app.user.click(app.getByRole('radio', { name: '繁體中文' }))
+  expect(app.getByText('首頁')).toBeTruthy()
+  expect(app.getByText('sim質問')).toBeTruthy()
+  expect(app.store.get('airport-guide:selection')).toBe(before)
+  expect(app.path()).toBe('/dialogue?id=sim')
+})
+
+it('기기에서 긴 안내를 번역하고 한국어로 다시 바꾸면 원문을 보여 준다', async () => {
+  const translate = vi.fn(async (text: string) => 'Translated ' + text)
+  const destroy = vi.fn()
+  const app = renderApp('/prep?tool=weather', { selection: null, platform: {
+    createTranslator: async () => ({ translate, destroy }),
+  } })
+  await app.user.click(await app.findByRole('button', { name: /한국어.*Language/ }))
+  await app.user.click(app.getByRole('radio', { name: 'English' }))
+  expect(await app.findByText('Translated 도시 목록을 불러올 수 없습니다.')).toBeTruthy()
+  await app.user.click(app.getByRole('button', { name: /English.*Language/ }))
+  await app.user.click(app.getByRole('radio', { name: '한국어' }))
+  expect(app.getByText('도시 목록을 불러올 수 없습니다.')).toBeTruthy()
+  expect(destroy).toHaveBeenCalledOnce()
+})

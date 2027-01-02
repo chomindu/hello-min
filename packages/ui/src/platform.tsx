@@ -1,9 +1,14 @@
 import { createContext, useContext } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 import type { Lang } from '@guide/core/schema'
+import type { Language } from '@guide/core/languages'
+
+export type TranslationEngine = { translate(text: string): Promise<string>; destroy(): void }
 
 /** 웹과 앱에서 다르게 동작하는 기능. 각 앱이 만들어 넣어 준다. */
 export type Platform = {
+  setLanguage?(lang: Language): void
+  createTranslator?(lang: Language): Promise<TranslationEngine | undefined>
   sharePlan?(text: string): Promise<'shared' | 'copied' | 'cancelled'>
   planStorage?: Platform['storage']
   storage: { get(key: string): Promise<string | null>; set(key: string, value: string): Promise<void> }

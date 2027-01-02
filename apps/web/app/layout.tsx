@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { OfflineStatus } from '../src/OfflineStatus.tsx'
 import { Shell } from '../src/Shell.tsx'
 import './reset.css'
 
@@ -8,5 +7,5 @@ export const metadata: Metadata = { title: '구루무 · 공항 이용 안내', 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1B3358', viewportFit: 'cover' }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="ko"><body><OfflineStatus /><Shell>{children}</Shell></body></html>
+  return <html lang="ko"><body><Shell>{children}</Shell></body></html>
 }

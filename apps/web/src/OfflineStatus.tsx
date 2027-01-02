@@ -1,5 +1,6 @@
 'use client'
 import { usePathname } from 'next/navigation'
+import { useTranslation } from '@guide/ui/language'
 import { useEffect, useRef, useState } from 'react'
 
 type State = 'none' | 'saving' | 'ready' | 'failed'
@@ -53,9 +54,10 @@ export function OfflineStatus() {
     if (updated) window.location.reload()
   }, [path, updated])
 
+  const message = useTranslation(updated ? '새 정보가 있습니다. 새로고침' : TEXT[state])
   return (
     <div className="offline" role="status">
-      {updated ? <button type="button" onClick={() => window.location.reload()}>새 정보가 있습니다. 새로고침</button> : TEXT[state]}
+      {updated ? <button type="button" onClick={() => window.location.reload()}>{message}</button> : message}
     </div>
   )
 }

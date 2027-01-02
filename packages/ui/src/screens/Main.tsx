@@ -9,6 +9,7 @@ import { HomeNeeds } from './TravelerNeeds.tsx'
 import { Dashboard } from './Dashboard.tsx'
 import { TripCard } from './Trip.tsx'
 import { Picker } from './Picker.tsx'
+import { useLanguage, useTranslation } from '../language.tsx'
 
 /** 순서와 관계없이 쓸 수 있는 기능별 바로가기. 공항이 필요한 화면은 누른 뒤에 공항을 고르게 한다. */
 const SHORTCUTS = [
@@ -22,12 +23,14 @@ const SHORTCUTS = [
 
 export function Main() {
   const { saved, detail, trip } = useGuideState()
+  const journeyLabel = useTranslation('여행 순서 따라가기')
+  const shortcutLabel = useTranslation('한눈에 보기')
   // 공항만 고르고 터미널이 남았으면 마저 고른다
   if (detail && saved && !saved.terminalId) return <Picker />
   return (
     <Page root title="구루무">
       {trip ? <Dashboard trip={trip} /> : null}
-      <View role="navigation" aria-label="여행 순서 따라가기" style={s.gapS}>
+      <View role="navigation" aria-label={journeyLabel} style={s.gapS}>
         <Heading level={2}>지금 무엇을 하시나요?</Heading>
         <Tiles items={stages.map(([id, title]) => [title, stagePath(id)] as const)} />
       </View>
@@ -37,7 +40,7 @@ export function Main() {
       <TripCard />
       <MyAirport />
       <Heading level={2}>필요한 정보 바로 찾기</Heading>
-      <View role="navigation" aria-label="한눈에 보기" style={st.board}>
+      <View role="navigation" aria-label={shortcutLabel} style={st.board}>
         {SHORTCUTS.map(([title, items], i) => (
           <View key={title}>
             <View style={st.title}><Heading level={2} tone={color.paper}>{title}</Heading></View>
@@ -52,7 +55,8 @@ export function Main() {
 function MyAirport() {
   const selection = useOptionalSelection()
   const here = useAirport()
-  const detailed = useContent().airports.filter(a => a.hasDetail).map(a => a.nameKo)
+  const lang = useLanguage()
+  const detailed = useContent().airports.filter(a => a.hasDetail).map(a => lang === 'ko' ? a.nameKo : a.code || a.id)
   if (selection) return (
     <Card style={st.airport}>
       <Txt bold size={17} style={st.name}>{`${selection.airport.nameKo}, ${selection.terminal.name}`}</Txt>
