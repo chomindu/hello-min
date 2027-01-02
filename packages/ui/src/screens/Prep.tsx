@@ -11,14 +11,18 @@ import { useAirport, useContent, useViewCountry } from '../state/selection.tsx'
 import { useStoredList } from '../state/stored.ts'
 import { color } from '../theme.tsx'
 import { Recheck, TopicFold } from './Guide.tsx'
+import { Weather } from './Weather.tsx'
 import { usePlatform } from '../platform.tsx'
 
 export function Prep() {
+  const { params } = usePlatform().useRoute()
+  if (params.tool === 'weather') return <Weather />
   return (
     <Page root title="여행 준비">
       <CountryPicker label="갈 나라" />
       <Card>
         <LinkTo to="/prep/checklist">오기 전 준비 목록</LinkTo>
+        <LinkTo to="/prep?tool=weather">여행지 날씨</LinkTo>
         <LinkTo to="/prep/online">온라인으로 미리 신청하기</LinkTo>
       </Card>
       {Object.entries(PREP_TOPICS).map(([topic, title]) => <TopicFold key={topic} section="prep" topic={topic} title={title} />)}
