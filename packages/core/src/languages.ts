@@ -64,6 +64,8 @@ export function label(lang: Language, source: string) {
   if (Object.hasOwn(labels, source)) return labels[source]
   const same = equivalents.get(source)
   if (same) return labels[same]
+  const more = /^(.+)( \+\d+)$/.exec(source)
+  if (more && Object.hasOwn(labels, more[1])) return labels[more[1]] + more[2]
   if (source.startsWith('다음 단계 · ')) {
     const title = source.slice('다음 단계 · '.length)
     if (Object.hasOwn(labels, title)) return labels['이어서'] + ' · ' + labels[title]

@@ -20,13 +20,14 @@ export function Flights() {
   const { trip, setRecent } = useGuideState()
   const leg = params.leg === 'outbound' || params.leg === 'inbound' ? trip?.[params.leg] : undefined
   const { countries, airports: allAirports } = useContent()
-  const [countryId, setCountryId] = useState(useOptionalSelection()?.airport.countryId ?? 'KR')
-  const airports = allAirports.filter(a => a.countryId === countryId && a.operating)
   const selected = useOptionalSelection()
   const arrival = !!leg && params.direction === 'arrival'
   const [direction, setDirection] = useState(arrival ? 'arrival' : 'departure')
-const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all' : 'flight')
+  const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all' : 'flight')
   const [id, setId] = useState((arrival ? leg?.to.airport : leg?.from.airport) || selected?.airport.id || 'ICN')
+  const operating = allAirports.filter(a => a.operating)
+  const airport = operating.find(a => a.id === id) ?? operating[0]
+  const airports = operating.filter(a => a.countryId === airport?.countryId)
   const [date, setDate] = useState<string | null>((arrival ? leg?.arrivalDate : leg?.date) || null)
   const [number, setNumber] = useState(leg?.flightNo ?? '')
   const [result, setResult] = useState<Board>()
@@ -36,12 +37,10 @@ const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all
   const [busy, setBusy] = useState(false)
   const active = useRef<AbortController | null>(null)
   const now = useNow()
-  const airport = airports.find(a => a.id === id) ?? airports[0]
-  if (!airport) return <Page title="항공편 출발·도착 조회"><Choices label="나라" options={countries.map(c => ({ id: c.id, label: c.name }))} value={countryId} onChange={v => setCountryId(v as typeof countryId)} /><Notice>이 나라의 공항 목록이 준비되지 않았습니다.</Notice></Page>
-  const today = localDate(now, airport.timeZone)
+  const today = airport ? localDate(now, airport.timeZone) : ''
   const day = date === null ? today : date
-  const icn = airport.id === 'ICN'
-  const supported = icn || ['GMP','PUS'].includes(airport.id)
+  const icn = airport?.id === 'ICN'
+  const supported = icn || ['GMP','PUS'].includes(airport?.id)
   const departure = direction === 'departure'
   const origin = platform.flightOrigin?.replace(/\/$/, '')
   const age = result ? now.getTime() - Date.parse(result.checkedAt) : 0
@@ -114,15 +113,23 @@ const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all
     return () => clearInterval(timer)
   }, [watching, busy, online, result])
 
+  if (!airport) return <Page title="항공편 출발·도착 조회"><Notice>이 나라의 공항 목록이 준비되지 않았습니다.</Notice></Page>
   return <Page title="항공편 출발·도착 조회">
     {leg ? <Txt bold>{[params.leg === 'inbound' ? '오는 편' : '가는 편', leg.from.airport, '→', leg.to.airport, leg.flightNo].join(' ')}</Txt> : null}
     <Card>
-      <Choices label="나라" options={countries.map(c => ({ id: c.id, label: c.name }))} value={countryId} onChange={v => { reset(); setCountryId(v); const first = allAirports.find(a => a.countryId === v && a.operating); setId(first?.id ?? '') }} />
+      <Choices label="나라" options={countries.filter(c => operating.some(a => a.countryId === c.id)).map(c => ({ id: c.id, label: c.name }))}
+        value={airport.countryId} onChange={v => {
+          if (v === airport.countryId) return
+          reset()
+          setId(operating.find(a => a.countryId === v)!.id)
+          setDate(null)
+        }} />
       <Choices label="운항 방향" options={directions} value={direction} onChange={value => {
         reset()
         setDirection(value)
         if (leg) {
-          setId(value === 'departure' ? leg.from.airport : leg.to.airport)
+          const next = value === 'departure' ? leg.from.airport : leg.to.airport
+          if (next) setId(next)
           setDate(value === 'departure' ? leg.date : leg.arrivalDate ?? null)
         }
       }} />
@@ -155,7 +162,7 @@ const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all
           origin === '' || origin?.startsWith('https://') ?
             <Btn kind="main" onPress={search}>{busy ? '조회 중…' : result ? '다시 조회' : '운항 정보 조회'}</Btn> :
             <Notice>{unavailable}</Notice>}
-      </> : <Txt>이 공항은 공식 사이트의 운항 안내에서 편명을 검색해 주세요.</Txt>}
+      </> : scope === 'flight' ? <Txt>이 공항은 공식 사이트의 운항 안내에서 편명을 검색해 주세요.</Txt> : null}
     </Card>
     {message ? <Notice role="status">{message}</Notice> : null}
     {online && result && result.rows.length === 1 && result.rows[0].city && !/결항|취소/.test(result.rows[0].status ?? '') ?

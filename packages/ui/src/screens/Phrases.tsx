@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { View } from 'react-native'
+import { normalize } from '@guide/core/text'
 import { keyOf, orderedDialogues, phraseSet, phraseSets } from '@guide/core/phrases'
 import { SITUATIONS } from '@guide/core/schema'
 import type { SituationId } from '@guide/core/schema'
-import { Card, Fold, Heading, LinkTo, s, Txt } from '../components/kit.tsx'
+import { Btn, Card, Choices, Field, Fold, Heading, LinkTo, s, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { LangPicker, PhraseCard, ReplyButton, usePhraseLangs } from '../components/PhraseCard.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -10,6 +12,43 @@ import { useContent } from '../state/selection.tsx'
 import { useStoredList } from '../state/stored.ts'
 
 export function Phrases() {
+  const { params } = usePlatform().useRoute()
+  return params.mode === 'english' ? <AirportEnglish /> : <PhraseList />
+}
+
+function AirportEnglish() {
+  const { phrases } = useContent()
+  const [situation, setSituation] = useState('all')
+  const [query, setQuery] = useState('')
+  const spoken = phrases.filter(p => p.lang === 'en' && p.kind === 'say' && (p.reviewed || !p.sensitive))
+  const groups = SITUATIONS.filter(s => spoken.some(p => p.situation === s.id))
+  const needle = normalize(query)
+  const matches = spoken.filter(p => (situation === 'all' || situation === p.situation) &&
+    [p.ko, p.local, p.reading].some(t => normalize(t).includes(needle)))
+  return <Page title="상황별 공항 영어">
+    <Card>
+      <Field label="한국어 또는 영어로 검색" value={query} onChange={setQuery} />
+      {query ? <Btn onPress={() => setQuery('')}>검색 초기화</Btn> : null}
+      <Choices label="상황별 단어와 문장" options={[{ id: 'all', label: '전체' }, ...groups]} value={situation} onChange={setSituation} />
+    </Card>
+    {matches.length === 0 ? <Txt role="status">검색 결과가 없습니다.</Txt> : null}
+    {groups.map(group => {
+      const rows = matches.filter(p => p.situation === group.id)
+      if (!rows.length) return null
+      const visible = situation === 'all' && !needle ? rows.slice(0, 1) : rows
+      return <View key={group.id} style={s.gapM}>
+        <Heading level={2}>{group.label}</Heading>
+        {visible.map(p => <PhraseCard key={p.id} set={[p]} />)}
+        {visible.length < rows.length ? <Fold title={group.label + ' +' + (rows.length - 1)}>
+          {rows.slice(1).map(p => <PhraseCard key={p.id} set={[p]} />)}
+        </Fold> : null}
+      </View>
+    })}
+    <LinkTo to="/phrases">공항 회화</LinkTo>
+  </Page>
+}
+
+function PhraseList() {
   const content = useContent()
   const langs = usePhraseLangs()
   const { situation, focus } = usePlatform().useRoute().params
@@ -20,6 +59,7 @@ export function Phrases() {
   const urgent = phraseSets(content, 'emergency', 'say', langs)
   return (
     <Page root title="회화">
+      <LinkTo to="/phrases?mode=english">상황별 공항 영어</LinkTo>
       <LangPicker />
       {!online ? <Txt>오프라인에서도 문장을 눌러 크게 보여 줄 수 있어요.</Txt> : null}
       {wanted ? <>
