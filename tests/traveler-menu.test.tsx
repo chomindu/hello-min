@@ -33,6 +33,14 @@ test('반입 자료가 아예 없을 때 검색 결과 없음으로 오해하지
   expect(screen.queryByRole('link', { name: /공항 공식/ })).toBeNull()
 })
 
+test('일부만 공개된 목록은 빠진 항목이 있을 수 있다고 알린다', async () => {
+  const list = renderApp('/prep/checklist')
+  expect(await screen.findByText(/준비할 일 전체가 아닙니다/)).toBeTruthy()
+  list.unmount()
+  renderApp('/use/security')
+  expect(await screen.findByText(/목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다/)).toBeTruthy()
+})
+
 test('교통카드 비교 근거가 없으면 작동하지 않는 필터 대신 발급사 링크를 보여준다', async () => {
   renderApp('/cards', { content: sparse })
   await screen.findByTestId('cards')

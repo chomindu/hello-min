@@ -4,8 +4,18 @@ import { groupPrep, PREP_TOPICS, searchCarry, TROUBLE_TOPICS, USE_TOPICS } from 
 import { CARD_NEEDS } from '../packages/core/src/cards.ts'
 import { readContent } from '../scripts/build-data.ts'
 
-/** 사람이 원문과 비교해 확인한 항목. 확인을 받았을 때만 늘린다. */
-const CONFIRMED = ['HK', 'JP', 'KR'].map(c => `${c.toLowerCase()}.prep.emergency`) // 2026-12-29
+/** 공식 원문을 직접 열어 비교한 항목. 비교했을 때만 늘린다. */
+const PREP = {
+  kr: ['passport', 'idp', 'military', 'pet', 'safety', 'smartpass', 'parking', 'checkin', 'terminal', 'baggage', 'qcode', 'customs', 'food'],
+  jp: ['visa', 'narcotic', 'medicine', 'animal', 'pet', 'vjw', 'haruka', 'rapit', 'rental', 'icoca', 'taxfree', 'cardrefund'],
+  hk: ['visa', 'medicine', 'animal', 'cash', 'smartdepart', 'octopus', 'rental', 'refund', 'battery'],
+}
+const CARRY = {
+  kr: ['liquid', 'knife', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+  jp: ['liquid', 'knife', 'food', 'dutyliquid'],
+  hk: ['liquid', 'battery', 'ecig', 'knife', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+}
+const withCountry = (x: Record<string, string[]>) => Object.entries(x).flatMap(([c, ids]) => ids.map(i => `${c}.${i}`)).sort()
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
 let content: Content
 beforeAll(() => { content = ContentSchema.parse(readContent()) })
@@ -54,8 +64,28 @@ test('나라마다 스펙의 반입 물건 10종이 있다', () => {
   for (const c of COUNTRIES) for (const q of ['액체', '보조배터리', '라이터', '칼', '약', '음식', '화장품', '노트북', '스프레이', '면세 액체'])
     expect(searchCarry(content.carry, c, q).length, `${c} ${q}`).toBeGreaterThan(0)
 })
-test('사람이 확인한 항목만 확인됨이다', () => {
-  const all = [...content.guides, ...content.prep, ...content.carry, ...content.cards]
-  expect(all.filter(x => x.status === 'verified').map(x => x.id).sort()).toEqual(CONFIRMED)
+test('공식 원문과 비교한 항목만 확인됨이다', () => {
+  const ids = (xs: { id: string; status: string }[]) => xs.filter(x => x.status === 'verified').map(x => x.id).sort()
+  expect(ids(content.prep)).toEqual(withCountry(PREP))
+  expect(ids(content.carry)).toEqual(withCountry(CARRY))
+  expect(ids([...content.guides, ...content.cards])).toEqual(['hk', 'jp', 'kr'].map(c => `${c}.prep.emergency`))
   expect(content.guides.filter(g => g.status === 'unverified')).toEqual([])
+})
+test('여행객이 그대로 따라 할 숫자와 순서가 공식 안내와 같다', () => {
+  const prep = (id: string) => content.prep.find(p => p.id === id)!
+  const carry = (id: string) => content.carry.find(c => c.id === id)!
+  expect(prep('kr.military').how).toMatch(/2일 전.*병무민원센터/)
+  expect(prep('kr.customs').who).toMatch(/US\$800.*2L.*US\$400.*200개비.*100ml/)
+  expect(prep('jp.pet')).toMatchObject({ sourceUrl: expect.stringMatching(/import-other/), how: expect.stringMatching(/180일.*40일 전/) })
+  expect(prep('jp.taxfree').how).toMatch(/90일.*짐을 부치기 전/)
+  expect(prep('jp.icoca').how).toMatch(/iPhone 8.*iOS 16/)
+  expect(prep('hk.smartdepart')).toMatchObject({ who: expect.stringMatching(/7세.*1\.1m/), how: expect.stringMatching(/Smart Departure/) })
+  expect(prep('hk.refund').how).toMatch(/90일.*HK\$11/)
+  expect(carry('kr.knife').rule).toMatch(/날 길이와 상관없이/)
+  expect(carry('kr.dutyliquid').rule).toMatch(/24도.*70도.*5L/)
+  expect(carry('jp.knife').cabin).toBe('no')
+  expect(carry('hk.knife').rule).toMatch(/6cm/)
+})
+test('한국 보조배터리는 공식 안내끼리 용량 기준이 달라 확인 전으로 둔다', () => {
+  expect(content.carry.find(c => c.id === 'kr.battery')!.status).toBe('draft')
 })

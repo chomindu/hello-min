@@ -4,7 +4,7 @@ import { groupPrep, PREP_TOPICS, WHEN } from '@guide/core/prep'
 import type { Flow } from '@guide/core/prep'
 import type { PrepItem } from '@guide/core/schema'
 import { CountryPicker } from '../components/CountryPicker.tsx'
-import { Card, Check, Choices, ExternalLink, Heading, LinkTo, s, Tag, Txt } from '../components/kit.tsx'
+import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
 import { useAirport, useContent, useViewCountry } from '../state/selection.tsx'
@@ -61,6 +61,7 @@ export function Checklist() {
       <LinkTo to={flow === 'return' ? '/prep/online?flow=return' : '/prep/online'}>온라인 신청·공식 안내 보기</LinkTo>
       {here?.airport.hasDetail && here.country.id === country.id ?
         <LinkTo to="/transit">{here.airport.nameKo + ' 교통편 저장·확인'}</LinkTo> : null}
+      {groups.length ? <Notice>공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.</Notice> : null}
       {groups.map(g => (
         <View key={g.when} style={s.gapM}>
           <Heading level={2}>{WHEN[g.when]}</Heading>

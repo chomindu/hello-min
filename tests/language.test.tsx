@@ -12,6 +12,19 @@ it('16개 언어 모두 공항 선택과 출발 준비 안내를 기기에서 �
   }
 })
 
+it('목록이 전부가 아니라는 안내를 모든 표시 언어로 보여 준다', () => {
+  for (const { id } of languages) {
+    for (const source of [
+      '공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.',
+      '목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.',
+    ]) {
+      const shown = label(id, source)
+      expect(shown, id + ' ' + source).toBeTruthy()
+      if (id !== 'ko') expect(shown, id + ' ' + source).not.toBe(source)
+    }
+  }
+})
+
 it('기기 번역이 없어도 여행 단계의 안내와 링크가 바뀐다', async () => {
   const app = renderApp('/use?stage=prepare', { selection: null })
   await app.user.click(await app.findByRole('button', { name: /한국어.*Language/ }))

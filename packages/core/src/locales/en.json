@@ -207,5 +207,7 @@
   "회화를 쓸 나라": "Country for phrases",
   "여행 순서 따라가기": "Trip steps",
   "한눈에 보기": "At a glance",
-  "이전 화면으로": "Go back"
+  "이전 화면으로": "Go back",
+  "공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.": "We show items already checked against official guidance. This is not everything you need to prepare. Check with your airline and official guidance too.",
+  "목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.": "An item missing from this list is not necessarily allowed. Check with your airline."
 }

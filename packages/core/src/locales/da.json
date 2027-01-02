@@ -207,5 +207,7 @@
   "회화를 쓸 나라": "Land for samtale",
   "여행 순서 따라가기": "Rejsens trin",
   "한눈에 보기": "Overblik",
-  "이전 화면으로": "Tilbage"
+  "이전 화면으로": "Tilbage",
+  "공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.": "Vi viser punkter, der allerede er sammenlignet med den officielle vejledning. Det er ikke alt, du skal forberede. Tjek også med flyselskabet og den officielle vejledning.",
+  "목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.": "At en genstand ikke står på listen, betyder ikke, at den er tilladt. Spørg flyselskabet."
 }

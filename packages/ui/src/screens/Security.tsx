@@ -33,6 +33,7 @@ export function Security() {
         <Txt>물건 이름과 용량, 수량을 준비해 운항 항공사에 기내 휴대와 위탁 가능 여부를 각각 문의하세요.</Txt>
         <AirportLink country={country.id} />
       </Card>}
+      {available ? <Txt>목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.</Txt> : null}
       {found.map(c => (
         <Card key={c.id}>
           <Heading level={3}>{c.name}</Heading>

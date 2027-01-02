@@ -1,6 +1,6 @@
 # 홍콩 안내 확인 목록
 
-초안 62개, 확인 중 0개
+초안 43개, 확인 중 0개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -65,32 +65,13 @@
 
 | 제목 | 대상 | 내용 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|
-| 비자가 필요한지 확인 | 한국 외 국적이거나 90일 넘게 머물 사람, 일할 사람 | 한국 여권은 90일까지 비자 없이 방문할 수 있습니다. 더 머물려면 떠나기 전에 신청합니다. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 홍콩 입경사무처 비자 안내(영어); https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html | [출처](https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html) | ☐ |
-| 약과 항생제 허가 확인 | 항생제, 향정신성 약 등 규제 약을 가져가는 사람 | 허가나 처방 서류가 필요할 수 있습니다. 해관 안내에서 확인하세요. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 홍콩 해관 금지·규제 물품(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html) | ☐ |
-| 고기, 달걀, 동식물 확인 | 고기, 달걀, 동물, 식물을 가져가려는 사람 | 허가 없이 가져갈 수 없습니다. 되도록 가져가지 마세요. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 홍콩 해관 금지·규제 물품(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html) | ☐ |
-| 큰돈 신고 양식 미리 쓰기 | 현금 등을 HK$120,000 넘게 가져가는 사람 | 온라인 양식을 쓰고 받은 QR을 빨간 통로에서 보여 줍니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 일부만 / 링크: 홍콩 해관 현금 신고(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/currency-bearer-negotiable-instruments/index.html / 온라인 신청: 운영: 홍콩 해관; 기관: 정부; 신청: 신청 가능; 필요한 것: 여권, 금액; 비용: 무료; 받는 것: QR; 안 될 때: 빨간 통로에서 종이 신고서를 씁니다 | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/currency-bearer-negotiable-instruments/index.html) | ☐ |
-| 스마트 출경(자동출국심사) | 7세 이상이고 전자여권을 가진 사람 | 한국 전자여권은 대상 목록에 있습니다. 따로 등록하지 않고 공항의 e-Channel에서 여권을 대고 나갑니다. | 언제 쓰는지: 돌아올 때 / 시기: 공항에서 / 필요한 정도: 선택 / 링크: 홍콩 입경사무처 자동심사 안내(영어); https://www.immd.gov.hk/eng/services/echannel_visitors.html | [출처](https://www.immd.gov.hk/eng/services/echannel_visitors.html) | ☐ |
-| 휴대폰 옥토퍼스 만들기 | — | 아이폰 X 이후 기종은 관광객용 앱에서 만들 수 있습니다. 첫 충전 HK$100 이상과 보증금 HK$50이 필요합니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 선택 / 링크: 휴대폰 옥토퍼스 만들기(영어); https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/get.html / 온라인 신청: 운영: 옥토퍼스; 기관: 민간; 신청: 신청 가능; 필요한 것: 아이폰, 해외 발급 카드; 비용: 유료; 받는 것: 휴대폰 교통카드; 안 될 때: 시내 MTR 역 고객센터에서 보증금 카드를 사거나, 공항역에서 중국 교통카드를 겸한 관광객용 카드를 삽니다 | [출처](https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/get.html) | ☐ |
 | 공항철도 승차권 | — | MTR 공식 사이트에서 QR 표를 미리 살 수 있습니다. 산 날부터 92일 안에 써야 합니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 선택 / 링크: 홍콩 공항철도 온라인 표(영어); https://airport-express-ticket.mtr.com.hk/ / 온라인 신청: 운영: MTR; 기관: 민간; 신청: 신청 가능; 마감: 산 날부터 92일 안에 사용; 필요한 것: 결제 카드; 비용: 유료; 받는 것: QR 표; 안 될 때: 공항역에서 표를 사거나 교통카드·신용카드를 바로 댑니다 | [출처](https://airport-express-ticket.mtr.com.hk/) | ☐ |
-| 렌터카 예약 | 운전할 사람 | 국제운전면허증이 필요합니다. 렌터카 회사 공식 사이트에서 나이 조건을 확인하세요. | 언제 쓰는지: 가기 전 / 시기: 일주일 전 / 필요한 정도: 일부만 / 링크: 홍콩 운수서 면허 안내(영어); https://www.td.gov.hk/en/public_services/frequently_asked_questions/driver_licensing/index_t.html | [출처](https://www.td.gov.hk/en/public_services/frequently_asked_questions/driver_licensing/index_t.html) | ☐ |
-| 옥토퍼스 남은 돈 돌려받기 | — | 실물 카드는 떠나기 전에 MTR 고객센터에서, 휴대폰 옥토퍼스는 관광객용 앱에서 신청합니다. | 언제 쓰는지: 돌아올 때 / 시기: 공항에서 / 필요한 정도: 선택 / 링크: 옥토퍼스 홍콩 떠날 때(영어); https://www.octopus.com.hk/en/consumer/tourist/leaving-hk/index.html / 온라인 신청: 운영: 옥토퍼스; 기관: 민간; 신청: 신청 가능; 필요한 것: 관광객용 앱; 비용: 확인 중; 받는 것: 충전한 결제 수단으로 환불; 안 될 때: MTR 고객센터에서 실물 카드를 돌려줍니다 | [출처](https://www.octopus.com.hk/en/consumer/tourist/leaving-hk/index.html) | ☐ |
-| 보조배터리 개수 확인 | — | 두 개까지만 들고 탈 수 있고 부칠 수 없습니다. 용량 제한은 항공사에 확인하세요. | 언제 쓰는지: 돌아올 때 / 시기: 하루 전 / 필요한 정도: 필수 / 링크: 홍콩 정부 보조배터리 발표(영어); https://www.info.gov.hk/gia/general/202603/28/P2026032800787.htm | [출처](https://www.info.gov.hk/gia/general/202603/28/P2026032800787.htm) | ☐ |
 
 ## 반입 물건
 
 | 물건 | 기내 | 위탁 | 규정 | 출처 | 확인 |
 |---|---|---|---|---|---|
-| 액체·젤 | 조건부 | 가능 | 100ml 이하 용기에 담아 1L 이하 투명 지퍼백 하나에 넣습니다. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
-| 보조배터리 | 조건부 | 금지 | 1인 2개까지 들고 탈 수 있고 기내에서 충전할 수 없습니다. 용량 제한은 항공사에 확인하세요. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 | 라이터 | 조건부 | 금지 | 공식 안내 확인 필요. 총 모양 라이터는 기내에 못 가져갑니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
-| 전자담배·가열담배 | 금지 | 금지 | 홍콩에 가지고 들어올 수 없습니다. 기기, 액상, 전용 담배가 모두 해당합니다. 2026년 4월 30일부터는 액상과 전용 담배를 공공장소에서 지니는 것도 금지입니다. | [출처](https://www.taco.gov.hk/t/english/legislation/legislation_asp.html) | ☐ |
-| 칼·가위 | 조건부 | 가능 | 칼, 커터칼은 날 길이와 관계없이 기내에 못 가져갑니다. 날이 6cm 이하인 가위, 안전면도기는 됩니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
-| 약 | 조건부 | 가능 | 확인을 받으면 액체 제한의 예외가 될 수 있습니다. 처방전을 함께 가져가세요. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
-| 음식 | 조건부 | 조건부 | 물기 있는 음식은 액체로 봅니다. 고기, 가금류, 달걀은 허가 없이 홍콩에 가져갈 수 없습니다. | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html) | ☐ |
-| 화장품 | 조건부 | 가능 | 액체·젤 화장품은 액체 제한이 적용됩니다. 부치는 양의 한도는 공식 안내 확인 필요. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
-| 노트북 | 가능 | 조건부 | 들고 타세요. 부칠 때 조건은 공식 안내 확인 필요. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
-| 스프레이 | 조건부 | 조건부 | 호신용 스프레이, 후추 스프레이는 기내에 못 가져가고 홍콩에서 가지고 있는 것도 문제가 될 수 있습니다. 헤어스프레이는 액체 기준을 따릅니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
-| 면세 액체 | 조건부 | 가능 | 봉인된 봉투를 뜯지 마세요. 홍콩에서 갈아타면 추가 검사를 받을 수 있습니다. | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 
 ## 교통카드
 

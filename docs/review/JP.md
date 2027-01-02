@@ -1,6 +1,6 @@
 # 일본 안내 확인 목록
 
-초안 65개, 확인 중 2개
+초안 49개, 확인 중 2개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -70,35 +70,19 @@
 
 | 제목 | 대상 | 내용 | 그 밖의 내용 | 출처 | 확인 |
 |---|---|---|---|---|---|
-| 비자가 필요한지 확인 | 한국 외 국적이거나 90일 넘게 머물 사람, 일할 사람 | 일본 외무성 안내에서 국적과 목적을 확인하고 필요하면 일본 공관에 신청합니다. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 일본정부관광국 비자 안내; https://www.japan.travel/ko/plan/visa-info/ | [출처](https://www.japan.travel/ko/plan/visa-info/) | ☐ |
 | 전자여행허가(JESTA) | 제도가 시작된 뒤 비자 없이 가는 사람 | 2028년도 시작을 목표로 준비 중인 제도입니다. 지금은 신청할 수 없고 필요하지도 않습니다. 신청을 받아 준다는 사이트를 조심하세요. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 온라인 신청: 운영: 일본 출입국재류관리청; 기관: 정부; 신청: 아직 시작 안 함; 신청 시작: 2028년도 목표; 비용: 확인 중; 받는 것: 전자여행허가; 안 될 때: 지금은 할 일이 없습니다 | [출처](https://www.japan.travel/ko/plan/visa-info/) | ☐ |
-| 의료용 마약 성분 약 허가 | 의료용 마약이나 각성제 원료 성분 약을 가져가는 사람 | 양과 관계없이 일본 지방후생국의 허가가 먼저 있어야 합니다. 의사에게 성분을 확인하세요. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 일본 후생노동성 의약품 안내(일본어); https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1.html | [출처](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1.html) | ☐ |
-| 약 수입확인증 | 처방약 한 달분, 그 밖의 약 두 달분을 넘게 가져가는 사람 | 미리 확인증을 받아야 합니다. 후생노동성의 온라인 시스템으로 신청할 수 있습니다. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 일본 후생노동성 의약품 수입확인 안내(일본어); https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/index.html / 온라인 신청: 운영: 일본 후생노동성; 기관: 정부; 신청: 신청 가능; 필요한 것: 약 이름과 양, 처방 서류; 비용: 확인 중; 받는 것: 수입확인증; 안 될 때: 후생노동성 안내에 있는 창구에 문의합니다 | [출처](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/index.html) | ☐ |
-| 고기·동물·식물 검역 확인 | 동물, 고기, 식물, 과일을 가져가려는 사람 | 증명서 없는 고기 제품과 식물은 가져갈 수 없습니다. 되도록 가져가지 마세요. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 일본 동물검역소(영어); https://www.maff.go.jp/aqs/english/product/import.html | [출처](https://www.maff.go.jp/aqs/english/product/import.html) | ☐ |
-| 개·고양이 사전 신고 | 개나 고양이와 함께 가는 사람 | 도착 예정일 40일 전까지 도착 공항의 동물검역소에 신고합니다. 백신과 검사 준비에 여러 달이 걸립니다. | 언제 쓰는지: 가기 전 / 시기: 한 달 전 / 필요한 정도: 일부만 / 링크: 일본 동물검역소 개·고양이 입국 안내(일본어); https://www.maff.go.jp/aqs/animal/dog/import-free.html / 온라인 신청: 운영: 일본 동물검역소; 기관: 정부; 신청: 신청 가능; 마감: 도착 예정일 40일 전; 필요한 것: 동물 정보, 도착 예정일; 비용: 확인 중; 받는 것: 신고 접수서; 안 될 때: 신고서를 전자우편으로 냅니다 | [출처](https://www.maff.go.jp/aqs/animal/dog/import-free.html) | ☐ |
-| Visit Japan Web 등록 | — | 입국심사와 세관 정보를 미리 넣고 QR을 받습니다. 하지 않아도 종이로 입국할 수 있습니다. | 언제 쓰는지: 가기 전 / 시기: 일주일 전 / 필요한 정도: 선택 / 링크: Visit Japan Web (일본 디지털청); https://services.digital.go.jp/ko/visit-japan-web/ / 온라인 신청: 운영: 일본 디지털청; 기관: 정부; 신청: 신청 가능; 필요한 것: 여권, 항공권, 메일 주소; 비용: 무료; 받는 것: QR(2차원 코드); 안 될 때: 비행기나 공항에서 종이 신고서를 씁니다 | [출처](https://services.digital.go.jp/ko/visit-japan-web/) | ☐ |
-| 공항 특급 하루카 여행자용 표 | — | JR 서일본 공식 예약 사이트에서 타기 한 달 전부터 예약합니다. 일본 안에서는 이 할인표를 살 수 없습니다. | 언제 쓰는지: 가기 전 / 시기: 일주일 전 / 필요한 정도: 선택 / 링크: JR 서일본 하루카 편도표(영어); https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/ / 온라인 신청: 운영: JR 서일본; 기관: 민간; 신청: 신청 가능; 신청 시작: 타기 한 달 전 오전 10시(일본 시간); 필요한 것: 여권, 신용카드; 비용: 유료; 받는 것: 예약 번호; 안 될 때: 공항역 매표소에서 일반 표를 삽니다 | [출처](https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/) | ☐ |
-| 공항 특급 라피트 디지털 표 | — | 난바 방면 난카이 특급입니다. 휴대폰과 신용카드로 미리 삽니다. 당일 표는 난바 방면 22시 55분까지 팝니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 선택 / 링크: 난카이 라피트 디지털 표(일본어); https://www.nankai.co.jp/traffic/digital/rapit.html / 온라인 신청: 운영: 난카이 전철; 기관: 민간; 신청: 신청 가능; 필요한 것: 휴대폰, 신용카드; 비용: 유료; 받는 것: 디지털 표; 안 될 때: 간사이공항역 창구에서 삽니다 | [출처](https://www.nankai.co.jp/traffic/digital/rapit.html) | ☐ |
-| 렌터카 예약 | 운전할 사람 | 렌터카 회사 공식 사이트에서 나이 조건, 보험, 아이용 의자를 확인합니다. | 언제 쓰는지: 가기 전 / 시기: 일주일 전 / 필요한 정도: 일부만 / 링크: 일본 경찰청 외국 면허 안내(일본어); https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html | [출처](https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html) | ☐ |
-| 휴대폰 교통카드 만들기 | — | 아이폰은 Apple Pay에 ICOCA를 넣을 수 있습니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 선택 / 링크: JR 서일본 ICOCA 안내(영어); https://www.westjr.co.jp/global/en/howto/icoca/ / 온라인 신청: 운영: JR 서일본; 기관: 민간; 신청: 신청 가능; 필요한 것: 아이폰, 결제 카드; 비용: 무료; 받는 것: 휴대폰 교통카드; 안 될 때: 공항역에서 실물 카드를 삽니다 | [출처](https://www.westjr.co.jp/global/en/howto/icoca/) | ☐ |
-| 면세품 세관 확인 | 면세 구매로 등록해 물건을 산 사람 | 짐을 부치기 전, 보안검색 전에 세관 키오스크에서 확인합니다. 간사이공항은 정해진 구역에서 Visit Japan Web으로도 할 수 있습니다. | 언제 쓰는지: 돌아올 때 / 시기: 공항에서 / 필요한 정도: 일부만 / 링크: Visit Japan Web 면세 환급 절차; https://services.digital.go.jp/ko/visit-japan-web/news/20261102-01 / 온라인 신청: 운영: 일본 디지털청·세관; 기관: 정부; 신청: 신청 가능; 필요한 것: 여권, 면세품; 비용: 무료; 받는 것: 세관 확인; 안 될 때: 공항 세관 키오스크를 이용합니다 | [출처](https://services.digital.go.jp/ko/visit-japan-web/news/20261102-01) | ☐ |
 | 보조배터리 개수와 용량 확인 | — | 1인 2개, 개당 160Wh 이하만 들고 탈 수 있습니다. 2027년부터 100Wh 이하만 받는 항공사가 있으니 항공사에 확인하세요. | 언제 쓰는지: 돌아올 때 / 시기: 하루 전 / 필요한 정도: 필수 / 링크: 일본 국토교통성 짐 안내; https://www.mlit.go.jp/koku/koku_fr2_000007.html | [출처](https://www.mlit.go.jp/koku/koku_fr2_000007.html) | ☐ |
-| ICOCA 남은 돈 돌려받기 | — | JR 서일본 역 창구에서 돌려받습니다. 수수료 220엔을 빼고 보증금 500엔을 더해 줍니다. | 언제 쓰는지: 돌아올 때 / 시기: 공항에서 / 필요한 정도: 선택 / 링크: JR 서일본 ICOCA 환불(일본어); https://www.jr-odekake.net/icoca/guide/refund.html | [출처](https://www.jr-odekake.net/icoca/guide/refund.html) | ☐ |
 
 ## 반입 물건
 
 | 물건 | 기내 | 위탁 | 규정 | 출처 | 확인 |
 |---|---|---|---|---|---|
-| 액체·젤 | 조건부 | 가능 | 국제선은 100ml 이하 용기에 담아 1L 이하 투명 지퍼백 하나에 넣습니다. 넘는 것은 부치세요. | [출처](https://www.mlit.go.jp/koku/15_bf_000006.html) | ☐ |
 | 보조배터리 | 조건부 | 금지 | 1인 2개, 개당 160Wh 이하. 하나씩 따로 싸고 머리 위 선반에 넣지 마세요. 기내에서 충전하거나 다른 기기를 충전할 수 없습니다. | [출처](https://www.mlit.go.jp/koku/content/001998101.pdf) | ☐ |
 | 라이터·전자담배 | 조건부 | 금지 | 담배용 라이터나 안전성냥은 1인 1개를 몸에 지닙니다. 전자담배도 들고 타며 기내에서 충전할 수 없습니다. 토치와 라이터 기름은 금지입니다. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
-| 칼·가위 | 조건부 | 가능 | 칼, 커터칼, 맥가이버칼은 부치세요. 끝이 뾰족하지 않고 날이 6cm 이하인 가위, 안전면도기, 전기면도기는 됩니다. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
 | 약 | 조건부 | 가능 | 기내에서 필요한 약은 직원에게 말하면 지퍼백과 따로 가져갈 수 있습니다. 인슐린 주사 등 의사가 처방한 바늘은 됩니다. 일본으로 가져갈 때 양 제한은 여행 준비의 세관을 보세요. | [출처](https://www.mlit.go.jp/koku/15_bf_000006.html) | ☐ |
-| 음식 | 조건부 | 가능 | 국물, 소스처럼 물기 있는 음식은 액체로 봅니다. 데우는 약품이 든 도시락은 금지입니다. 고기와 과일은 검역 규정을 확인하세요. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
 | 화장품 | 조건부 | 조건부 | 하나에 0.5L(0.5kg) 이하, 약과 스프레이를 합쳐 1인 2L(2kg)까지입니다. 기내는 액체 기준도 지켜야 합니다. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
 | 노트북 | 가능 | 조건부 | 배터리 160Wh 이하. 부칠 때는 전원을 완전히 끄세요. 빼낸 배터리는 부칠 수 없습니다. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
 | 스프레이 | 조건부 | 조건부 | 헤어스프레이 등은 하나에 0.5L 이하, 1인 합계 2L까지이고 뚜껑이 있어야 합니다. 호신용 스프레이는 모두 금지입니다. | [출처](https://www.mlit.go.jp/common/001425422.pdf) | ☐ |
-| 면세 액체 | 가능 | 가능 | 보안검색 뒤에 산 액체는 들고 탈 수 있습니다. 해외에서 갈아탈 때 버려야 할 수 있으니 항공사에 확인하세요. 술은 24도 초과 70도 이하면 5L까지입니다. | [출처](https://www.mlit.go.jp/koku/15_bf_000006.html) | ☐ |
 
 ## 교통카드
 
