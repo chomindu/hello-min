@@ -11,10 +11,12 @@ const PREP = {
   hk: ['visa', 'medicine', 'animal', 'cash', 'smartdepart', 'octopus', 'rental', 'refund', 'battery'],
 }
 const CARRY = {
-  kr: ['liquid', 'ecig', 'knife', 'razor', 'tools', 'poles', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+  kr: ['liquid', 'battery', 'lighter', 'ecig', 'knife', 'razor', 'tools', 'poles', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
   jp: ['liquid', 'battery', 'lighter', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'curler', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
   hk: ['liquid', 'battery', 'lighter', 'ecig', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
 }
+/** 공식 안내로 내용을 모두 확인한 교통카드. */
+const CARDS = ['CLIMATE', 'HK-TAP', 'ICOCA', 'ICOCA-PHONE', 'JP-TAP', 'KPASS', 'OCTOPUS', 'OCTOPUS-PHONE', 'OCTOPUS-TOUR', 'PASMO', 'TMONEY']
 const withCountry = (x: Record<string, string[]>) => Object.entries(x).flatMap(([c, ids]) => ids.map(i => `${c}.${i}`)).sort()
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
 let content: Content
@@ -68,7 +70,8 @@ test('공식 원문과 비교한 항목만 확인됨이다', () => {
   const ids = (xs: { id: string; status: string }[]) => xs.filter(x => x.status === 'verified').map(x => x.id).sort()
   expect(ids(content.prep)).toEqual(withCountry(PREP))
   expect(ids(content.carry)).toEqual(withCountry(CARRY))
-  expect(ids([...content.guides, ...content.cards])).toEqual(['common.prep.health', ...['hk', 'jp', 'kr'].map(c => `${c}.prep.emergency`)])
+  expect(ids(content.cards)).toEqual(CARDS)
+  expect(ids(content.guides)).toEqual(['common.prep.health', ...['hk', 'jp', 'kr'].map(c => `${c}.prep.emergency`)])
   expect(content.guides.filter(g => g.status === 'unverified')).toEqual([])
 })
 test('여행객이 그대로 따라 할 숫자와 순서가 공식 안내와 같다', () => {
@@ -103,6 +106,27 @@ test('일본과 홍콩의 위험물 기준이 항공 당국 표와 같다', () =
   expect(carry('jp.laptop').rule).toMatch(/160Wh.*전원을 완전히/)
   expect(content.prep.find(p => p.id === 'jp.battery')!.how).toMatch(/2개.*160Wh.*100Wh/)
 })
-test('한국 보조배터리는 공식 안내끼리 용량 기준이 달라 확인 전으로 둔다', () => {
-  expect(content.carry.find(c => c.id === 'kr.battery')!.status).toBe('draft')
+test('한국 보조배터리는 2027년 1월 1일부터 쓰는 인천공항 기준, 라이터는 국토교통부 기준과 같다', () => {
+  const carry = (id: string) => content.carry.find(c => c.id === id)!
+  expect(carry('kr.battery')).toMatchObject({ cabin: 'limited', checkedBag: 'no', rule: expect.stringMatching(/100Wh.*2개.*100Wh를 넘으면.*충전/) })
+  expect(carry('kr.battery').rule).not.toMatch(/160Wh/)
+  expect(carry('kr.battery').sourceUrl).toMatch(/airport\.kr/)
+  expect(carry('kr.lighter')).toMatchObject({ cabin: 'limited', checkedBag: 'no', rule: expect.stringMatching(/1개.*토치/) })
+})
+test('교통카드의 값과 수수료가 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  expect(card('OCTOPUS').buy).toMatchObject({ upfront: 'HK$200(어른)', usable: 'HK$150', deposit: 'HK$50' })
+  expect(card('OCTOPUS').refund.fee).toMatch(/HK\$11.*1%/)
+  expect(card('OCTOPUS-TOUR').buy.upfront).toMatch(/HK\$39/)
+  expect(card('OCTOPUS-PHONE').refund.fee).toMatch(/90일.*HK\$11/)
+  expect(card('ICOCA').buy).toMatchObject({ upfront: '2,000엔', usable: '1,500엔', deposit: '500엔' })
+  expect(card('ICOCA').refund.fee).toBe('220엔')
+  expect(card('TMONEY').charge.limits).toMatch(/9만원.*50만원/)
+  expect(card('TMONEY').refund.fee).toMatch(/500원/)
+  expect(card('CLIMATE').works.join()).toMatch(/인천공항.*내리기만/)
+  expect(card('HK-TAP').phone).toMatchObject({ iphone: 'yes', android: 'yes' })
+})
+test('충전하지 않는 카드와 기간권에는 잔액이 부족할 때 안내를 넣지 않는다', () => {
+  for (const c of content.cards.filter(c => c.status === 'verified' && ['contactless', 'pass'].includes(c.kind)))
+    expect(c.problems.map(p => p.phraseId), c.id).not.toContain('card.low')
 })

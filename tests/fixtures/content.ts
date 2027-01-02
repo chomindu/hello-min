@@ -78,7 +78,7 @@ export const content: Content = {
     { ...ok, id: 'jp.battery', countryId: 'JP', name: '보조배터리', aliases: ['파워뱅크'], cabin: 'limited', checkedBag: 'no', rule: '일본 규정' },
     { ...ok, id: 'hk.battery', countryId: 'HK', name: '보조배터리', aliases: ['파워뱅크'], cabin: 'limited', checkedBag: 'no', rule: '홍콩 규정' },
   ],
-  diseases: [],
+  diseases: [{ ...ok, id: 'flu', countryId: 'JP', group: 'now', name: '시험 독감', about: '겨울에 늘어납니다.', spread: '기침과 재채기', prevent: ['손을 씻는다'] }],
   cards: [card('ALPHA'), card('BETA', { kind: 'mobile', goodFor: ['phone', 'nocash'], phone: { iphone: 'yes', android: 'no' } }),
     card('GAMMA', { countryId: 'HK' })],
   phrases: [

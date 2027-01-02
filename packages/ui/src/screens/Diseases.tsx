@@ -33,7 +33,6 @@ function DiseaseCard({ item }: { item: Disease }) {
 export function Diseases() {
   const country = useViewCountry()
   const { diseases, guides } = useContent()
-  // 기기에 저장된 옛 자료에는 이 목록이 없다.
   const groups = groupDiseases(diseases ?? [], country.id)
   const back = guideFor(guides, country.id, 'prep', 'health')
   return (
@@ -41,6 +40,7 @@ export function Diseases() {
       <CountryPicker />
       <Notice><Txt bold tone={color.warn}>이 안내는 진단이 아닙니다. 접종과 약은 의사와 상의하세요.</Txt></Notice>
       {groups.length ? <Txt>여기 없는 감염병도 있을 수 있습니다. 출발 전에 공식 안내를 확인하세요.</Txt>
+        : !diseases ? <Card><Txt bold>새 자료를 아직 받지 못했습니다.</Txt><Txt>인터넷에 연결한 뒤 이 화면을 다시 여세요.</Txt></Card> // 기기에 저장된 옛 자료에는 이 목록이 없다
         : <Card><Txt bold>{country.name + ' 감염병 정보를 확인 중입니다.'}</Txt><Txt>출발 전에 질병관리청 안내를 확인하세요.</Txt></Card>}
       <ExternalLink url={OFFICIAL[country.id]}>질병관리청 나라별 감염병 안내</ExternalLink>
       {groups.map(g => (

@@ -16,8 +16,10 @@ test('홍콩에서 확인 전인 시설은 봇 확인이 뜨는 쇼핑 페이지
   expect(drafts('HKG').length).toBe(14)
   for (const f of drafts('HKG')) expect(f.sourceUrl, f.id).toContain('/shop-dine/shopping/')
 })
+/** 날짜가 적힌 영업 시간을 1월 2일에 다시 맞춰 본 하네다 가게. */
+const RECHECKED = new Set(['HND.food.00400', 'HND.food.00028', 'HND.food.00501', 'HND.food.00065', 'HND.dutyfree.00593'])
 test.each(['NRT', 'HND', 'HKG'])('%s에서 확인됨으로 바꾼 시설은 맞춰 본 날짜와 출처가 있다', id => {
-  for (const f of get(id).facilities.filter(f => f.status === 'verified')) { expect(f.checkedAt, f.id).toBe('2027-01-01'); expect(f.sourceUrl, f.id).toBeTruthy() }
+  for (const f of get(id).facilities.filter(f => f.status === 'verified')) { expect(f.checkedAt, f.id).toBe(RECHECKED.has(f.id) ? '2027-01-02' : '2027-01-01'); expect(f.sourceUrl, f.id).toBeTruthy() }
 })
 test('나리타와 하네다의 방향과 거리는 다시 재기 전까지 확인 전이다', () => { for (const id of ['NRT', 'HND']) expect(get(id).directions.every(x => x.status === 'draft'), id).toBe(true) })
 test('하네다 탑승구는 층이 엇갈리는 140–149번 말고는 확인됨이다', () => expect(get('HND').gates.filter(g => g.status !== 'verified').map(g => g.from)).toEqual([140]))

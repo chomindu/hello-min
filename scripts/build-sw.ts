@@ -2,7 +2,9 @@ import { generateSW } from 'workbox-build'
 
 const dir = 'apps/web/out'
 const { count, size, warnings } = await generateSW({
-  globDirectory: dir, globPatterns: ['**/*.{js,css,html,txt,json,png,svg,woff2,webmanifest}'], swDest: `${dir}/sw.js`,
+  globDirectory: dir, globPatterns: ['**/*.{js,css,html,txt,json,png,svg,woff2,webmanifest}'],
+  // 업데이트 직후 새 자료를 바로 받는 사본이라 저장하면 안 된다
+  globIgnores: ['data/fresh/**'], swDest: `${dir}/sw.js`,
   // ? 뒤의 값이 달라도 같은 페이지를 쓴다
   ignoreURLParametersMatching: [/.*/], dontCacheBustURLsMatching: /\/_next\/static\//,
   maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, inlineWorkboxRuntime: true, sourcemap: false,

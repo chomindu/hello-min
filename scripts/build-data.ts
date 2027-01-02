@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -195,11 +196,18 @@ export function readAll(root = 'data'): Input {
   }
 }
 
+/**
+ * 모든 파일에 같은 판 번호를 적는다. 번호는 내용이 바뀔 때만 바뀐다.
+ * fresh/<번호>에는 업데이트 직후에만 쓰는 사본을 둔다(apps/web/src/loadData.ts).
+ */
 export function writeData(out: { content: Content; details: AirportDetail[] }, dir = 'apps/web/public/data') {
+  const version = createHash('sha256').update(JSON.stringify(out)).digest('hex').slice(0, 12)
   rmSync(dir, { recursive: true, force: true })
-  mkdirSync(join(dir, 'airports'), { recursive: true })
-  writeFileSync(join(dir, 'content.json'), JSON.stringify(out.content))
-  for (const d of out.details) writeFileSync(join(dir, 'airports', `${d.airportId}.json`), JSON.stringify(d))
+  for (const at of [dir, join(dir, 'fresh', version)]) {
+    mkdirSync(join(at, 'airports'), { recursive: true })
+    writeFileSync(join(at, 'content.json'), JSON.stringify({ version, ...out.content }))
+    for (const d of out.details) writeFileSync(join(at, 'airports', `${d.airportId}.json`), JSON.stringify({ version, ...d }))
+  }
 }
 
 /** 화면 검사용 가짜 자료. */

@@ -57,7 +57,7 @@ test('기본 정보만 있는 공항도 고를 수 있고 인터넷 없이 다�
   await page.goto('/airport')
   await expect(page.getByText('오프라인에서도 볼 수 있음')).toBeVisible({ timeout: 20_000 })
   await page.goto('/pick')
-  await page.getByRole('button', { name: '한국' }).click()
+  await page.getByRole('button', { name: '한국', exact: true }).click()
   await page.getByRole('button', { name: /기본공항/ }).click()
   await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '홈' }).click()
   await page.getByRole('navigation', { name: '한눈에 보기' }).getByRole('link', { name: '대중교통' }).click()
@@ -73,6 +73,15 @@ async function deployable(context: BrowserContext) {
   await context.route('**/sw.js', async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: `${await res.text()}\n// v${version}` }) })
   return () => { version++ }
 }
+
+test('업데이트 직후 옛 자료가 저장돼 있어도 새 메뉴에 내용이 나온다', async ({ page }) => {
+  // 옛 서비스 워커가 새 메뉴를 모르는 옛 자료를 내주는 상황
+  await page.route('**/data/content.json', async r => { const { diseases: _, version: __, ...old } = await (await r.fetch()).json(); await r.fulfill({ json: old }) })
+  await page.goto('/prep/disease/')
+  await expect(page.getByRole('heading', { level: 2, name: '지금 주의할 감염병' })).toBeVisible()
+  await expect(page.getByText('새 자료를 아직 받지 못했습니다.')).toHaveCount(0)
+})
+
 const mark = (page: Page) => page.evaluate(() => { (window as { mark?: boolean }).mark = true })
 const marked = (page: Page) => page.evaluate(() => Boolean((window as { mark?: boolean }).mark)).catch(() => true)
 const update = (page: Page) => page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update() })

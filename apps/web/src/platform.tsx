@@ -5,6 +5,7 @@ import { useMemo, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import type { Lang } from '@guide/core/schema'
 import type { Platform, TranslationEngine } from '@guide/ui/platform'
+import { dataLoader } from './loadData.ts'
 
 type BrowserAPI = { create(options: { sourceLanguage: string; targetLanguage: string }): Promise<TranslationEngine> }
 
@@ -51,11 +52,7 @@ export function useWebPlatform(): Platform {
       return 'copied'
     },
     storage: { get: async key => window.localStorage.getItem(key), set: async (key, value) => window.localStorage.setItem(key, value) },
-    loadJson: async path => {
-      const res = await fetch(`/data/${path}`)
-      if (!res.ok) throw new Error(`${res.status} ${path}`)
-      return res.json()
-    },
+    loadJson: dataLoader(process.env.NEXT_PUBLIC_DATA_VERSION),
     useRoute, Link,
     go: to => router.push(to),
     back: () => window.history.length > 1 ? router.back() : router.push('/'),

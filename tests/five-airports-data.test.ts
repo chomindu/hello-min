@@ -29,7 +29,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
       if (x.status === 'verified') expect(confirmed(d)).toContain(x)
       if (x.status !== 'draft' && x.status !== 'verified') continue
       expect(x.sourceUrl).toBeTruthy()
-      if (code === 'FUK' && /information-office0[69]\.html$/.test(x.sourceUrl ?? '')) {
+      if (/information-office0[69]\.html$/.test(x.sourceUrl ?? '') || (code === 'HND' && /tenant_00(400|028|501|065|593)\.html$/.test(x.sourceUrl ?? ''))) {
         expect(x.checkedAt).toBe('2027-01-02')
       } else {
         expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt)
@@ -176,6 +176,10 @@ test('공사로 쉬는 하네다 요시노야는 이름만 보아도 휴업 중�
 test('다시 문을 연 하네다 긴자 라이온은 휴업 표시 없이 평소 시간과 마지막 주문을 알린다', () => {
   const f = get('HND').facilities.find(x => x.id === 'HND.food.00363')!
   expect([f.name, f.hours, f.food!.lastOrder]).toEqual(['GINZA LION HANEDA MARKET PLACE', { type: 'daily', open: '11:00', close: '21:00' }, '20:30'])
+})
+test('공식 페이지에서 임시 시간이 빠진 ANA 행거베이 키친은 평소 시간만 알린다', () => {
+  const f = get('HND').facilities.find(x => x.id === 'HND.food.00501')!
+  expect([f.hours, f.food!.lastOrder]).toEqual([{ type: 'daily', open: '14:00', close: '19:30' }, '19:20'])
 })
 test('여는 시각과 닫는 시각이 같은 영업 시간은 적지 않는다', () => {
   const same = details.flatMap(d => d.facilities).filter(f => f.hours.type === 'daily' && f.hours.open === f.hours.close)

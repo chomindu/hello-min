@@ -56,6 +56,8 @@ test('자료가 없으면 감염병이 없다는 뜻으로 읽히지 않게 공�
   // 기기에 저장된 옛 자료에는 diseases가 아예 없다
   const { diseases: _, ...old } = { ...content, diseases: [] }
   renderApp('/prep/disease', { content: old as Content })
-  expect(await screen.findByText(/감염병 정보를 확인 중/)).toBeTruthy()
+  expect(await screen.findByText('새 자료를 아직 받지 못했습니다.')).toBeTruthy()
+  expect(screen.getByText('인터넷에 연결한 뒤 이 화면을 다시 여세요.')).toBeTruthy()
+  expect(screen.queryByText(/확인 중/)).toBeNull()
   expect(screen.getByRole('link', { name: /질병관리청/ }).getAttribute('href')).toMatch(/^https:\/\/travelhealth\.kdca\.go\.kr/)
 })
