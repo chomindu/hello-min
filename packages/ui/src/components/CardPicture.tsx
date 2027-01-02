@@ -58,7 +58,7 @@ function Face({ look, width }: { look: CardLook; width: number }) {
   return (
     <View style={[st.face, { width: w, height: h, borderRadius: w * 0.06, backgroundColor: base }]}>
       <Shape look={look} w={w} h={h} />
-      {shape === 'ring' ? <View style={[st.middle, { width: ring, height: ring, borderRadius: ring, borderWidth: 2, borderColor: ink }]}>{middle}</View> : middle}
+      {shape === 'ring' ? <View style={[st.middle, { width: ring, height: ring, borderRadius: ring, ...(look.accents ? { backgroundColor: look.accents[0] } : { borderWidth: 2, borderColor: ink }) }]}>{middle}</View> : middle}
       {corner(words.topLeft, { left: edge, top: edge * 0.7 })}
       {corner(words.topRight, { right: edge, top: edge * 0.7 })}
       {corner(words.bottomLeft, { left: edge, bottom: edge * 0.7 })}

@@ -87,6 +87,12 @@ test('후쿠오카공항 K13에서 출발하는 지하철 편도 보통 운임�
     return ['K' + String(12 - i).padStart(2, '0'), `어른 ${adult}엔 · 어린이 ${child}엔`]
   }))
 })
+test('후쿠오카공항에서 하야카켄과 nimoca를 파는 곳이 공식 안내와 같고 지하철에서 쓸 카드에 들어 있다', () => {
+  const d = get('FUK'), at = (id: string) => d.facilities.find(f => f.id === id)
+  expect(at('FUK.card.hayakaken')).toMatchObject({ category: 'card', terminalId: 'DOM', area: 'public', status: 'verified', sourceUrl: expect.stringMatching(/subway\.city\.fukuoka\.lg\.jp\/hayakaken/), description: expect.stringMatching(/발매기.*한국어/) })
+  expect(at('FUK.card.nimoca')).toMatchObject({ category: 'card', terminalId: 'DOM', area: 'public', status: 'verified', sourceUrl: expect.stringMatching(/nimoca\.jp/), description: expect.stringMatching(/북쪽 버스 카운터/) })
+  expect(d.routes.find(r => r.id === 'subway-kuko')!.cards).toEqual(expect.arrayContaining(['HAYAKAKEN', 'NIMOCA', 'SUGOCA']))
+})
 test('후쿠오카 택시 승차장은 터미널별 공식 안내와 같다', () => {
   const taxi = get('FUK').routes.find(r => r.id === 'taxi')!
   expect(taxi.boardings.find(b => b.terminalId === 'DOM')).toMatchObject({

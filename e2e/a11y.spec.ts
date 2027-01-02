@@ -15,7 +15,7 @@ const AIRPORTS = real ? [
   { selection: { airportId: 'HKG', terminalId: 'T1', exitId: 'T1A' }, list: paths({ to: '침사추이', route: 'bus-A21', card: 'OCTOPUS', gate: '215' }) },
   { selection: { airportId: 'HND', terminalId: 'T3', exitId: 'T3A' }, list: paths({ to: '시나가와', route: 'keikyu-tokyo', card: 'PASMO-TOUR' }) },
   { selection: { airportId: 'NRT', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '우에노', route: 'skyliner', card: 'PASMO' }) },
-  { selection: { airportId: 'FUK', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '하카타', route: 'subway-kuko', card: 'SUICA', gate: '55' }) },
+  { selection: { airportId: 'FUK', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '하카타', route: 'subway-kuko', card: 'NIMOCA', gate: '55' }) },
   { selection: { airportId: 'GMP', terminalId: 'INT', exitId: 'INTA' }, list: [...paths({ to: '홍대', route: 'arex-seoul', card: 'TMONEY', gate: '34' }), '/gates?q=R1'] },
   { selection: { airportId: 'PUS', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '해운대', route: 'limo-1', card: 'EZL', gate: '3' }) },
   { selection: { airportId: 'CJU', terminalId: null, exitId: null }, list: ['/', '/airport', '/pick', '/transit', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/use', '/prep', '/cards'] },

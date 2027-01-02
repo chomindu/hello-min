@@ -205,7 +205,7 @@ const hex = z.string().regex(/^#[0-9A-F]{6}$/, '#123ABC처럼 적습니다')
 export const CardLookSchema = z.strictObject({
   name: z.string().min(1), note: z.string().min(1), base: hex, ink: hex, accents: z.array(hex).max(3).optional(),
   words: z.strictObject({ center: z.string().optional(), topLeft: z.string().optional(), topRight: z.string().optional(), bottomLeft: z.string().optional(), bottomRight: z.string().optional() }),
-  /** corner: 잘린 모서리, ribbon: 여러 색 띠, ring: 가운데 동그라미, chip: 칩, tap: 칩과 물결 모양 바로 대기 표시 */
+  /** corner: 잘린 모서리, ribbon: 여러 색 띠, ring: 가운데 동그라미(accents가 있으면 그 색으로 채움), chip: 칩, tap: 칩과 물결 모양 바로 대기 표시 */
   shape: z.enum(['corner', 'ribbon', 'ring', 'chip', 'tap']).optional(), upright: z.boolean().optional(),
 })
 export const TransitCardSchema = checked({

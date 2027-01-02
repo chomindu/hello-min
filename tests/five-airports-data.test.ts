@@ -29,7 +29,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
       if (x.status === 'verified') expect(confirmed(d)).toContain(x)
       if (x.status !== 'draft' && x.status !== 'verified') continue
       expect(x.sourceUrl).toBeTruthy()
-      if (/pasmo\.co\.jp\/kr\/tourist-pasmo\/$|information-office0[69]\.html$/.test(x.sourceUrl ?? '') || (code === 'HND' && /tenant_00(400|028|501|065|593)\.html$/.test(x.sourceUrl ?? ''))) {
+      if (/pasmo\.co\.jp\/kr\/tourist-pasmo\/$|fukuoka\.lg\.jp\/hayakaken\/|nimoca\.jp\/|information-office0[69]\.html$/.test(x.sourceUrl ?? '') || (code === 'HND' && /tenant_00(400|028|501|065|593)\.html$/.test(x.sourceUrl ?? ''))) {
         expect(x.checkedAt).toBe('2027-01-02')
       } else {
         expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt)

@@ -16,7 +16,7 @@ const CARRY = {
   hk: ['liquid', 'battery', 'lighter', 'ecig', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
 }
 /** 공식 안내로 내용을 모두 확인한 교통카드. */
-const CARDS = ['CLIMATE', 'HK-TAP', 'ICOCA', 'ICOCA-PHONE', 'JP-TAP', 'KPASS', 'OCTOPUS', 'OCTOPUS-PHONE', 'OCTOPUS-TOUR', 'PASMO', 'PASMO-TOUR', 'TMONEY']
+const CARDS = ['CLIMATE', 'HAYAKAKEN', 'HK-TAP', 'ICOCA', 'ICOCA-PHONE', 'JP-TAP', 'KPASS', 'NIMOCA', 'OCTOPUS', 'OCTOPUS-PHONE', 'OCTOPUS-TOUR', 'PASMO', 'PASMO-TOUR', 'TMONEY']
 const withCountry = (x: Record<string, string[]>) => Object.entries(x).flatMap(([c, ids]) => ids.map(i => `${c}.${i}`)).sort()
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
 let content: Content
@@ -50,7 +50,7 @@ test('나라마다 문제 상황 12개가 있다', () => {
 })
 test('스펙 5-14의 카드가 모두 있고 설명이 빠지지 않았다', () => {
   const names = content.cards.map(c => c.nameKo).join(' ')
-  for (const n of ['티머니', '이즐', '기후동행카드', 'K-패스', 'ICOCA', 'Suica', 'PASMO', '옥토퍼스']) expect(names).toContain(n)
+  for (const n of ['티머니', '이즐', '기후동행카드', 'K-패스', 'ICOCA', 'Suica', 'PASMO', '하야카켄', 'nimoca', 'SUGOCA', '옥토퍼스']) expect(names).toContain(n)
   for (const c of content.cards) {
     expect(c.goodFor.length, c.id).toBeGreaterThan(0); expect(c.ride.rail.length + c.ride.bus.length, c.id).toBeGreaterThan(0)
     expect(c.problems.length, c.id).toBeGreaterThanOrEqual(4); expect(c.officialUrl, c.id).toMatch(/^https:/)
@@ -201,7 +201,9 @@ const light = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 
 test('카드 그림에는 글자나 무늬가 있고 글자는 바탕과 또렷이 구분된다', () => {
   for (const c of verifiedCards()) for (const look of c.looks!) {
     expect(Object.keys(look.words).length > 0 || look.shape !== undefined, `${c.id} ${look.name}`).toBe(true)
-    const [a, b] = [light(look.base), light(look.ink)].sort((x, y) => y - x)
+    // 동그라미를 색으로 채운 그림은 글자가 동그라미 위에 놓인다
+    const ground = look.shape === 'ring' && look.accents ? look.accents[0] : look.base
+    const [a, b] = [light(ground), light(look.ink)].sort((x, y) => y - x)
     expect((a + 0.05) / (b + 0.05), `${c.id} ${look.name}`).toBeGreaterThanOrEqual(3)
   }
 })
@@ -239,6 +241,34 @@ test('여행자용 PASMO는 일반 카드와 나눠 값, 기간, 환불을 따�
   expect(tour.phone.iphone).toBe('no')
   for (const c of content.cards.filter(c => c.id === 'PASMO')) expect(JSON.stringify(c)).not.toMatch(/여행자용은/)
 })
+test('후쿠오카 교통카드의 값과 사고 쓰고 돌려받는 순서가 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  const all = (xs?: string[]) => xs!.join(' ')
+  const h = card('HAYAKAKEN'), n = card('NIMOCA')
+  expect(h.buy).toMatchObject({ upfront: expect.stringMatching(/1,000엔.*10,000엔.*보증금 500엔/), usable: expect.stringMatching(/보증금 500엔을 뺀/), deposit: '500엔', facilityIds: ['FUK.card.hayakaken'] })
+  expect(all(h.buy.steps)).toMatch(/한국어.*ICカード.*ICカード発売.*금액.*거스름돈/)
+  expect(all(h.charge.steps)).toMatch(/現金チャージ/)
+  expect(h.refund).toMatchObject({ possible: 'yes', fee: '220엔', where: [expect.stringMatching(/후쿠오카 지하철역 창구/), expect.any(String)] })
+  expect(h.expiry).toMatch(/^없음.*1년.*역무원/)
+  expect(h.ride.transfer).toMatch(/개찰구를 나가지 않고.*나올 때 한꺼번에/)
+  expect(n.buy).toMatchObject({ upfront: '2,000엔', usable: '1,500엔', deposit: '500엔', facilityIds: ['FUK.card.nimoca'] })
+  expect(all(n.charge.steps)).toMatch(/지폐.*버스.*멈췄을 때/)
+  expect(n.ride.transfer).toMatch(/60분.*90엔/)
+  expect(n.refund).toMatchObject({ possible: 'yes', fee: '220엔' })
+  expect(all(n.refund.steps)).toMatch(/국제선 버스 카운터에서는 돌려받을 수 없/)
+  expect(n.expiry).toMatch(/^없음.*10년.*못 쓰게 될 수 있/)
+  for (const c of [h, n]) {
+    expect(c.child, c.id).toMatch(/12세가 되는 학년의 3월 31일/); expect(c.phone, c.id).toMatchObject({ iphone: 'no', android: 'no' })
+    expect(c.charge.limits, c.id).toMatch(/20,000엔/)
+    expect(c.ride.extraTicket.join(), c.id).toMatch(/N라이너.*400엔/); expect(c.ride.bus.join(), c.id).toMatch(/탈 때와.*내릴 때 모두/)
+  }
+})
+test('공식 누리집을 열 수 없는 SUGOCA는 확인된 것처럼 적지 않는다', () => {
+  const c = content.cards.find(c => c.id === 'SUGOCA')!
+  expect(c.status).toBe('unverified'); expect(c.officialUrl).toMatch(/jrkyushu\.co\.jp/)
+  for (const k of ['checkedAt', 'intro', 'looks', 'shop', 'balance'] as const) expect(c[k], k).toBeUndefined()
+  expect(c.buy.steps).toBeUndefined(); expect(c.refund.steps).toBeUndefined()
+})
 test('홍콩과 한국 교통카드의 순서가 공식 안내와 같다', () => {
   const card = (id: string) => content.cards.find(c => c.id === id)!
   const all = (xs?: string[]) => xs!.join(' ')
@@ -256,6 +286,6 @@ test('홍콩과 한국 교통카드의 순서가 공식 안내와 같다', () =>
 })
 test('공항 편의점으로 이어 줄 카드와 그 이유가 공식 안내와 맞는다', () => {
   expect(Object.fromEntries(content.cards.filter(c => c.stores).map(c => [c.id, c.stores]))).toEqual({
-    TMONEY: 'buy', ICOCA: 'charge', 'ICOCA-PHONE': 'charge', PASMO: 'charge', 'PASMO-TOUR': 'charge', OCTOPUS: 'charge', 'OCTOPUS-TOUR': 'charge', 'OCTOPUS-PHONE': 'charge',
+    TMONEY: 'buy', ICOCA: 'charge', 'ICOCA-PHONE': 'charge', PASMO: 'charge', 'PASMO-TOUR': 'charge', HAYAKAKEN: 'charge', NIMOCA: 'charge', OCTOPUS: 'charge', 'OCTOPUS-TOUR': 'charge', 'OCTOPUS-PHONE': 'charge',
   })
 })

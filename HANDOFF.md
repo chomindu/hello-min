@@ -28,6 +28,7 @@
 | 남은 카드 | 이유 |
 |---|---|
 | Suica, 웰컴 Suica | JR 동일본 사이트가 접근을 막는다(403) |
+| SUGOCA | JR 규슈 사이트가 접근을 막는다(403) |
 | 이즐 | 공식 사이트에 연결되지 않는다 |
 | 한국 신용카드 바로 대기 | 기준을 한곳에서 관리하는 공식 안내를 찾지 못했다 |
 
@@ -50,7 +51,10 @@
 
 - PASMO를 일반 카드와 여행자용(`PASMO-TOUR`)으로 나눠 공개 카드는 12건이 되었다. 여행자용을 파는 하네다 3곳과 나리타 2곳을 시설에 더했다. 하네다 제1·제2터미널은 공식 자료끼리 층이 달라 층을 적지 않았다.
 - 새로 대조한 공식 안내: [여행자용 PASMO](https://www.pasmo.co.jp/kr/tourist-pasmo/), [PASMO 가격](https://www.haneda-tokyo-access.com/kr/ticket/pasmo.html), [PASMO 약관](https://www.pasmo.co.jp/condition/), [ICOCA 구입·충전](https://www.westjr.co.jp/global/kr/howto/icoca/money/), [티머니 구입](https://pay.tmoney.co.kr/ncs/pct/ugd/ReadPrchGd.dev), [옥토퍼스 쓰는 법](https://www.octopus.com.hk/en/consumer/tourist/usages/index.html).
-- 후쿠오카의 교통카드(하야카켄, SUGOCA, nimoca)는 자료가 없다.
+- 후쿠오카의 하야카켄과 nimoca를 더해 공개 카드는 14건이 되었다. SUGOCA는 이름과 공식 링크만 있는 확인 전 카드다. 후쿠오카공항 국내선의 파는 곳 두 곳(`FUK.card.hayakaken`, `FUK.card.nimoca`)을 시설에 더했고, 영업 시간과 층은 공식 안내에 없어 적지 않았다.
+- 하야카켄 대조: [종류와 파는 곳](https://subway.city.fukuoka.lg.jp/hayakaken/what/kind.php), [사기와 충전](https://subway.city.fukuoka.lg.jp/hayakaken/payment/index.php), [타기](https://subway.city.fukuoka.lg.jp/hayakaken/method/index.php), [환불과 분실](https://subway.city.fukuoka.lg.jp/hayakaken/repayment/index.php). 발매기에서 무기명 카드를 고르는 단추 이름은 공식 안내에 없어 적지 않았다.
+- nimoca 대조: [한국어 안내](https://www.nimoca.jp/language/ko), [환불](https://www.nimoca.jp/reissue/cancellation), [약관](https://www.nimoca.jp/rules/01)(10년), [니시테쓰 버스 타는 법](https://www.nishitetsu.jp/kr/bus/), [N라이너 좌석 요금](https://www.nishitetsu.jp/train/service/nliner/). 두 카드의 휴대폰 지원은 [애플 안내](https://support.apple.com/ja-jp/108772)에 이름이 없고 nimoca 앱 안내도 휴대폰만으로 탈 수 없다고 적는다.
+- 후쿠오카공항의 버스 노선에는 아직 쓸 수 있는 카드를 적지 않았다. 니시테쓰는 전국 교통카드를 받는다고 안내하지만 노선별로 대조하지 않았다.
 
 **업데이트 직후 빈 화면.** 새 화면 코드가 기기에 저장된 옛 자료를 읽어 새 메뉴가 비어 보였다. 모든 자료 파일에 판 번호(`version`)를 적고, 화면과 번호가 다르면 `data/fresh/<번호>/`의 사본을 다시 받는다(`apps/web/src/loadData.ts`). 사본은 오프라인 저장 목록에서 뺐다. 5초 안에 받지 못하면 저장된 자료를 쓰고, 감염병 화면은 ‘새 자료를 아직 받지 못했습니다’라고 알린다. PC와 배포한 사이트(`64c7115`)에서 옛 자료가 남은 상황을 흉내 내어 새 내용이 나오는 것을 확인했다. 같은 날 사이트에서 보조배터리·라이터와 교통카드 11건의 내용, 연결을 끊은 화면도 확인했다. 실제 휴대폰에서는 확인하지 않았다.
 
