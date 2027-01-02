@@ -6,7 +6,7 @@ const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; ca
   '/', '/use?tool=trip', '/use?stage=prepare', '/use?stage=departure', '/use?stage=arrival', '/use?stage=city', '/use?stage=return', '/use?stage=home',
   '/airport', '/pick', '/arrive', '/move', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
   `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?tool=departureTime', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
-  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
+  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/carry', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]
 // 상세가 있는 공항과, 기본 정보만 있는 공항
 const AIRPORTS = real ? [
@@ -175,6 +175,8 @@ if (real) test('왕복 여행을 저장한 뒤 인천·하네다·나리타·김
   await expect(page.getByText(/여행지 도착 공항과 귀국편 출발 공항이 다릅니다/)).toBeVisible()
   await page.getByRole('button', { name: '여행 저장' }).click()
   await expect(page.getByText(/가는 편.*인천국제공항.*하네다공항/)).toBeVisible()
+  // 홈으로 옮기는 중에 새로고침하면 편집 화면이 다시 열린다.
+  await page.waitForURL(url => url.pathname === '/')
   await page.reload()
   for (const [step, place] of [
     ['한국 출국', '인천국제공항 · 제1여객터미널'], ['다음 단계 · 여행지 입국', '하네다공항 · 제3터미널'],

@@ -70,7 +70,7 @@ test('약국이 아예 없어도 대신 갈 곳을 안내한다', async () => {
 test('약국 화면에서 문장, 긴급 연락처, 약 반입으로 갈 수 있다', async () => {
   renderApp('/facility?category=pharmacy')
   const hrefs = (await screen.findAllByRole('link')).map(l => l.getAttribute('href'))
-  for (const to of ['/phrases?situation=emergency', '/prep?topic=emergency', '/use/security']) expect(hrefs).toContain(to)
+  for (const to of ['/phrases?situation=emergency', '/prep?topic=emergency', '/prep/carry?from=JP&q=약']) expect(hrefs).toContain(to)
   expect(screen.queryByText('지금 문 연 약국이 없습니다')).toBeNull()
 })
 test('전체 시설은 9개 묶음으로 나오고 조사 상태를 표시한다', async () => {

@@ -112,7 +112,7 @@ export function Journey({ stage }: { stage: Stage }) {
         <LinkTo to={bound ? "/use?tool=departureTime&leg=inbound" : "/use?tool=departureTime"}>숙소 출발 시각 계산</LinkTo>
         {country ? <LinkTo to="/howto?topic=taxrefund">짐을 맡기기 전 세금 환급 확인</LinkTo> : null}
       </Card> : null}
-      <DepartureSteps {...steps} airline={manual ? undefined : leg?.airline} />
+      <DepartureSteps {...steps} country={country} airline={manual ? undefined : leg?.airline} />
     </> : null}
     {arriving ? <ArrivalSteps {...steps} home={id === 'home'} /> : null}
     {id === 'city' ? <Card>

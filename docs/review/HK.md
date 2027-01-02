@@ -1,6 +1,6 @@
 # 홍콩 안내 확인 목록
 
-초안 43개, 확인 중 0개
+초안 42개, 확인 중 0개
 
 출처를 열어 내용이 맞으면 확인란에 표시해 주세요. 틀린 것은 옆에 적어 주세요. 이 파일은 `npm run review`로 다시 만들어지므로 표시한 것은 따로 보관하세요.
 
@@ -14,7 +14,7 @@
 | 출국 신고 | 1) 규제 물품은 허가가 필요한지 확인한다 2) 세관 직원이 물으면 큰돈이 있는지 사실대로 말한다 3) HK$120,000을 넘으면 신고서를 쓴다 4) 출국심사를 받는다 | 물건 값에 돌려받을 소비세가 없어 환급 절차는 없습니다 | 상황: 큰돈을 가지고 나갈 때, 규제 물품을 가지고 나갈 때 / 필요한 것: 여권, 허가서(해당자) / 링크: 홍콩 해관 현금 신고(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/currency-bearer-negotiable-instruments/index.html, 홍콩 해관 금지·규제 물품(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/prohibited-controlled-items/index.html, 홍콩 해관 면세 범위(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/duty-free-concessions/index.html | [출처](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/currency-bearer-negotiable-instruments/index.html) | ☐ |
 | 보안검색 | 1) 액체는 100ml 이하 용기에 담아 1L 이하 투명 지퍼백 하나에 넣는다 2) 탑승권과 여권을 준비한다 3) 직원 안내에 따라 짐을 바구니에 놓는다 4) 금속 탐지기를 지나간다 5) 여권, 휴대폰, 짐을 모두 챙긴다 | 새 검색 장비가 있는 통로에서는 액체와 전자기기를 가방에 둔 채 검사할 수 있습니다. 현장 직원의 안내가 우선입니다 / 7세 이상이고 전자여권이 있으면 자동 보안문을 쓸 수 있습니다 / 약, 아기 우유, 특별식은 확인을 받고 예외가 될 수 있습니다 / 의료기기, 임신, 유아 동반, 휠체어는 직원에게 알리세요 | 상황: 출국 전 보안검색을 받을 때 / 필요한 것: 여권, 탑승권, 투명한 지퍼백 / 링크: 홍콩국제공항 보안검색(영어); https://www.hongkongairport.com/en/passenger-guide/airport-security/, 홍콩 민항처 짐 안내(영어); https://www.cad.gov.hk/english/packing_tips.html | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
 | 환승 | 1) 환승 표지판을 따라간다 2) 환승 보안검색을 받는다 3) 안내 화면에서 다음 탑승구를 확인한다 4) 필요하면 열차를 타고 이동한다 | 봉인된 액체 면세품은 추가 검사를 받을 수 있으니 시간을 더 잡으세요 | 상황: 홍콩에서 갈아탈 때 / 필요한 것: 여권, 다음 탑승권 / 링크: 홍콩국제공항 보안검색(영어); https://www.hongkongairport.com/en/passenger-guide/airport-security/ | [출처](https://www.hongkongairport.com/en/passenger-guide/airport-security/) | ☐ |
-| 나라별 주의점 | 1) 전기충격기, 호신용 스프레이를 가져가지 않는다 2) 담배는 19개비를 넘기지 않는다 3) 보조배터리는 두 개까지만 들고 탄다 | 한국에서 살 수 있는 물건도 홍콩에서는 불법 무기가 될 수 있습니다 / 보조배터리는 부칠 수 없고 기내에서 충전할 수 없습니다 | 상황: 홍콩 공항을 이용할 때 / 링크: 홍콩 민항처 짐 안내(영어); https://www.cad.gov.hk/english/packing_tips.html, 홍콩 해관 면세 범위(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/duty-free-concessions/index.html, 홍콩 정부 보조배터리 발표(영어); https://www.info.gov.hk/gia/general/202603/28/P2026032800787.htm | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
+| 나라별 주의점 | 1) 반입금지 물건을 확인한다 2) 담배는 19개비를 넘기지 않는다 | 한국에서 살 수 있는 물건도 홍콩에서는 불법 무기가 될 수 있습니다 / 물건별 기준은 여행 준비의 ‘반입금지’에서 확인하세요 | 상황: 홍콩 공항을 이용할 때 / 링크: 홍콩 민항처 짐 안내(영어); https://www.cad.gov.hk/english/packing_tips.html, 홍콩 해관 면세 범위(영어); https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/duty-free-concessions/index.html, 홍콩 정부 보조배터리 발표(영어); https://www.info.gov.hk/gia/general/202603/28/P2026032800787.htm | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
 
 ## 여행 준비
 
@@ -67,11 +67,6 @@
 |---|---|---|---|---|---|
 | 공항철도 승차권 | — | MTR 공식 사이트에서 QR 표를 미리 살 수 있습니다. 산 날부터 92일 안에 써야 합니다. | 언제 쓰는지: 가기 전 / 시기: 3일 전 / 필요한 정도: 선택 / 링크: 홍콩 공항철도 온라인 표(영어); https://airport-express-ticket.mtr.com.hk/ / 온라인 신청: 운영: MTR; 기관: 민간; 신청: 신청 가능; 마감: 산 날부터 92일 안에 사용; 필요한 것: 결제 카드; 비용: 유료; 받는 것: QR 표; 안 될 때: 공항역에서 표를 사거나 교통카드·신용카드를 바로 댑니다 | [출처](https://airport-express-ticket.mtr.com.hk/) | ☐ |
 
-## 반입 물건
-
-| 물건 | 기내 | 위탁 | 규정 | 출처 | 확인 |
-|---|---|---|---|---|---|
-| 라이터 | 조건부 | 금지 | 공식 안내 확인 필요. 총 모양 라이터는 기내에 못 가져갑니다. | [출처](https://www.cad.gov.hk/english/packing_tips.html) | ☐ |
 
 ## 교통카드
 

@@ -209,5 +209,11 @@
   "한눈에 보기": "At a glance",
   "이전 화면으로": "Go back",
   "공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.": "We show items already checked against official guidance. This is not everything you need to prepare. Check with your airline and official guidance too.",
-  "목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.": "An item missing from this list is not necessarily allowed. Check with your airline."
+  "목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다. 항공사에 확인하세요.": "An item missing from this list is not necessarily allowed. Check with your airline.",
+  "반입금지": "Banned cabin items",
+  "어느 나라에서 비행기를 타나요?": "Which country are you flying from?",
+  "들고 타지도, 부치지도 못하는 물건": "Not allowed in the cabin or checked bags",
+  "기내에 못 들고 타는 물건": "Not allowed in the cabin",
+  "조건을 지키면 들고 타는 물건": "Allowed in the cabin with conditions",
+  "들고 탈 수 있는 물건": "Allowed in the cabin"
 }

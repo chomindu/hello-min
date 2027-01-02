@@ -24,6 +24,7 @@ test('탑승권이 있어도 부칠 짐이 있으면 위탁 안내를 유지하�
   expect(screen.getByText(/서류 확인이 필요한지/)).toBeTruthy()
   await user.click(await radio('체크인 전이에요'))
   expect(link('셀프 체크인 기기')).toBeTruthy()
+  expect(link('반입금지')?.getAttribute('href')).toBe('/prep/carry?from=JP')
 })
 
 test('한국 출국은 공항을 고르기 전에도 보안검색 전후와 탑승구 변경 시 할 일을 알려 준다', async () => {
@@ -31,7 +32,7 @@ test('한국 출국은 공항을 고르기 전에도 보안검색 전후와 탑�
   await user.click(await radio('탑승구가 바뀌었어요'))
   expect(screen.getByText(/새 탑승구/)).toBeTruthy()
   expect(link('탑승구 위치 찾기')).toBeNull()
-  expect(link('기내·위탁 수하물 확인')).toBeTruthy()
+  expect(link('반입금지')?.getAttribute('href')).toBe('/prep/carry?from=KR')
   expect(link('출국 순서')).toBeTruthy()
 })
 

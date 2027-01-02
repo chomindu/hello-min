@@ -12,6 +12,7 @@ import { ByArea } from '../components/ByArea.tsx'
 import { DirectionBase } from '../components/DirectionLine.tsx'
 import { HowTo } from '../components/HowTo.tsx'
 import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, PhoneLink, s, Tag, Txt } from '../components/kit.tsx'
+import { CarryLink } from '../components/TravelLinks.tsx'
 import { Page } from '../components/Page.tsx'
 import { PlaceCard } from '../components/PlaceCard.tsx'
 import { usePlatform } from '../platform.tsx'
@@ -107,7 +108,7 @@ function PharmacyHelp({ view }: { view: Terminal }) {
         <Heading level={2}>몸이 아플 때</Heading>
         <LinkTo to="/phrases?situation=emergency">증상을 말하는 문장</LinkTo>
         <LinkTo to="/prep?topic=emergency">긴급 연락처</LinkTo>
-        <LinkTo to="/use/security">가져온 약의 반입 규정 확인</LinkTo>
+        <CarryLink from={airport.countryId} q="약">가져온 약의 반입 규정 확인</CarryLink>
       </Card>
     </View>
   )

@@ -7,13 +7,13 @@ import { readContent } from '../scripts/build-data.ts'
 /** 공식 원문을 직접 열어 비교한 항목. 비교했을 때만 늘린다. */
 const PREP = {
   kr: ['passport', 'idp', 'military', 'pet', 'safety', 'smartpass', 'parking', 'checkin', 'terminal', 'baggage', 'qcode', 'customs', 'food'],
-  jp: ['visa', 'narcotic', 'medicine', 'animal', 'pet', 'vjw', 'haruka', 'rapit', 'rental', 'icoca', 'taxfree', 'cardrefund'],
+  jp: ['visa', 'narcotic', 'medicine', 'animal', 'pet', 'vjw', 'haruka', 'rapit', 'rental', 'icoca', 'taxfree', 'cardrefund', 'battery'],
   hk: ['visa', 'medicine', 'animal', 'cash', 'smartdepart', 'octopus', 'rental', 'refund', 'battery'],
 }
 const CARRY = {
-  kr: ['liquid', 'knife', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
-  jp: ['liquid', 'knife', 'food', 'dutyliquid'],
-  hk: ['liquid', 'battery', 'ecig', 'knife', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+  kr: ['liquid', 'ecig', 'knife', 'razor', 'tools', 'poles', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+  jp: ['liquid', 'battery', 'lighter', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'curler', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
+  hk: ['liquid', 'battery', 'lighter', 'ecig', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
 }
 const withCountry = (x: Record<string, string[]>) => Object.entries(x).flatMap(([c, ids]) => ids.map(i => `${c}.${i}`)).sort()
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
@@ -83,8 +83,25 @@ test('여행객이 그대로 따라 할 숫자와 순서가 공식 안내와 같
   expect(prep('hk.refund').how).toMatch(/90일.*HK\$11/)
   expect(carry('kr.knife').rule).toMatch(/날 길이와 상관없이/)
   expect(carry('kr.dutyliquid').rule).toMatch(/24도.*70도.*5L/)
-  expect(carry('jp.knife').cabin).toBe('no')
-  expect(carry('hk.knife').rule).toMatch(/6cm/)
+  for (const c of ['kr', 'jp', 'hk']) {
+    expect(carry(`${c}.knife`), c).toMatchObject({ cabin: 'no', checkedBag: 'yes' })
+    expect(carry(`${c}.tools`).cabin, c).toBe('no')
+    expect(carry(`${c}.weapon`).cabin, c).toBe('no')
+    expect(carry(`${c}.fire`), c).toMatchObject({ cabin: 'no', checkedBag: 'no' })
+  }
+  expect(carry('hk.razor').rule).toMatch(/6cm/)
+  expect(carry('jp.tools').rule).toMatch(/15cm/)
+})
+test('일본과 홍콩의 위험물 기준이 항공 당국 표와 같다', () => {
+  const carry = (id: string) => content.carry.find(c => c.id === id)!
+  for (const id of ['jp.battery', 'hk.battery']) expect(carry(id), id).toMatchObject({ cabin: 'limited', checkedBag: 'no', rule: expect.stringMatching(/2개.*160Wh/) })
+  for (const id of ['jp.lighter', 'hk.lighter']) expect(carry(id), id).toMatchObject({ cabin: 'limited', checkedBag: 'no', rule: expect.stringMatching(/1개.*몸에 지/) })
+  for (const id of ['jp.cosmetic', 'jp.spray', 'hk.cosmetic', 'hk.spray']) expect(carry(id), id).toMatchObject({ checkedBag: 'limited', rule: expect.stringMatching(/0\.5L.*2L/) })
+  expect(carry('jp.spray').rule).toMatch(/후추.*부칠 수도 없/)
+  expect(carry('hk.spray').rule).toMatch(/살충제.*부칠 수도 없/)
+  expect(carry('hk.cosmetic').rule).not.toMatch(/불이 붙는 액체는 부칠 수도 없/)
+  expect(carry('jp.laptop').rule).toMatch(/160Wh.*전원을 완전히/)
+  expect(content.prep.find(p => p.id === 'jp.battery')!.how).toMatch(/2개.*160Wh.*100Wh/)
 })
 test('한국 보조배터리는 공식 안내끼리 용량 기준이 달라 확인 전으로 둔다', () => {
   expect(content.carry.find(c => c.id === 'kr.battery')!.status).toBe('draft')

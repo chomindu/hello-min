@@ -1,5 +1,7 @@
 import { categoryPath } from '@guide/core/search'
 import { DepartureBoard } from '../components/DepartureBoard.tsx'
+import type { Country } from '@guide/core/schema'
+import { CarryLink } from '../components/TravelLinks.tsx'
 import type { JourneyAnswers } from '../journey.ts'
 import { Btn, Card, Choices, Heading, LinkTo, Notice, Txt } from '../components/kit.tsx'
 
@@ -10,7 +12,7 @@ type Props = {
   update(change: JourneyAnswers): void
 }
 
-export function DepartureSteps({ terminal, countryKnown, answers, update, airline }: Props & { airline?: string }) {
+export function DepartureSteps({ terminal, countryKnown, country, answers, update, airline }: Props & { airline?: string; country: Country['id'] | null }) {
   const { pass, drop, gate } = answers
   const query = airline?.trim()
   return <>
@@ -42,13 +44,13 @@ export function DepartureSteps({ terminal, countryKnown, answers, update, airlin
       </> : null}
       {drop === 'yes' || drop === 'done' ? <Txt>짐표의 최종 목적지를 확인하고 짐을 찾을 때까지 보관하세요.</Txt>
         : <Txt>보안검색 전에 기내에 가져갈 물건과 허용량을 확인하세요.</Txt>}
-      {countryKnown ? <LinkTo to="/use/security">기내·위탁 수하물 확인</LinkTo> : null}
+      {country ? <CarryLink from={country} /> : null}
     </Card>
     <Heading level={2}>2. 보안검색과 출국심사</Heading>
     <Card>
       <Txt>여권과 탑승권을 챙기세요. 출국장 입구 번호와 비행기 탑승구 번호는 다릅니다. 검색대를 지난 뒤 가방과 소지품을 모두 챙기세요.</Txt>
       <Txt>현장 표지를 따라 출국심사대로 이동하세요. 자동 심사를 이용할 수 없으면 직원에게 대면 심사 위치를 물어보세요.</Txt>
-      {countryKnown ? <><LinkTo to="/use?topic=departure">출국 순서</LinkTo><LinkTo to="/use?topic=declareOut">출국 신고 대상 확인</LinkTo></> : null}
+      {countryKnown ? <><LinkTo to="/use/security">보안검색 받는 방법</LinkTo><LinkTo to="/use?topic=departure">출국 순서</LinkTo><LinkTo to="/use?topic=declareOut">출국 신고 대상 확인</LinkTo></> : null}
     </Card>
     <Heading level={2}>3. 탑승구로 이동</Heading>
     <Card>

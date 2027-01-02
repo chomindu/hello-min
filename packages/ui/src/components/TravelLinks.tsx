@@ -1,5 +1,5 @@
 import type { Country } from '@guide/core/schema'
-import { useAirport } from '../state/selection.tsx'
+import { useAirport, useViewCountry } from '../state/selection.tsx'
 import { ExternalLink, LinkTo } from './kit.tsx'
 
 // 2027-01-02에 직접 확인한 기관 안내 페이지. 신청 대상이나 의무 여부는 판단하지 않는다.
@@ -22,6 +22,12 @@ export function EntryLinks({ country, topic }: { country: Country['id']; topic?:
       <ExternalLink url={url}>{name}</ExternalLink>
     </>}
   </>
+}
+
+/** 물건별 기내·위탁 기준은 한 화면에 모아 둔다. 떠나는 나라를 모르면 보고 있는 나라로 연다. */
+export function CarryLink({ from, q, children = '반입금지' }: { from?: Country['id']; q?: string; children?: string }) {
+  const viewing = useViewCountry().id
+  return <LinkTo to={`/prep/carry?from=${from ?? viewing}${q ? `&q=${q}` : ''}`}>{children}</LinkTo>
 }
 
 export function AirportLink({ country }: { country: Country['id'] }) {

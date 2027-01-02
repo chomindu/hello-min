@@ -25,7 +25,7 @@ test('일본 온라인 신청은 공식 안내로 연결하고 홍콩을 고르�
 })
 
 test('반입 자료가 아예 없을 때 검색 결과 없음으로 오해하지 않게 한다', async () => {
-  const { user } = renderApp('/use/security', { content: sparse })
+  const { user } = renderApp('/prep/carry?from=JP', { content: sparse })
   expect(await screen.findByText(/일본.*반입 기준을 확인 중/)).toBeTruthy()
   expect(screen.queryByLabelText(/물건 이름/)).toBeNull()
   expect(screen.getByRole('link', { name: /공항 공식/ })).toBeTruthy()
@@ -36,8 +36,9 @@ test('반입 자료가 아예 없을 때 검색 결과 없음으로 오해하지
 test('일부만 공개된 목록은 빠진 항목이 있을 수 있다고 알린다', async () => {
   const list = renderApp('/prep/checklist')
   expect(await screen.findByText(/준비할 일 전체가 아닙니다/)).toBeTruthy()
+  expect(screen.getByRole('link', { name: '반입금지' }).getAttribute('href')).toBe('/prep/carry?from=KR')
   list.unmount()
-  renderApp('/use/security')
+  renderApp('/prep/carry?from=JP')
   expect(await screen.findByText(/목록에 없는 물건은 가져가도 된다는 뜻이 아닙니다/)).toBeTruthy()
 })
 

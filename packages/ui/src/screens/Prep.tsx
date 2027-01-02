@@ -7,6 +7,7 @@ import { CountryPicker } from '../components/CountryPicker.tsx'
 import { Card, Check, Choices, ExternalLink, Heading, LinkTo, Notice, s, Tag, Txt } from '../components/kit.tsx'
 import { Page } from '../components/Page.tsx'
 import { StatusLine } from '../components/StatusLine.tsx'
+import { CarryLink } from '../components/TravelLinks.tsx'
 import { useAirport, useContent, useViewCountry } from '../state/selection.tsx'
 import { useStoredList } from '../state/stored.ts'
 import { color } from '../theme.tsx'
@@ -22,6 +23,7 @@ export function Prep() {
       <CountryPicker label="갈 나라" />
       <Card>
         <LinkTo to="/prep/checklist">오기 전 준비 목록</LinkTo>
+        <LinkTo to="/prep/carry">반입금지</LinkTo>
         <LinkTo to="/prep?tool=weather">여행지 날씨</LinkTo>
         <LinkTo to="/prep/online">온라인으로 미리 신청하기</LinkTo>
       </Card>
@@ -59,6 +61,7 @@ export function Checklist() {
       <FlowPicker flow={flow} onChange={setFlow} />
       <Recheck />
       <LinkTo to={flow === 'return' ? '/prep/online?flow=return' : '/prep/online'}>온라인 신청·공식 안내 보기</LinkTo>
+      <CarryLink from={flow === 'return' ? country.id : 'KR'} />
       {here?.airport.hasDetail && here.country.id === country.id ?
         <LinkTo to="/transit">{here.airport.nameKo + ' 교통편 저장·확인'}</LinkTo> : null}
       {groups.length ? <Notice>공식 안내와 비교를 마친 항목부터 보여 드립니다. 준비할 일 전체가 아닙니다. 항공사와 공식 안내도 함께 확인하세요.</Notice> : null}

@@ -31,3 +31,12 @@ export function searchCarry(items: CarryItem[], countryId: Country['id'], q: str
   const n = normalize(q)
   return items.filter(i => i.countryId === countryId && [i.name, ...i.aliases].some(t => normalize(t).includes(n)))
 }
+
+export const CARRY_GROUPS = { never: '들고 타지도, 부치지도 못하는 물건', cabin: '기내에 못 들고 타는 물건', limited: '조건을 지키면 들고 타는 물건', ok: '들고 탈 수 있는 물건' } as const
+type CarryGroup = keyof typeof CARRY_GROUPS
+const carryGroup = (i: CarryItem): CarryGroup => i.cabin === 'yes' ? 'ok' : i.cabin === 'limited' ? 'limited' : i.checkedBag === 'no' ? 'never' : 'cabin'
+
+/** 금지되는 물건부터 보이도록 묶는다. 빈 묶음은 뺀다. */
+export function groupCarry(items: CarryItem[]): { group: CarryGroup; items: CarryItem[] }[] {
+  return (Object.keys(CARRY_GROUPS) as CarryGroup[]).map(group => ({ group, items: items.filter(i => carryGroup(i) === group) })).filter(g => g.items.length)
+}
