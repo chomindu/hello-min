@@ -44,7 +44,7 @@
 | 옥토퍼스 3건 | [안드로이드 조건](https://www.octopus.com.hk/en/consumer/mobile-payment/android-octopus/about/index.html), [삼성페이 조건](https://www.octopus.com.hk/en/consumer/customer-service/faq/smart-octopus/about.html), [오래 안 쓴 관광객용 카드](https://www.octopus.com.hk/en/consumer/tourist/reactivate/index.html), [오래 안 쓴 휴대폰 카드](https://www.octopus.com.hk/en/consumer/octopus-cards/proper-use/inactive-mobile-octopus/index.html), [아이폰에서 만들기](https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/get.html) |
 | 홍콩 신용카드 바로 대기 | [MTR 안내](https://www.mtr.com.hk/en/customer/main/about_contactless.html) |
 
-남은 4줄은 ICOCA와 휴대폰 ICOCA의 ‘갈아탈 때’와 ‘유효기간’이다. JR 서일본의 [카드 약관](https://www.jr-odekake.net/icoca/pdf/covenant_iccard.pdf)과 [휴대폰 약관](https://www.jr-odekake.net/icoca/pdf/covenant_mobiledevice.pdf) PDF에서 확인해야 하며, 내려받으려면 사용자 허락이 필요하다. 간사이 공항버스에서 어린이 요금을 신용카드로 낼 수 있는지는 공식 설명이 없어 기사에게 묻도록 적었다.
+마지막 4줄(ICOCA와 휴대폰 ICOCA의 ‘갈아탈 때’와 ‘유효기간’)은 JR 서일본의 [카드 약관](https://www.jr-odekake.net/icoca/pdf/covenant_iccard.pdf) 14·19·44조에서 확인해 채웠다. [휴대폰 약관](https://www.jr-odekake.net/icoca/pdf/covenant_mobiledevice.pdf) 2조가 이 조항들을 제외하지 않아 휴대폰에도 적용된다. 공개한 카드에는 ‘확인 중’ 줄이 남아 있지 않다. 할인되는 구간 목록은 약관에 없어 적지 않았다. 간사이 공항버스에서 어린이 요금을 신용카드로 낼 수 있는지는 공식 설명이 없어 기사에게 묻도록 적었다.
 
 **교통카드 이용 안내.** 카드 목록과 상세에 소개, 카드 그림, 사는·충전하는·가게에서 쓰는·돌려받는 순서, 남은 돈 보는 법을 넣었다. [기획](docs/superpowers/specs/2027-01-02-transit-card-guide.md). 직원에게 보여 줄 문장과 공항 편의점·교통편 화면으로 가는 길도 붙였다. 그림은 공식 사진이나 로고가 아니라 색과 글자만 따라 그린 것이다(`packages/ui/src/components/CardPicture.tsx`).
 

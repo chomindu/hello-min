@@ -143,6 +143,11 @@ test('일본 교통카드의 어린이 요금, 갈아타기, 특급권이 공식
   expect(card('ICOCA').phone).toMatchObject({ iphone: 'yes', android: 'no', note: expect.stringMatching(/안드로이드로는 옮길 수 없/) })
   expect(card('ICOCA-PHONE').buy).toMatchObject({ upfront: expect.stringMatching(/1,000엔 이상/), usable: expect.stringMatching(/모두/), deposit: '없음' })
   expect(card('ICOCA-PHONE').child).toMatch(/어린이용은 없/)
+  // JR 서일본 IC카드 약관 14조, 19조, 44조. 휴대폰 약관도 이 조항을 따른다
+  for (const id of ['ICOCA', 'ICOCA-PHONE']) {
+    expect(card(id).ride.transfer, id).toMatch(/나올 때.*요금이 빠집니다.*다른 회사.*할인될 때/)
+    expect(card(id).expiry, id).toMatch(/^없음.*10년.*못 쓰게 될 수 있/)
+  }
   expect(card('PASMO').ride.transfer).toMatch(/개찰구를 나가지 않고.*나올 때 한꺼번에/)
   expect(card('PASMO').ride.extraTicket.join()).toMatch(/스카이라이너.*나리타 익스프레스/)
   expect(card('JP-TAP').ride.transfer).toMatch(/탈 때마다/)

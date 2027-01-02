@@ -79,9 +79,7 @@ test('넣어 둔 돈이 없는 카드는 남은 돈 돌려받기 줄을 빼고 �
   expect(screen.getByText('쓴 교통비의 일부를 돌려받습니다')).toBeTruthy()
   for (const line of [/돌려받을 수/, /돌려받는 곳/, /수수료/]) expect(screen.queryByText(line)).toBeNull()
 })
-/** 공식 안내에서 답을 찾지 못해 남겨 둔 줄. 답을 확인했을 때만 지운다. */
-const UNANSWERED = ['갈아탈 때: 확인 중', '유효기간: 확인 중']
-test('공개한 교통카드에서 확인 중으로 남는 줄은 공식 답을 찾지 못한 네 줄뿐이다', async () => {
+test('공개한 교통카드에는 확인 중으로 남은 줄이 없다', async () => {
   const real = buildData(readAll(), 'public').content, left: Record<string, (string | null)[]> = {}
   for (const c of real.cards.filter(c => c.status === 'verified')) {
     const view = renderApp(`/cards/detail?id=${c.id}`, { content: real })
@@ -90,7 +88,7 @@ test('공개한 교통카드에서 확인 중으로 남는 줄은 공식 답을 
     if (lines.length) left[c.id] = lines
     view.unmount()
   }
-  expect(left).toEqual({ ICOCA: UNANSWERED, 'ICOCA-PHONE': UNANSWERED })
+  expect(left).toEqual({})
 })
 test('전철과 버스 타는 방법이 나뉘고 추가 표가 필요한 열차가 보인다', async () => {
   renderApp('/cards/detail?id=ALPHA')
