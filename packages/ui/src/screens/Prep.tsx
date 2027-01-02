@@ -24,6 +24,7 @@ export function Prep() {
       <Card>
         <LinkTo to="/prep/checklist">오기 전 준비 목록</LinkTo>
         <LinkTo to="/prep/carry">반입금지</LinkTo>
+        <LinkTo to="/prep/disease">해외 감염병</LinkTo>
         <LinkTo to="/prep?tool=weather">여행지 날씨</LinkTo>
         <LinkTo to="/prep/online">온라인으로 미리 신청하기</LinkTo>
       </Card>

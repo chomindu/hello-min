@@ -6,7 +6,7 @@ const paths = ({ to, route, card, gate = '12' }: { to: string; route: string; ca
   '/', '/use?tool=trip', '/use?stage=prepare', '/use?stage=departure', '/use?stage=arrival', '/use?stage=city', '/use?stage=return', '/use?stage=home',
   '/airport', '/pick', '/arrive', '/move', '/facilities', '/facilities?mode=area', '/facilities?mode=area&area=airside', '/facility?category=exchange', '/facility?category=pharmacy', '/facility?category=card', '/facility?category=taxi', '/food', '/info', '/gates', `/gates?q=${gate}`, '/transit', `/transit?q=${to}`,
   `/transit/route?id=${route}`, '/airlines', '/airlines?q=KE', '/use', '/use?tool=departureTime', '/use?topic=arrival', '/use/security', '/howto?topic=sim', '/trouble', '/trouble?topic=passport',
-  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/carry', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
+  '/prep', '/prep?topic=visa', '/prep/checklist', '/prep/carry', '/prep/disease', '/prep/online', '/cards', `/cards/detail?id=${card}`, '/phrases', '/dialogue?id=exchange',
 ]
 // 상세가 있는 공항과, 기본 정보만 있는 공항
 const AIRPORTS = real ? [

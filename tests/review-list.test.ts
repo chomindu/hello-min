@@ -75,8 +75,8 @@ test.each(real.details.map(d => [d.airportId, d] as const))('%s: 확인하면 �
   expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
 })
 test.each(['KR', 'JP', 'HK', null] as const)('나라 %s: 확인하면 공개될 글이 확인 목록에 모두 있다', id => {
-  const md = reviewCountry(real.content, id), { guides, prep, carry, cards } = real.content
-  const items = [...guides, ...prep, ...carry, ...cards].filter(x => x.countryId === id && x.status === 'draft')
+  const md = reviewCountry(real.content, id), { guides, prep, carry, diseases, cards } = real.content
+  const items = [...guides, ...prep, ...carry, ...diseases, ...cards].filter(x => x.countryId === id && x.status === 'draft')
   expect(items.flatMap(x => texts(x).filter(t => !md.includes(plain(t))).map(t => `${x.id}: ${t}`))).toEqual([])
 })
 test('고르는 값도 말로 풀어서 보여준다', () => {

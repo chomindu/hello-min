@@ -1,4 +1,4 @@
-import type { CarryItem, Country, PrepItem } from './schema.ts'
+import type { CarryItem, Country, Disease, PrepItem } from './schema.ts'
 import { normalize } from './text.ts'
 
 export const USE_TOPICS = { arrival: '입국 순서', declareIn: '입국 신고', departure: '출국 순서', declareOut: '출국 신고', security: '보안검색', transfer: '환승', caution: '나라별 주의점' } as const
@@ -39,4 +39,10 @@ const carryGroup = (i: CarryItem): CarryGroup => i.cabin === 'yes' ? 'ok' : i.ca
 /** 금지되는 물건부터 보이도록 묶는다. 빈 묶음은 뺀다. */
 export function groupCarry(items: CarryItem[]): { group: CarryGroup; items: CarryItem[] }[] {
   return (Object.keys(CARRY_GROUPS) as CarryGroup[]).map(group => ({ group, items: items.filter(i => carryGroup(i) === group) })).filter(g => g.items.length)
+}
+
+export const DISEASE_GROUPS = { now: '지금 주의할 감염병', care: '함께 알아 둘 감염병', vaccine: '예방접종으로 대비할 감염병' } as const
+export function groupDiseases(items: Disease[], countryId: Country['id']): { group: Disease['group']; items: Disease[] }[] {
+  const mine = items.filter(d => d.countryId === countryId)
+  return (Object.keys(DISEASE_GROUPS) as Disease['group'][]).map(group => ({ group, items: mine.filter(d => d.group === group) })).filter(g => g.items.length)
 }

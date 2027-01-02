@@ -78,6 +78,7 @@ export const content: Content = {
     { ...ok, id: 'jp.battery', countryId: 'JP', name: '보조배터리', aliases: ['파워뱅크'], cabin: 'limited', checkedBag: 'no', rule: '일본 규정' },
     { ...ok, id: 'hk.battery', countryId: 'HK', name: '보조배터리', aliases: ['파워뱅크'], cabin: 'limited', checkedBag: 'no', rule: '홍콩 규정' },
   ],
+  diseases: [],
   cards: [card('ALPHA'), card('BETA', { kind: 'mobile', goodFor: ['phone', 'nocash'], phone: { iphone: 'yes', android: 'no' } }),
     card('GAMMA', { countryId: 'HK' })],
   phrases: [

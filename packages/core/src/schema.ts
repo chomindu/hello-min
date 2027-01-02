@@ -196,6 +196,10 @@ export const PrepItemSchema = z.strictObject({
 export const CarryItemSchema = checked({
   id, countryId, name: z.string(), aliases: strings, cabin: z.enum(['yes', 'limited', 'no']), checkedBag: z.enum(['yes', 'limited', 'no']), rule: z.string(),
 })
+/** group은 now: 지금 주의, care: 알아 둘 것, vaccine: 예방접종으로 대비. about의 수치에는 언제 자료인지 함께 적는다. */
+export const DiseaseSchema = checked({
+  id, countryId, name: z.string(), group: z.enum(['now', 'care', 'vaccine']), about: z.string(), symptoms: z.string().optional(), spread: z.string(), prevent: strings, vaccine: z.string().optional(),
+})
 export const TransitCardSchema = checked({
   id, countryId, nameKo: z.string(), nameLocal: z.string(), kind: z.enum(['prepaid', 'mobile', 'contactless', 'pass']), goodFor: strings, works: strings, notWorks: strings,
   buy: z.strictObject({ who: z.string(), where: strings, payment: strings, upfront: z.string().optional(), usable: z.string().optional(), deposit: z.string().optional(), facilityIds: z.array(id) }),
@@ -215,7 +219,7 @@ export const DialogueSchema = z.strictObject({ id, title: z.string(), ask: strin
 
 export const ContentSchema = z.strictObject({
   countries: z.array(CountrySchema), airports: z.array(AirportSchema), guides: z.array(GuideSchema), prep: z.array(PrepItemSchema),
-  carry: z.array(CarryItemSchema), cards: z.array(TransitCardSchema), phrases: z.array(PhraseSchema), dialogues: z.array(DialogueSchema),
+  carry: z.array(CarryItemSchema), diseases: z.array(DiseaseSchema), cards: z.array(TransitCardSchema), phrases: z.array(PhraseSchema), dialogues: z.array(DialogueSchema),
 })
 export const AirportDetailSchema = z.strictObject({
   airportId: id, terminals: z.array(TerminalSchema), facilities: z.array(FacilitySchema), directions: z.array(DirectionSchema), airlines: z.array(AirlineSchema),
@@ -243,6 +247,7 @@ export type Guide = z.infer<typeof GuideSchema>
 export type PrepItem = z.infer<typeof PrepItemSchema>
 export type TransitCard = z.infer<typeof TransitCardSchema>
 export type CarryItem = z.infer<typeof CarryItemSchema>
+export type Disease = z.infer<typeof DiseaseSchema>
 export type Phrase = z.infer<typeof PhraseSchema>
 export type Dialogue = z.infer<typeof DialogueSchema>
 export type Content = z.infer<typeof ContentSchema>

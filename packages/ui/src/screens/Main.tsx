@@ -14,7 +14,7 @@ import { useLanguage, useTranslation } from '../language.tsx'
 /** 순서와 관계없이 쓸 수 있는 기능별 바로가기. 공항이 필요한 화면은 누른 뒤에 공항을 고르게 한다. */
 const SHORTCUTS = [
   ['급할 때', [['긴급 연락처', '/prep?topic=emergency'], ['문제 해결', '/trouble'], ['급할 때 쓰는 말', '/phrases?situation=emergency']]],
-  ['여행 준비', [['준비 목록', '/prep/checklist'], ['여행지 날씨', '/prep?tool=weather'], ['반입금지', '/prep/carry'], ['온라인 신청', '/prep/online'], ['여권·비자', '/prep?topic=visa'], ['교통카드', '/cards'], ['유심·로밍', '/howto?topic=sim'], ['화폐', '/prep?topic=currency']]],
+  ['여행 준비', [['준비 목록', '/prep/checklist'], ['여행지 날씨', '/prep?tool=weather'], ['반입금지', '/prep/carry'], ['해외 감염병', '/prep/disease'], ['온라인 신청', '/prep/online'], ['여권·비자', '/prep?topic=visa'], ['교통카드', '/cards'], ['유심·로밍', '/howto?topic=sim'], ['화폐', '/prep?topic=currency']]],
   ['체크인·탑승', [['숙소 출발 시각 계산', '/use?tool=departureTime'], ['항공사 찾기', '/airlines'], ['탑승구', '/gates'], ['보안검색', '/use/security'], ['환승', '/use?topic=transfer'], ['세금 환급', '/howto?topic=taxrefund']]],
   ['입국·출국', [['출국 순서', '/use?topic=departure'], ['출국 신고', '/use?topic=declareOut'], ['입국 순서', '/use?topic=arrival'], ['입국 신고', '/use?topic=declareIn'], ['도착 계획', '/arrive'], ['공항 회화', '/phrases']]],
   ['공항 시설', [['구역별 시설 찾기', '/facilities?mode=area'], ['시설 찾기', '/airport'], ['환전', '/facility?category=exchange'], ['식당', '/food'], ['화장실', '/facility?category=toilet'], ['약국', '/facility?category=pharmacy'], ['안내소', '/info']]],

@@ -121,15 +121,16 @@ const SECTIONS = { use: '공항 이용', prep: '여행 준비', howto: '이용 �
 
 export function reviewCountry(c: Content, id: Country['id'] | null): string {
   const mine = <T extends Checked & { countryId: string | null }>(list: T[]) => list.filter(x => x.countryId === id && isDraft(x))
-  const guides = mine(c.guides), prep = mine(c.prep), carry = mine(c.carry), cards = mine(c.cards)
-  const unverified = [...c.guides, ...c.prep, ...c.carry, ...c.cards].filter(x => x.countryId === id && x.status === 'unverified')
+  const guides = mine(c.guides), prep = mine(c.prep), carry = mine(c.carry), diseases = mine(c.diseases), cards = mine(c.cards)
+  const unverified = [...c.guides, ...c.prep, ...c.carry, ...c.diseases, ...c.cards].filter(x => x.countryId === id && x.status === 'unverified')
   const BAG = { yes: '가능', limited: '조건부', no: '금지' }
   return [
-    `# ${c.countries.find(k => k.id === id)?.name ?? '나라 공통'} 안내 확인 목록`, '', `초안 ${guides.length + prep.length + carry.length + cards.length}개, 확인 중 ${unverified.length}개`, '', HELP, '',
+    `# ${c.countries.find(k => k.id === id)?.name ?? '나라 공통'} 안내 확인 목록`, '', `초안 ${guides.length + prep.length + carry.length + diseases.length + cards.length}개, 확인 중 ${unverified.length}개`, '', HELP, '',
     ...(unverified.length ? ['## 원문을 확인하지 못한 것', '', ...unverified.map(x => `- ${'nameKo' in x ? x.nameKo : 'title' in x ? x.title : x.name}`), ''] : []),
     ...Object.entries(SECTIONS).map(([key, title]) => section(title, ['제목', '순서', '주의', '그 밖의 내용'], guides.filter(g => g.section === key).map(g => [g.title, g.steps.map((s, i) => `${i + 1}) ${s}`).join(' '), g.cautions.join(' / '), extra(g, ['title', 'steps', 'cautions']), source(g), '☐']))),
     section('준비 목록', ['제목', '대상', '내용', '그 밖의 내용'], prep.map(p => [p.title, p.who, p.how, extra(p, ['title', 'who', 'how']), source(p), '☐'])),
     section('반입 물건', ['물건', '기내', '위탁', '규정'], carry.map(x => [x.name, BAG[x.cabin], BAG[x.checkedBag], x.rule, source(x), '☐'])),
+    section('해외 감염병', ['감염병', '상황', '옮는 길', '예방'], diseases.map(d => [d.name, d.about, d.spread, d.prevent.join(' / '), source(d), '☐'])),
     section('교통카드', ['카드', '내용'], cards.map(k => [k.nameKo, extra(k, ['nameKo']), source(k), '☐'])),
   ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trimEnd() + '\n'
 }

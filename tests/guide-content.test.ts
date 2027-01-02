@@ -68,7 +68,7 @@ test('공식 원문과 비교한 항목만 확인됨이다', () => {
   const ids = (xs: { id: string; status: string }[]) => xs.filter(x => x.status === 'verified').map(x => x.id).sort()
   expect(ids(content.prep)).toEqual(withCountry(PREP))
   expect(ids(content.carry)).toEqual(withCountry(CARRY))
-  expect(ids([...content.guides, ...content.cards])).toEqual(['hk', 'jp', 'kr'].map(c => `${c}.prep.emergency`))
+  expect(ids([...content.guides, ...content.cards])).toEqual(['common.prep.health', ...['hk', 'jp', 'kr'].map(c => `${c}.prep.emergency`)])
   expect(content.guides.filter(g => g.status === 'unverified')).toEqual([])
 })
 test('여행객이 그대로 따라 할 숫자와 순서가 공식 안내와 같다', () => {

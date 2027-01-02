@@ -215,5 +215,16 @@
   "들고 타지도, 부치지도 못하는 물건": "Ikke tilladt i kabinen eller indchecket bagage",
   "기내에 못 들고 타는 물건": "Ikke tilladt i kabinen",
   "조건을 지키면 들고 타는 물건": "Tilladt i kabinen på visse betingelser",
-  "들고 탈 수 있는 물건": "Tilladt i kabinen"
+  "들고 탈 수 있는 물건": "Tilladt i kabinen",
+  "해외 감염병": "Smitsomme sygdomme i udlandet",
+  "지금 주의할 감염병": "Vær opmærksom nu",
+  "함께 알아 둘 감염병": "Også godt at vide",
+  "예방접종으로 대비할 감염병": "Beskyt dig med vaccination",
+  "한국에 들어올 때": "Når du vender tilbage til Korea",
+  "증상": "Symptomer",
+  "옮는 길": "Sådan smitter det",
+  "예방": "Forebyggelse",
+  "예방접종": "Vaccination",
+  "이 안내는 진단이 아닙니다. 접종과 약은 의사와 상의하세요.": "Dette er ikke en diagnose. Spørg en læge om vacciner og medicin.",
+  "여기 없는 감염병도 있을 수 있습니다. 출발 전에 공식 안내를 확인하세요.": "Der kan være andre sygdomme, som ikke står her. Tjek officiel vejledning før afrejse."
 }

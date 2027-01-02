@@ -62,7 +62,7 @@ function checkContent(c: Content): string[] {
   const hasPhrase = (ref: string) => ref.includes('{currency}')
     ? currencies.some(cur => keys.has(ref.replace('{currency}', cur))) : keys.has(ref)
   return [
-    ...(['airports', 'guides', 'prep', 'carry', 'cards', 'phrases', 'dialogues'] as const).flatMap(k => duplicates(c[k].map(x => x.id), k)),
+    ...(['airports', 'guides', 'prep', 'carry', 'diseases', 'cards', 'phrases', 'dialogues'] as const).flatMap(k => duplicates(c[k].map(x => x.id), k)),
     ...c.dialogues.flatMap(d => [...d.ask, ...d.replies, ...d.follow].filter(r => !hasPhrase(r)).map(r => `대화 ${d.id}: 없는 문장 ${r}`)),
     ...c.cards.flatMap(k => k.problems.filter(p => p.phraseId && !hasPhrase(p.phraseId)).map(p => `교통카드 ${k.id}: 없는 문장 ${p.phraseId}`)),
     ...c.guides.filter(g => g.dialogueId && !c.dialogues.some(d => d.id === g.dialogueId)).map(g => `안내 ${g.id}: 없는 대화 ${g.dialogueId}`),
@@ -128,7 +128,7 @@ function publicContent(c: Content): Content {
       }),
       ...(departureBoard?.status === 'verified' ? { departureBoard } : {}),
     })),
-    guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown),
+    guides: c.guides.filter(shown), prep: c.prep.filter(shown), carry: c.carry.filter(shown), diseases: c.diseases.filter(shown),
     phrases: c.phrases.filter(p => p.reviewed || !p.sensitive),
     cards: c.cards.map(k => shown(k) ? k : {
       ...bare, id: k.id, countryId: k.countryId, nameKo: k.nameKo, nameLocal: k.nameLocal, kind: k.kind, officialUrl: k.officialUrl,
@@ -178,7 +178,7 @@ export function readContent(root = 'data') {
   const phrases = readList(join(root, 'phrases'))
   return {
     countries: readJson(join(root, 'countries.json')), airports: readJson(join(root, 'airports.json')), guides: readList(join(root, 'guides')),
-    prep: readList(join(root, 'prep')), carry: readList(join(root, 'carry')), cards: readList(join(root, 'cards')),
+    prep: readList(join(root, 'prep')), carry: readList(join(root, 'carry')), diseases: readList(join(root, 'diseases')), cards: readList(join(root, 'cards')),
     phrases: phrases.filter(p => 'lang' in p), dialogues: phrases.filter(p => 'ask' in p),
   }
 }

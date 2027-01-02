@@ -215,5 +215,16 @@
   "들고 타지도, 부치지도 못하는 물건": "Vietati in cabina e nel bagaglio da stiva",
   "기내에 못 들고 타는 물건": "Non consentiti in cabina",
   "조건을 지키면 들고 타는 물건": "Consentiti in cabina a certe condizioni",
-  "들고 탈 수 있는 물건": "Consentiti in cabina"
+  "들고 탈 수 있는 물건": "Consentiti in cabina",
+  "해외 감염병": "Malattie infettive all'estero",
+  "지금 주의할 감염병": "Attenzione in questo momento",
+  "함께 알아 둘 감염병": "Altre malattie da conoscere",
+  "예방접종으로 대비할 감염병": "Proteggersi con i vaccini",
+  "한국에 들어올 때": "Al rientro in Corea",
+  "증상": "Sintomi",
+  "옮는 길": "Come si trasmette",
+  "예방": "Prevenzione",
+  "예방접종": "Vaccinazione",
+  "이 안내는 진단이 아닙니다. 접종과 약은 의사와 상의하세요.": "Questa non è una diagnosi. Chieda al medico per vaccini e farmaci.",
+  "여기 없는 감염병도 있을 수 있습니다. 출발 전에 공식 안내를 확인하세요.": "Altre malattie potrebbero non essere elencate. Controlli le informazioni ufficiali prima di partire."
 }

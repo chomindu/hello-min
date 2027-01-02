@@ -13,12 +13,12 @@ function table(title: string, columns: string[], rows: (string | number)[][]) {
   lines.push('## ' + title, '', row(columns), row(columns.map(() => '---')), ...rows.map(row), '')
 }
 const verified = (x: { status: string }) => x.status === 'verified'
-table('나라별 공개 항목 수 / 전체 등록 수', ['나라','준비 목록','온라인 신청','반입 물품','교통카드 상세'], c.countries.map(country => {
+table('나라별 공개 항목 수 / 전체 등록 수', ['나라','준비 목록','온라인 신청','반입 물품','감염병','교통카드 상세'], c.countries.map(country => {
   const count = (list: { countryId: string; status: string }[]) => {
     const items = list.filter(i => i.countryId === country.id)
     return items.filter(verified).length + '/' + items.length
   }
-  return [country.name, count(raw.prep), count(raw.prep.filter(x => x.online)), count(raw.carry), count(raw.cards)]
+  return [country.name, count(raw.prep), count(raw.prep.filter(x => x.online)), count(raw.carry), count(raw.diseases), count(raw.cards)]
 }))
 const countries = c.countries.map(x => x.name)
 for (const [section, title, topics] of [

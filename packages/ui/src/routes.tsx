@@ -5,6 +5,7 @@ import { CardDetail } from './screens/CardDetail.tsx'
 import { Cards } from './screens/Cards.tsx'
 import { Carry } from './screens/Carry.tsx'
 import { Dialogue } from './screens/Dialogue.tsx'
+import { Diseases } from './screens/Diseases.tsx'
 import { Facilities, Facility } from './screens/Facilities.tsx'
 import { Food } from './screens/Food.tsx'
 import { Gates } from './screens/Gates.tsx'
@@ -25,9 +26,9 @@ import { Trouble } from './screens/Trouble.tsx'
 export const ROUTES: Record<string, ComponentType> = {
   '/': Main, '/airport': Home, '/pick': Picker, '/facilities': Facilities, '/facility': Facility, '/info': InfoDesks, '/food': Food, '/airlines': Airlines, '/gates': Gates,
   '/arrive': Arrive, '/move': Move, '/transit': Transit, '/transit/route': RouteStops, '/cards': Cards, '/cards/detail': CardDetail,
-  '/use': Use, '/use/security': Security, '/prep': Prep, '/prep/checklist': Checklist, '/prep/carry': Carry, '/prep/online': OnlineApply, '/howto': HowToPage, '/trouble': Trouble,
+  '/use': Use, '/use/security': Security, '/prep': Prep, '/prep/checklist': Checklist, '/prep/carry': Carry, '/prep/disease': Diseases, '/prep/online': OnlineApply, '/howto': HowToPage, '/trouble': Trouble,
   '/phrases': Phrases, '/dialogue': Dialogue,
 }
 
 /** 공항을 고르지 않아도 볼 수 있는 화면. */
-export const ANYTIME = ['/', '/pick', '/use', '/use/security', '/prep', '/prep/checklist', '/prep/carry', '/prep/online', '/trouble', '/howto', '/cards', '/cards/detail', '/phrases', '/dialogue']
+export const ANYTIME = ['/', '/pick', '/use', '/use/security', '/prep', '/prep/checklist', '/prep/carry', '/prep/disease', '/prep/online', '/trouble', '/howto', '/cards', '/cards/detail', '/phrases', '/dialogue']
