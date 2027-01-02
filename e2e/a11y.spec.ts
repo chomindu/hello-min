@@ -217,9 +217,10 @@ if (real) test('항공편 조회 결과와 공식 사이트 전환', async ({ pa
   await page.getByRole('button', { name: '운항 정보 조회' }).click()
   await expect(page.getByText(/10:05.*10:25/)).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole('radio', { name: '일본' }).click()
   await page.getByRole('radio', { name: /HND/ }).click()
   await expect(page.getByText(/10:05.*10:25/)).toHaveCount(0)
-  await expect(page.getByText(/공식 사이트의 운항 안내/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /공식 전광판 보기/ })).toBeVisible()
 })
 
 if (real) test('운항 변경 알림은 동의한 동안만 갱신한다', async ({ page }) => {

@@ -23,7 +23,7 @@ export function Flights() {
   const selected = useOptionalSelection()
   const arrival = !!leg && params.direction === 'arrival'
   const [direction, setDirection] = useState(arrival ? 'arrival' : 'departure')
-  const [scope, setScope] = useState<'all' | 'flight'>(params.board === '1' ? 'all' : 'flight')
+  const [pickedScope, setScope] = useState<'all' | 'flight'>()
   const [id, setId] = useState((arrival ? leg?.to.airport : leg?.from.airport) || selected?.airport.id || 'ICN')
   const operating = allAirports.filter(a => a.operating)
   const airport = operating.find(a => a.id === id) ?? operating[0]
@@ -41,6 +41,7 @@ export function Flights() {
   const day = date === null ? today : date
   const icn = airport?.id === 'ICN'
   const supported = icn || ['GMP','PUS'].includes(airport?.id)
+  const scope = pickedScope ?? (params.board === '1' && !supported ? 'all' : 'flight')
   const departure = direction === 'departure'
   const origin = platform.flightOrigin?.replace(/\/$/, '')
   const age = result ? now.getTime() - Date.parse(result.checkedAt) : 0

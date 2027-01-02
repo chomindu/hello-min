@@ -6,9 +6,30 @@ afterEach(() => vi.unstubAllGlobals())
 it('나라별 공항과 전광판 범용 항목을 표시한다', async () => {
   const app = renderApp('/use?tool=flights&board=1', { content, selection:null, platform:{flightOrigin:''} })
   expect(await app.findByLabelText('나라')).toBeTruthy()
+  await app.user.click(app.getByRole('radio', { name: '전체 항공편' }))
   expect(app.getByText(/오늘 전체 출발 항공편/)).toBeTruthy()
   expect(app.getByText(/터미널·탑승구·수하물 벨트/)).toBeTruthy()
   expect(app.getByText(/전체 전광판 API 연결 전/)).toBeTruthy()
+})
+
+it('홈에서 열면 인천·김포·김해는 편명 검색, 앱에서 조회할 수 없는 공항은 공식 전광판이 먼저 나온다', async () => {
+  const app = renderApp('/', { content, selection:null, platform:{flightOrigin:''} })
+  await app.user.click(await app.findByText('항공편 출발·도착 조회'))
+  const chosen = (name: string) => app.getByRole('radio', { name }).getAttribute('aria-checked')
+  for (const code of ['ICN', 'GMP', 'PUS']) {
+    await app.user.click(await app.findByRole('radio', { name: new RegExp(code) }))
+    expect(chosen('편명 검색'), code).toBe('true')
+    expect(app.getByLabelText('편명'), code).toBeTruthy()
+    expect(app.queryByText(/API 연결 전/), code).toBeNull()
+  }
+  await app.user.click(app.getByRole('radio', { name: '일본' }))
+  expect(chosen('전체 항공편')).toBe('true')
+  expect(app.getByText(/공식 전광판 보기/)).toBeTruthy()
+  await app.user.click(app.getByRole('radio', { name: '한국' }))
+  expect(chosen('편명 검색')).toBe('true')
+  await app.user.click(app.getByRole('radio', { name: '전체 항공편' }))
+  await app.user.click(app.getByRole('radio', { name: /GMP/ }))
+  expect(chosen('전체 항공편')).toBe('true')
 })
 
 it('공항 선택 없이 홈에서 편명을 검색하고 조건 변경 시 옛 결과를 숨긴다', async () => {
@@ -16,7 +37,6 @@ it('공항 선택 없이 홈에서 편명을 검색하고 조건 변경 시 옛 
   vi.stubGlobal('fetch',fn)
   const app = renderApp('/', { content, selection:null, platform:{flightOrigin:''} })
   await app.user.click(await app.findByText('항공편 출발·도착 조회'))
-  await app.user.click(app.getByRole('radio', { name: '편명 검색' }))
   await app.user.type(await app.findByLabelText('편명'), 'ke 123')
   await app.user.click(app.getByText('운항 정보 조회'))
   expect(await app.findByText(/결항/)).toBeTruthy()
