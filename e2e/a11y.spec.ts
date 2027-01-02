@@ -13,7 +13,7 @@ const AIRPORTS = real ? [
   { selection: { airportId: 'KIX', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '난바', route: 'nankai', card: 'ICOCA' }) },
   { selection: { airportId: 'ICN', terminalId: 'T1', exitId: 'T1B' }, list: paths({ to: '홍대', route: 'arex', card: 'TMONEY', gate: '110' }) },
   { selection: { airportId: 'HKG', terminalId: 'T1', exitId: 'T1A' }, list: paths({ to: '침사추이', route: 'bus-A21', card: 'OCTOPUS', gate: '215' }) },
-  { selection: { airportId: 'HND', terminalId: 'T3', exitId: 'T3A' }, list: paths({ to: '시나가와', route: 'keikyu-tokyo', card: 'SUICA' }) },
+  { selection: { airportId: 'HND', terminalId: 'T3', exitId: 'T3A' }, list: paths({ to: '시나가와', route: 'keikyu-tokyo', card: 'PASMO-TOUR' }) },
   { selection: { airportId: 'NRT', terminalId: 'T1', exitId: 'T1N' }, list: paths({ to: '우에노', route: 'skyliner', card: 'PASMO' }) },
   { selection: { airportId: 'FUK', terminalId: 'INT', exitId: 'INTA' }, list: paths({ to: '하카타', route: 'subway-kuko', card: 'SUICA', gate: '55' }) },
   { selection: { airportId: 'GMP', terminalId: 'INT', exitId: 'INTA' }, list: [...paths({ to: '홍대', route: 'arex-seoul', card: 'TMONEY', gate: '34' }), '/gates?q=R1'] },

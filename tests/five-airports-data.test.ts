@@ -29,7 +29,7 @@ describe.each(['HND', 'NRT', 'FUK', 'PUS', 'GMP'])('%s', code => {
       if (x.status === 'verified') expect(confirmed(d)).toContain(x)
       if (x.status !== 'draft' && x.status !== 'verified') continue
       expect(x.sourceUrl).toBeTruthy()
-      if (/information-office0[69]\.html$/.test(x.sourceUrl ?? '') || (code === 'HND' && /tenant_00(400|028|501|065|593)\.html$/.test(x.sourceUrl ?? ''))) {
+      if (/pasmo\.co\.jp\/kr\/tourist-pasmo\/$|information-office0[69]\.html$/.test(x.sourceUrl ?? '') || (code === 'HND' && /tenant_00(400|028|501|065|593)\.html$/.test(x.sourceUrl ?? ''))) {
         expect(x.checkedAt).toBe('2027-01-02')
       } else {
         expect(['2026-12-30', '2026-12-31', '2027-01-01']).toContain(x.checkedAt)
@@ -230,7 +230,7 @@ test('하네다 제2터미널 유초 은행 ATM은 셋째 월요일에 늦게 �
 })
 test('하네다 시설은 모두 그 시설을 안내하는 공식 페이지를 출처로 적는다', () => {
   // 공항이 아니라 철도 회사나 병원, 가게가 스스로 안내하는 곳은 그 누리집을 적는다.
-  const own = /^https:\/\/(tokyo-haneda\.com\/(ko\/)?(service\/facilities|shop_and_dine|access|lost)\/|platinumaps\.jp\/d\/haneda|www\.(kdu\.ac\.jp\/hospital\/haneda3|keikyu\.co\.jp|jreast\.co\.jp|kokumin\.co\.jp|matsukiyococokara-online\.com|subway\.co\.jp)\/|map\.mcdonalds\.co\.jp\/)/
+  const own = /^https:\/\/(tokyo-haneda\.com\/(ko\/)?(service\/facilities|shop_and_dine|access|lost)\/|platinumaps\.jp\/d\/haneda|www\.(pasmo\.co\.jp|kdu\.ac\.jp\/hospital\/haneda3|keikyu\.co\.jp|jreast\.co\.jp|kokumin\.co\.jp|matsukiyococokara-online\.com|subway\.co\.jp)\/|map\.mcdonalds\.co\.jp\/)/
   expect(get('HND').facilities.filter(f => !own.test(f.sourceUrl!)).map(f => f.id)).toEqual([])
 })
 // 구역은 확인 중일 때도 공개 사이트에 나온다. 시설 목록과 다르면 가게 페이지와 공항 지도를 따른다.

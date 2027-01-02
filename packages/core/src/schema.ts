@@ -200,15 +200,34 @@ export const CarryItemSchema = checked({
 export const DiseaseSchema = checked({
   id, countryId, name: z.string(), group: z.enum(['now', 'care', 'vaccine']), about: z.string(), symptoms: z.string().optional(), spread: z.string(), prevent: strings, vaccine: z.string().optional(),
 })
+const hex = z.string().regex(/^#[0-9A-F]{6}$/, '#123ABC처럼 적습니다')
+/** 카드를 알아보게 하는 그림. 공식 사진과 로고는 옮기지 않고 색(base 바탕, ink 글자, accents 무늬)과 카드에 적힌 글자만 따라 그린다. */
+export const CardLookSchema = z.strictObject({
+  name: z.string().min(1), note: z.string().min(1), base: hex, ink: hex, accents: z.array(hex).max(3).optional(),
+  words: z.strictObject({ center: z.string().optional(), topLeft: z.string().optional(), topRight: z.string().optional(), bottomLeft: z.string().optional(), bottomRight: z.string().optional() }),
+  /** corner: 잘린 모서리, ribbon: 여러 색 띠, ring: 가운데 동그라미, chip: 칩, tap: 칩과 물결 모양 바로 대기 표시 */
+  shape: z.enum(['corner', 'ribbon', 'ring', 'chip', 'tap']).optional(), upright: z.boolean().optional(),
+})
 export const TransitCardSchema = checked({
   id, countryId, nameKo: z.string(), nameLocal: z.string(), kind: z.enum(['prepaid', 'mobile', 'contactless', 'pass']), goodFor: strings, works: strings, notWorks: strings,
-  buy: z.strictObject({ who: z.string(), where: strings, payment: strings, upfront: z.string().optional(), usable: z.string().optional(), deposit: z.string().optional(), facilityIds: z.array(id) }),
-  charge: z.strictObject({ where: strings, payment: strings, limits: z.string().optional() }),
+  intro: z.string().min(1).optional(), looks: z.array(CardLookSchema).min(1).max(3).optional(),
+  /** steps, shop, balance는 공식 안내에서 읽은 순서와 방법이다. 아직 읽지 못했으면 비워 둔다. */
+  buy: z.strictObject({ who: z.string(), where: strings, payment: strings, upfront: z.string().optional(), usable: z.string().optional(), deposit: z.string().optional(), facilityIds: z.array(id), steps: strings.optional() }),
+  charge: z.strictObject({ where: strings, payment: strings, limits: z.string().optional(), steps: strings.optional() }),
+  shop: strings.optional(), balance: strings.optional(),
+  /** 편의점에서 할 수 있는 일. buy면 사기와 충전, charge면 충전만 된다. */
+  stores: z.enum(['buy', 'charge']).optional(),
   phone: z.strictObject({ iphone: support, android: support, note: z.string().optional() }),
   ride: z.strictObject({ rail: strings, bus: strings, transfer: z.string().optional(), extraTicket: strings, sharing: z.string() }),
   child: z.string().optional(), expiry: z.string().optional(),
-  refund: z.strictObject({ possible: support, where: strings, fee: z.string().optional(), note: z.string().optional() }),
+  refund: z.strictObject({ possible: support, where: strings, fee: z.string().optional(), note: z.string().optional(), steps: strings.optional() }),
   problems: z.array(z.strictObject({ situation: z.string(), steps: strings, phraseId: id.optional() })), officialUrl: https,
+  /** 신용카드의 보증금처럼 이 카드에는 없는 줄. 화면에서 뺀다. 아직 확인하지 못한 줄은 여기에 적지 않고 비워 둔다. */
+  notApplicable: z.array(z.enum(['upfront', 'usable', 'deposit', 'limits', 'expiry', 'shop', 'refund'])).optional(),
+}).superRefine((v, ctx) => {
+  const values = { ...v.buy, ...v.charge, expiry: v.expiry, shop: v.shop, refund: v.refund.possible !== 'no' }
+  for (const key of v.notApplicable ?? [])
+    if (values[key]) ctx.addIssue({ code: 'custom', path: ['notApplicable'], message: `${key}에는 값이 있어 해당 없음으로 적을 수 없습니다` })
 })
 export const PhraseSchema = z.strictObject({
   id: z.string().regex(/\.(ja|yue|en)$/), lang: LangSchema, situation: z.enum(situationIds), kind: z.enum(['sign', 'say', 'reply']), ko: z.string(), local: z.string(),
@@ -246,6 +265,8 @@ export type Route = z.infer<typeof RouteSchema>
 export type Guide = z.infer<typeof GuideSchema>
 export type PrepItem = z.infer<typeof PrepItemSchema>
 export type TransitCard = z.infer<typeof TransitCardSchema>
+export type CardLook = z.infer<typeof CardLookSchema>
+export type CardLine = NonNullable<TransitCard['notApplicable']>[number]
 export type CarryItem = z.infer<typeof CarryItemSchema>
 export type Disease = z.infer<typeof DiseaseSchema>
 export type Phrase = z.infer<typeof PhraseSchema>

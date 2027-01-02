@@ -132,6 +132,7 @@
   {"id":"transit.last.ja","lang":"ja","situation":"transit","kind":"say","ko":"막차가 몇 시예요?","local":"終電は何時ですか？","reading":"슈-덴와 난지데스카","sensitive":false,"reviewed":false},
   {"id":"transit.missed.ja","lang":"ja","situation":"transit","kind":"say","ko":"막차를 놓쳤어요","local":"終電を逃しました","reading":"슈-덴오 노가시마시타","sensitive":false,"reviewed":false},
   {"id":"card.notwork.ja","lang":"ja","situation":"transit","kind":"say","ko":"카드가 안 돼요","local":"カードが使えません","reading":"카-도가 츠카에마셍","sensitive":false,"reviewed":false},
+  {"id":"card.buy.ja","lang":"ja","situation":"transit","kind":"say","ko":"교통카드를 사고 싶어요","local":"交通系ICカードを買いたいです","reading":"코-츠-케이 아이시 카-도오 카이타이데스","sensitive":false,"reviewed":false},
   {"id":"card.topup.ja","lang":"ja","situation":"transit","kind":"say","ko":"충전해 주세요","local":"チャージしてください","reading":"챠-지시테 쿠다사이","sensitive":false,"reviewed":false},
   {"id":"card.low.ja","lang":"ja","situation":"transit","kind":"say","ko":"잔액이 부족해요","local":"残高が足りません","reading":"잔다카가 타리마셍","sensitive":false,"reviewed":false},
   {"id":"card.refund.ja","lang":"ja","situation":"transit","kind":"say","ko":"환불해 주세요","local":"払い戻しをお願いします","reading":"하라이모도시오 오네가이시마스","sensitive":false,"reviewed":false},

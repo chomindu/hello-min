@@ -15,8 +15,11 @@ export const PAY_METHODS = [
   { name: '1회권', meaning: '한 번만 쓰는 표입니다.', fit: '한 번만 타는 사람' },
 ] as const
 
-/** 그 나라 카드 전부를 돌려주되, 상황에 맞는 카드를 앞에 둔다. */
-export function recommendCards(cards: TransitCard[], countryId: Country['id'], need: CardNeed): TransitCard[] {
-  const mine = cards.filter(c => c.countryId === countryId)
-  return [...mine.filter(c => c.goodFor.includes(need)), ...mine.filter(c => !c.goodFor.includes(need))]
+/** 파는 곳이 facilityIds 안에 있는지. */
+export const soldAt = (card: TransitCard, facilityIds: string[]) => card.buy.facilityIds.some(id => facilityIds.includes(id))
+
+/** 그 나라 카드 전부를 돌려주되, 상황에 맞는 카드를 앞에 둔다. 그 안에서는 지금 공항(facilityIds)에서 파는 카드가 먼저다. */
+export function recommendCards(cards: TransitCard[], countryId: Country['id'], need: CardNeed, facilityIds: string[] = []): TransitCard[] {
+  const rank = (c: TransitCard) => (c.goodFor.includes(need) ? 0 : 2) + (soldAt(c, facilityIds) ? 0 : 1)
+  return cards.filter(c => c.countryId === countryId).sort((a, b) => rank(a) - rank(b))
 }

@@ -132,6 +132,7 @@
   {"id":"transit.last.yue","lang":"yue","situation":"transit","kind":"say","ko":"막차가 몇 시예요?","local":"尾班車幾點呀？","reading":"메이빤체 께이띰 아?","sensitive":false,"reviewed":false},
   {"id":"transit.missed.yue","lang":"yue","situation":"transit","kind":"say","ko":"막차를 놓쳤어요","local":"我趕唔切尾班車","reading":"오 꼰음칫 메이빤체","sensitive":false,"reviewed":false},
   {"id":"card.notwork.yue","lang":"yue","situation":"transit","kind":"say","ko":"카드가 안 돼요","local":"張卡用唔到","reading":"쩡 캇 융음또우","sensitive":false,"reviewed":false},
+  {"id":"card.buy.yue","lang":"yue","situation":"transit","kind":"say","ko":"교통카드를 사고 싶어요","local":"我想買張八達通","reading":"오 성마이 쩡 빳땃퉁","sensitive":false,"reviewed":false},
   {"id":"card.topup.yue","lang":"yue","situation":"transit","kind":"say","ko":"충전해 주세요","local":"唔該幫我增值","reading":"음꼬이 뽕오 짱찍","sensitive":false,"reviewed":false},
   {"id":"card.low.yue","lang":"yue","situation":"transit","kind":"say","ko":"잔액이 부족해요","local":"張卡唔夠錢","reading":"쩡 캇 음까우 친","sensitive":false,"reviewed":false},
   {"id":"card.refund.yue","lang":"yue","situation":"transit","kind":"say","ko":"환불해 주세요","local":"我想退款","reading":"오 성 터이푼","sensitive":false,"reviewed":false},

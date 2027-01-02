@@ -1,4 +1,4 @@
-import { ContentSchema, guideFor, missingHowTo } from '../packages/core/src/schema.ts'
+import { ContentSchema, guideFor, missingHowTo, TransitCardSchema } from '../packages/core/src/schema.ts'
 import type { Content } from '../packages/core/src/schema.ts'
 import { groupPrep, PREP_TOPICS, searchCarry, TROUBLE_TOPICS, USE_TOPICS } from '../packages/core/src/prep.ts'
 import { CARD_NEEDS } from '../packages/core/src/cards.ts'
@@ -16,7 +16,7 @@ const CARRY = {
   hk: ['liquid', 'battery', 'lighter', 'ecig', 'knife', 'razor', 'tools', 'sports', 'weapon', 'fire', 'medicine', 'food', 'cosmetic', 'laptop', 'spray', 'dutyliquid'],
 }
 /** 공식 안내로 내용을 모두 확인한 교통카드. */
-const CARDS = ['CLIMATE', 'HK-TAP', 'ICOCA', 'ICOCA-PHONE', 'JP-TAP', 'KPASS', 'OCTOPUS', 'OCTOPUS-PHONE', 'OCTOPUS-TOUR', 'PASMO', 'TMONEY']
+const CARDS = ['CLIMATE', 'HK-TAP', 'ICOCA', 'ICOCA-PHONE', 'JP-TAP', 'KPASS', 'OCTOPUS', 'OCTOPUS-PHONE', 'OCTOPUS-TOUR', 'PASMO', 'PASMO-TOUR', 'TMONEY']
 const withCountry = (x: Record<string, string[]>) => Object.entries(x).flatMap(([c, ids]) => ids.map(i => `${c}.${i}`)).sort()
 const COUNTRIES = ['KR', 'JP', 'HK'] as const
 let content: Content
@@ -126,7 +126,131 @@ test('교통카드의 값과 수수료가 공식 안내와 같다', () => {
   expect(card('CLIMATE').works.join()).toMatch(/인천공항.*내리기만/)
   expect(card('HK-TAP').phone).toMatchObject({ iphone: 'yes', android: 'yes' })
 })
+test('한국 교통카드의 카드값, 보증금, 휴대폰 지원이 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  expect(card('TMONEY').buy).toMatchObject({ upfront: expect.stringMatching(/3,000원/), usable: expect.stringMatching(/^0원.*충전/), deposit: expect.stringMatching(/^없음.*돌려받지 못/) })
+  expect(card('TMONEY').ride.extraTicket.join()).toMatch(/공항철도 직통열차/)
+  expect(card('TMONEY').expiry).toMatch(/^없음.*5년/)
+  expect(card('CLIMATE').phone).toMatchObject({ iphone: 'no', android: 'yes', note: expect.stringMatching(/안드로이드 12.*아이폰.*실물 카드/) })
+  expect(card('CLIMATE').buy.deposit).toMatch(/^없음.*3,000원/)
+  expect(card('CLIMATE').child).toMatch(/어린이용 이용권은 없/)
+  expect(card('KPASS').phone).toMatchObject({ iphone: 'yes', android: 'yes', note: expect.stringMatching(/아이폰은 모바일티머니 앱.*만 19세/) })
+  expect(card('KPASS').child).toMatch(/만 13세/)
+  expect(card('KPASS').refund).toEqual({ possible: 'no', where: [], note: expect.stringMatching(/쓴 교통비의 일부를 다음 달에.*15번/) })
+})
+test('일본 교통카드의 어린이 요금, 갈아타기, 특급권이 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  expect(card('ICOCA').phone).toMatchObject({ iphone: 'yes', android: 'no', note: expect.stringMatching(/안드로이드로는 옮길 수 없/) })
+  expect(card('ICOCA-PHONE').buy).toMatchObject({ upfront: expect.stringMatching(/1,000엔 이상/), usable: expect.stringMatching(/모두/), deposit: '없음' })
+  expect(card('ICOCA-PHONE').child).toMatch(/어린이용은 없/)
+  expect(card('PASMO').ride.transfer).toMatch(/개찰구를 나가지 않고.*나올 때 한꺼번에/)
+  expect(card('PASMO').ride.extraTicket.join()).toMatch(/스카이라이너.*나리타 익스프레스/)
+  expect(card('JP-TAP').ride.transfer).toMatch(/탈 때마다/)
+  expect(card('JP-TAP').ride.extraTicket.join()).toMatch(/라피트/)
+  expect(card('JP-TAP').child).toMatch(/난카이 전철.*어른 요금.*공항버스.*물어/)
+})
+test('홍콩 교통카드의 안드로이드 지원, 어린이 요금, 오래 안 썼을 때가 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  for (const id of ['OCTOPUS', 'OCTOPUS-PHONE']) expect(card(id).phone, id).toMatchObject({ iphone: 'yes', android: 'no', note: expect.stringMatching(/홍콩의 공식 판매점에서 판 휴대폰만/) })
+  expect(card('OCTOPUS-TOUR').expiry).toMatch(/관리비는 붙지 않/)
+  expect(card('OCTOPUS-PHONE').expiry).toMatch(/3년.*HK\$15/)
+  expect(card('OCTOPUS-PHONE').child).toMatch(/어른용만/)
+  expect(card('HK-TAP').child).toMatch(/어른 요금/)
+})
+test('카드마다 해당 없는 줄이 공식 이용 방식과 맞는다', () => {
+  const noBalance = ['upfront', 'usable', 'deposit', 'limits', 'expiry', 'shop']
+  const marked = content.cards.filter(c => c.notApplicable).map(c => [c.id, c.notApplicable])
+  expect(Object.fromEntries(marked)).toEqual({ CLIMATE: ['usable', 'shop'], KPASS: [...noBalance, 'refund'], 'JP-TAP': [...noBalance, 'refund'], 'HK-TAP': [...noBalance, 'refund'] })
+})
+test('값이 있는 줄을 해당 없음으로 적으면 자료 검사에서 걸린다', () => {
+  const card = content.cards.find(c => c.id === 'TMONEY')!
+  const check = (limits: string | undefined) => TransitCardSchema.safeParse({ ...card, charge: { ...card.charge, limits }, notApplicable: ['limits'] })
+  expect(check(undefined).success).toBe(true)
+  expect(check('50만원까지').success).toBe(false)
+  const refund = (possible: 'yes' | 'no') => TransitCardSchema.safeParse({ ...card, refund: { possible, where: [] }, notApplicable: ['refund'] })
+  expect(refund('no').success).toBe(true)
+  expect(refund('yes').success).toBe(false)
+})
 test('충전하지 않는 카드와 기간권에는 잔액이 부족할 때 안내를 넣지 않는다', () => {
   for (const c of content.cards.filter(c => c.status === 'verified' && ['contactless', 'pass'].includes(c.kind)))
     expect(c.problems.map(p => p.phraseId), c.id).not.toContain('card.low')
+})
+const verifiedCards = () => content.cards.filter(c => c.status === 'verified')
+test('공개한 교통카드에는 소개, 모습, 사고 쓰고 돌려받는 순서가 빠짐없이 있다', () => {
+  for (const c of verifiedCards()) {
+    const skip = (line: 'shop' | 'refund') => c.notApplicable?.includes(line) ?? false
+    expect(c.intro, c.id).toBeTruthy(); expect(c.looks?.length, c.id).toBeGreaterThan(0)
+    expect(c.buy.steps?.length, c.id).toBeGreaterThan(1); expect(c.balance?.length, c.id).toBeGreaterThan(0)
+    // 충전하지 않는 카드와 돌려받을 돈이 없는 카드에는 그 순서를 적지 않는다
+    expect(Boolean(c.charge.steps?.length), c.id).toBe(c.kind !== 'contactless' && c.id !== 'KPASS')
+    expect(Boolean(c.shop?.length), c.id).toBe(!skip('shop'))
+    expect(Boolean(c.refund.steps?.length), c.id).toBe(c.refund.possible === 'yes' && !skip('refund'))
+  }
+})
+test('순서는 작은 화면에서 읽기 쉽게 한 줄씩 짧은 존댓말로 적는다', () => {
+  for (const c of verifiedCards()) for (const line of [c.intro!, ...c.buy.steps!, ...(c.charge.steps ?? []), ...(c.shop ?? []), ...c.balance!, ...(c.refund.steps ?? [])]) {
+    expect(line.length, `${c.id} ${line}`).toBeLessThanOrEqual(90); expect(line, c.id).toMatch(/(다|요)$/)
+  }
+})
+const light = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+test('카드 그림에는 글자나 무늬가 있고 글자는 바탕과 또렷이 구분된다', () => {
+  for (const c of verifiedCards()) for (const look of c.looks!) {
+    expect(Object.keys(look.words).length > 0 || look.shape !== undefined, `${c.id} ${look.name}`).toBe(true)
+    const [a, b] = [light(look.base), light(look.ink)].sort((x, y) => y - x)
+    expect((a + 0.05) / (b + 0.05), `${c.id} ${look.name}`).toBeGreaterThanOrEqual(3)
+  }
+})
+test('카드 그림의 색은 여섯 자리로 적고 모르는 무늬는 받지 않는다', () => {
+  const card = content.cards.find(c => c.id === 'TMONEY')!
+  const look = { name: '기본', words: { center: '가' }, base: '#000000', ink: '#FFFFFF', note: '설명' }
+  const check = (patch: object) => TransitCardSchema.safeParse({ ...card, looks: [{ ...look, ...patch }] }).success
+  expect(check({})).toBe(true); expect(check({ base: 'gray' })).toBe(false); expect(check({ shape: 'logo' })).toBe(false)
+  expect(TransitCardSchema.safeParse({ ...card, looks: [] }).success).toBe(false)
+})
+test('발매기와 계산대에서 따라 할 순서가 일본 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  const all = (xs?: string[]) => xs!.join(' ')
+  expect(card('ICOCA').buy.payment.join()).toMatch(/현금.*신용카드로는 살 수 없/)
+  expect(all(card('ICOCA').buy.steps)).toMatch(/한국어.*ICOCA 구입.*금액.*현금.*거스름돈/)
+  expect(all(card('ICOCA').charge.steps)).toMatch(/충전\(입금\)\/이력확인.*Charge by Cash.*소리/)
+  expect(all(card('ICOCA').shop)).toMatch(/두 장.*안 됩니다.*자판기.*상품/)
+  expect(all(card('ICOCA').balance)).toMatch(/履歴表示.*20건/)
+  expect(all(card('ICOCA').refund.steps)).toMatch(/0시 50분.*5시/)
+  expect(all(card('ICOCA-PHONE').buy.steps)).toMatch(/지갑.*\+.*교통 ?카드.*ICOCA.*추가.*두 번/)
+  expect(all(card('ICOCA-PHONE').charge.steps)).toMatch(/2시.*4시/)
+  expect(card('PASMO').buy).toMatchObject({ upfront: expect.stringMatching(/1,000엔.*10,000엔.*보증금 500엔/), usable: expect.stringMatching(/보증금 500엔을 뺀/), deposit: '500엔', facilityIds: [] })
+  expect(card('PASMO').buy.payment.join()).toMatch(/신용카드로는 살 수 없/)
+  expect(all(card('PASMO').buy.steps)).toMatch(/PASMO 신규구입.*무기명 PASMO 구입/)
+  expect(all(card('PASMO').balance)).toMatch(/履歴表示.*20건/)
+})
+test('여행자용 PASMO는 일반 카드와 나눠 값, 기간, 환불을 따로 알려준다', () => {
+  const tour = content.cards.find(c => c.id === 'PASMO-TOUR')!
+  expect(tour.nameLocal).toBe('TOURIST PASMO')
+  expect(tour.buy).toMatchObject({ upfront: expect.stringMatching(/하네다 1,000엔.*10,000엔.*나리타 2,000엔/), usable: expect.stringMatching(/모두/), deposit: '없음' })
+  expect(tour.expiry).toMatch(/28일/)
+  expect(tour.refund).toMatchObject({ possible: 'no', note: expect.stringMatching(/돌려주지 않습니다/) })
+  expect(tour.buy.steps!.join(' ')).toMatch(/안내 종이.*가지고 다닙니다/)
+  expect(tour.child).toMatch(/여권.*12세가 되는 학년의 3월 31일/)
+  expect(tour.phone.iphone).toBe('no')
+  for (const c of content.cards.filter(c => c.id === 'PASMO')) expect(JSON.stringify(c)).not.toMatch(/여행자용은/)
+})
+test('홍콩과 한국 교통카드의 순서가 공식 안내와 같다', () => {
+  const card = (id: string) => content.cards.find(c => c.id === id)!
+  const all = (xs?: string[]) => xs!.join(' ')
+  expect(all(card('OCTOPUS').buy.steps)).toMatch(/고객센터.*어른.*어린이.*HK\$200.*HK\$100/)
+  expect(all(card('OCTOPUS').charge.steps)).toMatch(/HK\$50/)
+  expect(all(card('OCTOPUS').balance)).toMatch(/10건/)
+  expect(all(card('OCTOPUS-PHONE').buy.steps)).toMatch(/Octopus App for Tourists.*Add New Octopus.*HK\$100.*통화.*바꿀 수 없/)
+  expect(all(card('OCTOPUS-PHONE').refund.steps)).toMatch(/Card Setting.*Refund Card/)
+  expect(all(card('OCTOPUS-TOUR').buy.steps)).toMatch(/충전/)
+  expect(all(card('TMONEY').buy.steps)).toMatch(/티머니 표시.*충전/)
+  expect(all(card('CLIMATE').charge.steps)).toMatch(/1일.*2일.*3일.*5일.*7일/)
+  expect(all(card('CLIMATE').refund.steps)).toMatch(/사용정지.*15일.*취소할 수 없/)
+  expect(all(card('KPASS').buy.steps)).toMatch(/카드사.*회원가입.*등록/)
+  expect(all(card('HK-TAP').buy.steps)).toMatch(/물결.*수수료/)
+})
+test('공항 편의점으로 이어 줄 카드와 그 이유가 공식 안내와 맞는다', () => {
+  expect(Object.fromEntries(content.cards.filter(c => c.stores).map(c => [c.id, c.stores]))).toEqual({
+    TMONEY: 'buy', ICOCA: 'charge', 'ICOCA-PHONE': 'charge', PASMO: 'charge', 'PASMO-TOUR': 'charge', OCTOPUS: 'charge', 'OCTOPUS-TOUR': 'charge', 'OCTOPUS-PHONE': 'charge',
+  })
 })

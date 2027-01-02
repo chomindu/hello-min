@@ -132,6 +132,7 @@
   {"id":"transit.last.en","lang":"en","situation":"transit","kind":"say","ko":"막차가 몇 시예요?","local":"What time is the last train?","reading":"왓 타임 이즈 더 라스트 트레인","sensitive":false,"reviewed":false},
   {"id":"transit.missed.en","lang":"en","situation":"transit","kind":"say","ko":"막차를 놓쳤어요","local":"I missed the last train.","reading":"아이 미스트 더 라스트 트레인","sensitive":false,"reviewed":false},
   {"id":"card.notwork.en","lang":"en","situation":"transit","kind":"say","ko":"카드가 안 돼요","local":"My card isn't working.","reading":"마이 카드 이즌트 워킹","sensitive":false,"reviewed":false},
+  {"id":"card.buy.en","lang":"en","situation":"transit","kind":"say","ko":"교통카드를 사고 싶어요","local":"I'd like to buy a transit card.","reading":"아이드 라이크 투 바이 어 트랜짓 카드","sensitive":false,"reviewed":false},
   {"id":"card.topup.en","lang":"en","situation":"transit","kind":"say","ko":"충전해 주세요","local":"Please top up this card.","reading":"플리즈 톱 업 디스 카드","sensitive":false,"reviewed":false},
   {"id":"card.low.en","lang":"en","situation":"transit","kind":"say","ko":"잔액이 부족해요","local":"My card doesn't have enough money.","reading":"마이 카드 더즌트 해브 이너프 머니","sensitive":false,"reviewed":false},
   {"id":"card.refund.en","lang":"en","situation":"transit","kind":"say","ko":"환불해 주세요","local":"I'd like a refund, please.","reading":"아이드 라이크 어 리펀드 플리즈","sensitive":false,"reviewed":false},

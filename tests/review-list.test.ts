@@ -63,7 +63,7 @@ test('여러 출입구 앞에 걸친 곳은 번호를 범위로 적는다', () =
 
 /** 화면에 글로 나오는 값만 모은다. 번호와 고르는 값은 뺀다. */
 const HIDDEN = new Set(['id', 'status', 'checkedAt', 'sourceUrl', 'countryId', 'category', 'terminalId', 'terminalIds', 'area', 'kind', 'kinds', 'serves', 'cards', 'reverse', 'reservation', 'section', 'topic', 'flow', 'when', 'level', 'sector', 'available',
-  'cost', 'side', 'exitId', 'nearExit', 'targetId', 'type', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'diet', 'korean', 'airlineId', 'use', 'method', 'carrier', 'flights', 'goodFor', 'iphone', 'android', 'possible', 'cabin', 'checkedBag', 'services', 'aliases', 'boardings'])
+  'cost', 'side', 'exitId', 'nearExit', 'targetId', 'type', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'diet', 'korean', 'airlineId', 'use', 'method', 'carrier', 'flights', 'goodFor', 'iphone', 'android', 'possible', 'notApplicable', 'base', 'ink', 'accents', 'shape', 'stores', 'cabin', 'checkedBag', 'services', 'aliases', 'boardings'])
 const texts = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(texts) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => HIDDEN.has(k) ? [] : texts(x)) : []
 const real = buildData(readAll(), 'preview')
 const plain = (t: string) => t.replace(/\s*\n\s*/g, ' ').replaceAll('|', '\\|')
@@ -85,6 +85,19 @@ test('고르는 값도 말로 풀어서 보여준다', () => {
   const gates = [{ ...detail.gates[0], ...draft }]
   const md = reviewAirport({ ...detail, facilities, gates, routes: [{ ...route, ...draft, caution: '심야 할증 20%', boardings: route.boardings.map(b => ({ ...b, ...draft, description: '기둥 옆' })) }] }, '테스트공항')
   for (const text of ['일식', '포장', '마지막 주문', '통역기', '예약 없이 탐', '반대 순서', '심야 할증 20%', '셔틀', '되돌아올 수 없음', '국제선·국내선', '기둥 옆', '급행']) expect(md, text).toContain(text)
+})
+test('교통카드에 해당 없다고 적은 줄도 말로 풀어서 확인 목록에 나온다', () => {
+  const [card] = content.cards
+  const cards = [{ ...card, ...draft, buy: { ...card.buy, deposit: undefined }, notApplicable: ['deposit' as const, 'shop' as const] }]
+  expect(reviewCountry({ ...content, cards }, 'JP')).toContain('해당 없는 줄: 보증금, 가게에서 쓰기')
+})
+test('교통카드의 소개, 모습, 순서도 확인 목록에 나오고 그림 색은 나오지 않는다', () => {
+  const [card] = content.cards
+  const looks = [{ name: '어른용', words: { center: '가운데 글자', topRight: '小' }, base: '#123456', ink: '#FFFFFF', shape: 'ring' as const, accents: ['#ABCDEF'], note: '남색 바탕입니다' }]
+  const cards = [{ ...card, ...draft, intro: '한 줄 소개', looks, balance: ['발매기에서 봅니다'], shop: ['이름을 말합니다'], stores: 'charge' as const, buy: { ...card.buy, steps: ['한국어를 누릅니다'] } }]
+  const md = reviewCountry({ ...content, cards }, 'JP')
+  for (const text of ['소개: 한 줄 소개', '가운데 글자', '小', '남색 바탕입니다', '남은 돈 보기: 발매기에서 봅니다', '가게에서 쓰기: 이름을 말합니다', '순서: 한국어를 누릅니다', '공항 편의점: 충전']) expect(md, text).toContain(text)
+  expect(md).not.toMatch(/#123456|#ABCDEF|ring/)
 })
 test('걷는 시간은 숫자까지 모두 확인 목록에 나온다', () => {
   const walk = (name: string, minutes: Record<string, number>) => ({ ...draft, asOf: '2019-07-11', note: '재는 기준 시험', from: [{ name, minutes }] })

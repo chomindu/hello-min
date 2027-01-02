@@ -24,6 +24,8 @@ const VALUES: Record<string, Record<string, string>> = {
   carrier: { full: '일반 항공사', lowcost: '저비용 항공사' }, method: { airport: '공항에서 구매', agent: '대행사 카운터', none: '공항에서 팔지 않음', unknown: '확인 중' }, use: { purchase: '구매', checkin: '체크인', both: '구매·체크인' },
   flights: { international: '국제선', domestic: '국내선', both: '국제선·국내선' }, flow: { outbound: '가기 전', return: '돌아올 때' }, when: { month: '한 달 전', week: '일주일 전', days3: '3일 전', day: '하루 전', airport: '공항에서' },
   level: { required: '필수', conditional: '일부만', optional: '선택' }, sector: { government: '정부', private: '민간' }, available: { now: '신청 가능', notyet: '아직 시작 안 함' }, cost: { free: '무료', paid: '유료', unknown: '확인 중' },
+  stores: { buy: '사기와 충전', charge: '충전' },
+  notApplicable: { upfront: '처음 내는 돈', usable: '바로 쓸 수 있는 돈', deposit: '보증금', limits: '금액 한도', expiry: '유효기간', shop: '가게에서 쓰기', refund: '남은 돈 돌려받기' },
   ...Object.fromEntries(['iphone', 'android', 'possible'].map(k => [k, { yes: '됨', no: '안 됨', unknown: '확인 중' }])),
 }
 const LABELS: Record<string, string> = {
@@ -32,9 +34,9 @@ const LABELS: Record<string, string> = {
   formerly: '옛 이름', alliance: '동맹', carrier: '구분', agentName: '대행사', zone: '구역', deadline: '마감', fee: '수수료', payment: '결제', floor: '층', suffixes: '붙는 글자', flights: '항공편', officialMinutes: '걸리는 시간(분)',
   situation: '상황', need: '필요한 것', links: '링크', link: '링크', compare: '비교', columns: '항목', rows: '내용', flow: '언제 쓰는지', when: '시기', level: '필요한 정도', online: '온라인 신청', sector: '기관', available: '신청', opens: '신청 시작', needs: '필요한 것', cost: '비용', duration: '걸리는 시간', result: '받는 것', fallback: '안 될 때',
   works: '쓸 수 있는 곳', notWorks: '쓸 수 없는 곳', goodFor: '맞는 사람', buy: '사기', who: '대상', where: '곳', upfront: '처음 내는 돈', usable: '쓸 수 있는 금액', deposit: '보증금', charge: '충전', limits: '한도', iphone: '아이폰', android: '안드로이드', note: '알림',
-  ride: '타는 방법', rail: '철도', bus: '버스', transfer: '갈아타기', extraTicket: '따로 사는 표', sharing: '함께 쓰기', child: '어린이', expiry: '유효기간', refund: '환불', possible: '가능한지', problems: '문제가 생기면', steps: '순서',
+  ride: '타는 방법', rail: '철도', bus: '버스', transfer: '갈아타기', extraTicket: '따로 사는 표', sharing: '함께 쓰기', child: '어린이', expiry: '유효기간', refund: '환불', possible: '가능한지', problems: '문제가 생기면', steps: '순서', notApplicable: '해당 없는 줄', intro: '소개', looks: '카드 모습', words: '적힌 글자', balance: '남은 돈 보기', shop: '가게에서 쓰기', stores: '공항 편의점',
 }
-const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase', 'walk', 'fare']
+const META = ['id', 'status', 'sourceUrl', 'sourcePage', 'checkedAt', 'countryId', 'section', 'topic', 'category', 'aliases', 'foodCourtId', 'facilityIds', 'dialogueId', 'phraseId', 'purchase', 'walk', 'fare', 'base', 'ink', 'accents', 'shape', 'upright']
 function words(v: unknown, key = ''): string {
   if (Array.isArray(v)) return v.map(x => words(x, key)).filter(Boolean).join(', ')
   if (v && typeof v === 'object') return extra(v, key === 'services' ? [] : ['nameKo'], '; ')

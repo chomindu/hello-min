@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { readAll } from '../scripts/build-data.ts'
+import { readAll, readContent } from '../scripts/build-data.ts'
 import type { AirportDetail } from '../packages/core/src/schema.ts'
 
 const details = readAll().details as AirportDetail[]
@@ -17,9 +17,20 @@ test('홍콩에서 확인 전인 시설은 봇 확인이 뜨는 쇼핑 페이지
   for (const f of drafts('HKG')) expect(f.sourceUrl, f.id).toContain('/shop-dine/shopping/')
 })
 /** 날짜가 적힌 영업 시간을 1월 2일에 다시 맞춰 본 하네다 가게. */
-const RECHECKED = new Set(['HND.food.00400', 'HND.food.00028', 'HND.food.00501', 'HND.food.00065', 'HND.dutyfree.00593'])
+const PASMO_PLACES = ['HND.card.keikyu-t1', 'HND.card.keikyu-t2', 'HND.card.keikyu-t3', 'NRT.card.keisei-t1', 'NRT.card.keisei-t2']
+const RECHECKED = new Set(['HND.food.00400', 'HND.food.00028', 'HND.food.00501', 'HND.food.00065', 'HND.dutyfree.00593', ...PASMO_PLACES])
 test.each(['NRT', 'HND', 'HKG'])('%s에서 확인됨으로 바꾼 시설은 맞춰 본 날짜와 출처가 있다', id => {
   for (const f of get(id).facilities.filter(f => f.status === 'verified')) { expect(f.checkedAt, f.id).toBe(RECHECKED.has(f.id) ? '2027-01-02' : '2027-01-01'); expect(f.sourceUrl, f.id).toBeTruthy() }
+})
+test('여행자용 PASMO를 파는 하네다와 나리타의 다섯 곳이 공식 안내와 같다', () => {
+  const card = readContent().cards.find((c: { id: string }) => c.id === 'PASMO-TOUR')
+  expect(card?.buy.facilityIds).toEqual(PASMO_PLACES)
+  const at = (id: string) => get(id.slice(0, 3)).facilities.find(f => f.id === id)!
+  for (const id of PASMO_PLACES) expect(at(id), id).toMatchObject({ category: 'card', area: 'public', status: 'verified', terminalId: id.slice(-2).toUpperCase() })
+  // 공식 자료끼리 하네다 제1·제2터미널 게이큐선의 층이 달라 층을 적지 않는다
+  for (const t of ['t1', 't2']) { expect(at(`HND.card.keikyu-${t}`).floor).toBeUndefined(); expect(at(`HND.card.keikyu-${t}`).description).toMatch(/개찰구 밖.*발매기.*신용카드.*1,000엔.*10,000엔/) }
+  expect(at('HND.card.keikyu-t3')).toMatchObject({ floor: '2층', hours: { type: 'text', text: expect.stringMatching(/08:00–22:00/) } })
+  for (const t of ['t1', 't2']) expect(at(`NRT.card.keisei-${t}`)).toMatchObject({ floor: '지하 1층', hours: { type: 'daily', open: '07:00', close: '21:00' }, description: expect.stringMatching(/2,000엔/) })
 })
 test('나리타와 하네다의 방향과 거리는 다시 재기 전까지 확인 전이다', () => { for (const id of ['NRT', 'HND']) expect(get(id).directions.every(x => x.status === 'draft'), id).toBe(true) })
 test('하네다 탑승구는 층이 엇갈리는 140–149번 말고는 확인됨이다', () => expect(get('HND').gates.filter(g => g.status !== 'verified').map(g => g.from)).toEqual([140]))

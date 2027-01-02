@@ -31,7 +31,28 @@
 | 이즐 | 공식 사이트에 연결되지 않는다 |
 | 한국 신용카드 바로 대기 | 기준을 한곳에서 관리하는 공식 안내를 찾지 못했다 |
 
-**업데이트 직후 빈 화면.** 새 화면 코드가 기기에 저장된 옛 자료를 읽어 새 메뉴가 비어 보였다. 모든 자료 파일에 판 번호(`version`)를 적고, 화면과 번호가 다르면 `data/fresh/<번호>/`의 사본을 다시 받는다(`apps/web/src/loadData.ts`). 사본은 오프라인 저장 목록에서 뺐다. 5초 안에 받지 못하면 저장된 자료를 쓰고, 감염병 화면은 ‘새 자료를 아직 받지 못했습니다’라고 알린다. PC에서는 옛 자료가 남은 상황을 흉내 내어 확인했다. 실제 사이트에서는 배포한 뒤 확인해야 한다.
+**교통카드 상세의 ‘확인 중’ 줄.** 공개한 11건의 상세 화면에 남아 있던 47줄을 공식 안내와 대조했다. 27줄은 값을 채웠고, 16줄은 그 카드에 해당하지 않아 화면에서 뺐고, 4줄은 답을 찾지 못해 ‘확인 중’으로 남겼다. 해당하지 않는 줄은 카드 자료의 `notApplicable`에 적는다. 값이 있는 줄을 함께 적으면 자료 검사에서 걸린다. 확인하지 못한 줄은 여기에 적지 않고 비워 둔다. 모두의카드의 ‘남은 돈 돌려받기’, 신용카드·모두의카드·기후동행카드의 ‘가게에서 쓰기’도 맞지 않아 뺐다. 목록에서 안드로이드를 고르면 실물 옥토퍼스까지 ‘사용할 수 없음’으로 보여, 충전식 카드와 정기권은 ‘휴대폰에 넣을 수 없음(실물 카드는 쓸 수 있음)’으로 적는다. 휴대폰으로 타려는데 그 휴대폰이 안 되는 카드에는 ‘고른 상황에 맞는 카드’를 붙이지 않는다.
+
+| 카드 | 이번에 대조한 공식 안내 |
+|---|---|
+| 티머니 | [카드값](https://pay.tmoney.co.kr/ncs/pct/tmnyintd/ReadTmnyIntd.dev?cardGdKndCd=01), [충전](https://pay.tmoney.co.kr/ncs/pct/ugd/ReadChgMnsGd.dev), [환불](https://pay.tmoney.co.kr/ncs/pct/ugd/ReadNrmlCardRyGd.dev), [유효기간(약관 26조)](https://pay.tmoney.co.kr/jsp/ncs/pct/cmn/TmnySvcStpl.jsp), [직통열차 표](https://english.visitseoul.net/airport-to-seoul/1078) |
+| 기후동행카드 | [서울시 사업소개](https://news.seoul.go.kr/traffic/archives/category/public-news_c1/climate-accompany-card_c1/card-climate_accompany_card). 청소년 7일권 할인은 2026년 12월 31일까지로 적혀 있어 지금도 되는지는 티머니에 묻도록 안내했다 |
+| 모두의카드 | [휴대폰 앱 주의사항](https://korea-pass.kr/info/kpass_mob.do), [모바일티머니 모두의카드](https://pay.tmoney.co.kr/ncs/pct/mblTmny/ReadMblTmnyKpassGd.dev), [가입 나이](https://korea-pass.kr/info/use_join.do) |
+| ICOCA, 휴대폰 ICOCA | [안드로이드로 옮길 수 없음](https://www.jr-odekake.net/icoca/mobileicoca/about/), [안드로이드 조건](https://www.jr-odekake.net/icoca/mobileicoca/start/models/), [아이폰 첫 금액](https://www.jr-odekake.net/icoca/applepay/start/wallet/), [어린이용 없음](https://www.jr-odekake.net/icoca/applepay/start/entry/) |
+| PASMO | [보증금](https://www.pasmo.co.jp/en/use/), [여행자용](https://www.pasmo.co.jp/en/tourist-pasmo/), [갈아탈 때 요금](https://www.pasmo.co.jp/ic-card/use/procedure/train/fare/), [스카이라이너 표](https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/skyliner/purchase.php) |
+| 일본 신용카드 바로 대기 | [간사이공항 리무진](https://www.kate.co.jp/info/detail/664), [난카이 전철](https://www.nankai.co.jp/contents/contactless/howto/index.html), [라피트 특급권](https://www.nankai.co.jp/traffic/express/rapit.html) |
+| 옥토퍼스 3건 | [안드로이드 조건](https://www.octopus.com.hk/en/consumer/mobile-payment/android-octopus/about/index.html), [삼성페이 조건](https://www.octopus.com.hk/en/consumer/customer-service/faq/smart-octopus/about.html), [오래 안 쓴 관광객용 카드](https://www.octopus.com.hk/en/consumer/tourist/reactivate/index.html), [오래 안 쓴 휴대폰 카드](https://www.octopus.com.hk/en/consumer/octopus-cards/proper-use/inactive-mobile-octopus/index.html), [아이폰에서 만들기](https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/get.html) |
+| 홍콩 신용카드 바로 대기 | [MTR 안내](https://www.mtr.com.hk/en/customer/main/about_contactless.html) |
+
+남은 4줄은 ICOCA와 휴대폰 ICOCA의 ‘갈아탈 때’와 ‘유효기간’이다. JR 서일본의 [카드 약관](https://www.jr-odekake.net/icoca/pdf/covenant_iccard.pdf)과 [휴대폰 약관](https://www.jr-odekake.net/icoca/pdf/covenant_mobiledevice.pdf) PDF에서 확인해야 하며, 내려받으려면 사용자 허락이 필요하다. 간사이 공항버스에서 어린이 요금을 신용카드로 낼 수 있는지는 공식 설명이 없어 기사에게 묻도록 적었다.
+
+**교통카드 이용 안내.** 카드 목록과 상세에 소개, 카드 그림, 사는·충전하는·가게에서 쓰는·돌려받는 순서, 남은 돈 보는 법을 넣었다. [기획](docs/superpowers/specs/2027-01-02-transit-card-guide.md). 직원에게 보여 줄 문장과 공항 편의점·교통편 화면으로 가는 길도 붙였다. 그림은 공식 사진이나 로고가 아니라 색과 글자만 따라 그린 것이다(`packages/ui/src/components/CardPicture.tsx`).
+
+- PASMO를 일반 카드와 여행자용(`PASMO-TOUR`)으로 나눠 공개 카드는 12건이 되었다. 여행자용을 파는 하네다 3곳과 나리타 2곳을 시설에 더했다. 하네다 제1·제2터미널은 공식 자료끼리 층이 달라 층을 적지 않았다.
+- 새로 대조한 공식 안내: [여행자용 PASMO](https://www.pasmo.co.jp/kr/tourist-pasmo/), [PASMO 가격](https://www.haneda-tokyo-access.com/kr/ticket/pasmo.html), [PASMO 약관](https://www.pasmo.co.jp/condition/), [ICOCA 구입·충전](https://www.westjr.co.jp/global/kr/howto/icoca/money/), [티머니 구입](https://pay.tmoney.co.kr/ncs/pct/ugd/ReadPrchGd.dev), [옥토퍼스 쓰는 법](https://www.octopus.com.hk/en/consumer/tourist/usages/index.html).
+- 후쿠오카의 교통카드(하야카켄, SUGOCA, nimoca)는 자료가 없다.
+
+**업데이트 직후 빈 화면.** 새 화면 코드가 기기에 저장된 옛 자료를 읽어 새 메뉴가 비어 보였다. 모든 자료 파일에 판 번호(`version`)를 적고, 화면과 번호가 다르면 `data/fresh/<번호>/`의 사본을 다시 받는다(`apps/web/src/loadData.ts`). 사본은 오프라인 저장 목록에서 뺐다. 5초 안에 받지 못하면 저장된 자료를 쓰고, 감염병 화면은 ‘새 자료를 아직 받지 못했습니다’라고 알린다. PC와 배포한 사이트(`64c7115`)에서 옛 자료가 남은 상황을 흉내 내어 새 내용이 나오는 것을 확인했다. 같은 날 사이트에서 보조배터리·라이터와 교통카드 11건의 내용, 연결을 끊은 화면도 확인했다. 실제 휴대폰에서는 확인하지 않았다.
 
 **날짜가 정해진 일.** 1월 2일에 하네다 가게 다섯 곳을 공식 페이지와 다시 대조했다. ANA Hangar bay Kitchen의 임시 시간은 공식 페이지에서 사라져 지웠다. 나머지는 아래 날짜 뒤에 지난 문구를 지운다.
 
@@ -39,7 +60,9 @@
 |---|---|
 | 1월 5일 | Shin-yamato의 ‘1월 4일까지’ 시간 지우기 |
 | 1월 7일 | Saiho의 ‘1월 6일까지’ 시간 지우기 |
+| 1월 12일 | 간사이공항 난바(OCAT) 리무진의 새 시간표로 첫차·막차 고치기(`bus-OC`) |
 | 1월 26일 | FERRAGAMO의 1월 13~25일 안내 지우기 |
+| 3월 2일 | 오비히로공항 국제선 안내 다시 확인(‘3월 1일까지’, 확인 전 자료) |
 | 4월 1일 전 | 중점검역관리지역 다시 확인 |
 | 4월 하순 | 요시노야 하네다 제3터미널 재개장 확인 |
 
@@ -131,7 +154,7 @@
 
 ## 다음 작업과 남은 과제
 
-1. **출국 준비 자료 확인.** 준비 목록 8건과 교통카드 4건(이즐, 한국 신용카드, Suica, 웰컴 Suica)이 확인 전이다. 이유는 위 ‘출국 준비 자료 확인’과 ‘교통카드 확인’에 있다.
+1. **출국 준비 자료 확인.** 준비 목록 8건과 교통카드 4건(이즐, 한국 신용카드, Suica, 웰컴 Suica)이 확인 전이다. 이유는 위 ‘출국 준비 자료 확인’과 ‘교통카드 확인’에 있다. 공개한 교통카드에는 ICOCA 두 건의 ‘갈아탈 때’와 ‘유효기간’ 네 줄이 ‘확인 중’으로 남았다.
 2. **8·11·19·20단계 자료 보강.** [공항별 검토 목록](docs/review/airports.md)과 각 공항 문서, 원본 자료 및 시험을 대조한다. 인천 외 7개 공항의 공식 도보 시간, 카운터에서 검색대까지의 경로, 입국장 출구별 시설 방향·거리·시간, 엘리베이터로 전 구간을 이동할 수 있는지 확인한다. 하네다 지도 확인 제한, 나리타 도착 면세점 층 정보 충돌 등은 미확인 상태로 유지한다. 항공사는 간사이 53곳, 김해 19곳, 김포 11곳이 확인 전이다. 김포 승차 위치와 간사이·나리타 탑승구 구간도 필요하다.
 3. **15·16단계 운영 연동.** 인천은 예정일 기준 3일 전부터 6일 후까지, 김포·김해는 오늘 국제선 편명 조회로 제한했다. 일본 4개 공항과 홍콩은 공식 사이트로 연결한다. 실제 국내 API 승인·서버 설정·공식 운항표 대조는 미완료다. 해외 API는 이용 권한과 양방향 제공 범위를 확인해야 한다.
 4. **운영 검증과 알림.** [항공편 기획서 5~7장](docs/superpowers/specs/2027-01-01-flight-status.md)의 표본 검증, 공동운항·자정·결항 정정·터미널 코드·누락 필드 확인, 전체 서버 호출량 제한과 예산 경보가 남아 있다. 앱 종료 후 푸시 알림은 아직 없다. 구독 동의·해지·만료·여행 삭제, 권한 거부와 중복 방지를 별도로 설계한다.
@@ -148,6 +171,8 @@
 - 사용자 허락 없이 커밋하거나 푸시하지 않는다. `main`에 푸시하면 사이트에 바로 배포된다.
 
 ## 검증과 재개 방법
+
+2027-01-02 교통카드 ‘확인 중’ 줄 정리와 이용 안내 추가 후 전체 시험은 **63개 파일, 1,669개 통과, 1개 건너뜀**이었다. 타입 검사, 실제 자료 화면 검사(Chrome 360px) 379개, 가짜 자료 오프라인·여정 검사 13개, 공개용 웹 빌드, Android 번들 검사도 통과했다. 화면 검사 뒤 카드 문구와 그림을 조금 고쳐 카드 화면 25개만 다시 검사했다. 새 문장 22개의 번역과 ‘교통카드를 사고 싶어요’ 현지어 문장은 원어민 검수를 받지 않았고 실기기는 검사하지 않았다.
 
 2027-01-02 교통카드·배터리 기준 공개와 업데이트 직후 화면 수정 후 전체 시험은 **63개 파일, 1,629개 통과, 1개 건너뜀**이었다. 타입 검사, 실제 자료 화면 검사(Chrome 360px) 379개, 가짜 자료 오프라인·여정 검사 13개, 공개용 웹 빌드, Android 번들 검사도 통과했다. 언어 버튼이 생긴 뒤 깨져 있던 ‘기본공항’ 오프라인 시험도 고쳤다. 새 문장 두 개의 번역은 원어민 검수를 받지 않았고 실기기는 검사하지 않았다.
 
